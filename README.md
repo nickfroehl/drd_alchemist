@@ -5,6 +5,10 @@ Local, reproducible SQLite catalog for **Oblivion (2006) + De Rerum Dirennis 1.0
 ## Required Files (not committed to repo)
 Authentic copy of `Oblivion.esm` from your game installation; place under `sources/`.
 
+## Continuing development
+
+Start with **[AGENTS.md](AGENTS.md)** for a concise code/document map. Work tracking is in **[TODO.md](TODO.md)** (concrete tasks), **[FUTURE_IDEAS.md](FUTURE_IDEAS.md)** (requested future capabilities), and **[KNOWN_ISSUES.md](KNOWN_ISSUES.md)** (caveats/limitations). **[DEVELOPMENT.md](DEVELOPMENT.md)** covers the non-obvious source-to-model and lens-aware development workflows.
+
 ## Documentation
 
 - **[CAPABILITIES.md](CAPABILITIES.md)** — supported operations, independent of any interface; canonical capability inventory and ongoing documentation policy.
