@@ -1,8 +1,0 @@
-ScriptName TestPetAttackScript
-
-BEGIN ScriptEffectStart
-	
-	Set TestSkeletalHoundRef.Target to GetSelf
-	Set TestSkeletalHoundRef.Attack to 1
-
-END

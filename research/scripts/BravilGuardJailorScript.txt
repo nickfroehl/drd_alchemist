@@ -1,5 +1,0 @@
-ScriptName BravilGuardJailorScript
-
-Begin OnPackageEnd BravilPrisonFollowPC
-	Set NQDGuard.BravilDoorOpen to 0
-End

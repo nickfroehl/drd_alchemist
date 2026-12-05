@@ -1,5 +1,0 @@
-ScriptName SETombstoneVienBrenenusScript
-
-Begin OnActivate
-	MessageBox "Vien Brenenus. Noble but poor."
-End

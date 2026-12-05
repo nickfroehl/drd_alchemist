@@ -1,6 +1,0 @@
-Scriptname DarkPCB
-;clears cell buffer when loaded for update 01
-
-Begin Onload
-	pcb
-End

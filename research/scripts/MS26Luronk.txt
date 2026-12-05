@@ -1,8 +1,0 @@
-ScriptName MS26Luronk
-
-Begin OnPackageChange MS26LuronkFindItiusHayn
-	SetStage MS26 76
-	If GetStageDone MS26 71 == 1
-		SetStage MS26 90
-	EndIf
-End

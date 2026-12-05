@@ -1,8 +1,0 @@
-scn MQ16SoldierSCRIPT
-
-begin OnLoad
-	setalert 1
-	setignorefriendlyhits 1
-end
-
-

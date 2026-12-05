@@ -1,5 +1,0 @@
-scriptname ArenaOutsideGateScript
-
-Begin OnActivate
-
-End

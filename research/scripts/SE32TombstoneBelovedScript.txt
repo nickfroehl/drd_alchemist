@@ -1,5 +1,0 @@
-Scriptname SE32TombstoneBelovedScript
-
-Begin OnActivate
-	MessageBox "Beloved of Desideratus Annius, ragdoll to most."
-End

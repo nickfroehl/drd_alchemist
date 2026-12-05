@@ -1,8 +1,0 @@
-Scriptname FGC08AshantaScript
-
-Begin OnDeath
-
-set FGC08Prison.thievesdead to ( FGC08Prison.thievesdead + 1 )
-SetStage FGC08Prison 70
-
-End

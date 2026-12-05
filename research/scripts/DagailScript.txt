@@ -1,9 +1,0 @@
-ScriptName DagailScript
-
-Begin OnDeath
-
-if ( GetStage TrainingMysticism >= 10 ) && ( GetStage TrainingMysticism < 100 )
-	SetStage TrainingMysticism 200
-endif
-
-End

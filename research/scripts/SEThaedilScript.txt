@@ -1,6 +1,0 @@
-ScriptName SEThaedilScript
-
-begin OnDeath
-	SETombstoneThaedilRef.Enable
-end
-

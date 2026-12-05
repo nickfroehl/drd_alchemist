@@ -1,3 +1,0 @@
-scn SE40ScrollSpellEffectScript
-
-; purely a visual effect.

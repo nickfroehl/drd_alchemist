@@ -1,7 +1,0 @@
-scn MQ15EternalGardenMonsterScript
-
-begin gamemode
-	if GetDead == 1 && getdistance player > 5000
-		resurrect
-	endif
-end

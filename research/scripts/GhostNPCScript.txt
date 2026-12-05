@@ -1,5 +1,0 @@
-ScriptName GhostNPCScript
-
-Begin OnDeath
-	Disable
-End

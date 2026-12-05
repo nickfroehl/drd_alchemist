@@ -1,7 +1,0 @@
-Scriptname SETombstoneCutterScript
-
-Begin OnActivate
-	MessageBox "In memory of Cutter. She enjoyed every cut to the last. And she enjoyed that one the most. It cut her spirit free."
-End
-
-

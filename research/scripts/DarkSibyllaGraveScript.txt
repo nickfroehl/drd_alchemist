@@ -1,8 +1,0 @@
-ScriptName DarkSibyllaGraveScript
-
-begin OnActivate
-	if IsActionRef player == 1
-		 MessageBox "Here lies Sibylla Draconis. She died as she lived -- like a beast. "
-	endif
-end
-

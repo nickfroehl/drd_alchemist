@@ -1,8 +1,0 @@
-ScriptName DarkMatthiasGraveScript
-
-begin OnActivate
-	if IsActionRef player == 1
-		 MessageBox "Here lies Matthias Draconis. His mother always told him he'd end up dead if he didn't clean up his life..."
-	endif
-end
-

@@ -1,5 +1,0 @@
-scriptname OnActivateTest
-
-begin OnActivate
-	; this should prevent you from activating anything this script is on
-end

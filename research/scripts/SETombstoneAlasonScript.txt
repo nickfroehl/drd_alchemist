@@ -1,8 +1,0 @@
-Scriptname SETombstoneAlasonScript
-
-Begin OnActivate
-	MessageBox "Chappy didn't love me enough to write me an epitaph."
-End
-	
-
-

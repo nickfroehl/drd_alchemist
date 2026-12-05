@@ -1,5 +1,0 @@
-ScriptName SETombstoneLobGroMurgobScript
-
-Begin OnActivate
-	MessageBox "Lob gro-Murgob died. We ate him and buried the bones here."
-End

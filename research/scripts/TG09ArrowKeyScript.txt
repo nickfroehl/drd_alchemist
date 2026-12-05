@@ -1,5 +1,0 @@
-ScriptName TG09ArrowKeyScript
-
-Begin OnAdd Player
-	SetStage TG09Arrow 30
-End

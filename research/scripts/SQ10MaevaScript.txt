@@ -1,9 +1,0 @@
-Scriptname SQ10MaevaScript
-
-begin OnDeath
-
-if ( GetStage SQ10 >= 10 ) && ( GetStage SQ10 < 100 )
-	setstage SQ10 200
-endif
-
-end

@@ -1,5 +1,0 @@
-scn OblivionLavaCloudInitSCRIPT	
-
-begin Gamemode
-	playgroup forward 0
-end

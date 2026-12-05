@@ -1,9 +1,0 @@
-Scriptname SETombstoneBigHeadScript
-
-Begin OnActivate
-	MessageBox "In memory of Big Head. Completely Forked."
-End
-	
-
-
-

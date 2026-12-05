@@ -1,9 +1,0 @@
-ScriptName TG08SavillasStoneScript
-
-Begin OnAdd Player
-	SetStage TG08Blind 30
-End
-
-Begin OnLoad
-	PlayMagicShaderVisuals effectSoulTrap
-End

@@ -1,7 +1,0 @@
-Scriptname MS08OrcHunterScript
-
-begin OnDeath
-
-	setstage MS08 70
-
-end

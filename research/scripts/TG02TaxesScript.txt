@@ -1,6 +1,0 @@
-ScriptName TG02TaxesScript
-
-Short TaxesTrack
-Short TotalDead
-Float BloodPrice
-Short PChasBloodPrice

@@ -1,9 +1,0 @@
-scn ErandurScript
-
-begin onload
-	if player.getLevel < 23
-		setghost 1
-		PMS ghosteffect
-		setav aggression 0
-	endif
-end

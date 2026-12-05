@@ -1,9 +1,0 @@
-Scriptname SQ08ShadowbanishScript
-
-Begin OnAdd Player
-
-if ( GetStage SQ08 < 100 )
-	set SQ08.WineCount to ( SQ08.WineCount + 1 )
-endif
-
-end

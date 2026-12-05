@@ -1,7 +1,0 @@
-ScriptName MG18FilledSoulGemScript
-
-Begin OnEquip
-
-return
-
-End

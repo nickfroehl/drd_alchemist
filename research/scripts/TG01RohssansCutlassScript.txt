@@ -1,5 +1,0 @@
-ScriptName TG01RohssansCutlassScript
-
-Begin OnAdd Player
-	SetStage TG01BestThief 80
-End

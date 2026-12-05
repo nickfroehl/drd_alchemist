@@ -1,9 +1,0 @@
-scn SEKishashiScript
-
-Begin OnDeath
-
-	if getStage SE39 < 40
-		SetStage SE39 220
-	endif
-
-End

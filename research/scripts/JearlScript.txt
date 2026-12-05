@@ -1,9 +1,0 @@
-ScriptName JearlScript
-;MQ07
-
-short fleeOnce
-
-Begin OnDeath
-	setstage MQ07 30
-	set MQ07.deadAgentCount to MQ07.deadAgentCount + 1
-end

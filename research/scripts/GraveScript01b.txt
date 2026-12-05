@@ -1,4 +1,0 @@
-scriptname GraveScript01b
-begin OnActivate
-MessageBox "[Broken]"
-end

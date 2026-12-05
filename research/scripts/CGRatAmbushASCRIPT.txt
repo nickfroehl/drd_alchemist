@@ -1,8 +1,0 @@
-scn CGRatAmbushASCRIPT
-
-begin OnDeath
-	if getdeadcount CGRatAmbushA >= 2
-		set MQ01.timer to 3
-		set MQ01.stage to 15
-	endif
-end

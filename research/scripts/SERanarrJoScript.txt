@@ -1,7 +1,0 @@
-scn SERanarrJoScript
-
-Begin OnDeath
-	if getStage SE39 < 200
-		setStage SE39 210
-	endif
-End

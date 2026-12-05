@@ -1,8 +1,0 @@
-ScriptName AnvilPrisonDoorScript
-
-Begin GameMode
-	Set NQDGuard.AnvilDoorOpen to 0
-	If GetLocked == 0
-		Set NQDGuard.AnvilDoorOpen to 1	
-	EndIf
-End

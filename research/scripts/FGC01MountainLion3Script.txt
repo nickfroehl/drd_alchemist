@@ -1,9 +1,0 @@
-scn FGC01MountainLion3Script
-
-Begin OnDeath
-
-if ( GetStage FGC01Rats == 60 )
-	SetStage FGC01Rats 65
-endif
-
-End

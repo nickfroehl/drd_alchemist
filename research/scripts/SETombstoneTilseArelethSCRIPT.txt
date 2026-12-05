@@ -1,9 +1,0 @@
-Scriptname SETombstoneTilseArelethSCRIPT
-
-Begin OnActivate
-	MessageBox "She couldn't take it with her."
-End
-
-
-
-

@@ -1,9 +1,0 @@
-scn GoblinTribeShamanESCRIPT
-
-begin OnDeath player
-	setfactionreaction goblintribee playerfaction 100
-	player.scaonactor
-end
-
-
-

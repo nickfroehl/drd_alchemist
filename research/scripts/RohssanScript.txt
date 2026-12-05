@@ -1,8 +1,0 @@
-ScriptName RohssanScript
-
-Begin OnDeath Player
-	If GetStage TG01BestThief >= 60 && GetStage TG01BestThief < 100
-		Set TG01BestThief.RohssanDead to 1
-		SetStage TG01BloodPrice 15
-	EndIf
-End

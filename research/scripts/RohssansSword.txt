@@ -1,5 +1,0 @@
-ScriptName RohssansSword
-
-Begin OnAdd Player
-	SetStage TG01BestThief 70
-End

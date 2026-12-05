@@ -1,8 +1,0 @@
-scn SE02TearFilledHanderchiefScript
-
-Begin OnActivate
-	if getActionRef == player
-		setStage SE02 140
-		disable
-	endif
-End			

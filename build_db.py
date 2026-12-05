@@ -47,10 +47,8 @@ def build():
                 source=path.name, si_editor_prefix=int(text(d['EDID']).startswith('SE')),
                 weight=struct.unpack('<f', d['DATA'])[0], value=struct.unpack_from('<I', d['ENIT'])[0],
                 effects=effects, provenance='vanilla', script_line=None)
-    out = ROOT/'research/scripts'
-    out.mkdir(parents=True, exist_ok=True)
-    for name, source in scripts.items():
-        (out/(name+'.txt')).write_text(source, encoding='utf8')
+    from retain_scripts import curate
+    curate(SOURCES,root=ROOT)
     rebalance = scripts['drdInitIngredientRebalance']
     changes = {}
     for number, line in enumerate(rebalance.splitlines(), 1):

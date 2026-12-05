@@ -1,8 +1,0 @@
-ScriptName DarkAndreasGraveScript
-
-begin OnActivate
-	if IsActionRef player == 1
-		 MessageBox "Here lies Andreas Draconis, dutiful son and master brewman. May he forever serve Azura in the afterlife."
-	endif
-end
-

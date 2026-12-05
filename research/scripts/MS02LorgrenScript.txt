@@ -1,5 +1,0 @@
-Scriptname MS02LorgrenScript
-
-begin onDeath
-	setstage MS02 110
-end

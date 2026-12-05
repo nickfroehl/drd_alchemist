@@ -1,8 +1,0 @@
-scriptName MG10ClueTabletText04
-
-begin onActivate
-	if isActionRef player == 1
-		messagebox "The inscription reads: 'magicka sila'"
-		set MG10Vahtacen.restorevar to 1
-	endif
-End

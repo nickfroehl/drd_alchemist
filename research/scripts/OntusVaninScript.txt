@@ -1,8 +1,0 @@
-ScriptName OntusVaninScript
-
-Begin OnDeath Player
-	If GetStage TG05Misdirection >= 45 && GetStage TG05Misdirection < 100
-		Set TG05Misdirection.TotalDead to TG05Misdirection.TotalDead + 1
-		SetStage TG05BloodPrice 50
-	EndIf
-End

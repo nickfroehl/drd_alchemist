@@ -1,5 +1,0 @@
-Scriptname SE32TombstoneHlovalDrethScript
-
-Begin OnActivate
-	MessageBox "Power mad to the end, Hloval Dreth met his end in shame."
-End

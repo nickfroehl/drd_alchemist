@@ -1,7 +1,0 @@
-scriptname ObScampSwitchTestscript
-
-begin OnActivate 
-
-playgroup forward 15
-
-END

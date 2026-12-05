@@ -1,8 +1,0 @@
-ScriptName MQ15CaracGateScript
-;MQ15 - on MQ15CaracGate
-
-begin onActivate
-if IsActionRef player == 1
-	SetStage MQ15 40
-endif
-end

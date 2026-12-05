@@ -1,7 +1,0 @@
-Scriptname SETombstoneAimableFanrieneScript
-
-Begin OnActivate
-	MessageBox "Amiable Fanriene, fallen before the walls did."
-End
-	
-

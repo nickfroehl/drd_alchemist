@@ -1,8 +1,0 @@
-ScriptName TG11PalaceGuardDoorScript
-
-Begin OnActivate
-	if isActionRef player == 1
-		SetStage TG11Heist 75
-	endif
-	Activate
-End

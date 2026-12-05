@@ -1,6 +1,0 @@
-scn SE36EnchRingHappinessScript
-
-Begin OnAdd Player
-	setStage SE36 200
-
-End

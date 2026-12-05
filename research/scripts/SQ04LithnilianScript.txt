@@ -1,9 +1,0 @@
-Scriptname SQ04LithnilianScript
-
-begin OnDeath
-
-if ( GetStage SQ04 >= 10 ) && ( GetStage SQ04 < 100 )
-	setstage SQ04 200
-endif
-
-end

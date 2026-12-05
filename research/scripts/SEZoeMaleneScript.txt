@@ -1,4 +1,0 @@
-scn SEZoeMaleneScript
-
-short Sadtalk					;For use with SEConversations linkage
-short Happytalk				;For use with SEConversations linkage

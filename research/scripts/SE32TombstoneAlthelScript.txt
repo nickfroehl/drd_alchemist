@@ -1,5 +1,0 @@
-Scriptname SE32TombstoneAlthelScript
-
-Begin OnActivate
-	MessageBox "Rest in peace, Althel. You were valiant to the end."
-End

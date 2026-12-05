@@ -1,6 +1,0 @@
-Scriptname SETombstoneUnaArminaSCRIPT
-
-Begin OnActivate
-	MessageBox "In memory of Una Armina, a true Oddity."
-End
-

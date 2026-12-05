@@ -1,8 +1,0 @@
-scn MQ12GoblinEnable01Script
-
-begin onactivate
-	if IsActionRef player == 1
-		Activate
-		MQ12GoblinWave01REF.enable
-	endif
-end

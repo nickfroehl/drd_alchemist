@@ -1,8 +1,0 @@
-scn SE14LoaderFellmoorScript
-
-
-Begin OnLoad
-	if ( SE14.fellmoorattack == 1 )
-		set SE14.loadinVAR to 1
-	endif
-End

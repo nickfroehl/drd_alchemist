@@ -1,8 +1,0 @@
-ScriptName BrumaPrisonDoorScript
-
-Begin GameMode
-	Set NQDGuard.BrumaDoorOpen to 0
-	If GetLocked == 0
-		Set NQDGuard.BrumaDoorOpen to 1	
-	EndIf
-End

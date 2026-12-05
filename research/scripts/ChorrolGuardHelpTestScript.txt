@@ -1,4 +1,0 @@
-scn ChorrolGuardHelpTestScript
-
-short stageVar
-

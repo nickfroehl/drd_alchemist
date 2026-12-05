@@ -1,8 +1,0 @@
-scn SE39CindanweNotebookScript
-
-Begin OnAdd Player
-
-	if getStage SE39 < 200
-		setStage SE39 70
-	endif
-End

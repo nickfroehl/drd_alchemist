@@ -1,5 +1,0 @@
-ScriptName SETombstoneUungorScript
-
-Begin OnActivate
-	MessageBox "Uungor finally got out of the city. Sheogorath watch over his spirit."
-End

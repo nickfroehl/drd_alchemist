@@ -1,5 +1,0 @@
-scn TestErikMagicSpawnOneDremora
-
-begin OnActivate
-	TestErikMagicMarker.PlaceAtMe LL1Dremora100, 1
-end

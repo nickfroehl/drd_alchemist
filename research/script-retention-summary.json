@@ -1,0 +1,17 @@
+{
+  "total_readable_scripts": 2452,
+  "total_source_characters": 2106726,
+  "estimated_tokens_at_4_chars": 526682,
+  "estimated_token_range_3_to_5_chars": [
+    421345,
+    702242
+  ],
+  "kept": 78,
+  "omitted": 2374,
+  "retained_characters": 101376,
+  "kept_by_plugin": {
+    "De Rerum Dirennis.esp": 59,
+    "Oblivion.esm": 19
+  },
+  "pending_manual_review": []
+}

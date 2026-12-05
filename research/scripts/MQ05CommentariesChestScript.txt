@@ -1,4 +1,0 @@
-scn MQ05CommentariesChestScript
-
-short bookGone		; set when V3 is removed from the chest (see MQ05CommentariesV3Script)
-

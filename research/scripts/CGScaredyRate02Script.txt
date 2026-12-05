@@ -1,7 +1,0 @@
-scn CGScaredyRate02Script
-
-begin OnPackageDone DORatRun02
-	; attack the zombie
-	setav confidence 50
-	startcombat CGZombie01REF
-end

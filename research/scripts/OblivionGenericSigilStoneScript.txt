@@ -1,9 +1,0 @@
-scn OblivionGenericSigilStoneScript
-
-begin OnActivate
-
-	if IsActionRef player == 1
-		CloseCurrentOblivionGate
-	endif
-
-end

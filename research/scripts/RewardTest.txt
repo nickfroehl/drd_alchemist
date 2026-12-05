@@ -1,3 +1,0 @@
-scn RewardTest
-
-short rewardVAR

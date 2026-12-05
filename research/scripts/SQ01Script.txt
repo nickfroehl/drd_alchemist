@@ -1,3 +1,0 @@
-Scriptname SQ01Script
-
-short PotatoCount

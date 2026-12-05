@@ -1,9 +1,0 @@
-scn SidewaysCave02Script
-
-begin onActivate
-
-	if isActionRef player == 1
-		messagebox "[A hasty translation is scrawled here...] Fourth Star Hour (time?) Terror-of-the-Most-Terror of Meridia come (came?)."
-	endif
-
-End

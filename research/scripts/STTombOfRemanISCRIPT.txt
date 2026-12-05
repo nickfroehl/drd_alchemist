@@ -1,9 +1,0 @@
-scn STTombOfRemanISCRIPT
-
-begin OnActivate
-	if isactionref player == 1
-		messageBox "Here lies Reman of Cyrodiil. He defeated the Akaviri Horde and brought peace to Tamriel. 2762."
-	endif
-end
-
-

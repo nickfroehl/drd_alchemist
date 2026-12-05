@@ -1,5 +1,0 @@
-ScriptName SE32TombstoneCitizenScript
-
-Begin OnActivate
-	MessageBox "An unknown citizen lies here. He was slaughtered while others held the defense."
-End

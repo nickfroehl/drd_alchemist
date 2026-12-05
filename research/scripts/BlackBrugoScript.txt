@@ -1,7 +1,0 @@
-scn BlackBrugoScript
-
-begin OnDeath
-	if getstagedone MS92 80 == 0
-		SetStage MS92 80
-	endif
-end

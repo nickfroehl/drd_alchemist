@@ -1,5 +1,0 @@
-Scriptname SETombstoneDesideratusScript
-
-Begin OnActivate
-	MessageBox "Desideratus Annius lies here, coward and deviant."
-End

@@ -1,9 +1,0 @@
-scn TestTomb2Script
-
-ref target
-
-begin OnActivate
-	if target > 0
-		target.disable
-	endif
-end

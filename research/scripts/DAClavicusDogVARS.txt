@@ -1,5 +1,0 @@
-scn DAClavicusDogVARS
-
-short dogtalk1
-short dogtalk2
-short dogtalk3

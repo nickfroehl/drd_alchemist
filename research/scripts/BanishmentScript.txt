@@ -1,9 +1,0 @@
-ScriptName BanishmentScript
-
-Begin ScriptEffectStart
-	SetGhost 1
-End
-
-Begin ScriptEffectFinish
-	SetGhost 0
-End

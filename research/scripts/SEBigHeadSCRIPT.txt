@@ -1,8 +1,0 @@
-scn SEBigHeadSCRIPT
-
-begin OnDeath
-	SETombstoneBigHeadRef.Enable
-	SetStage SE45 205
-end
-
-

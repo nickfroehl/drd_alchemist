@@ -1,7 +1,0 @@
-scn MS48OblivionSigilKeySCRIPT
-
-begin OnAdd player
-	if getstage MS48 >= 30
-		setstage MS48 40
-	endif
-end

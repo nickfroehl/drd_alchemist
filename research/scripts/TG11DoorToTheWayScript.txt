@@ -1,9 +1,0 @@
-ScriptName TG11DoorToTheWayScript
-
-Begin OnActivate
-	if isActionRef player == 1
-		SetStage TG11Heist 55
-	endif
-
-	Activate
-End

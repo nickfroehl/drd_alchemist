@@ -1,8 +1,0 @@
-scn CathedralDoorBrumaSCRIPT
-
-; this is just to turn subtitles on during the conversation between Martin and Countess
-begin OnLoad
-	if getstage MQ13 == 20 && MQ13.convDone == 0
-		showdialogsubtitles 1
-	endif
-end

@@ -1,7 +1,0 @@
-scriptName ARLesserWelkyndStoneStaticScript
-
-; This welkyd stone type is not take-able until the player opens its cage.
-; The cage's script is reponsible for disabling these objects and enabling the real welkynd stones
-
-begin onActivate
-end

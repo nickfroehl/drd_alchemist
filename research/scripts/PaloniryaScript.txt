@@ -1,9 +1,0 @@
-ScriptName PaloniryaScript
-
-Begin OnDeath
-
-if ( GetStage TrainingMercantile >= 10 ) && ( GetStage TrainingMercantile < 100 )
-	SetStage TrainingMercantile 200
-endif
-
-End

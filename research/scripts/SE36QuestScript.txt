@@ -1,8 +1,0 @@
-scn SE36QuestScript
-
-;see releated scripts:
-;SEHirrusClutumnusScript
-;SEHirrusClutumnusHouseKeyScript
-;SE36TrigZoneScript
-
-

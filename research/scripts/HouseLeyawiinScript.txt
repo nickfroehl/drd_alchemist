@@ -1,9 +1,0 @@
-ScriptName HouseLeyawiinScript
-
-Begin OnLoad
-	If GetStage HouseLeyawiin == 10
-		If Player.GetInCell LeyawiinHouseForSale == 1
-			SetStage HouseLeyawiin 20
-		EndIf
-	EndIf
-End

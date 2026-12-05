@@ -1,5 +1,0 @@
-scn SEBrithaurSCRIPT
-
-begin OnDeath
-	SETombstoneBrithaurREF.enable
-end

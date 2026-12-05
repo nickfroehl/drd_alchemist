@@ -1,5 +1,0 @@
-scn SEOrinthalSCRIPT
-
-begin OnDeath
-	SETombstoneOrinthalREF.enable
-end

@@ -1,9 +1,0 @@
-ScriptName JearlsOrdersScript
-;MQ07
-
-begin onActivate
-	Activate
-	if IsActionRef player
-		SetStage MQ07 80
-	endif
-end

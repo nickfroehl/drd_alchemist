@@ -1,9 +1,0 @@
-ScriptName HouseChorrolScript
-
-Begin OnLoad
-	If GetStage HouseChorrol == 10
-		If Player.GetInCell ChorrolHouseForSale == 1
-			SetStage HouseChorrol 20
-		EndIf
-	EndIf
-End

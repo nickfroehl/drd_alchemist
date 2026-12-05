@@ -1,8 +1,0 @@
-ScriptName TG08Catacomb2DoorScript
-
-Begin OnActivate
-	If IsActionRef Player == 1
-		SetStage TG08Blind 6
-	EndIf
-	Activate
-End

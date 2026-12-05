@@ -159,13 +159,16 @@ SQL examples remain in [README.md](README.md). File schemas can be inspected dir
 
 ## Maintenance commands
 
-Expose D1–D3:
+Expose D1–D4:
 
 ```sh
 python build_db.py          # Full rebuild, including formula/apparatus extraction.
 python extract_brewing.py   # Regenerate data/brewing.json only.
+python retain_scripts.py    # Reapply curated research-source selection and safe pruning.
 python -m unittest -v       # Catalog and recipe regression suite.
 ```
+
+Script retention uses provenance, record attachments, bounded dependencies, and a reviewed filename/content candidate policy. See [research/SCRIPT_RETENTION.md](research/SCRIPT_RETENTION.md) for the policy/manifest formats, recovery of omitted sources, and handling of new candidates. Unknown/edited source dumps block pruning rather than being overwritten. This maintenance interface exposes D1–D4, not a masked catalog operation.
 
 The rebuild uses preserved local source files and overwrites derived outputs. It does not edit the original game/mod installation. Domain references and manual documentation are maintained separately.
 

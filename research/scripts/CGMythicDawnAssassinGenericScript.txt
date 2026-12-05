@@ -1,5 +1,0 @@
-scn CGMythicDawnAssassinGenericScript
-
-begin onDeath player
-	set characterGen.playerKill to characterGen.playerKill + 1
-end

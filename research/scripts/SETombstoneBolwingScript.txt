@@ -1,5 +1,0 @@
-ScriptName SETombstoneBolwingScript
-
-Begin OnActivate
-	MessageBox "I think his name was Bolwing."
-End

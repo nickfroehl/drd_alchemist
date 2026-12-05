@@ -1,9 +1,0 @@
-Scriptname SQ06ThorleyScript
-
-begin OnDeath
-
-if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 100 )
-	setstage SQ06 200
-endif
-
-end

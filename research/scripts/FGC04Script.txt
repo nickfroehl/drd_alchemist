@@ -1,4 +1,0 @@
-Scriptname FGC04Script
-
-short elantewalk
-

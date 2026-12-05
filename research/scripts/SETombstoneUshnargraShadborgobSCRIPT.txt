@@ -1,7 +1,0 @@
-Scriptname SETombstoneUshnargraShadborgobSCRIPT
-
-Begin OnActivate
-	MessageBox "He asked to be buried with his beloved dog. Oh, well."
-End
-
-

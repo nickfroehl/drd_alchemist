@@ -50,8 +50,9 @@ Full-information and masked operations use the same immutable catalog-view contr
 | ID | Capability | Behavior |
 |---|---|---|
 | D1 | Rebuild derived data | Reconstruct the catalog, baseline comparison data, apparatus/formula inputs, readable scripts, and CSV exports from the preserved source files. |
-| D2 | Audit provenance | Inspect source hashes, record counts, replacement-script locations, and raw apparatus data. |
-| D3 | Validate the implementation | Run integrity checks and regression tests covering catalog resolution, recipe rules, apparatus decoding, and formula behavior. |
+| D2 | Audit provenance | Inspect source hashes, record counts, replacement-script locations, raw apparatus data, and the retained/omitted research-script manifest. |
+| D3 | Validate the implementation | Run integrity checks and regression tests covering catalog resolution, recipe rules, apparatus decoding, formula behavior, and safe/reproducible script retention. |
+| D4 | Curate research sources | Retain overhaul scripts and structurally/manual-review-relevant vanilla sources; preserve new candidates for review, safely prune reproducible irrelevant exports, and recover omitted sources from original plugins. |
 
 ## Boundaries
 

@@ -1,9 +1,0 @@
-ScriptName HouseCheydinhalScript
-
-Begin OnLoad
-	If GetStage HouseCheydinhal == 10
-		If Player.GetInCell CheydinhalHouseForSale == 1
-			SetStage HouseCheydinhal 20
-		EndIf
-	EndIf
-End

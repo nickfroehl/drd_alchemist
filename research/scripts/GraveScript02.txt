@@ -1,4 +1,0 @@
-scriptname GraveScript02
-begin OnActivate
-MessageBox "Blessed Nine - Sweet Wife - Gift of Faith. Marguerite Diel / Passed F Fall 3 431 / 58 yrs."
-end

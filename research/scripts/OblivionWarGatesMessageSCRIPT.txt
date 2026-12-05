@@ -1,7 +1,0 @@
-scn OblivionWarGatesMessageSCRIPT
-
-begin onActivate
-	if isActionRef player == 1
-		message "The War Gates can not be opened from here."
-	endif
-end

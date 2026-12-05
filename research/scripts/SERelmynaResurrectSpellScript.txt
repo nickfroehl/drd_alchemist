@@ -1,4 +1,0 @@
-scn SERelmynaResurrectSpellScript
-
-;handled by SERelmynaVerenimScript because you can't run a scripted spell on a dead actor.
-

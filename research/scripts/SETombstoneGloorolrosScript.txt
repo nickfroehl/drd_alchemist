@@ -1,5 +1,0 @@
-ScriptName SETombstoneGloorolrosScript
-
-Begin OnActivate
-	MessageBox "In memory of Gloorolros. Sticks and stones broke his bones."
-End

@@ -1,9 +1,0 @@
-scn MS47AncotarsRingScript
-
-begin OnEquip player
-	set MS47.ringEquipped to 1
-end
-
-begin OnUnequip player
-	set MS47.ringEquipped to 0
-end

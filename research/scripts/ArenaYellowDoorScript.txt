@@ -1,9 +1,0 @@
-Scriptname ArenaYellowDoorScript
-Begin OnActivate
-
-if IsActionRef player == 1
-;this gives a pop-up message on the Yellow combatants' door
-MessageBox "This is the door to the Yellow Team's practice area. It has been locked from the other side and cannnot be opened." 
-endif
-
-End

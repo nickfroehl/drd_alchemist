@@ -1,5 +1,0 @@
-ScriptName SEFimmionScript
-
-begin OnDeath
-	SETombstoneFimmionREF.enable
-end

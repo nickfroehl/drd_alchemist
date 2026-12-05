@@ -1,5 +1,0 @@
-scn MS16ChorrolSwordScript
-
-begin OnAdd player
-	setstage ms16B, 50
-end

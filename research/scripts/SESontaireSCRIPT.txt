@@ -1,9 +1,0 @@
-scn SESontaireSCRIPT
-
-begin OnDeath
-	SETombstoneSontaireREF.enable
-end
-
-
-
-

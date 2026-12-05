@@ -1,5 +1,0 @@
-scn DASanguineRoseQuestScript
-
-ref spelltarget
-short GoAway
-short spellworking

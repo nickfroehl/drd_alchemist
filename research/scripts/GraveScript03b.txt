@@ -1,4 +1,0 @@
-scriptname GraveScript03b
-begin OnActivate
-MessageBox "[epitaph missing]"
-end

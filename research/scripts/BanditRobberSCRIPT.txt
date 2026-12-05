@@ -1,6 +1,0 @@
-scn BanditRobberSCRIPT
-
-begin OnLoad
-	forceav aggression 0
-	set HighwaymanGotMoney to 0
-end

@@ -1,4 +1,0 @@
-scriptname EmfridDEMOScript
-
-short emfriddemo
-short pinerdemo

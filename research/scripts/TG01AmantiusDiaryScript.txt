@@ -1,9 +1,0 @@
-ScriptName TG01AmantiusDiaryScript
-
-Begin OnAdd Player
-	If GetStageDone TG01BestThief 20 == 1
-		SetStage TG01BestThief 30
-	Else
-		SetStage TG01BestThief 40
-	EndIf
-End

@@ -1,8 +1,0 @@
-scriptName MG10ClueTabletText01
-
-begin onActivate
-	if isActionRef player == 1
-		messagebox "The inscription reads: 'av molag anyammis'"
-		set MG10Vahtacen.firevar to 1
-	endif
-End

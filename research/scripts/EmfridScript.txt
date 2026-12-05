@@ -1,6 +1,0 @@
-scriptname EmfridScript
-
-; QUESTS:
-; MS45
-
-short ms45saidonce

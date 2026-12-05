@@ -1,7 +1,0 @@
-ScriptName SpellmakingStationScript
-
-Begin OnActivate
-	if isActionRef player == 1
-		showSpellmaking
-	endif
-End

@@ -1,9 +1,0 @@
-ScriptName HouseICScript
-
-Begin OnLoad
-	If GetStage HouseImperialCity == 10
-		If Player.GetInCell ICWaterfrontShackForSale == 1
-			SetStage HouseImperialCity 20
-		EndIf
-	EndIf
-End

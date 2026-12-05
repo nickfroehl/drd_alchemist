@@ -1,9 +1,0 @@
-scn JensineSCRIPT
-
-begin OnDeath
-
-if ( GetStage MS29 >= 10 ) && ( GetStage MS29 < 150 )
-	setstage MS29 200
-endif
-
-end

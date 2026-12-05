@@ -1,8 +1,0 @@
-ScriptName TsaviScript
-
-Begin OnDeath Player
-	If GetStage TG04Mistake >= 10 && GetStage TG04Mistake < 100
-		Set TG04Mistake.TotalDead to TG04Mistake.TotalDead + 1
-		SetStage TG04BloodPrice 40
-	EndIf
-End

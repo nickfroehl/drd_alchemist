@@ -1,5 +1,0 @@
-ScriptName TG06LostHistoriesScript
-
-Begin OnAdd Player
-	SetStage TG06Atonement 60
-End

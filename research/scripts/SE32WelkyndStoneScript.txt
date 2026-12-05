@@ -1,9 +1,0 @@
-ScriptName SE32WelkyndStoneScript
-
-Begin OnLoad
-	pms GhostEffect
-End
-
-Begin OnAdd
-	SetStage SE32 120
-End

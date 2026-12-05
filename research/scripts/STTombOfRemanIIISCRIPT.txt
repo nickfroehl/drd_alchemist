@@ -1,8 +1,0 @@
-scn STTombOfRemanIIISCRIPT
-
-begin OnActivate
-	if isactionref player == 1
-		messageBox "Here lies Reman III, last Emperor of the Cyrodiils, the scourge of the Dark Elves, who was cruelly slain by treachery, in the year 2920. He reigned forty-three years."
-	endif
-end
-

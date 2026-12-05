@@ -1,4 +1,0 @@
-scn SE10OrderPriestTemplateSCRIPT
-
-; Empty, probably unnecessary script meant only to ensure that the non-Obelisk
-; Priests in SE10 do not inherit the resurrection scripts.

@@ -1,7 +1,0 @@
-ScriptName SE32GhostObjectScript
-
-Begin OnActivate
-	If IsActionRef Player == 1
-		; disable activation
-	EndIf
-End

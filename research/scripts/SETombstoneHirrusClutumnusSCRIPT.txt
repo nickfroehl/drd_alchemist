@@ -1,9 +1,0 @@
-Scriptname SETombstoneHirrusClutumnusSCRIPT
-
-Begin OnActivate
-	MessageBox "Hirrus Clutumnus never felt like he fit in anywhere. He fits in a coffin quite nicely, now."
-End
-
-
-
-

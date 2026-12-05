@@ -1,8 +1,0 @@
-Scriptname SETombstoneEarilSCRIPT
-
-Begin OnActivate
-	MessageBox "He taught us to make the seconds count before we close our eyes."
-End
-
-
-

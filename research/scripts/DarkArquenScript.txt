@@ -1,6 +1,0 @@
-scriptname DarkArquenScript
-
- 
-begin OnPackageDone ArquenPrayer
-	set Dark18Mother.Stand to 1
-end

@@ -1,9 +1,0 @@
-scn GoblinTribeGSCRIPT
-
-begin OnDeath player
-	setfactionreaction goblintribeg playerfaction 0
-end
-
-
-
-

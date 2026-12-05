@@ -1,7 +1,0 @@
-scriptname ErikTestEffectScript
-
-begin GameMode
-
-	pms ErikTestOrder
-
-end

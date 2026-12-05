@@ -1,8 +1,0 @@
-scn MS48InsideOblivionGateScript
-
-begin OnActivate
-	if isActionRef player == 1
-		set MS48.inOblivion to 0
-	endif
-	Activate
-end

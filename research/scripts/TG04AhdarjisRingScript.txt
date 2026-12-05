@@ -1,5 +1,0 @@
-ScriptName TG04AhdarjisRingScript
-
-Begin OnAdd Player
-	SetStage TG04Mistake 60
-End

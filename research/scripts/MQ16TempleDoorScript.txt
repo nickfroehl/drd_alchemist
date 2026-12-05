@@ -1,8 +1,0 @@
-scn MQ16TempleDoorScript
-
-begin OnActivate
-	if isactionref player == 1 && getstage MQ16 >= 60
-		releaseweatheroverride
-	endif
-	activate
-end

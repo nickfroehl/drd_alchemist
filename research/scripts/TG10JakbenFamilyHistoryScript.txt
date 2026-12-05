@@ -1,5 +1,0 @@
-ScriptName TG10JakbenFamilyHistoryScript
-
-Begin OnAdd Player
-	SetStage TG10Boots 30
-End

@@ -1,7 +1,0 @@
-scn SidewaysCaveTablet03
-
-begin onActivate
-	if isActionRef player == 1
-		messagebox "[A hasty translation is scrawled here...] Meridia-child, Earth root power, sea wave like (earth like a flood?).  People-out (escape? present tense? imperative?)."
-	endif
-End

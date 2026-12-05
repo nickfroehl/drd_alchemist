@@ -1,3 +1,0 @@
-Scriptname Dark01KnifeScript
-
-short RufioAfraid

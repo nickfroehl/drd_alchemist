@@ -1,7 +1,0 @@
-scn SE11GroveTrigZoneSCRIPT
-
-Begin OnTrigger Player
-
-	SE11bStandingStoneRef.activate player
-
-END 

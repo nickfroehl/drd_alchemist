@@ -1,8 +1,0 @@
-Scriptname SETombstoneSontaireSCRIPT
-
-Begin OnActivate
-	MessageBox "Finally, Sontaire sleeps alone."
-End
-
-
-

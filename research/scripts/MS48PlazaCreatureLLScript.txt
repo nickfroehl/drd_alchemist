@@ -1,9 +1,0 @@
-ScriptName MS48PlazaCreatureLLScript
-
-;script for respawning creature leveled lists in the southern plaza
-begin OnLoad
-	if getstage MS48 >= 60
-		setdestroyed 1
-	endif
-end
-

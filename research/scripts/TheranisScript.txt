@@ -1,8 +1,0 @@
-ScriptName TheranisScript
-
-Begin OnActivate
-	Activate
-	if isActionRef player == 1
-		SetStage TG06Atonement 45
-	endif
-End

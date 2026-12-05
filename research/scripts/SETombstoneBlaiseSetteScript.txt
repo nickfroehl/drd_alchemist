@@ -1,5 +1,0 @@
-ScriptName SETombstoneBlaiseSetteScript
-
-Begin OnActivate
-	MessageBox "Here lies Blaise Sette. Faster than the wind, dumber than a stump."
-End

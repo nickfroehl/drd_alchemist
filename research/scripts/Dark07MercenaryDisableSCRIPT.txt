@@ -1,9 +1,0 @@
-scn Dark07MercenaryDisableSCRIPT
-
-begin GameMode
-
-	if (GetStage Dark07Medicine >= 10) == 1
-		disable
-	endif
-
-end

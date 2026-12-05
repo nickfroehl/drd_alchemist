@@ -1,8 +1,0 @@
-ScriptName DABoethiaWarriorScript
-
-Begin OnDeath
-
-set DABoethia.warriorVAR to ( DABoethia.warriorVAR + 1 )
-
-
-End

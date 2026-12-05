@@ -1,7 +1,0 @@
-scn SETilseArelethSCRIPT
-
-begin OnDeath
-	SETombstoneTilseArelethREF.enable
-end
-
-

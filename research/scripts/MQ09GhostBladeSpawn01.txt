@@ -1,8 +1,0 @@
-scn MQ09GhostBladeSpawn01
-
-begin OnDeath
-	set MQ09.timer to 1
-	set MQ09.ghostRef to MQ09GhostBladeEntry
-	set MQ09.ghostTarget to this
-	set MQ09.lastBlade to 1
-end

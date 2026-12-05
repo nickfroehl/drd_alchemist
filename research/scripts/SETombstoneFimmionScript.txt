@@ -1,5 +1,0 @@
-ScriptName SETombstoneFimmionScript
-
-Begin OnActivate
-	MessageBox "Fimmion died hungry, or at least he thought he was."
-End

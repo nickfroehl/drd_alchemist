@@ -1,9 +1,0 @@
-scn SE07SylHeartScript
-
-;This sets journal when Syl's heart is taken from her corpse... it is a Death Item
-
-begin OnAdd Player
-
-		SetStage SE07A 35
-
-end

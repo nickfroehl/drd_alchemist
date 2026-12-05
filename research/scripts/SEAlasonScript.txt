@@ -1,6 +1,0 @@
-Scriptname SEAlasonScript
-
-;This script covers everything necessary for NPC SEAlason
-
-
-

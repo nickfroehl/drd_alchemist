@@ -1,7 +1,0 @@
-scn kmktest
-
-short stage
-
-begin gamemode
-setstage ms21, stage
-end

@@ -1,9 +1,0 @@
-scn MQ14OblivionGateToBrumaSCRIPT
-
-begin OnActivate
-	if IsActionRef player == 1
-		set MQ14.inGreatGate to 0
-	endif
-
-	Activate
-end

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "reviewed_filename_candidates": {
+    "MS39NirnrootPlantScript": {"keep": true, "reason": "Nirnroot harvesting disables the activated plant; relevant special harvesting behavior."},
+    "MS39NirnrootScript": {"keep": true, "reason": "Nirnroot ingredient pickup and quest counters; also structurally attached."},
+    "SE04FelldewScript": {"keep": true, "reason": "Ingredient ingestion/addiction handler; also structurally linked."},
+    "SE07BGreenmotePileScript": {"keep": true, "reason": "Acquisition of Greenmote from its pile; useful ingredient acquisition exception."},
+    "SE07BGreenmoteScript": {"keep": true, "reason": "Greenmote pickup counters; retain as contextual ingredient behavior even if not attached in current records."},
+    "SE07GreenmoteRaptureAbilityScript": {"keep": true, "reason": "Secondary Greenmote ingestion/control handler; also reached by spell dependency."},
+    "SE07GreenmoteRaptureEffectScript": {"keep": true, "reason": "Greenmote ingredient overdose/ingestion handler; also structurally linked."},
+    "FGD08PotionScript": {"keep": false, "reason": "Hist sap quest scene/stage transitions; not ingredient crafting, strength, discovery, or apparatus behavior."},
+    "MS40PotionEffect": {"keep": false, "reason": "Quest vampire cure and scripted vampirism cleanup, not the ingredient MS40VampireDust or craftable alchemy formulas."},
+    "SE07BGoldenSaintGreenmoteSiloGuard01Script": {"keep": false, "reason": "Guard patrol/detection/crime behavior; Greenmote is only the location name."},
+    "SE07BGoldenSaintGreenmoteSiloGuard02Script": {"keep": false, "reason": "Guard patrol/detection behavior, not ingredient behavior."},
+    "SE07BGoldenSaintGreenmoteSiloGuard03Script": {"keep": false, "reason": "Guard patrol/detection behavior, not ingredient behavior."},
+    "SE07BGoldenSaintGreenmoteSiloGuard04Script": {"keep": false, "reason": "Guard patrol/detection behavior, not ingredient behavior."}
+  }
+}

@@ -1,5 +1,0 @@
-scn MQConversationsScript
-
-; this is just a holding spot for variables
-short OGStage				; for oblivion gate conversations
-ref OGDeadDaedra		; set when daedra dies (for soldiers cheering)

@@ -1,5 +1,0 @@
-ScriptName SE32CountCirionScript
-
-Begin OnLoad
-	SetGhost 1
-End

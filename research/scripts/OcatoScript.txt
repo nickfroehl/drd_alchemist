@@ -1,9 +1,0 @@
-scn OcatoScript
-
-begin OnPackageDone OcatoSitInElderCouncil
-	ICPalaceElderCouncilMainDoor.setopenstate 0
-end
-
-begin OnPackageChange OcatoLeaveCouncilChamber
-	ICPalaceElderCouncilMainDoor.setopenstate 0
-end

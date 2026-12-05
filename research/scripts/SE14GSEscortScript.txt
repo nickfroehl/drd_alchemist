@@ -1,7 +1,0 @@
-scn SE14GSEscortScript
-
-Begin OnDeath
-
-	set SE14.GSEscortOn to 0
-
-End

@@ -1,8 +1,0 @@
-scn MS27LindaAyleidCrownScript
-
-begin OnAdd player
-	set MS27.lindaiCrown to 1
-	if getstage ms27 > 0 && getstage ms27 < 50
-		setstage ms27 35
-	endif
-end

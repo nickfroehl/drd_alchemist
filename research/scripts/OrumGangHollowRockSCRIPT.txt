@@ -1,6 +1,0 @@
-scn OrumGangHollowRockSCRIPT
-
-; someone mysteriously takes everything from this rock when you're not around
-begin OnLoad
-	removeallitems
-end

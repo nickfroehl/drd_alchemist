@@ -1,7 +1,0 @@
-ScriptName FGC03ThiefScript
-
-Begin OnDeath
-
-set FGC03Thieves.ThievesDead to ( FGC03Thieves.ThievesDead + 1 )
-
-End

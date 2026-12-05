@@ -1,8 +1,0 @@
-Scriptname MS11JournalScript
-
-begin OnActivate
-	if IsActionRef player == 1
-		activate
-		setstage MS11 70
-	endif
-end

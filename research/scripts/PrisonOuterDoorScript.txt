@@ -1,5 +1,0 @@
-ScriptName PrisonOuterDoorScript
-
-Begin OnLoad
-	Lock
-End

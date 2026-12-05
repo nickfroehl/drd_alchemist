@@ -54,7 +54,7 @@ The local `Oblivion.esm` includes Shivering Isles records. DRD directly referenc
 
 ### Evidence and replacement semantics
 
-Extracted, readable source scripts are in `research/scripts/`; original binary source is preserved in `sources/drd/De Rerum Dirennis.esp`.
+Curated readable source scripts are in `research/scripts/`: all 59 DRD sources plus 19 relevant vanilla sources, not a dump of every game script. [Research retention policy](research/SCRIPT_RETENTION.md) explains the structural filters, manual review, provenance manifest, and regeneration rules. Original binary source is preserved in the copied plugins.
 
 - `drdInitPostLoad.txt`: calls `drdInitIngredientRebalance` inside `if GetGameRestarted`.
 - `drdInitIngredientRebalance.txt`: 18 literal calls specifying four `(GetMECode CODE), actor-value` pairs each. It **returns without changes if `MercerIngredientsCore.esp` is loaded**. This catalog assumes that plugin is absent.

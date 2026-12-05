@@ -1,9 +1,0 @@
-ScriptName SE32FalseArrowScript
-
-Begin OnLoad
-	pms SE32GhostEffect				; make it ghostly.
-End
-
-Begin OnAdd
-	SetStage SE32 90
-End

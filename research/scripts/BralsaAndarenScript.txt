@@ -1,9 +1,0 @@
-ScriptName BralsaAndarenScript
-
-Begin OnDeath
-
-if ( GetStage TrainingDestruction >= 10 ) && ( GetStage TrainingDestruction < 100 )
-	SetStage TrainingDestruction 200
-endif
-
-End

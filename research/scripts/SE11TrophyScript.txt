@@ -1,6 +1,0 @@
-scn SE11TrophyScript
-
-;puts shader on book
-Begin OnLoad
-	pms SEOrderShader
-End

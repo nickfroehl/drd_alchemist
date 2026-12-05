@@ -1,9 +1,0 @@
-scn SEComplexSceneObjectSCRIPT
-
-; this object sets SetSceneIsComplex when enabled
-
-begin gamemode
-	if getdisabled == 0
-		SetSceneIsComplex 1
-	endif
-end

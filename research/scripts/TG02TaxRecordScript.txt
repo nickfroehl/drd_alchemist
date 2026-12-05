@@ -1,5 +1,0 @@
-ScriptName TG02TaxRecordScript
-
-Begin OnAdd Player
-	SetStage TG02Taxes 20
-End

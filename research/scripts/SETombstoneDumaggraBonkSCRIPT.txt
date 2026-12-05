@@ -1,7 +1,0 @@
-Scriptname SETombstoneDumaggraBonkSCRIPT
-
-Begin OnActivate
-	MessageBox "In honor of Dumag gro-Bonk. He made killing things fun again."
-End
-
-
