@@ -1,0 +1,9 @@
+ScriptName SEHereticHoodScript
+
+Begin OnEquip Player
+	Set SECrime.HereticHood to 1
+End
+
+Begin OnUnEquip Player
+	Set SECrime.HereticHood to 0
+End

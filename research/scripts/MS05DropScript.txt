@@ -1,0 +1,7 @@
+scn MS05DropScript
+
+begin onTrigger Player
+
+	;player.moveto MS05Fall
+
+end

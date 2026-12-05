@@ -1,0 +1,58 @@
+scn Dark09GateLeverSCRIPT
+
+ref myParent
+ref mySelf
+
+short activated
+short busy
+short opened
+short SkeletonKill
+float timer
+
+begin onActivate
+
+	if busy == 0
+		set activated to 1
+		if ( opened == 0 )
+			playgroup forward 0
+			set opened to 1
+		else
+			playgroup backward 0
+			set opened to 0
+		endif
+		set timer to 2
+		set busy to 1
+		set SkeletonKill to 1
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	if ( timer <= 0 ) && activated == 1
+		set myParent to getParentRef
+		set mySelf to getSelf
+		myParent.activate mySelf 1
+		set activated to 0
+		set SkeletonKill to 0
+	endif
+
+	if busy == 1 && isAnimPlaying == 0
+		set busy to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set opened to 0
+	set busy to 0
+	set SkeletonKill to 0
+
+end

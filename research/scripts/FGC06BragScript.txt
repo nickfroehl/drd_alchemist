@@ -1,0 +1,7 @@
+ScriptName FGC06BragScript
+
+Begin GameMode
+
+short BragWeapon
+
+End

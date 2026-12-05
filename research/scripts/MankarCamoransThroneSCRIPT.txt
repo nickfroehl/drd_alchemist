@@ -1,0 +1,9 @@
+scn MankarCamoransThroneSCRIPT
+
+begin OnActivate
+	if IsActionRef player == 1
+		cast StandardParalyze3Journeyman player
+	else
+		Activate
+	endif
+end

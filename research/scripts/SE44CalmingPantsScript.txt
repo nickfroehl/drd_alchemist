@@ -1,0 +1,23 @@
+scn SE44CalmingPantsScript
+
+short doOnce
+
+;adds spell when pants are equipped
+Begin OnEquip Player
+	Player.AddSpell SE44CalmSpell
+End
+
+;removes spell when pants are unequipped
+Begin OnUnEquip Player
+	Player.RemoveSpell SE44CalmSpell
+End
+
+;adds spell when pants are equipped
+Begin OnEquip SEAhjazdaREF
+	SEAhjazdaREF.AddSpell SE44CalmSpell
+End
+
+;removes spell when pants are unequipped
+Begin OnUnEquip SEAhjazdaREF
+	SEAhjazdaREF.RemoveSpell SE44CalmSpell
+End

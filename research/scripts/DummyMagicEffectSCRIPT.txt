@@ -1,0 +1,12 @@
+scn DummyMagicEffectSCRIPT
+
+begin ScriptEffectStart
+end
+
+begin ScriptEffectUpdate
+end
+
+begin ScriptEffectFinish
+end
+
+

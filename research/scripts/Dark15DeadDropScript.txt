@@ -1,0 +1,40 @@
+Scriptname Dark15DeadDropScript
+
+Short Enabled
+Short EmptyBox
+
+
+
+Begin GameMode
+
+
+;disable dead drop box until its needed
+;if enabled == 0
+	;if GetStage Dark15Coldest < 20
+		;Disable
+		;set enabled to 1
+	;endif
+;endif
+
+;if enabled == 1
+	;if GetStage Dark15Coldest == 20
+		;Enable
+		;set enabled to 2
+	;endif
+;endif
+
+if EmptyBox == 0
+	if GetStage Dark15Coldest == 20
+		if GetItemCount DarkLachanceOrders4 < 1  
+			SetStage Dark15Coldest 100
+			SetStage Dark16Kiss 10
+			set EmptyBox to 1
+		endif
+	endif
+endif
+
+
+
+
+End
+

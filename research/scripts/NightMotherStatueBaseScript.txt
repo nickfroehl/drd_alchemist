@@ -1,0 +1,13 @@
+Scriptname NightMotherStatueBaseScript
+
+short Move
+
+Begin GameMode
+
+if Dark18Mother.StatueMove == 1 && Move == 0
+	playgroup equip 1
+	set Move to 1
+endif
+
+
+End

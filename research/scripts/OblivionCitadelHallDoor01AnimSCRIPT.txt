@@ -1,0 +1,35 @@
+scn OblivionCitadelHallDoor01AnimSCRIPT
+
+short Open
+short init
+
+begin gameMode
+	
+	if init == 0
+		disablelinkedpathpoints
+		set init to 1
+	endif
+
+end
+
+begin onActivate
+
+	if Open == 0	
+		activate
+		enablelinkedpathpoints
+		set Open to 1
+	else
+		activate
+		disablelinkedpathpoints
+		set Open to 0
+	endif
+
+end
+
+begin onReset
+
+	set Open to 0
+	set init to 0
+
+end
+

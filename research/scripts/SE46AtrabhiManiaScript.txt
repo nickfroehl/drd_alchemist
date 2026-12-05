@@ -1,0 +1,36 @@
+scn SE46AtrabhiManiaScript
+
+float readIdleTimer		;she a special reading idle that she will pick pretty much whenever she is doing something (that isn't eating, combat, pursue, etc.)
+
+Begin GameMode
+	
+	if readIdleTimer <= 0
+		if isIdlePlaying == 0
+			pickidle
+			set readIdleTimer to 10
+		endif
+	else	
+		set readIdleTimer to readIdleTimer  - getSecondsPassed
+	endif
+
+End
+
+Begin OnDeath
+
+if ( SE46.AtrabhiVAR == 0 )
+	set SE46.AtrabhiVAR to 1
+endif
+
+if ( SE46.sidechosen == 2 ) && ( GetStage SE46 < 200 )
+	SetStage SE46 210
+endif
+
+if ( SE46.sidechosen == 0 )
+	if ( GetStage SE46 < 10 ) 
+		StopQuest SE46
+	else
+		;SetStage SE46 210
+	endif
+endif
+
+End

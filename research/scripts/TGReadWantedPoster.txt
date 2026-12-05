@@ -1,0 +1,10 @@
+ScriptName TGReadWantedPoster
+
+Begin OnActivate
+	if isActionRef player == 1
+		AddTopic TGGrayFox
+		AddTopic TGHieronymusLex
+	endif
+
+	Activate
+End

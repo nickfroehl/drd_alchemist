@@ -1,0 +1,10 @@
+scn STTombUnreadableSCRIPT
+
+begin OnActivate
+	if isactionref player == 1
+		messageBox "The inscription on this tomb is illegible."
+	endif
+end
+
+
+

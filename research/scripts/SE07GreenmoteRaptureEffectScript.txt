@@ -1,0 +1,33 @@
+scn SE07GreenmoteRaptureEffectScript
+
+short Doonce
+
+;This script handles the ingestion of Greenmote by the Player
+
+Begin ScriptEffectStart
+	Set Doonce to 0
+End
+
+Begin ScriptEffectUpdate
+
+;Increase the flag saying the Greenmote was taken by one, and set the flag that its ingested to 1 (overdose test).
+
+	 if ( GetSelf == Player )
+		if ( Doonce == 0 )
+			Set SE07GreenmoteEffect to ( SE07GreenmoteEffect + 1 )
+			Set SE07GreenmoteFlag to 1
+			AddSpell SE07GreenmoteControl
+			set doonce to 1
+		endif
+
+;if the player ingests 3 doses, kill the player and play the message	
+
+		if ( SE07GreenmoteEffect >= 3 )
+			Messagebox "You have overdosed on Greenmote."
+			Kill
+		endif
+	else
+		AddSpell SE07GreenmoteRapture
+	endif
+
+End

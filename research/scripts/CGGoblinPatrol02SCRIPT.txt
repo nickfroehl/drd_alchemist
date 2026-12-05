@@ -1,0 +1,43 @@
+scriptName CGGoblinPatrol02SCRIPT
+
+short stage	; tracks which package is currently running
+short ready	; flags when we're ready to start a new package
+float timer
+
+begin gameMode
+	
+	; start off the patrol when player appears
+	; this uses a marker to check distance, but you could also check it on the actual creature
+	if stage == 0 && CGBeserkerPatrolTrigger01MARKER.getDistance player < 300
+		set stage to 1
+		set ready to 1
+	endif
+	
+	; completed the patrol path, reset to the first packages
+	; this assumes there are 4 Find AI packages on the creature
+	if stage == 5
+		set stage to 1
+		set ready to 0
+		set timer to 4
+	endif	
+	
+	; done one path, instantiate a delay before next one ( in this case a 5 sec delay )
+	if stage > 0 && getCurrentAIProcedure == 17 && ready == 1
+		set stage to stage + 1
+		set ready to 0
+		set timer to 5
+	endif
+
+	; timer is up, do the next AI package in the patrol sequence
+	if ready == 0 && timer <= 0
+		evaluatePackage
+		set ready to 1
+	endif
+
+
+	; timer handler
+	if timer > 0 
+		set timer to timer - getSecondsPassed
+	endif
+
+end

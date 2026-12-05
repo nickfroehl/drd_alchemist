@@ -1,0 +1,37 @@
+scn TrapTriggerHunger03SCRIPT
+
+; Casts spell from a parent-linked X marker to the player when triggered
+; Resets after 5 seconds
+
+short triggered
+ref target
+float timer
+
+begin onTrigger player
+
+	if triggered == 0
+		set target to getParentRef
+		target.cast StandardDamageHealthTarget2Apprentice player
+		set triggered to 1
+		set timer to 5
+	endif
+
+end
+
+begin gameMode
+
+	if triggered == 1 && timer <= 0
+		set triggered to 0
+	endif
+
+	if timer >= 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

@@ -1,0 +1,14 @@
+scn MS40VampireDustScript
+
+begin GameMode
+
+	;Update Quest Stage when player has collected vampire ash
+	if ( Player.GetItemCount MS40VampireDust > 0 )
+		if ( GetStageDone MS40, 50 == 0 )
+			if ( MS40.ashvar == 1 )
+				SetStage MS40 50
+			endif
+		endif
+	endif
+
+end

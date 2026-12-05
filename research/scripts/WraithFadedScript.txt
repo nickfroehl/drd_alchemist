@@ -1,0 +1,12 @@
+ScriptName WraithFadedScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals creatureEffectWraithFaded
+	saa 0.3
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals creatureEffectWraithFaded
+	saa 1.0
+end

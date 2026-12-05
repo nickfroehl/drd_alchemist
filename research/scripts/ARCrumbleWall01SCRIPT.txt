@@ -1,0 +1,37 @@
+scn ARCrumbleWall01SCRIPT
+
+short init
+short activated
+float timer
+ref mySelf
+ref myParent
+
+begin onActivate
+
+	if isActionRef player == 0 && activated == 0 && isActionRef mySelf == 0
+		myParent.activate mySelf 1
+		playgroup unequip 0
+		set activated to 1
+		set timer to 2
+	endif
+
+end
+
+begin gameMode
+
+	if init == 0
+		set mySelf to getSelf
+		set myParent to getParentRef
+		set init to 1
+	endif
+
+	if activated == 1 && timer <= 0
+		triggerHitShader 5
+		set activated to 2
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

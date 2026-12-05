@@ -1,0 +1,5 @@
+ScriptName TG05GrayFoxNoteScript
+
+Begin OnAdd TG05ArchmagesNightStandRef
+	Set TG05Misdirection.TG05NoteInCase to 1
+End

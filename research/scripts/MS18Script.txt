@@ -1,0 +1,11 @@
+scriptname MS_18Script
+
+float convtimer
+
+short RallusHealth
+short AntusHealth
+short MonstersKilled
+short talkedtoValus
+short conv
+short timetofight
+short travelupdate

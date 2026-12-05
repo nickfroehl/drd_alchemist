@@ -1,0 +1,30 @@
+scn drdInitLINK
+
+array_var args
+
+begin Function { args }
+	if eval ( GetModIndex "De Rerum Dirennis.esp" ) != args->modindex
+		return
+	else
+		SetDebugMode drd.bDebug
+		if drd.NoSkyrimAlchemy
+			SetDescription "Your stained fingers attest to your diligence in mixing potions and learning their secrets. Create potions and gain benefits from alchemical ingredients more effectively." SkillAlchemy
+			SetDescription "As an Apprentice of Alchemy, you can now identify the first two of ingredient's effects and create potions from up to three ingredients. Poisons on your weapons last for one additional hit." SkillAlchemy 0
+			SetDescription "As a Journeyman of Alchemy, you can now identify the first three of ingredient's effects and create potions from up to four ingredients. You can also gather twice as many ingredients when harvesting." SkillAlchemy 1
+			SetDescription "As an Expert of Alchemy, you can now identify all of ingredient's effects and all negative effects will be removed from created potions. Poisons on your weapons last for one additional hit." SkillAlchemy 2
+			SetDescription "You are now a Master of Alchemy and can create twice as many potions from the same ingredients. Additionally, you can create a potion from a single ingredient's first effect." SkillAlchemy 3
+			SetNGS iWortcraftMaxEffectsNovice 1
+			SetNGS iWortcraftMaxEffectsApprentice 2
+			SetNGS iWortcraftMaxEffectsJourneyman 3
+		else
+			SetDescription "Your stained fingers attest to your diligence in mixing potions and learning their secrets. Create potions and gain benefits from alchemical ingredients more effectively." SkillAlchemy
+			SetDescription "As an Apprentice of Alchemy, you can now create potions from up to three ingredients. Poisons on your weapons last for one additional hit." SkillAlchemy 0
+			SetDescription "As a Journeyman of Alchemy, you can now create potions from up to four ingredients, and eating an inredient reveals its first two effects. You can also gather twice as many ingredients when harvesting." SkillAlchemy 1
+			SetDescription "As an Expert of Alchemy, all negative effects will be removed from created potions, and eating an inredient reveals its first three effects. Poisons on your weapons last for one additional hit." SkillAlchemy 2
+			SetDescription "You are now a Master of Alchemy and can create twice as many potions from the same ingredients and eating an inredient reveals all its effects. Additionally, you can create a potion from a single ingredient's first effect." SkillAlchemy 3
+			SetNGS iWortcraftMaxEffectsNovice 4
+			SetNGS iWortcraftMaxEffectsApprentice 4
+			SetNGS iWortcraftMaxEffectsJourneyman 4
+		endif
+	endif
+end

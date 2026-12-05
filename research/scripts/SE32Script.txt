@@ -1,0 +1,447 @@
+ScriptName SE32Script
+
+; Actors
+;	SE32CountCirion - quest giver
+;	SE32DesideratusAnnius - soldier that is obsessed with his doll "betrothed"
+;	SE32Althel - archer that has no arrows
+;	SE32HlovalDreth - Healer with stunted magicka
+;	SE32BatGroUrkul - Armory warden that won't give out weapons
+; 	SE32Fanatic1 is handled by Desideratus Annius
+; 	SE32Fanatic2 is handled by Althel
+; 	SE32Fanatic3 is handled by the soldier & Hloval Dreth
+; 	SE32Fanatic4Boss is handled by the player wearing Count Cirion's helmet
+
+; Objects used by scripts
+;	SE32ActivatorFlameNode - in XPVitharn04, script starts scene when PC gets near X marker
+;	SE32Doll - in XPVitharn03
+;	SE32WelkyndStone - in XPVitharn03
+;	SE32ArrowSteel - in XPVitharn03
+;	SE32SilverDaggerAbsMagicka - in XPVitharn03
+;	VitharnEntranceRef - in XPVitharn03, locked if PC angers Count Cirion
+
+Short HealerSolution			; 0 = none, 1 = dagger, 2 = welkynd stones
+Short StartScene				; 0 = not started, 1 = begin staged scene, 2 = close scene
+Short FanaticsDone			; increments for each Fanatic that is done, 4 = all done
+Short DesideratusDead		; increment for each attacker, 2 = dead
+Short SoldierDead				; increment for each attacker, 2 = dead
+Short HlovalDead				; increment for each attacker, 2 = dead
+Short AlthelDead				; 1 = dead
+Short Fanatic1Dead			; 1 = dead or exited cell
+Short Fanatic2Dead			; 1 = dead or exited cell
+Short Fanatic3Dead			; 1 = dead or exited cell
+Short Fanatic4Dead			; 1 = dead or exited cell
+Short Fanatic5Dead			; 1 = dead or exited cell
+Short Fanatic6Dead			; 1 = dead or exited cell
+Short Fanatic7Dead			; 1 = dead or exited cell
+Short Fanatic8Dead			; 1 = dead or exited cell
+Short Defender1Dead			; 1 = dead or exited cell
+Short Defender2Dead			; 1 = dead or exited cell
+Short Defender3Dead			; 1 = dead or exited cell
+Short Defender4Dead			; 1 = dead or exited cell
+Short OneLoopDelay			; Used to force a delay after all the Fanatics are done
+									; Delay will be on interation of quest script as set by fQuestDelayTime
+Short HlovalHitPC				; Set when Hloval hit's PC with dagger of absorb magicka
+Short MainGateOpen			; Set when one of the Fanatic's pulls the level that opens the gates
+Short FanaticCount				; Number of original Fanatics defeated
+Short Shout						; Controls which conversation line gets said.
+Short CirionChallenged		; PC is rude to Count Cirion, so Cirion locks the door and doesn't tell him the tale.
+Short InBailey					; flag for when PC is in the bailey. Set in door scripts and tested in NPC scripts to reset the scene properly.
+
+Float fQuestDelayTime		; Makes the script run more frequently than every 5 seconds
+
+Begin GameMode
+	If StartScene == 4
+		SetStage SE32 200
+		SE32StartSceneMarker.Disable
+		SE32c1GhostsMarker.Disable
+		SE32c2GhostsMarker.Disable
+		SE32c3GhostsMarker.Disable
+		If Player.GetInCell XPVitharn == 0 && Player.GetInCell SEVitharnBailey == 0
+			SE32extGhostsMarker.Disable
+			SE32PostQuestMarker.Disable		
+			StopQuest SE32
+		EndIf
+	EndIf
+
+	If StartScene == 1 && InBailey == 1
+		If OneLoopDelay == 0					; first time around, just load the defenders
+			Set fQuestDelayTime to 5
+
+			; Place the actors
+			SE32DesideratusAnniusRef.MoveTo SE32DesideratusStart
+			SE32DesideratusAnniusRef.SetGhost 1
+
+			If SE32HlovalDrethRef.HlovalPowered == 1
+				SE32HlovalDrethRef.MoveTo SE32HlovalPoweredStart
+			Else
+				SE32HlovalDrethRef.MoveTo SE32HlovalStart
+			EndIf
+			SE32HlovalDrethRef.SetGhost 1
+
+			SE32VitharnSoldier01Ref.MoveTo SE32SoldierStart
+			SE32VitharnSoldier01Ref.SetGhost 1
+
+			If GetStageDone SE32 95 == 0
+				SE32AlthelRef.MoveTo SE32AlthelStart
+			Else
+				SE32AlthelRef.MoveTo SE32AlthelShoots
+				Set SE32AlthelRef.ShotTaken to 0
+			EndIf
+			SE32AlthelRef.SetGhost 1
+
+			SE32Defender1Ref.MoveTo SE32Defender1Start
+			SE32Defender1Ref.SetGhost 1
+			SE32Defender1Ref.Say SE32CombatYell								; shout a random combat line
+
+			SE32Defender2Ref.MoveTo SE32Defender2Start
+			SE32Defender2Ref.SetGhost 1
+
+			SE32Defender3Ref.MoveTo SE32Defender3Start
+			SE32Defender3Ref.SetGhost 1
+
+			SE32Defender4Ref.MoveTo SE32Defender4Start
+			SE32Defender4Ref.SetGhost 1
+
+			; Safety net to make sure all actors are resurrected
+			If SE32AlthelRef.GetDead == 1
+				SE32AlthelRef.Resurrect 1
+			EndIf
+			If SE32VitharnSoldier01Ref.GetDead == 1
+				SE32VitharnSoldier01Ref.Resurrect 1
+			EndIf
+			If SE32DesideratusAnniusRef.GetDead == 1
+				SE32DesideratusAnniusRef.Resurrect 1
+			EndIf
+			If SE32HlovalDrethRef.GetDead == 1
+				SE32HlovalDrethRef.Resurrect 1
+			EndIf
+
+			; Put weapons in their hands
+			SE32DesideratusAnniusRef.EquipItem WeapIronShortSword 1
+			SE32VitharnSoldier01Ref.EquipItem WeapIronShortSword 1
+			SE32AlthelRef.EquipItem WeapIronBow 1
+			If HealerSolution == 1
+				SE32HlovalDrethRef.EquipItem SE32HlovalsDagger 1
+			EndIf
+			SE32Defender1Ref.EquipItem WeapIronWarAxe 1
+			SE32Defender2Ref.EquipItem WeapIronShortSword 1
+			SE32Defender3Ref.EquipItem WeapIronMace 1
+			SE32Defender4Ref.EquipItem WeapIronWarAxe 1
+
+			; Force the idle animations
+			SE32HlovalDrethRef.PickIdle
+			SE32DesideratusAnniusRef.PickIdle
+			SE32AlthelRef.PickIdle
+			SE32VitharnSoldier01Ref.PickIdle
+
+			Set OneLoopDelay to 1
+		Else																		; OneLoopDelay == 1
+			; safety net. Actors weren't being moved away in time in some cases
+			If SE32AlthelRef.GetDistance SE32AlthelStart > 1000
+				SE32AlthelRef.MoveTo SE32AlthelStart
+			EndIf
+			If SE32DesideratusAnniusRef.GetDistance SE32DesideratusStart > 1000
+				SE32DesideratusAnniusRef.MoveTo SE32DesideratusStart
+			EndIf
+			If SE32HlovalDrethRef.GetDistance SE32HlovalStart > 1000
+				SE32HlovalDrethRef.MoveTo SE32HlovalStart
+			EndIf
+			If SE32VitharnSoldier01Ref.GetDistance SE32SoldierStart > 1000
+				SE32VitharnSoldier01Ref.MoveTo SE32SoldierStart
+			EndIf
+			If SE32Defender1Ref.GetDistance SE32Defender1Start > 1000
+				SE32Defender1Ref.MoveTo SE32Defender1Start
+			EndIf
+			If SE32Defender2Ref.GetDistance SE32Defender2Start > 1000
+				SE32Defender2Ref.MoveTo SE32Defender2Start
+			EndIf
+			If SE32Defender3Ref.GetDistance SE32Defender3Start > 1000
+				SE32Defender3Ref.MoveTo SE32Defender3Start
+			EndIf
+			If SE32Defender4Ref.GetDistance SE32Defender4Start > 1000
+				SE32Defender4Ref.MoveTo SE32Defender4Start
+			EndIf
+			SE32Defender1Ref.EquipItem WeapIronWarAxe 1
+			SE32Defender2Ref.EquipItem WeapIronShortSword 1
+			SE32Defender3Ref.EquipItem WeapIronMace 1
+			SE32Defender4Ref.EquipItem WeapIronWarAxe 1
+
+			; second time through load the bad guys
+			SE32Fanatic1Ref.MoveTo SE32Fanatic1Start
+			SE32Fanatic1Ref.SetGhost 1
+
+			SE32Fanatic2Ref.MoveTo SE32Fanatic2Start
+			SE32Fanatic2Ref.SetGhost 1
+
+			SE32Fanatic3Ref.MoveTo SE32Fanatic3Start
+			SE32Fanatic3Ref.SetGhost 1
+
+			SE32Fanatic4BossRef.MoveTo SE32Fanatic4Start
+			SE32Fanatic3Ref.SetGhost 1
+			If GetStage SE32 == 150
+				SE32Fanatic4BossRef.saa 1
+			EndIf
+
+			; SE32Defender4Ref.Say SE32CombatYell					; defender shouts a random combat line
+
+			; Add the packages
+			If SE32DesideratusAnniusRef.DesideratusStay == 0				; Desideratus flees
+				SE32DesideratusAnniusRef.AddScriptPackage SE32TravelExit
+			EndIf
+			SE32Fanatic1Ref.AddScriptPackage SE32TravelHloval01
+			SE32Fanatic2Ref.AddScriptPackage SE32TravelHloval02
+			Set SE32Fanatic1Ref.SwingWeapon to 1
+			Set SE32Fanatic2Ref.SwingWeapon to 1
+
+			SE32Fanatic3Ref.AddScriptPackage SE32TravelSoldier01
+			Set SE32Fanatic3Ref.SwingWeapon to 1
+
+			SE32Fanatic4BossRef.AddScriptPackage SE32TravelSoldier02
+			Set SE32Fanatic4BossRef.SwingWeapon to 1
+
+			SE32Fanatic1Ref.EquipItem WeapIronBattleAxe 1
+			SE32Fanatic2Ref.EquipItem WeapIronClaymore 1
+			SE32Fanatic3Ref.EquipItem WeapIronWarhammer 1
+
+			; Set for the next scene
+			Set StartScene to 2
+			Set OneLoopDelay to 0
+		EndIf
+	Endif
+
+	If MainGateOpen == 1 && InBailey == 1
+		SE32Defender2Ref.Say SE32CombatYell								; shout a random combat line
+
+		; Lever has been pulled to let in the extra Fanatics
+		SE32Fanatic5Ref.MoveTo SE32Fanatic5Start
+		SE32Fanatic6Ref.MoveTo SE32Fanatic6Start
+		SE32Fanatic7Ref.MoveTo SE32Fanatic7Start
+		SE32Fanatic8Ref.MoveTo SE32Fanatic8Start
+		SE32Fanatic5Ref.AddScriptPackage SE32Travel5
+		SE32Fanatic6Ref.AddScriptPackage SE32Travel6
+		SE32Fanatic7Ref.AddScriptPackage SE32Travel7
+		SE32Fanatic8Ref.AddScriptPackage SE32Travel8
+		Set SE32Fanatic5Ref.SwingWeapon to 1
+		Set SE32Fanatic6Ref.SwingWeapon to 1
+		Set SE32Fanatic7Ref.SwingWeapon to 1
+		Set SE32Fanatic8Ref.SwingWeapon to 1
+		Set MainGateOpen to 2
+	EndIf
+
+	If Fanatic5Dead == 1 && Fanatic6Dead == 1 && Fanatic7Dead ==1 && Fanatic8Dead == 1
+		; When last four exit the bailey, restart the scene
+		If GetStage SE32 < 190
+			Set MainGateOpen to 0
+			If InBailey == 1
+				Set StartScene to 1							; if player is in bailey, restart scene right away
+			EndIf
+			Set Fanatic1Dead to 0
+			Set Fanatic2Dead to 0
+			Set Fanatic3Dead to 0
+			Set Fanatic4Dead to 0
+			Set Fanatic5Dead to 0
+			Set Fanatic6Dead to 0
+			Set Fanatic7Dead to 0
+			Set Fanatic8Dead to 0
+			Set Defender1Dead to 0
+			Set Defender2Dead to 0
+			Set Defender3Dead to 0
+			Set Defender4Dead to 0
+
+			; === Reset story actors ===
+			; move them to the out-of-view marker
+			; resurrect them if necessary
+			; set or clear necessary variables
+			; force an evaluation of packages
+			If SE32AlthelRef.GetDistance SE32AlthelAway > 1000
+				SE32AlthelRef.MoveTo SE32AlthelAway
+			EndIf
+			If SE32AlthelRef.GetDead == 1
+				SE32AlthelRef.Resurrect	 1	
+				If GetStageDone SE32 95 == 1										; If Althel has been given arrows, add them after resurrect
+					SE32AlthelRef.AddItem SE32ArrowSteel 30					; Resurrect resets inventory, so arrows need to be readded
+					SE32AlthelRef.EquipItem SE32ArrowSteel
+					Set SE32AlthelRef.AlthelShoot to 1							; Player has solved Althel's puzzle
+				EndIf
+			EndIf
+
+			If SE32DesideratusAnniusRef.GetDistance SE32DesideratusAway > 1000
+				SE32DesideratusAnniusRef.MoveTo SE32DesideratusAway
+			EndIf
+			If SE32DesideratusAnniusRef.GetDead == 1
+				SE32DesideratusAnniusRef.Resurrect 1
+			EndIf
+			If GetStageDone SE32 60 == 1											; Player has solved Desideratus puzzle
+				Set SE32DesideratusAnniusRef.DesideratusStay to 1
+			EndIf
+			Set DesideratusDead to 0
+
+			If SE32HlovalDrethRef.GetDistance SE32HlovalAway > 1000
+				SE32HlovalDrethRef.MoveTo SE32HlovalAway
+			EndIf
+			If SE32HlovalDrethRef.GetDead == 1
+				SE32HlovalDrethRef.Resurrect 1
+			EndIf
+			If SE32HlovalDrethRef.CastSpell > 0
+				Set SE32HlovalDrethRef.CastSpell to 0							; allow Hloval to cast spell
+			EndIf
+			If GetStageDone SE32 130 == 1										; Player has solved Hloval's puzzle
+				Set SE32HlovalDrethRef.HlovalPowered to 1
+			EndIf
+			Set SE32HlovalDrethRef.DeathResult to 0
+			Set HlovalDead to 0
+
+			If SE32VitharnSoldier01Ref.GetDistance SE32SoldierAway > 1000
+				SE32VitharnSoldier01Ref.MoveTo SE32SoldierAway
+			EndIf
+			If SE32VitharnSoldier01Ref.GetDead == 1
+				SE32VitharnSoldier01Ref.Resurrect 1
+			EndIf
+			If GetStageDone SE32 130 == 1
+				Set SE32VitharnSoldier01Ref.WaitForNewScene to 1			; allow Fanatic3 to die
+			EndIf
+			Set SE32VitharnSoldier01Ref.SwingWeapon to 0
+
+			; === Reset Fanatics ===
+			If SE32Fanatic1Ref.GetDistance SE32Fanatic1Away > 1000
+				SE32Fanatic1Ref.MoveTo SE32Fanatic1Away
+			EndIf
+			If SE32Fanatic1Ref.GetDead == 1
+				SE32Fanatic1Ref.Resurrect 1
+			EndIf
+
+			If SE32Fanatic2Ref.GetDistance SE32Fanatic2Away > 1000
+				SE32Fanatic2Ref.MoveTo SE32Fanatic2Away
+			EndIf
+			If SE32Fanatic2Ref.GetDead == 1
+				SE32Fanatic2Ref.Resurrect 1
+			EndIf
+
+			If SE32Fanatic3Ref.GetDistance SE32Fanatic3Away > 1000
+				SE32Fanatic3Ref.MoveTo SE32Fanatic3Away
+			EndIf
+			If SE32Fanatic3Ref.GetDead == 1
+				SE32Fanatic3Ref.Resurrect 1
+			EndIf
+
+			If SE32Fanatic4BossRef.GetDistance SE32Fanatic4Away			
+				SE32Fanatic4BossRef.MoveTo SE32Fanatic4Away			
+			EndIf
+			If SE32Fanatic4BossRef.GetDead == 1			; safety net, he should never die in this manner
+				SE32Fanatic4BossRef.Resurrect 1
+			EndIf
+
+			; === Reset Defenders ===
+			If SE32Defender1Ref.GetDistance SE32Defender1Away > 1000
+				SE32Defender1Ref.MoveTo SE32Defender1Away
+			EndIf
+			If SE32Defender1Ref.GetDead == 1
+				SE32Defender1Ref.Resurrect 1
+			EndIf
+			Set SE32Defender1Ref.SwingWeapon to 0
+
+			If SE32Defender2Ref.GetDistance SE32Defender2Away > 1000
+				SE32Defender2Ref.MoveTo SE32Defender2Away
+			EndIf
+			If SE32Defender2Ref.GetDead == 1
+				SE32Defender2Ref.Resurrect 1
+			EndIf
+
+			If SE32Defender3Ref.GetDistance SE32Defender3Away > 1000
+				SE32Defender3Ref.MoveTo SE32Defender3Away
+			EndIf
+			If SE32Defender3Ref.GetDead == 1
+				SE32Defender3Ref.Resurrect 1
+			EndIf
+			Set SE32Defender3Ref.SwingWeapon to 0
+
+			If SE32Defender4Ref.GetDistance SE32Defender4Away > 1000
+				SE32Defender4Ref.MoveTo SE32Defender4Away
+			EndIf
+			If SE32Defender4Ref.GetDead == 1
+				SE32Defender4Ref.Resurrect 1
+			EndIf
+			Set SE32Defender4Ref.SwingWeapon to 0
+
+		EndIf
+	EndIf
+
+	If GetStage SE32 == 190
+		Set StartScene to 3										; play exit animation
+		SE32CountCirionRef.Look Player
+		SE32AlthelRef.Look Player
+		SE32DesideratusAnniusRef.Look Player
+		SE32HlovalDrethRef.Look Player
+		SE32VitharnSoldier01Ref.Look Player
+		SE32Defender1Ref.Look Player
+		SE32Defender2Ref.Look Player
+		SE32Defender3Ref.Look Player
+		SE32Defender4Ref.Look Player
+
+		SE32CountCirionRef.SMS SE32GhostEffect
+		SE32AlthelRef.SMS SE32GhostEffect
+		SE32DesideratusAnniusRef.SMS SE32GhostEffect
+		SE32HlovalDrethRef.SMS SE32GhostEffect
+		SE32VitharnSoldier01Ref.SMS SE32GhostEffect
+		SE32Defender1Ref.SMS SE32GhostEffect
+		SE32Defender2Ref.SMS SE32GhostEffect
+		SE32Defender3Ref.SMS SE32GhostEffect
+		SE32Defender4Ref.SMS SE32GhostEffect
+		SE32Fanatic1Ref.SMS SE32ZealotEffect
+		SE32Fanatic2Ref.SMS SE32ZealotEffect
+		SE32Fanatic3Ref.SMS SE32ZealotEffect
+		SE32Fanatic4BossRef.SMS SE32ZealotEffect
+
+		SE32CountCirionRef.SetDestroyed 1
+		SE32AlthelRef.SetDestroyed 1
+		SE32DesideratusAnniusRef.SetDestroyed 1
+		SE32HlovalDrethRef.SetDestroyed 1
+		SE32VitharnSoldier01Ref.SetDestroyed 1
+		SE32Defender1Ref.SetDestroyed 1
+		SE32Defender2Ref.SetDestroyed 1
+		SE32Defender3Ref.SetDestroyed 1
+		SE32Defender4Ref.SetDestroyed 1
+		SE32Fanatic1Ref.SetDestroyed 1
+		SE32Fanatic2Ref.SetDestroyed 1
+		SE32Fanatic3Ref.SetDestroyed 1
+		SE32Fanatic4BossRef.SetDestroyed 1
+
+		SE32CountCirionRef.PME dspl
+		SE32AlthelRef.PME dspl
+		SE32DesideratusAnniusRef.PME dspl
+		SE32HlovalDrethRef.PME dspl
+		SE32VitharnSoldier01Ref.PME dspl
+		SE32Defender1Ref.PME dspl
+		SE32Defender2Ref.PME dspl
+		SE32Defender3Ref.PME dspl
+		SE32Defender4Ref.PME dspl
+		SE32Fanatic1Ref.PME dspl
+		SE32Fanatic2Ref.PME dspl
+		SE32Fanatic3Ref.PME dspl
+		SE32Fanatic4BossRef.PME dspl
+
+		SE32CountCirionRef.PickIdle
+		SE32AlthelRef.PickIdle
+		SE32DesideratusAnniusRef.PickIdle
+		SE32HlovalDrethRef.PickIdle
+		SE32VitharnSoldier01Ref.PickIdle
+		SE32Defender1Ref.PickIdle
+		SE32Defender2Ref.PickIdle
+		SE32Defender3Ref.PickIdle
+		SE32Defender4Ref.PickIdle
+		Set StartScene to 4										; scenes are all done
+	EndIf
+
+	; Set the weather for the bailey
+	If GetStage SE32 >= 20 && GetStage SE32 < 160
+		If Player.GetInCell SEVitharn == 1 || InBailey == 1
+			SetWeather SE32GloomStorm
+		EndIf
+	EndIf
+	If GetStage SE32 < 200
+		If Player.GetDistance SE32extGhostsMarker <= 6000
+			SetWeather SE32GloomStorm
+		EndIf
+	EndIf
+End
+

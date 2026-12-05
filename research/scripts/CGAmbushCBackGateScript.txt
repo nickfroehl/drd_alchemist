@@ -1,0 +1,5 @@
+scn CGAmbushCBackGateScript
+
+begin OnActivate
+	; nobody can open this gate
+end

@@ -1,0 +1,9 @@
+ScriptName TG11SewerManholeScript
+
+Begin OnActivate
+	if isActionRef player == 1
+
+		SetStage TG11Heist 50
+	endif
+	Activate
+End

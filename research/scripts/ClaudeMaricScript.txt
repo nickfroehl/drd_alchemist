@@ -1,0 +1,47 @@
+scn ClaudeMaricScript
+
+; QUESTS:
+; MS22
+; MS27
+
+short meetPC
+short threatenPC
+short holdPosition
+short temp
+
+begin OnPackageStart MS22MaricWaitInTavern
+	additem DrinkWine2TamikaGood 3
+end
+
+; make his posse react when he escapes
+begin OnPackageStart MS22MaricEscapeWithCarving
+	SrazirrRef.evaluatepackage
+	BrucetusFestiniusRef.evaluatepackage
+	RigmorRef.evaluatepackage
+end
+
+begin OnHit player
+	if getstage ms22 == 50
+		setstage ms22 54
+	endif
+
+	if getstage MS22 == 70
+		setstage ms22 72
+	endif
+
+	if getstage MS22 == 72
+		set temp to getbaseav health
+		set temp to temp / 4
+		if getav health < temp
+			setstage ms22 75
+			scaonactor
+			stopcombat
+			player.scaonactor
+			evp
+			if getdead == 0
+				sayto player MS22Voice
+			endif
+		endif
+	endif
+end
+

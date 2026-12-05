@@ -1,0 +1,46 @@
+scn SE01BelmyneScript
+
+short doOnce
+float timer
+
+Begin OnActivate
+;prevents talking to NPC during scene
+if ( GetDead == 0 )
+	return
+else
+	activate
+endif
+
+End
+
+Begin GameMode
+;makes npc say things during scene
+if ( GetDisabled == 0 )
+	if ( SE01Door.BelmyneStart == 2 )
+	set timer to ( timer - GetSecondsPassed )
+		if ( timer <= 0 )
+			if ( doOnce == 0 )
+				set timer to Say SE01BelmyneRant
+				set doOnce to 1
+			elseif ( doOnce == 1 )
+				set timer to Say SE01BelmyneRant
+				set doOnce to 2
+			elseif ( doOnce == 2 )
+				SEGaiusPrentusREF.Say SE01GaiusTalk
+				StartCombat SEGaiusPrentusREF
+				set doOnce to 3
+			endif
+		endif
+	endif
+endif
+
+
+End
+
+;this triggers the gate speech
+Begin OnDeath
+
+set SEGaiusPrentusREF.moveOnce to 2
+set SE01Door.BelmyneDead to 1
+
+End

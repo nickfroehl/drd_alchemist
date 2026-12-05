@@ -1,0 +1,18 @@
+scn BravilNQDScript
+
+short BogrumVAR
+short GilgondorinVAR
+short UravasaVAR
+short MarzVAR
+short FathisVAR
+short NahsiVAR
+short TadroseVAR
+short KudVAR
+short ArdalineVAR
+short ItaVAR
+short DelphineVAR
+short WearsVAR
+short VaronVAR
+short CityVAR
+short LucianaVAR
+short SkoomaVAR

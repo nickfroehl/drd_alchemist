@@ -1,0 +1,76 @@
+scn DASanguineRoseCreatureScript
+
+ref target
+ref me
+
+short doOnce
+short goAway
+short effOnce
+short doOnce2
+
+float timer
+
+short dead
+
+Begin OnLoad
+
+	if ( doOnce == 0 )
+		set me to GetSelf
+		set target to DASanguineRoseQuest.spelltarget
+		set doOnce to 1
+		pme MYTH
+		;PlayMagicEffectVisuals FIDG
+	endif
+
+
+End
+
+Begin GameMode
+
+	if ( doOnce == 1 )
+		StartCombat target
+		set doOnce to 2
+	endif
+
+if ( doOnce == 2 ) && ( doOnce2 == 0 )
+	set timer to ( timer + GetSecondsPassed )
+	if ( timer >= 20 )
+		if ( effOnce == 0 )
+			;PlayMagicShaderVisuals effectFireDamage
+			pme MYTH
+			set effOnce to 1
+		endif
+		set DASanguineRoseQuest.GoAway to 1
+	endif
+endif
+
+if ( DASanguineRoseQuest.GoAway == 1 )
+	;PlayMagicEffectVisuals FIDG
+	if ( timer >= 21 )
+		;StopMagicShaderVisuals effectFireDamage
+	endif		
+	if ( timer >= 21 )
+		me.Disable
+		set DASanguineRoseQuest.GoAway to 0
+		set DASanguineRoseQuest.spellworking to 0
+		set doOnce2 to 1
+		;MessageBox "SETTING SPELLWORKING TO 0"
+	endif
+endif
+
+if ( dead == 0 )
+	if ( GetDead == 1 )
+		set dead to 1
+		set DASanguineRoseQuest.GoAway to 1
+		set timer to 20
+		set DASanguineRoseQuest.spellworking to 0
+	endif
+endif
+
+End
+
+;Begin OnDeath
+;	set DASanguineRoseQuest.GoAway to 1
+;	set timer to 20
+;	set DASanguineRoseQuest.spellworking to 0
+;End

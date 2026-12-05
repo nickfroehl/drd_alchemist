@@ -1,0 +1,27 @@
+Scriptname ArenaSpectatorCombatantsScript
+
+
+Begin GameMode
+
+; Opens the Arena gates for both the Yellow Team and Blue Team combatants
+if ArenaSpectator.GateDownFight == 1
+	if ArenaSpectator.GateDown == 0 
+	if ArenaSpectator.Announce == 1
+		if ArenaSpectator.OpenTimer > 12.5
+		;8.5	
+			ArenaPlayerGateRef.Unlock
+			ArenaPlayerGateRef.Activate Player
+			YellowGateRef.Unlock
+			YellowGateRef.Activate Player
+			ArenaYellowComRef.StartCombat ArenaBlueComRef
+			ArenaBlueComRef.StartCombat ArenaYellowComRef
+			set ArenaSpectator.GateDown to 1
+			set ArenaSpectator.OpenTimer to 0
+			endif
+		endif
+	endif
+endif
+
+
+ 
+End

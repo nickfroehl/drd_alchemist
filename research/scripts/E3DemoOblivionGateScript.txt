@@ -1,0 +1,12 @@
+scn E3DemoOblivionGateScript
+
+begin gamemode
+	if IsAnimPlaying == 0
+		playgroup specialidle 1
+	endif
+
+	if getquestrunning ms94 == 1 && getstage ms94 < 40 && getdistance player < 5000
+		setstage ms94 40
+	endif
+
+end

@@ -1,0 +1,25 @@
+ScriptName SE32GateLeverScript
+
+Begin OnLoad
+	If GetStage SE32 < 200
+		pms se32GhostEffectparticle				; Make it ghostly
+	EndIf
+End
+
+Begin OnActivate
+	If IsActionRef Player == 0						; player can't activate gate
+		If GetStage SE32 < 200
+			If SE32.MainGateOpen == 0					; when Fanatic actives gate, run the lever animation
+				PlayGroup Forward 1
+				Set SE32.MainGateOpen to 1
+			EndIf
+		EndIf
+	EndIf
+End
+
+Begin GameMode
+	If SE32.MainGateOpen == 2
+		PlayGroup Backward 1
+		Set SE32.MainGateOpen to 0
+	EndIf
+End

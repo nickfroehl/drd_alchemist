@@ -1,0 +1,53 @@
+scn MS27ARTrapEvilStone02SCRIPT
+
+; when activated will shoot shockbolt at Umbacano after 3 sec
+
+float timer
+short ready
+short count
+
+begin onActivate
+		
+	if isActionRef player == 0 && timer <= 0
+		playgroup forward 1
+		set timer to 9
+		set ready to 1
+		set count to 5
+	endif
+
+end
+
+begin gameMode
+
+	if timer <= 4 && ready == 1
+		if getstagedone ms27 50 == 1
+			cast MS27FakeShockBolt UmbacanoRef
+		else
+			cast StandardShockDamageTarget1Novice UmbacanoRef
+		endif
+		setstage ms27 86
+		set ready to 0
+	endif
+
+	; keep shooting at Umbacano until count reaches 0
+	if timer <= 0 && count > 0
+		set count to count - 1
+		set ready to 1
+		set timer to 1
+	endif
+
+	if timer <= 0 && count == 0 && getstage ms27 > 80 && getstage ms27 < 90
+		if getstagedone ms27 50 == 1
+			setstage ms27 90
+		else
+			setstage ms27 95
+		endif
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+

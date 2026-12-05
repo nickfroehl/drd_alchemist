@@ -1,0 +1,6 @@
+scn NoActivationScript
+; generic script to block activation of anything
+
+begin OnActivate
+
+end

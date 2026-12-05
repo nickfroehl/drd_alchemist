@@ -1,0 +1,173 @@
+scriptname Dark08Whodunit_Script
+begin gamemode
+ 
+short guestsdead
+short MatildeBasement
+short monsterskilled
+short enabled
+short MatildeAlly
+short MatildeDead
+short NevilleDead
+short NelsDead
+short PrimoDead
+short DovesiDead
+short AttackDetect
+short FafnirGreet
+short NelsStupor
+short NevilleGear
+short NevilleHide
+short DovesiRest
+short DovesiBasement
+short NevilleDoor
+short JigsUp
+short DovesiTrick
+short DovesiSad
+short DovesiFlirt
+short DovesiShadow
+short NoGuards
+short NelsConvinced
+short DovesiConvinced
+short NevilleConvinced
+short PrimoConvinced
+short Stagger
+short HateDovesi
+short PrimoHateDovesi
+ 
+Float fQuestDelayTime
+ 
+;enable guests until they're needed
+ 
+ 
+
+;Make Matilde forcegreet the player 
+if ( Player.GetInCell SkingradSummitmistManor == 1 )
+	if ( GetStage Dark08Whodunit == 15 )
+		player.SCAOnactor
+		MatildePetitRef.StartConversation player, Greeting
+		DisablePlayerControls
+	endif
+endif
+
+
+;Make Matilde go down to the basement if the player requests it
+if MatildeBasement == 0	
+	if MatildeAlly == 3 
+		MatildePetitRef.evaluatePackage
+		set MatildeBasement to 1
+	endif
+endif
+
+
+
+; Updates quest variable and NPC packages when someone is killed
+if NelsDead == 0
+	if ( NelsTheNaughtyRef.getdead == 1)
+		set guestsdead to ( guestsdead + 1 )
+		MatildePetitRef.evaluatePackage
+		NevilleRef.evaluatePackage
+		PrimoAntoniusRef.evaluatePackage
+		DovesiDranRef.evaluatePackage
+		set NelsDead to 1
+	endif
+endif
+ 
+; Updates quest variable and NPC packages when someone is killed
+if MatildeDead == 0
+	if ( MatildePetitRef.getdead == 1)
+		set guestsdead to ( guestsdead + 1 )
+		NelsTheNaughtyRef.evaluatePackage
+		NevilleRef.evaluatePackage
+		PrimoAntoniusRef.evaluatePackage
+		DovesiDranRef.evaluatePackage
+		set MatildeDead to 1
+	endif
+endif
+
+; Updates quest variable and NPC packages when someone is killed
+if NevilleDead == 0
+	if ( NevilleRef.getdead == 1 )
+		set guestsdead to ( guestsdead + 1 )
+		MatildePetitRef.evaluatePackage
+		NelsTheNaughtyRef.evaluatePackage
+		PrimoAntoniusRef.evaluatePackage
+		DovesiDranRef.evaluatePackage
+		set NevilleDead to 1
+	endif
+endif
+
+; Updates quest variable and NPC packages when someone is killed
+if PrimoDead == 0
+	if ( PrimoAntoniusRef.getdead == 1)
+		set guestsdead to ( guestsdead + 1 )
+		MatildePetitRef.evaluatePackage
+		NelsTheNaughtyRef.evaluatePackage
+		NevilleRef.evaluatePackage
+		DovesiDranRef.evaluatePackage
+		set PrimoDead to 1
+	endif
+endif
+
+; Updates quest variable and NPC packages when someone is killed
+if DovesiDead == 0
+	if ( DovesiDranRef.getdead == 1)
+		set guestsdead to ( guestsdead + 1 )
+		MatildePetitRef.evaluatePackage
+		NelsTheNaughtyRef.evaluatePackage
+		PrimoAntoniusRef.evaluatePackage
+		NevilleRef.evaluatePackage
+		set DovesiDead to 1
+	endif
+endif
+
+;Locks Summitmist doors until all the guests are dead
+
+
+;Triggers journal when the player is detected
+if JigsUp == 0 && AttackDetect == 1
+	SetStage Dark08Whodunit 35
+	set JigsUp to 1
+endif
+
+
+;Updates journal when all the guests have been killed and player wasn't detected
+if ( MatildePetitRef.getdead == 1 && NevilleRef.getdead == 1 && DovesiDranRef.getdead == 1&& NelsTheNaughtyRef.getdead == 1 && PrimoAntoniusRef.getdead == 1 )
+	if GetStage Dark08Whodunit == 20
+		setstage Dark08Whodunit 30
+	endif
+endif
+
+;Updates journal when all the guests have been killed and player was detected
+if ( MatildePetitRef.getdead == 1 && NevilleRef.getdead == 1 && DovesiDranRef.getdead == 1 && NelsTheNaughtyRef.getdead == 1 && PrimoAntoniusRef.getdead == 1 )
+	if GetStage Dark08Whodunit == 35
+		SetStage Dark08Whodunit 40
+	endif
+endif
+
+;Make Fafnir forcegreet the player 
+;if ( Player.GetDistance FafnirRef <= 150 ) && ( GetStage Dark08Whodunit == 10 )
+	;FafnirRef.StartConversation player, Greeting
+;endif
+
+If NelsStupor == 1 && NelsTheNaughtyRef.GetItemCount DrinkMead >= 8
+	set NelsStupor to 2
+Endif
+
+if NoGuards == 0 && Player.GetInCell SkingradSummitMistManor == 1 && GetStage Dark08Whodunit >= 10  
+	player.SetFactionRank DBNoGuards 0
+	set NoGuards to 1
+endif
+
+if NoGuards == 1 && Player.GetInCell SkingradSummitMistManor == 0 
+	player.SetFactionRank DBNoGuards -1
+endif
+
+if NevilleGear == 0
+	if NevilleDead == 0
+		if GuestsDead == 3
+			Dark08NevilleChestRef.Unlock
+			set NevilleGear to 1
+		endif
+	endif
+endif
+
+end

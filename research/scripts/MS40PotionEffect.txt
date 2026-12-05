@@ -1,0 +1,42 @@
+ScriptName MS40PotionEffect
+
+
+ref self
+
+
+
+Begin ScriptEffectStart
+
+
+set self to GetSelf
+
+
+if ( GetSelf == RonaHassildorRef )
+
+	set MS40.potiondrank to 1
+endif
+
+if ( Self.GetIsReference Player == 1 )
+	if ( PCVampire > 0 )
+		Set PCVampire to -1
+		player.setfactionrank playervampirefaction -1
+		player.removespell vampirism100
+		player.removespell vampirism75
+		player.removespell vampirism50
+		player.removespell vampirism25
+		player.removespell vampirism100att
+		player.removespell vampirism75att
+		player.removespell vampirism50att
+		player.removespell vampirism25att
+		player.removespell vampirism100skills
+		player.removespell vampirism75skills
+		player.removespell vampirism50skills
+		player.removespell vampirism25skills
+		player.removespell vampirehunterssight
+		player.removespell vampireembraceofshadows
+		player.removespell vampirereignofterror
+		player.removespell vampireseduction
+	endif
+endif
+
+end

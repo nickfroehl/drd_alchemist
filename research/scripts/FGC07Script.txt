@@ -1,0 +1,19 @@
+Scriptname FGC07Script
+
+short choiceVAR
+
+Begin GameMode
+
+if  ( GetStage FGC07Heirloom < 30 )
+	if ( GetStage FGC07Heirloom >= 20 )
+		if ( player.getitemcount FGC07AmelionCuirass > 0 )
+			if ( player.getitemcount FGC07AmelionSword > 0 )
+				SetStage FGC07Heirloom 30
+			endif
+		endif
+	endif
+endif
+
+
+
+End

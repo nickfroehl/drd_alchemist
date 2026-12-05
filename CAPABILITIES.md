@@ -1,0 +1,73 @@
+# Supported capabilities
+
+This is the interface-independent inventory of **what the tool can do**. Commands, arguments, API signatures, and output formats belong in [INTERFACES.md](INTERFACES.md). Game rules and formulas belong in the linked domain references.
+
+## Catalog operations
+
+| ID | Capability | Behavior |
+|---|---|---|
+| C1 | Enumerate ingredients | List ingredient records with stable identity, name, source, and whether DRD replaces their effect lists. |
+| C2 | Enumerate effects | List distinct effects present in the resolved ingredient catalog. Attribute-specific and scripted-effect variants retain distinct identities. |
+| C3 | Inspect an ingredient | Retrieve its ordered effect list and provenance; distinguish records that share a display name. |
+| C4 | Find ingredients by effect | Retrieve the ingredient records containing an effect. |
+| C5 | Count ingredients by effect | Count distinct ingredient records, not effect slots. |
+| C6 | Restrict catalog scope | Query the full installed-master catalog or exclude Shivering Isles-prefixed records. The latter is a naming-convention filter, not a verified launch-day master comparison. |
+| C7 | Compare baseline and resolved effects | Inspect original master-file effect identities alongside the DRD-resolved lists. |
+| C8 | Inspect apparatus data | Retrieve all extracted apparatus records, including identity, type, raw quality, weight, base value, and original record bytes. |
+
+## Recipe operations
+
+| ID | Capability | Behavior |
+|---|---|---|
+| R1 | Match shared effects | Given 2–4 distinct ingredient types, identify effects shared by at least two types and report their contributors. This basic operation ignores crafting restrictions and perks. |
+| R2 | Predict a DRD crafting result | Resolve 1–4 ingredient types under player skill, discovery mode, mastery, and configured state. Enforce ingredient-count restrictions and the single-ingredient Master exception. |
+| R3 | Predict effect strength | Calculate applicable magnitudes and durations using effective skill, apparatus qualities, effect costs, shared-effect ingredient counts, and custom multipliers. |
+| R4 | Classify and clean up a mixture | Distinguish potions from pure poisons; apply Expert harmful-side-effect removal and scripted-effect removal. No positive/negative “mixed poison” classification exists. |
+| R5 | Model discovery visibility | Distinguish underlying effect presence from learned-effect visibility in DRD's default mode; alternatively apply vanilla skill-limited slot eligibility. |
+| R6 | Model manual effect removal | Remove selected effects, enforce the modeled removal budget and known-effect restriction, and recalculate classification and strength. Not every UI constraint is emulated. |
+| R7 | Predict item properties | Calculate base gold value, fixed created-item weight, and output quantity including the Master bonus. Identify empty/failed results. |
+| R8 | Model supported menu conversions | Convert the known quest ingredient variants used by DRD's alchemy menu, with the Vampire Dust conversion conditional on supplied quest stage. |
+
+A prediction reports the resulting effects, supporting ingredients, removed effects/reasons, success, and classification. Advanced predictions additionally report strength, effective skill, apparatus qualities, removal capacity, base value, weight, and yield.
+
+## Discovery profiles and masked views
+
+| ID | Capability | Behavior |
+|---|---|---|
+| K1 | Serialize discovery state | Round-trip a versioned, complete ingredient/slot discovery profile; validate its catalog identity and references. No profile is extracted from a save yet. |
+| K2 | Create a knowledge-limited view | Hide undiscovered effect occurrences and omit ingredients with no discovered effects, without altering the base catalog. |
+| K3 | Create an opaque-identity view | Preserve undiscovered effects as stable keyed opaque identities, supporting matches without exposing their names or raw IDs. |
+| K4 | Match projected ingredients | Basic shared-effect matching using only projected data. Reveal a name only when at least two distinct contributors know that effect; otherwise report one unknown effect. Named matches supersede opaque matches. |
+
+K1 has a Python interface; K2–K4 are exposed through Python and optional CLI lens selection. The same selected data view now drives catalog inspection, enumeration, search, counts, and basic crafting—not just recipe output masking. Advanced crafting accepts the shared view but explicitly requires its full lens. **Planned, not supported:** save/co-save discovery extraction, migration between differing catalogs, and advanced spoiler-safe strength/value prediction. See [DISCOVERY.md](DISCOVERY.md) for contracts, masking semantics, and the staged importer plan. The existing R5 diagnostic visibility flag is not a substitute for these projections and does not redact unknown names.
+
+### Shared catalog-access foundation
+
+Full-information and masked operations use the same immutable catalog-view contract. The selected lens determines accessible records and properties before any core operation executes; core catalog queries and crafting do not independently issue SQL or reopen hidden data. See [CATALOG_VIEWS.md](CATALOG_VIEWS.md). Advanced masked formulas, Boolean solvers, optimization, and graph capabilities remain future work; missing policy semantics are not filled by falling back to full data.
+
+## Data maintenance and verification
+
+| ID | Capability | Behavior |
+|---|---|---|
+| D1 | Rebuild derived data | Reconstruct the catalog, baseline comparison data, apparatus/formula inputs, readable scripts, and CSV exports from the preserved source files. |
+| D2 | Audit provenance | Inspect source hashes, record counts, replacement-script locations, and raw apparatus data. |
+| D3 | Validate the implementation | Run integrity checks and regression tests covering catalog resolution, recipe rules, apparatus decoding, and formula behavior. |
+
+## Boundaries
+
+- Scope is the installed `Oblivion.esm` (including integrated Shivering Isles and special/quest records) plus DRD 1.07.1. Other mods and their ingredients/overrides are not resolved. The DRD rebalance assumes MercerIngredientsCore is absent.
+- Strength/value predictions are source-derived, not live-game validated or guaranteed bit-identical to the engine.
+- **Merchant barter offers are not calculated.** Base gold value is not the actual sale price.
+- Target resistance, combat delivery, active-effect interactions, inventory ownership/availability, and automatic recipe optimization are not simulated.
+- Baseline catalog counts include distinct quest/duplicate records; they are not counts of ordinary obtainable ingredient varieties.
+
+## Documentation policy
+
+For future changes:
+
+1. Add or amend the interface-independent capability here, including its inputs conceptually, behavior, and limits.
+2. Document each interface exposing it separately in [INTERFACES.md](INTERFACES.md), linking to its capability ID. A capability need not be exposed through every interface.
+3. Keep domain mechanics in their reference documents rather than defining them through command examples.
+4. Mark planned functionality as planned, not supported. Update tests when behavior changes.
+
+Domain references: [catalog findings and scope](README.md), [crafting formulas and limitations](BREWING.md), [apparatus](APPARATUS.md), [potions and poisons](POTIONS_AND_POISONS.md).

@@ -1,0 +1,82 @@
+scn drdHandlerActivate
+
+ref activated
+ref activating
+ref ingredient
+short iCount
+float harvestChance
+float harvestChanceNew
+float avAlchemy
+float avLuck
+ref rTemp
+
+begin Function { activated, activating }
+	if IsModLoaded "Area Harvest.esp" == 1 && activating == PlayerRef
+		return
+	endif
+
+	if activated.GetObjectType != 31
+		return
+	else
+		if activated.IsHarvested
+			return
+		endif
+		Let ingredient := activated.GetIngredient
+		if IsFormValid ingredient == 0
+			return
+		endif
+		if eval (ar_Find ingredient drd.aIngredientIgnoreList) != -99999
+			PrintD  "DRD: " + $ingredient + " is in ignore list for Alchemy harvest adjustments"
+			return
+		endif
+
+		Let harvestChance := activated.GetIngredientChance 0
+		PrintD "DRD: Original " + $activated + " harvest chance: " + $harvestChance
+		if harvestChance < 100
+			Let avAlchemy := Player.GetAV Alchemy
+			Let avLuck := Player.GetAV Luck
+			Let avAlchemy := Player.GetLuckModifiedSkill avAlchemy avLuck
+			Let harvestChanceNew := harvestChance + (avAlchemy / 3)
+			if harvestChanceNew > 100
+				Let harvestChanceNew := 100
+			endif
+			PrintD "DRD: New " + $activated + " harvest chance: " + $harvestChanceNew
+			activated.SetIngredientChance 0 harvestChanceNew
+			activated.SetIngredientChance 1 harvestChanceNew
+			activated.SetIngredientChance 2 harvestChanceNew
+			activated.SetIngredientChance 3 harvestChanceNew
+		endif
+
+		if IsModLoaded "LegionInteractAnims.esp" && activating == PlayerRef
+			Let rTemp := GetFormFromMod "LegionInteractAnims.esp" 064CE9
+			Call rTemp activated activating
+		endif
+
+		activated.Activate drdHarvesterREF 1
+		PrintD "DRD: Sheep stole " + $ingredient + "!"
+		Let iCount := drdHarvesterREF.GetItemCount ingredient
+		if iCount
+			drdHarvesterREF.RemoveAllItems activating
+			if Player.GetAVSkillMasteryLevel Alchemy >= 2
+				activating.AddItemNS ingredient iCount
+				Let iCount *= 2
+			endif
+			if activating == PlayerRef
+				PlaySound ITMIngredientUp
+				;SetMessageIcon $(GetIconPath ingredient)
+				MessageEX "You successfully harvest %.0f %n" iCount ingredient
+			endif
+		else
+			if activating == PlayerRef
+				PlaySound ITMIngredientNothing
+				Message "You find nothing of use."
+			endif
+		endif
+
+		activated.SetIngredientChance 0 harvestChance
+		activated.SetIngredientChance 1 harvestChance
+		activated.SetIngredientChance 2 harvestChance
+		activated.SetIngredientChance 3 harvestChance
+		PrintD "DRD: " + $activated + " harvest chance reset back to " + $harvestChance
+	endif
+end

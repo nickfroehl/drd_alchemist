@@ -1,0 +1,29 @@
+Scriptname MS37Script
+
+short SaidNo
+short GotGems
+short GavePotions
+short Gold
+float fQuestDelayTime
+
+begin gamemode
+
+;Sets Stage on arrival to Frostfire Glade Door
+if ( GetStage MS37 == 60 ) && ( Player.GetDistance MS37FrostFireGladeDoorRef < 400 ) 
+	setstage MS37 70
+endif
+
+;Sets stage when entering glade
+
+if ( GetStage MS37 == 70 ) && ( Player.GetDistance MS37GladeArrivalMarkerRef < 400 )
+	setstage MS37 80
+endif
+
+;Sets Stage when near frozen statue
+
+if ( GetStage MS37 == 80 ) && ( Player.GetDistance MS37GarridanFrozenRef < 600 )
+	setstage MS37 85
+	set fQuestDelayTime to 0
+endif
+
+end

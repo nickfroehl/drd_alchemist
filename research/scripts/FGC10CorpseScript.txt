@@ -1,0 +1,13 @@
+scn FGC10CorpseScript
+
+short nearcorpse
+
+Begin GameMode
+
+if ( GetDistance Player < 200 ) && ( GetStageDone FGC10Swamp 40 == 0 )
+	if ( GetStage FGC10Swamp > 0 )
+		SetStage FGC10Swamp 40
+	endif
+endif
+
+End

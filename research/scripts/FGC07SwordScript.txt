@@ -1,0 +1,16 @@
+scn FGC07SwordScript
+
+short hasboth
+
+Begin GameMode
+
+if ( Player.GetItemCount FGC07AmelionCuirass > 0 )
+	if ( Player.GetItemCount FGC07AmelionSword > 0 )
+		if ( hasboth == 0 )
+			set hasboth to 1
+		endif
+	endif
+endif
+
+end
+		

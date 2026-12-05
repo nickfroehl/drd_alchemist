@@ -1,0 +1,13 @@
+scn MQ13Dremora4Script
+
+begin OnLoad
+	if getstage MQ14 >= 45 && getdead == 0
+		disable
+	endif
+end
+
+begin OnDeath
+	set MQ13.gate4Boss to MQ13.gate4Boss + 1
+end
+
+

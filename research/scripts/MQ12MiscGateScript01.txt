@@ -1,0 +1,14 @@
+scriptName MQ12MiscGateScript01
+
+short opened
+ref switch
+
+begin onActivate
+	if ( opened == 0 )
+		; open all gates
+		switch.playgroup forward 1
+		MQ12MiscGate01REF.playgroup forward 1
+		set opened to 1
+
+	endif
+end

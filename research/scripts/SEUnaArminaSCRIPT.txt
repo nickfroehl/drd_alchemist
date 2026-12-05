@@ -1,0 +1,262 @@
+scn SEUnaArminaSCRIPT
+
+short runTimer		; used for museum tour
+float timer			; ditto
+
+begin OnDeath
+	SETombstoneUnaArminaREF.enable
+
+	; SE38 -- end quest if she dies
+	setstage SE38 190
+end
+
+begin OnPackageDone SE38PlaceItem1
+	SE38MuseumItem1REF.enable
+	removeitem SE38Item1 1
+	set SE38.item1 to 3
+end
+
+begin OnPackageDone SE38PlaceItem2
+	SE38MuseumItem2REF.enable
+	removeitem SE38Item2 1
+	set SE38.item2 to 3
+end
+
+begin OnPackageDone SE38PlaceItem3
+	SE38MuseumItem3REF.enable
+	removeitem SE38Item3 1
+	set SE38.item3 to 3
+end
+
+begin OnPackageDone SE38PlaceItem4
+	SE38MuseumItem4REF.enable
+	removeitem SE38Item4 1
+	set SE38.item4 to 3
+end
+
+begin OnPackageDone SE38PlaceItem5
+	SE38MuseumItem5REF.enable
+	removeitem SE38Item5 1
+	set SE38.item5 to 3
+end
+
+begin OnPackageDone SE38PlaceItem6
+	SE38MuseumItem6REF.enable
+	removeitem SE38Item6 1
+	set SE38.item6 to 3
+end
+
+begin OnPackageDone SE38PlaceItem7
+	SE38MuseumItem7REF.enable
+	removeitem SE38Item7 1
+	set SE38.item7 to 3
+end
+
+begin OnPackageDone SE38PlaceItem8
+	SE38MuseumItem8REF.enable
+	removeitem SE38Item8 1
+	set SE38.item8 to 3
+end
+
+begin OnPackageDone SE38PlaceItem9
+	SE38MuseumItem9REF.enable
+	removeitem SE38Item9 1
+	set SE38.item9 to 3
+end
+
+begin OnPackageDone SE38PlaceItem10
+	SE38MuseumItem10REF.enable
+	removeitem SE38Item10 1
+	set SE38.item10 to 3
+end
+
+begin OnPackageDone SE38PlaceItem11
+	SE38MuseumItem11REF.enable
+	removeitem SE38Item11 1
+	set SE38.item11 to 3
+end
+
+begin OnPackageDone SE38PlaceItem12
+	SE38MuseumItem12REF.enable
+	removeitem SE38Item12 1
+	set SE38.item12 to 3
+end
+
+begin OnPackageDone SE38PlaceItemA
+	SE38MuseumItemAREF.enable
+	removeitem SE38ItemA 1
+	set SE38.itemA to 3
+end
+
+begin OnPackageDone SE38PlaceItemB
+	SE38MuseumItemBREF.enable
+	removeitem SE38ItemB 1
+	set SE38.itemB to 3
+end
+
+begin OnPackageDone SE38PlaceItemC
+	SE44WaterRingREF.enable
+	removeitem SE44WaterRing 1
+	set SE38.itemC to 3
+end
+
+
+; ************************
+; tour packages
+; ************************
+
+begin OnPackageDone SE38TourItem1
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem1
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem2
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem2
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem3
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem3
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem4
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem4
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem5
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem5
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem6
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem6
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem7
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem7
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem8
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem8
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem9
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem9
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem10
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem10
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem11
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem11
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItem12
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItem12
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItemA
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItemA
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItemB
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItemB
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourItemC
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItemC
+		set runTimer to 1
+	endif
+end
+
+begin OnPackageDone SE38TourDone
+	if runTimer == 0
+		set timer to sayTo player SE38TalkItemDone
+		set runTimer to 1
+	endif
+end
+
+; *****************
+; Give tour to Ushnar
+; ****************
+begin OnPackageDone SEUnaArminaOfferTourToUshnar
+	set SE38.giveTour to 1
+	set runTimer to 0
+	SEUshnarGroShadborgobREF.evp
+end
+
+
+begin gamemode
+	if runTimer > 0
+		if timer > 0
+			set timer to timer - GetSecondsPassed
+		elseif SE38.giveTour > 0
+			if getInSameCell player == 0
+				set SE38.giveTour to 0
+			else
+				set SE38.giveTour to SE38.giveTour + 1
+				if SE38.giveTour == 4
+					if getstage SE38 >= 20
+						set SE38.giveTour to 11
+					else
+						set SE38.giveTour to 23
+					endif
+				endif
+			endif
+			set runTimer to 0
+		endif
+	endif
+end
+
+Begin OnActivate
+
+	if SEHerdirRef.TargetRef == SEUnaArminaRef
+		if IsActionRef Player == 1 
+			return
+		endif
+	else
+		Activate
+	endif
+
+End

@@ -1,0 +1,58 @@
+scn CTrapSwingLog01SCRIPT
+
+short  triggered
+float timer
+ref target
+ref mySelf
+
+float fTrapDamage
+float fTrapPushBack
+float fTrapMinVelocity
+float fLevelledDamage
+short bTrapContinuous
+
+begin onActivate
+
+	if isActionRef player == 0 && triggered == 0
+		; set up the damage values
+		set fTrapDamage to 15
+		set fTrapPushBack to 900
+		set fTrapMinVelocity to 150
+		set fLevelledDamage to 1.5
+		set bTrapContinuous to 0
+		playgroup unequip 0
+		set triggered to 1
+		set timer to 5
+	endif
+
+end
+
+begin gameMode
+
+	; daisy-chain
+	if triggered == 1 && timer <= 4.5
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		set triggered to 2
+	endif
+
+	; reduce trap potency after a delay
+	if triggered == 2 && timer <= 0
+		set fTrapDamage to 5
+		set fTrapPushBack to 100
+		set triggered to 3
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+	
+	reset3DState
+	set triggered to 0
+
+end

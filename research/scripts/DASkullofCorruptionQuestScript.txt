@@ -1,0 +1,12 @@
+scn DASkullofCorruptionQuestScript
+
+short raceVAR
+short sexVAR
+ref target
+ref summon
+short spellworking
+short changeOnce
+short vampVAR
+float fquestdelaytime
+short goAway
+

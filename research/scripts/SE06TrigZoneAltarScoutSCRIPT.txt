@@ -1,0 +1,25 @@
+scn SE06TrigZoneAltarScoutSCRIPT
+
+; sets PlayerScout variable when player triggers
+
+short triggered
+ref target
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		; use a single script for all "scout" triggers
+		if getincell XPCylarne01 == 1
+			; main passage
+			setstage SE06 38
+		elseif getincell XPCylarne02 == 1
+			; side passage
+			setstage SE06 37
+		endif
+	endif
+
+end
+
+

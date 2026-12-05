@@ -1,0 +1,14 @@
+scriptname Dark10SkullTriggerScript
+
+short cast
+
+begin gameMode
+
+	if ( cast == 0 )
+		if ( CeledaenRef.getDistance Dark10CastTrigger01 < 100 )	
+		CeledaenRef.cast StandardSummonSkeletonChampionExpert CeledaenRef
+		set cast to 1
+		endif
+	endif
+
+end

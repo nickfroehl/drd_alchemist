@@ -1,0 +1,68 @@
+scn SE38MuseumItemSCRIPT
+
+begin OnActivate
+	if IsActionRef player == 1
+		; player can't pick me up, just add item to player and then disable myself
+		if getIsID SE38MuseumItem1 == 1
+			player.additem SE38Item1 1
+			set SE38.item1 to 1
+			disable
+		elseif getIsID SE38MuseumItem2 == 1
+			player.additem SE38Item2 1
+			set SE38.item2 to 1
+			disable
+		elseif getIsID SE38MuseumItem3 == 1
+			player.additem SE38Item3 1
+			set SE38.item3 to 1
+			disable
+		elseif getIsID SE38MuseumItem4 == 1
+			player.additem SE38Item4 1
+			set SE38.item4 to 1
+			disable
+		elseif getIsID SE38MuseumItem5 == 1
+			player.additem SE38Item5 1
+			set SE38.item5 to 1
+			disable
+		elseif getIsID SE38MuseumItem6 == 1
+			player.additem SE38Item6 1
+			set SE38.item6 to 1
+			disable
+		elseif getIsID SE38MuseumItem7 == 1
+			player.additem SE38Item7 1
+			set SE38.item7 to 1
+			disable
+		elseif getIsID SE38MuseumItem8 == 1
+			player.additem SE38Item8 1
+			set SE38.item8 to 1
+			disable
+		elseif getIsID SE38MuseumItem9 == 1
+			player.additem SE38Item9 1
+			set SE38.item9 to 1
+			disable
+		elseif getIsID SE38MuseumItem10 == 1
+			player.additem SE38Item10 1
+			set SE38.item10 to 1
+			disable
+		elseif getIsID SE38MuseumItem11 == 1
+			player.additem SE38Item11 1
+			set SE38.item11 to 1
+			disable
+		elseif getIsID SE38MuseumItem12 == 1
+			player.additem SE38Item12 1
+			set SE38.item12 to 1
+			disable
+		elseif getIsID SE38MuseumItemA == 1
+			player.additem SE38ItemA 1
+			set SE38.itemA to 1
+			disable
+		elseif getIsID SE38MuseumItemB == 1
+			player.additem SE38ItemB 1
+			set SE38.itemB to 1
+			disable
+		elseif getIsID SE38MuseumItemC == 1
+			player.additem SE44WaterRing 1
+			set SE38.itemC to 1
+			disable
+		endif
+	endif
+end

@@ -1,0 +1,23 @@
+scn AnvilNQDScript
+
+short maenlornVAR
+short WilburVAR
+short NorbertVAR
+short AzzanVAR
+short RhanoVAR
+short LlensiVAR
+short CarahilVAR
+short FelenVAR
+short MarcVAR
+short AndrusVAR
+short MirabelleVAR
+short HaulsVAR
+short HeinrichVAR
+short PinarusVAR
+short NewheimVAR
+short ArvenaVAR
+short QuillVAR
+short ClesaVAR
+short HuurwenVAR
+short VigdisVAR
+short RufriusVAR

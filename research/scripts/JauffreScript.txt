@@ -1,0 +1,51 @@
+scn JauffreScript
+
+short MQ04Voice		; set to 1 after shouting to player
+float timer
+short WeynonChest	; set to 1 after he tells player about the chest
+
+begin OnLoad
+	; have Mythic Dawn leader attack Jauffre
+	if getstage MQ04 == 5 || getstage MQ04 == 10
+		MQ04MythicDawnAgent01Ref.startcombat JauffreRef
+		JauffreRef.startcombat MQ04MythicDawnAgent01Ref
+		set timer to 1
+	endif
+end
+
+begin OnDeath
+	if getstage MQ04 >= 10 && getstage MQ04 < 20
+		EssentialDeathReload "You have failed. Jauffre has been slain. All hope is now lost."
+	endif
+	CloudRulerSwordJauffre.enable
+end
+
+begin gamemode
+	if timer > 0
+		set timer to timer - getsecondspassed
+	endif
+
+	if getstage MQ04 >= 7 && getstage MQ04 < 20 && getinsamecell player && MQ04Voice == 0 && timer <= 0
+		setstage mq04 10
+		SayTo player MQVoice
+		set MQ04Voice to 1
+	endif
+end
+
+begin OnPackageDone JauffreWeynonPrioryUnlockChest
+	MQ02JauffreChestRef.unlock
+	MQ02JauffreChestRef.setOwnership playerFaction
+end
+
+; when Jauffre reaches top of Cloud Ruler steps to greet Blades
+begin OnPackageDone MQ04JauffreToCloudRulerSteps
+	setstage MQ04 41
+end
+
+begin OnPackageDone MQ04JauffreToAmulet
+	setstage MQ04 27
+end
+
+begin OnPackageChange MQ14CheerPlayer
+	stoplook
+end

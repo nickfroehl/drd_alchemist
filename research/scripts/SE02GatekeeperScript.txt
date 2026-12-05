@@ -1,0 +1,235 @@
+scn SE02GatekeeperScript
+
+;GLOBAL SEGatekeeperPerimeterLength		 ;this is used to trigger a drop out of combat if his target is outside this range from an xmarker
+;GLOBAL SEGatekeeperLeashTimer				;this is used to set how many seconds target needs to be outside the SEGatekeeperPerimeterLength before the Gatekeeper stops combat
+;GLOBAL SEGatekeeperDebugNoLeash			;0 = normal, 1 = debug with no leash, this is used to turn of the leash scripting so that you can test the Gatekeeper in a different cell without him dropping out of combat
+
+float leashTimer										;how many seconds the Gatekeeper is outside his leash distance, when zero he ends combat
+short startingAggression								;holds the Gatekeeper's starting Aggression (as set up in his AI form in the editor)
+Ref HitTarget											; used to hold the target of the PushActorAway function 
+short PushAwayForce
+Float JournalTimer
+
+;These are used to have the Bone Arrows harm the Gatekeeper.
+short ArrowEffectOn									
+float ArrowEffectTimer		;set onHitWith one of the bone arrows
+
+Begin GameMode
+
+	if startingAggression == 0
+		set startingAggression to GetAv Aggression
+		setAv Aggression 5
+	endif
+
+	if PushAwayForce == 0
+		set PushAwayForce to 35
+	endif
+
+	ResetFallDamageTimer	;this should prevent the player from training a low level Gatekeeper over the rocks and falling to his death
+
+	if getStage SE02 >= 10
+		if SEGatekeeperDebugNoLeash == 0
+			if getDisabled == 0		;there are multiple versions of the Gatekeeper in the world running this script, disabled until we figure out which one to spawn for the players level (this happens in a different script)
+				if IsInCombat == 1
+					
+					if GetCombatTarget == Player
+						if Player.GetDistance XSEGatekeeperProtectGates > SEGatekeeperPerimeterLength && player.GetDistance SEFringeToDementiaREF > 1600 && player.GetDistance SEFringeToManiaREF > 1600
+							if leashTimer < 0
+								setAv Aggression 5
+								stopCombat
+							else
+								set leashTimer to leashTimer - GetSecondsPassed
+							endif
+						endif
+					endif
+				else		;not in combat
+					If Player.getDistance XSEGatekeeperProtectGates < SEGatekeeperPerimeterLength
+						setav Aggression startingAggression								;we want him mean so he will attack the player
+					else
+						setav Aggression 5													;make him passive if the player isn't inside his patrol radius
+					endif	
+				endif		
+			endif
+		endif
+	endif
+
+	;Gatekeeper knock back effect
+	If SECrime.GatekeeperHit == 1				;Blame Bruce for having this variable live in SECrime quest script. This variabe is set by a scripted spell effect cast by the Gatekeeper.
+		PushActorAway HitTarget PushAwayForce
+		; Message "Called PushActorAway"
+		Set SECrime.GatekeeperHit to 0
+	EndIf
+
+	;Gatekeeper being harmed by bone arrows:
+	if getStage SE02 >= 90			;because Jayred always uses "bone arrows" from his previous kills, we want to be sure that if the player gets his hands on some before Jayred makes him Bone Arrows from the Gatekeeper corpse, it doesn't work on the Gatekeeper (this is so i don't need two sets of "bone arrows")	;because Jayred always uses "bone arrows" from his previous kills, we want to be sure that if the player gets his hands on some before Jayred makes him Bone Arrows from the Gatekeeper corpse, it doesn't work on the Gatekeeper (this is so i don't need two sets of "bone arrows")
+
+		if arrowEffectTimer > 0
+			if arrowEffectOn == 0	
+				if getIsID SE02Gatekeeper1 == 1
+					addSpell SE02AbGKArrowWeakness1
+				elseif getIsID SE02Gatekeeper2 == 1
+					addSpell SE02AbGKArrowWeakness2
+				elseif getIsID SE02Gatekeeper3 == 1
+					addSpell SE02AbGKArrowWeakness3
+				elseif getIsID SE02Gatekeeper4 == 1
+					addSpell SE02AbGKArrowWeakness4
+				elseif getIsID SE02Gatekeeper5 == 1
+					addSpell SE02AbGKArrowWeakness5
+				elseif getIsID SE02Gatekeeper6 == 1
+					addSpell SE02AbGKArrowWeakness6
+				elseif getIsID SE02Gatekeeper7 == 1
+					addSpell SE02AbGKArrowWeakness7
+				elseif getIsID SE02Gatekeeper8 == 1
+					addSpell SE02AbGKArrowWeakness8
+				endif			
+	
+				playMagicShaderVisuals effectDamage 30
+				
+				set arrowEffectOn to 1
+
+			else		;the arrow effect has already been applied, so start counting down
+				set arrowEffectTimer to arrowEffectTimer - getSecondsPassed
+
+			endif
+	
+		else 			;arrowEffectTimer <= 0
+			if arrowEffectOn == 1
+				removeSpell SE02AbGKArrowWeakness1
+				removeSpell SE02AbGKArrowWeakness2
+				removeSpell SE02AbGKArrowWeakness3
+				removeSpell SE02AbGKArrowWeakness4
+				removeSpell SE02AbGKArrowWeakness5
+				removeSpell SE02AbGKArrowWeakness6
+				removeSpell SE02AbGKArrowWeakness7
+				removeSpell SE02AbGKArrowWeakness8
+
+				stopMagicShaderVisuals effectDamage
+
+				set arrowEffectOn to 0
+
+			endif
+		endif
+	endif
+
+	If JournalTimer > 0
+		Set JournalTimer to JournalTimer - GetSecondsPassed
+		If JournalTimer < 0
+			SetStage SE02 150
+		EndIf
+	EndIf
+
+End			;GameMode
+
+Begin OnPackageStart SE02GatekeeperVisitRelmyna 
+	setav Aggression 5
+End
+
+Begin OnStartCombat
+	if getStage SE02 >= 10
+		if SEGatekeeperDebugNoLeash == 0
+			set leashTimer to SEGatekeeperLeashTimer	;this prevents abuse by standing outside perimeter and shooting him
+			setav Aggression startingAggression
+		endif
+	endif
+
+	;End the visit with Gatekeeper Scene early
+	if GetIsCurrentPackage SE02GatekeeperVisitRelmyna == 1
+		set SERelmynaVerenimRef.RelmynaVisitDone to 1		
+		set SERelmynaVerenimRef.RelmynaVisitStage to 0
+		SERelmynaVerenimRef.stopLook
+		SERelmynaVerenimRef.evp
+
+		EVP
+	endif
+
+End		;OnStartCombat
+
+Begin OnHit
+	if getStage SE02 >= 10
+		if SEGatekeeperDebugNoLeash == 0
+			set leashTimer to SEGatekeeperLeashTimer	;this prevents abuse by standing outside perimeter and shooting him
+			setav Aggression startingAggression
+		endif
+	endif
+End		;OnHit
+
+Begin OnHit Player
+	
+	if getStage SE02 < 10
+		if SE02OrcCaptainRef.endSceneEarly == 0
+			set SE02OrcCaptainRef.endSceneEarly to 1
+		endif
+	endif
+
+End
+
+
+Begin OnHitWith SE02GKBoneArrow1
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnHitWith SE02GKBoneArrow2
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnHitWith SE02GKBoneArrow3
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnHitWith SE02GKBoneArrow4
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnHitWith SE02GKBoneArrow5
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnHitWith SE02GKBoneArrow6
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnHitWith SE02GKBoneArrow7
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnHitWith SE02GKBoneArrow8
+	if getDead == 0
+		set arrowEffectTimer to 5
+	endif
+End
+
+Begin OnDeath
+
+	If GetStage SE02 < 150
+		Set JournalTimer to 4					; wait for GateKeeper's body to finish settling before popping message
+		addItem SE02KeyToMania 1
+		addItem SE02KeyToDementia 1	
+	EndIf
+
+	SERelmynaVerenimRef.EVP		;so if she is near by will perform her inspect the Gatekeeper corpse package
+	SEJayredIceVeinsRef.EVP				;so he will hang around the Gates waiting for you to unlock the door.
+
+End 			;OnDeath
+
+;Begin OnPackageStart SE02GatekeeperVisitRelmyna
+;	pickidle
+;End
+;
+;Begin OnPackageChange SE02GatekeeperVisitRelmyna
+;	pickidle
+;End
+

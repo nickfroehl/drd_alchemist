@@ -1,0 +1,9 @@
+ScriptName PranalScript
+
+Begin OnDeath
+
+if ( GetStage TrainingHeavyArmor >= 10 ) && ( GetStage TrainingHeavyArmor < 100 )
+	SetStage TrainingHeavyArmor 200
+endif
+
+End

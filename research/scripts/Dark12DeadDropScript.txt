@@ -1,0 +1,42 @@
+Scriptname Dark12DeadDropScript
+
+Short Enabled
+Short EmptyBox
+
+
+
+Begin GameMode
+
+
+;disable dead drop box until it's needed
+;if enabled == 0
+	;if GetStage Dark12Harem < 20 
+		;Disable
+		;set enabled to 1
+	;endif
+;endif
+
+;if enabled == 1
+	;if GetStage Dark12Harem == 20
+		;Enable
+		;set enabled to 2
+	;endif
+;endif
+
+if EmptyBox == 0
+	if RottedBoxRef.GetItemCount DarkLachanceOrders1 < 1   
+		SetStage Dark12Harem 100
+		SetStage Dark13Justice 10
+		set EmptyBox to 1
+	endif
+endif
+
+
+
+
+End
+
+
+
+
+ 

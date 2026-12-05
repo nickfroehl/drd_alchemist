@@ -1,0 +1,32 @@
+scn drdHandlerRelease
+
+ref rActor
+ref rProj
+ref rPoison
+short iPoisonCounter
+array_var SinglePoison
+
+begin Function { rActor }
+
+	if rActor.AnimPathIncludes "bow" && rActor.GetAVSkillMasteryLevel Alchemy
+		Let rProj := rActor.GetProjectile 1
+		if rProj.GetAPPoison
+			Let rPoison := rProj.GetAPPoison
+			Let iPoisonCounter := Call drdFnGetPoisonCounter rActor rActor.GetEquippedObject 16
+			if iPoisonCounter == 0
+				Let SinglePoison := ar_Map "actor"::rActor "weapon"::(rActor.GetEquippedObject 16) "poison"::rPoison "count"::1
+				ar_Append drd.aPoisonsStored SinglePoison
+				PrintD "DRD: poison counter for " + $rActor + "'s weapon " + $(rActor.GetEquippedObject 16) + " saved as 1 (first shot)"
+			endif
+			if iPoisonCounter > 0
+				Let iPoisonCounter += 1
+				if iPoisonCounter < Call drdFnGetMaxPoisonHits rActor
+					Call drdFnSetPoisonCounter rActor rActor.GetEquippedObject 16 iPoisonCounter
+				else
+					Call drdFnErasePoisonCounter rActor rActor.GetEquippedObject 16
+				endif
+			endif
+		endif
+	endif
+
+end

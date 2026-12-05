@@ -1,0 +1,47 @@
+scn drdFnUIUpdateIngCount
+
+ref rIng1
+ref rIng2
+ref rIng3
+ref rIng4
+
+short iCount
+
+begin Function { }
+
+	Let rIng1 := GetAlchMenuIngredient 0
+	Let rIng2 := GetAlchMenuIngredient 1
+	Let rIng3 := GetAlchMenuIngredient 2
+	Let rIng4 := GetAlchMenuIngredient 3
+
+	if IsFormValid rIng1
+		Let iCount := Player.GetItemCount rIng1
+		tile_SetFloat "alchemy_background\ingredient_one\ingredient_one_icon\user0" 1040 iCount
+		if iCount == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+			;Call drdFnClearAlchMenuIngredient 0
+		endif
+	endif
+	if IsFormValid rIng2
+		Let iCount := Player.GetItemCount rIng2
+		tile_SetFloat "alchemy_background\ingredient_two\ingredient_two_icon\user0" 1040 iCount
+		if iCount == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+		endif
+	endif
+	if IsFormValid rIng3
+		Let iCount := Player.GetItemCount rIng3
+		tile_SetFloat "alchemy_background\ingredient_three\ingredient_three_icon\user0" 1040 iCount
+		if iCount == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+		endif
+	endif
+	if IsFormValid rIng4
+		Let iCount := Player.GetItemCount rIng4
+		tile_SetFloat "alchemy_background\ingredient_four\ingredient_four_icon\user0" 1040 iCount
+		if iCount == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+		endif
+	endif
+
+end

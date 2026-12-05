@@ -1,0 +1,41 @@
+scn SE02MaidenTearsEffectScript
+
+;This is the script that is used by SE02MaidensTearsPoison
+;It's purpose is to take off the special "invincibility" spell abilities of the Gatekeeper
+
+begin ScriptEffectStart 
+	if GetIsID SE02Gatekeeper1 == 1
+		removeSpell SEAbGKMagicResistance1
+		removeSpell SEAbGKRegenerate1
+
+	elseif GetIsID SE02Gatekeeper2 == 1
+		removeSpell SEAbGKMagicResistance2
+		removeSpell SEAbGKRegenerate2
+
+	elseif GetIsID SE02Gatekeeper3 == 1
+		removeSpell SEAbGKMagicResistance3
+		removeSpell SEAbGKRegenerate3
+
+	elseif GetIsID SE02Gatekeeper4 == 1
+		removeSpell SEAbGKMagicResistance4
+		removeSpell SEAbGKRegenerate4
+
+	elseif GetIsID SE02Gatekeeper5 == 1
+		removeSpell SEAbGKMagicResistance5
+		removeSpell SEAbGKRegenerate5
+
+	elseif GetIsID SE02Gatekeeper6 == 1
+		removeSpell SEAbGKMagicResistance6
+		removeSpell SEAbGKRegenerate6
+
+	elseif GetIsID SE02Gatekeeper7 == 1
+		removeSpell SEAbGKMagicResistance7
+		removeSpell SEAbGKRegenerate7
+
+	elseif GetIsID SE02Gatekeeper8 == 1
+		removeSpell SEAbGKMagicResistance8
+		removeSpell SEAbGKRegenerate8
+
+	endif
+
+end ;ScriptEffectStart

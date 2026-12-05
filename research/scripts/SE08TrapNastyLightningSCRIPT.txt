@@ -1,0 +1,19 @@
+scn SE08TrapNastyLightningSCRIPT
+
+; works just as the standard hunger target trap does
+; but this is using a powerful shock spell to hopefully
+; toss and ragdoll a hapless NPC
+
+ref mySelf
+ref myParent
+
+begin onActivate
+
+	if isActionRef player == 0
+		set mySelf to getSelf
+		set myParent to getParentRef
+		cast StandardShockDamageTarget5Master myParent
+	endif
+
+end
+	

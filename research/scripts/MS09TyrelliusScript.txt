@@ -1,0 +1,33 @@
+Scriptname MS09TyrelliusScript
+
+short Doonce
+short Doonce1
+
+begin OnDeath
+	setstage MS09 140
+end
+
+begin gamemode
+
+;This block moves Tyrellius and Enables him if the alternate ending is taking place and forcegreets if in range
+
+if ( GetStage MS09 >= 70 ) && ( getStage MS09 < 140 )
+	if ( MS09.TyrelliusAppears == 1 )
+		Enable
+		set MS09.TyrelliusAppears to 2
+	endif
+endif
+
+if ( GetStage MS09 >= 70 ) && ( getStage MS09 < 140 ) && ( Doonce == 0 )
+	if ( GetDistance Player <= 1100 )
+		StartConversation Player, Greeting
+	endif
+endif
+
+if ( MS09.GoKill == 1 ) && ( Doonce1 == 0 )
+	set Doonce to 1
+	StartCombat Player
+	set Doonce1 to 1
+endif
+
+end

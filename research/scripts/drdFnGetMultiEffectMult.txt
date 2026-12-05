@@ -1,0 +1,52 @@
+scn drdFnGetMultiEffectMult
+
+int code
+int AVcode
+
+ref rIng1
+ref rIng2
+ref rIng3
+ref rIng4
+int numEffect
+float result
+
+begin Function { code, AVcode }
+	Let rIng1 := GetAlchMenuIngredient 0
+	Let rIng2 := GetAlchMenuIngredient 1
+	Let rIng3 := GetAlchMenuIngredient 2
+	Let rIng4 := GetAlchMenuIngredient 3
+
+	if MEUsesAttributeC code || MEUsesSkillC code
+		if MagicItemHasEffectCode code rIng1 AVcode
+			Let numEffect += 1
+		endif
+		if MagicItemHasEffectCode code rIng2 AVcode
+			Let numEffect += 1
+		endif
+		if MagicItemHasEffectCode code rIng3 AVcode
+			Let numEffect += 1
+		endif
+		if MagicItemHasEffectCode code rIng4 AVcode
+			Let numEffect += 1
+		endif
+	else
+		if MagicItemHasEffectCode code rIng1
+			Let numEffect += 1
+		endif
+		if MagicItemHasEffectCode code rIng2
+			Let numEffect += 1
+		endif
+		if MagicItemHasEffectCode code rIng3
+			Let numEffect += 1
+		endif
+		if MagicItemHasEffectCode code rIng4
+			Let numEffect += 1
+		endif
+	endif
+	if numEffect > 2
+		Let result := 1 + ((numEffect - 2) / 4)
+		SetFunctionValue result
+	else
+		SetFunctionValue 1
+	endif
+end

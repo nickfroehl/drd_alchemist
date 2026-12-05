@@ -1,0 +1,13 @@
+ScriptName DairihillsDeskScript
+
+Begin OnActivate
+	If Player.GetItemCount TG07SealedForgedList == 1
+		SetStage TG07Lex 60
+		Player.RemoveItem TG07SealedForgedList 1
+		TG07DairihillDeskRef.AddItem TG07SealedForgedList 1
+		Set TG07Lex.ListInDesk to 1
+		Message "You place the sealed, forged list in the desk."
+	Else
+		Activate
+	EndIf
+End

@@ -1,0 +1,10 @@
+scn AtronachFrostHealSCRIPT
+
+begin ScriptEffectStart
+	pme frsh		; frost shield effect
+end
+
+
+begin ScriptEffectFinish
+	sme frsh		; frost shield effect
+end

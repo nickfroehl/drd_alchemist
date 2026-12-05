@@ -1,0 +1,44 @@
+scn SE12OrderPriestDementiaSCRIPT
+
+; counts dead priests around Dementia pool
+ref mySelf
+ref traitorRef
+
+Begin OnAlarm 3 Player
+	; traitor begins talking if this is the second pool
+	if SE12.TraitorTalk == 0 && SE12.ManiaPoolOrdered == 0
+		set SE12.TraitorTalk to 1
+	endif
+end
+
+begin OnStartCombat player
+	; traitor begins talking if this is the second pool
+	if SE12.TraitorTalk == 0 && SE12.ManiaPoolOrdered == 0
+		set SE12.TraitorTalk to 1
+	endif
+end
+
+begin OnDeath
+	set SE12.DementiaPriestsDead to SE12.DementiaPriestsDead + 1
+	if SE12.DementiaPriestsDead >= SE12.DementiaPriestsCount
+		;is this the second pool we're attacking?
+		if SE12.ManiaPoolOrdered == 0
+			; yes, so check if traitor is dead
+			if SE12.TraitorDead == 1
+				; all dead -- unorder the pool
+				set mySelf to GetSelf
+				SE12PoolDementiaRef.activate mySelf 1
+				setstage SE12 160
+			else
+				set traitorRef to SE12.TraitorRef
+				traitorRef.setav aggression 50
+			endif
+		else
+			; none of the pools have been cleansed yet (so traitor is not involved)
+			; all dead -- unorder the pool
+			set mySelf to GetSelf
+			SE12PoolDementiaRef.activate mySelf 1
+			setstage SE12 160
+		endif
+	endif
+end

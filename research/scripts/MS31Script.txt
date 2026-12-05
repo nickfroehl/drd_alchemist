@@ -1,0 +1,118 @@
+Scriptname MS31Script
+
+short SeleneDead
+short SeleneLocked
+short KilledAThug
+short BWRsDead
+short PickJournal
+short FinalJournal
+short StartSleep
+short KickOut
+short BringBack
+short Doonce1
+short Doonce2
+short Doonce3
+short Doonce4
+short Doonce5
+short Doonce6
+short Doonce7
+short Doonce8
+short Doonce9
+short LynchFight
+short WrathFight
+short MinxFight
+short SeleneFight
+float fQuestDelayTime
+
+begin menumode
+
+;sets initial quest stage after sleeping
+
+if ( IsPCSleeping == 1 )
+	if ( player.GetInCell ICWaterfrontTheBloatedFloat == 1 ) && ( StartSleep == 0 )
+		set StartSleep to 1
+	endif
+endif
+
+;player goes back to sleep for the journey home
+
+if ( GetStage MS31 == 90 )
+	if ( isPCSleeping == 1 ) && ( Doonce8 == 0 )
+		set PickJournal to 1
+		set Doonce8 to 1
+	endif
+endif
+
+end
+
+begin gamemode
+
+;Post-Sleep Journals
+
+if ( StartSleep == 1 )
+	setstage MS31 10
+	set StartSleep to 2
+endif
+
+if ( PickJournal == 1 )
+	setstage MS31 95
+	set PickJournal to 2
+endif
+
+;This disables anyone that would be in the Bloated Float (by AI package)
+
+if ( KickOut == 1 )
+	MS31DoorPoundRef.Enable
+	MS31AtSeaNoiseRef01.Enable
+	MS31AtSeaNoiseRef02.Enable
+	MS31AtSeaNoiseRef04.Enable
+	MatthiasDraconisRef.Disable
+	HieronymusLexRef.Disable
+	ServatiusQuintiliusRef.Disable
+;	UmogGraBarashRef.Disable
+	UzulGroGrulamRef.Disable
+	PraxedesAfraniusRef.Disable
+	AdanrelRef.Disable
+	AreldilRef.Disable
+	AlgottheNorthernerRef.Disable
+	VelanAndusRef.Disable
+	DamianMagiusRef.Disable
+	BronsilaKvinchalRef.Disable
+	JairRef.Disable
+	IdaOttusRef.Disable
+	UrjabhiRef.Disable
+	SrathadRef.Disable
+	MyvrynaAranoRef.Disable
+	MethredhelRef.Disable
+	set Kickout to 2
+endif
+
+;Resets all Disabled NPCs
+
+if ( BringBack == 1 )
+	MS31AtSeaNoiseRef01.Disable
+	MS31AtSeaNoiseRef02.Disable
+	MS31AtSeaNoiseRef04.Disable
+	MatthiasDraconisRef.Enable
+	HieronymusLexRef.Enable
+	ServatiusQuintiliusRef.Enable
+;	UmogGraBarashRef.Enable
+	UzulGroGrulamRef.Enable
+	PraxedesAfraniusRef.Enable
+	AdanrelRef.Enable
+	AlgottheNorthernerRef.Enable
+	VelanAndusRef.Enable
+	DamianMagiusRef.Enable
+	AreldilRef.Enable
+	BronsilaKvinchalRef.Enable
+	JairRef.Enable
+	IdaOttusRef.Enable
+	UrjabhiRef.Enable
+	SrathadRef.Enable
+	MyvrynaAranoRef.Enable
+	MethredhelRef.Enable
+	set fQuestDelayTime to 0
+	set Bringback to 2
+endif
+
+end

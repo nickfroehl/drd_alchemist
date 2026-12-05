@@ -1,0 +1,29 @@
+Scriptname Dark15HavilsteinScript
+
+short HavilsteinKill
+short Enabled
+
+Begin GameMode
+
+
+;if HavilsteinKill == 0
+	;if GetStage Dark15Coldest == 10
+		;if ( getdead == 1 )
+			;setstage Dark15Coldest 20
+			;set HavilsteinKill to 1
+		;endif
+	;endif
+;endif
+
+End
+
+
+Begin OnDeath
+
+if HavilsteinKill == 0
+	setstage Dark15Coldest 20
+	set HavilsteinKill to 1
+endif
+
+
+End

@@ -1,0 +1,50 @@
+scn MQ13OblivionGate2Script
+
+float timer
+short lastBossCount
+
+begin OnLoad
+	if getstage MQ13 < 45 && getdisabled == 0
+		playgroup left 1
+	endif
+end
+
+begin OnActivate
+	if isActionRef player == 1
+		if getstage MQ13 < 100
+			messageBox "I must protect Martin until the Great Gate opens."
+		else
+			messageBox "I must enter the Great Gate and get its Great Sigil Stone before the Bruma defenders are overwhelmed."
+		endif
+	endif
+end
+
+begin gamemode
+	; start churning out creatures when I'm turned on
+	if GetDisabled == 0 && GetDestroyed == 0 && getstage MQ13 >= 45
+		if IsAnimPlaying == 0
+			playgroup specialidle 1
+		endif
+
+		if timer > 0
+			set timer to timer - getsecondspassed
+		elseif  lastBossCount < MQ13.gate2Boss
+			set lastBossCount to MQ13.gate2Boss
+			set timer to 20
+			playgroup forward 1
+			MQ13Gate2BossMarker.placeatme MQ13OblivionGate2Dremora, 1
+			; only spawn extra guys if they are dead, so total numbers don't increase
+			if MQ13.gate2Grunt > 0
+				MQ13Gate2Creature1Marker.placeatme MQ13OblivionGate2Creature, 1
+				if MQ13.gate2Grunt > 1
+					MQ13Gate2Creature2Marker.placeatme MQ13OblivionGate2Creature, 1
+				endif
+				set MQ13.Gate2Grunt to 0
+			endif
+
+		endif
+	endif
+end
+
+
+

@@ -1,0 +1,48 @@
+scn SECorpserotArenaPath01SCRIPT
+
+ref mySelf
+short triggered
+short init
+short howMany
+short pathActive
+
+begin onActivate
+
+	set mySelf to getSelf
+	if isActionRef mySelf == 0
+
+		if pathActive == 0 && triggered == 0
+			set pathActive to 1	
+			set triggered to 1
+			enableLinkedPathPoints
+		elseif pathActive == 1 && triggered == 0
+			set pathActive to 0
+			set triggered to 1
+			disableLinkedPathPoints
+		endif
+
+	endif
+	set triggered to 0
+
+end
+
+
+begin gameMode
+
+	if init == 0
+		disableLinkedPathPoints
+		set init to 1
+	endif
+
+end
+
+
+begin onReset
+
+	set pathActive to 0
+	set howMany to 0
+	set triggered to 0
+	set init to 0
+
+end
+		

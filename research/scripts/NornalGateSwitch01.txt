@@ -1,0 +1,36 @@
+scriptName NornalGateSwitch01
+
+short gatea
+short pos
+
+begin onActivate
+
+	if ( gatea == 0 )
+		playgroup forward 0
+		NornalGateARef.playgroup forward 0
+			if (NornalGSC.gatec == 1)
+				NornalGateCRef.playgroup backward 0
+				set NornalGSC.gatec to 0
+			endif
+		set pos to 1		
+	endif
+		
+	if ( gatea == 1 )
+		playgroup forward 0
+		NornalGateARef.playgroup backward 0
+			if (NornalGSC.gatec == 0)
+				NornalGateCRef.playgroup forward 0
+				set NornalGSC.gatec to 1
+			endif
+		set pos to 0		
+	endif
+
+	if (pos == 1)
+		set gatea to 1
+	endif
+	
+	if (pos ==0)
+		set gatea to 0
+	endif
+		
+end

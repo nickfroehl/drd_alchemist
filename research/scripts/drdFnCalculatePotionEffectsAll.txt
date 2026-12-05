@@ -1,0 +1,52 @@
+scn drdFnCalculatePotionEffectsAll
+
+ref rCreatedPotion
+
+int index
+int code
+float fEffectMag
+float fEffectDur
+float fEffectMagOld
+float fEffectDurOld
+
+begin Function { rCreatedPotion }
+	if IsFormValid rCreatedPotion
+		while index < GetMagicItemEffectCount rCreatedPotion
+			Let code := GetNthEffectItemCode rCreatedPotion index
+			Let fEffectMagOld := GetNthEffectItemMagnitude rCreatedPotion index
+			Let fEffectDurOld := GetNthEffectItemDuration rCreatedPotion index
+			Let fEffectMag := 0
+			Let fEffectDur := 0
+
+			;Type 1 Effects
+			if MagicEffectHasNoDurationC code == 0 && MagicEffectHasNoMagnitudeC code == 0
+				Let fEffectMag := Call drdFnCalculateT1EffectMag code (GetAlchMenuApparatus 0) (GetAlchMenuApparatus 3) (GetAlchMenuApparatus 1) (GetAlchMenuApparatus 2) (Call drdFnIsPoisonCustom rCreatedPotion)
+				Let fEffectDur := Call drdFnCalculateT1EffectDur code (GetAlchMenuApparatus 0) (GetAlchMenuApparatus 3) (GetAlchMenuApparatus 1) (GetAlchMenuApparatus 2) (Call drdFnIsPoisonCustom rCreatedPotion) (GetNthEIAV rCreatedPotion index)
+
+				SetNthEffectItemMagnitude fEffectMag rCreatedPotion index
+				SetNthEffectItemDuration fEffectDur rCreatedPotion index
+			endif
+
+			;Type 2 Effects
+			if MagicEffectHasNoDurationC code == 0 && MagicEffectHasNoMagnitudeC code
+				Let fEffectDur := Call drdFnCalculateT2EffectDur code (GetAlchMenuApparatus 0) (GetAlchMenuApparatus 3) (GetAlchMenuApparatus 1) (GetAlchMenuApparatus 2) (Call drdFnIsPoisonCustom rCreatedPotion)
+				SetNthEffectItemDuration fEffectDur rCreatedPotion index
+			endif
+
+			;Type 3 Effects
+			if MagicEffectHasNoDurationC code && MagicEffectHasNoMagnitudeC code == 0
+				Let fEffectMag := Call drdFnCalculateT3EffectMag code (GetAlchMenuApparatus 0) (GetAlchMenuApparatus 3) (GetAlchMenuApparatus 1) (GetAlchMenuApparatus 2) (Call drdFnIsPoisonCustom rCreatedPotion)
+				SetNthEffectItemMagnitude fEffectMag rCreatedPotion index
+			endif
+
+			if fEffectMag != fEffectMagOld
+				PrintD "DRD: Recalculated " + GetMagicEffectNameC code + " magnitude: " + $fEffectMagOld + " -> " + $fEffectMag
+			endif
+			if fEffectDur != fEffectDurOld
+				PrintD "DRD: Recalculated " + GetMagicEffectNameC code + " duration: " + $fEffectDurOld + " -> " + $fEffectDur
+			endif
+
+			Let index += 1
+		loop
+	endif
+end

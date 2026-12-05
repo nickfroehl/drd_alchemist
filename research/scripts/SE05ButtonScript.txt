@@ -1,0 +1,74 @@
+ScriptName SE05ButtonScript
+
+
+; activates parent after a 2 sec delay
+
+short open
+short next
+short busy
+float timer
+ref mySelf
+ref myParent
+
+begin onActivate
+
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+	if busy == 0
+		if open == 0
+			playgroup forward 1
+			set open to 1
+			set next to 1
+			If ( SeSylRef.Speech == 3 )
+				set SESylRef.Speech to 4
+				SESylRef.EvaluatePackage
+			endif
+			set timer to 2
+		else
+			playgroup backward 1
+			set open to 0
+			set next to 1
+			set timer to 0.5
+		endif
+		set busy to 1
+	endif
+
+end
+
+begin gameMode
+
+	;Update Muurine and cast spells at her when button is pressed
+
+	if next == 1 && timer <= 0
+		set mySelf to getSelf
+		set myParent to getParentRef
+		If ( SESylRef.Speech == 4 )
+			SetEssential SEMuurine 0
+			SE05SpellMarker1.cast SE05ShockSpell SEMuurineRef
+			SE05SpellMarker2.cast SE05ShockSpell SEMuurineRef
+			SE05SpellMarker3.cast SE05ShockSpell SEMuurineRef
+			set SESylRef.Speech to -1
+		endif
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+	if isAnimPlaying == 0 && busy == 1
+		set busy to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set next to 0
+	set open to 0
+	set busy to 0
+
+end

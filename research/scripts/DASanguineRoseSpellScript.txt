@@ -1,0 +1,28 @@
+scn DASanguineRoseSpellScript
+
+ref self
+
+Begin ScriptEffectStart
+
+if ( DASanguineRoseQuest.spellworking == 0 )
+	if ( IsActor == 1 )
+		;MessageBox "SPELL WORKING"
+
+		set self to GetSelf
+		set DASanguineRoseQuest.spelltarget to GetSelf
+
+		PlaceAtMe DASanguineRoseList 1 128 0
+		set DASanguineRoseQuest.spellworking to 1 
+	endif
+endif
+
+End
+
+Begin ScriptEffectFinish
+
+	;set DASanguineRoseQuest.GoAway to 1
+	;set DASanguineRoseQuest.spellworking to 0
+
+End
+
+	

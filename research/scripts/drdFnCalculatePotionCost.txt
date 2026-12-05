@@ -1,0 +1,44 @@
+scn drdFnCalculatePotionCost
+
+ref potion
+
+int index
+int code
+int NumHostile
+float fCost
+float fTotalCost
+
+begin Function { potion }
+	While index < GetMIEffectCount potion
+		Let code := GetNthEICode potion index
+		Let fCost := GetMEBaseCostC code
+		Let fCost *= GetGS fMagicDurMagBaseCostMult
+
+		if MEHasNoMagnitudeC code == 0
+			Let fCost *= (GetNthEIMagnitude potion index) ^ (GetGS fMagicCostScale)
+		endif
+
+		if MEHasNoDurationC code == 0
+			if GetNthEIDuration potion index
+				Let fCost *= GetNthEIDuration potion index
+			endif
+		endif
+
+		if IsMEHostileC code && IsPoison potion == 0
+			Let fCost *= -1
+			Let NumHostile += 1
+		endif
+
+		Let fTotalCost += fCost
+		PrintD "DRD: Added " + $fCost + " for " + $GetMENameC code + " on " + $potion + " for total cost of " + $fTotalCost
+		Let index += 1
+	loop
+	Let fTotalCost *= fCustomPotionValueMult
+	if NumHostile > 1
+		Let fTotalCost /= (NumHostile + 1)
+	endif
+	if fTotalCost < 1
+		Let fTotalCost := 1
+	endif
+	SetFunctionValue fTotalCost
+end

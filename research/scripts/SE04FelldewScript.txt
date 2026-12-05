@@ -1,0 +1,48 @@
+ScriptName SE04FelldewScript
+
+
+;This script handles the variables and scripting for Felldew effects in SE04:Addiction
+
+
+;Scripting for when player ingests Felldew
+
+Begin ScriptEffectStart
+
+	;If this is the first time the player is ingesting Felldew, set the flag in the quest script
+
+	if ( GetQuestRunning SE04 == 1 )
+		if ( SE04.AddictionStart == 0 )
+			set SE04.AddictionStart to 1
+			SetStage SE04 40
+		endif
+	endif
+
+	;Set FelldewState to 1, resetting the whole process of withdrawl
+	;if FelldewState is already 1, don't do anything
+	;picking up Chalice sets FelldewState to -1, making this block impossible
+
+	if ( GetQuestRunning SE04 == 1 )
+		if ( SE04.FelldewState > 1 )
+			set SE04.FelldewState to 1
+			set SE04.timeractive to 1
+			set SE04.felldewtimer to 45
+			Player.addspell SE04FelldewEuphoria1
+			Player.addspell SE04FelldewEuphoria2
+			Player.removespell SE04FelldewWithdrawl
+			Player.removespell SE04FelldewWithdrawl2
+			Player.removespell SE04FelldewWithdrawl3
+			Player.removespell SE04FelldewWithdrawl4
+			Player.removespell SE04FelldewWithdrawl5
+		endif
+	endif
+
+	;if player has picked up Chalice, add different spell effects
+
+	if ( SE04.FelldewState == -1 )
+		player.addspell SE04FelldewEuphoria3
+		set SE04Fin.state to 1
+	endif
+	
+
+
+End

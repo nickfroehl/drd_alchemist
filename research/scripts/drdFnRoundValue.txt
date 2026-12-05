@@ -1,0 +1,21 @@
+scn drdFnRoundValue
+
+float fValue
+float fRoundBy
+float result
+
+begin Function { fValue, fRoundBy }
+	if fValue <= fRoundBy
+		SetFunctionValue fValue
+		return
+	endif
+
+	While fValue > fRoundBy
+		Let fValue -= fRoundBy
+		Let result += fRoundBy
+		if fValue < fRoundBy && fValue > (fRoundBy/2)
+			Let result += fRoundBy
+		endif
+	loop
+	SetFunctionValue result
+end

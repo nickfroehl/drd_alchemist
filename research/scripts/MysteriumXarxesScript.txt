@@ -1,0 +1,5 @@
+scn MysteriumXarxesScript
+
+begin OnAdd player
+	setstage MQ06, 60
+end

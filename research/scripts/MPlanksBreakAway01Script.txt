@@ -1,0 +1,35 @@
+scn MPlanksBreakAway01Script
+
+short stage
+short init
+
+begin onActivate
+
+	if init == 0
+		disableLinkedPathPoints
+		set init to 1
+	endif
+
+	if stage == 2
+		playgroup unequip 1
+		set stage to 3
+		enableLinkedPathPoints
+		setDestroyed 1
+	elseif stage == 1
+		playgroup backward 1
+		set stage to 2
+	elseif stage == 0
+		playgroup forward 1
+		set stage to 1
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set stage to 0
+	disableLinkedPathPoints
+	setDestroyed 0
+
+end

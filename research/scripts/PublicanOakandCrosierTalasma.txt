@@ -1,0 +1,60 @@
+Scriptname Publican_OakandCrosierTalasma
+
+;CellName: ChorrolTheOakandCrosierTavern
+;Publican: Talasma
+;Room: First room upstairs on the left
+;Door Ref: OakandCrosierRentDoor
+
+
+
+short rent
+short rentday
+short rentmonth
+short cleanup
+short setup
+
+
+
+begin gamemode
+
+
+if ( rent == 1 )
+	
+	if ( setup == 0 )
+		set rentday to GameDay
+		set rentmonth to GameMonth
+		set setup to 1
+		OakandCrosierRentDoor.unlock	
+		ChorrolOakandCrosierRentBed.SetOwnership
+
+	else
+	
+		if ( GameDay != rentday )
+			set cleanup to 1
+		elseif ( GameMonth != rentmonth )
+			set cleanup to 1
+		endif
+	endif
+
+	if ( Player.GetinCell ChorrolTheOakandCrosierTavern == 0 )		
+		if ( Cleanup == 1 )
+			set Cleanup to 2
+		endif
+	endif
+
+	if ( Cleanup == 2 )
+		
+		set rent to 0 
+		set setup to 0
+		set rentday to 0
+		set rentmonth to 0
+		set cleanup to 0
+		OakandCrosierRentDoor.SetOpenState 0
+		OakandCrosierRentDoor.lock 30
+		ChorrolOakandCrosierRentBed.SetOwnership Talasma
+	endif
+endif
+
+
+
+End

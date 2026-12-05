@@ -1,0 +1,13 @@
+ScriptName ClesaScript
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		If HorsePCWhiteAnvilRef.RespawnHorse ==1
+			HorsePCWhiteAnvilRef.MoveTo AnvilHorseMarker
+			HorsePCWhiteAnvilRef.Resurrect
+			HorsePCWhiteAnvilRef.Disable
+			Set HorsePCWhiteAnvilRef.RespawnHorse to 0
+		EndIf
+	EndIf
+	Activate
+End

@@ -1,0 +1,11 @@
+scn MQ04AmuletChestScript
+
+begin OnActivate
+	Activate
+	if IsActionRef player == 1 && getstage MQ04 > 0 && MQ04.playerFoundSecretRoom == 0
+		set MQ04.playerFoundSecretRoom to 1
+		if getstage MQ04 == 20
+			setstage MQ04, 25
+		endif
+	endif
+end

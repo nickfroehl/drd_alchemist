@@ -1,0 +1,8 @@
+scriptName MG10ClueTabletText02
+
+begin onActivate
+	if isActionRef player == 1
+		messagebox "The inscription reads: 'av mafre nagaia'"
+		set MG10Vahtacen.frostvar to 1
+	endif
+End

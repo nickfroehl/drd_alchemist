@@ -1,0 +1,10 @@
+ScriptName SkeletonChampionScript
+
+begin ScriptEffectStart
+;	PlayMagicShaderVisuals creatureEffectSkeletonChampion
+end
+
+
+begin ScriptEffectFinish
+;	StopMagicShaderVisuals creatureEffectSkeletonChampion
+end

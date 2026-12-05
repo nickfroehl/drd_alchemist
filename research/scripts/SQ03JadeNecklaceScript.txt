@@ -1,0 +1,17 @@
+Scriptname SQ03JadeNecklaceScript
+
+short GotAmulet
+
+begin OnAdd player
+
+if ( GetStage SQ03 < 10 )
+	setstage SQ03 10
+	set GotAmulet to 1
+endif
+
+if ( GetStage SQ03 >= 20 ) && ( GetStage SQ03 < 30 ) && ( GotAmulet == 0 )
+	setstage SQ03 30
+	set GotAmulet to 1
+endif
+
+end

@@ -1,0 +1,10 @@
+Scriptname BoarMeatScript
+
+Begin OnEquip AlvalUvaniRef
+
+if Dark14Honor.paralyze == 0
+	AlvalUvaniRef.addspell DarkParalyze
+	set Dark14Honor.paralyze to 1
+endif
+
+End

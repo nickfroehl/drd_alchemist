@@ -1,0 +1,16 @@
+Scriptname MS14TivelaScript
+
+short TivelaDies
+
+begin OnDeath
+
+;Death Handlers
+
+if ( GetStage MS14 >= 10 ) && ( GetStage MS14 < 100 )
+	if ( TivelaLythandasRef.GetDead == 1 ) && ( TivelaDies == 0 )
+		setstage MS14 200
+		set TivelaDies to 1
+	endif
+endif
+
+end

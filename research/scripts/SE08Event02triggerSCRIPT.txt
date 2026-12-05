@@ -1,0 +1,28 @@
+scn SE08Event02triggerSCRIPT
+; this script enables, puts in place, and imprints behavior on NPCs.  
+
+begin onTrigger player
+
+if SE08Xed.EventFlag02 == 0														; Safety flag
+
+	SE08c1Knight01REF.enable													; enab.e
+	SE08c1Knight01REF.moveto SE08Wave1Marker01						; move
+	SE08c1Knight01REF.addScriptPackage SE08c1Knight01RunTo		; behavior
+	SE08c1Knight01REF.evp														; evaluate package.
+
+	SE08c1Knight02REF.enable
+	SE08c1Knight02REF.moveto SE08Wave1Marker02
+	SE08c1Knight02REF.addScriptPackage SE08c1Knight02RunTo
+	SE08c1Knight02REF.evp
+
+	SE08c1Knight03REF.enable
+	SE08c1Knight03REF.moveto SE08Wave1Marker03
+	SE08c1Knight03REF.addScriptPackage SE08c1Knight03RunTo
+	SE08c1Knight03REF.evp
+
+	set SE08Xed.EventFlag02 to 1													; flag on to avoid re-trigger from other trigZone
+	disable									      										; disable myself for safety's sake.
+
+endif
+	
+end

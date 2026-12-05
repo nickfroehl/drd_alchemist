@@ -1,0 +1,23 @@
+ScriptName ChorrolGuardJailorScript
+
+Float KeepTime
+
+Begin OnPackageEnd ChorrolPrisonFollowPCDay
+	Set NQDGuard.ChorrolDoorOpen to 0
+End
+
+Begin OnPackageEnd ChorrolPrisonFollowPCNight
+	Set NQDGuard.ChorrolDoorOpen to 0
+End
+
+
+Begin GameMode
+	If NQDGuard.SayWarnings == 1 && GetInFaction Jailor == 1
+		If KeepTime <= 0
+			Set KeepTime to 6
+			SayTo Player NQDGuardWarning
+		Else
+			Set KeepTime to KeepTime - GetSecondsPassed
+		EndIf
+	EndIf
+End

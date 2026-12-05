@@ -1,0 +1,8 @@
+scn SE14LoaderSplitScript
+
+
+Begin OnLoad
+	if ( SE14.splitattack == 1 )
+		set SE14.loadinVAR to 1
+	endif
+End

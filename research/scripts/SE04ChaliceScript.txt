@@ -1,0 +1,24 @@
+ScriptName SE04ChaliceScript
+
+
+Begin GameMode
+
+
+;Update Journal when player picks up Chalice of Reversal 
+
+if ( GetStage SE04 < 60 )
+	if ( Player.GetItemCount SE04Chalice >= 1 )
+		SetStage SE04 60
+		Set SE04.FelldewState to -1
+		SE04TestContainerRef.cast ArenaBasinSpell Player
+		Player.removespell SE04FelldewEuphoria1
+		Player.removespell SE04FelldewEuphoria2
+		Player.removespell SE04FelldewWithdrawl
+		Player.removespell SE04FelldewWithdrawl2
+		Player.removespell SE04FelldewWithdrawl3
+		Player.removespell SE04FelldewWithdrawl4
+		Player.removespell SE04FelldewWithdrawl5
+	endif
+endif
+
+End

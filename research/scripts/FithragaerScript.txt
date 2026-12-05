@@ -1,0 +1,12 @@
+ScriptName FithragaerScript
+
+;This script handles journal update for MG12 upon Fithragaer's Death
+
+
+Begin OnDeath
+
+if ( GetStageDone MG12Gate 40 == 0 )
+	SetStage MG12Gate 40
+endif
+
+End

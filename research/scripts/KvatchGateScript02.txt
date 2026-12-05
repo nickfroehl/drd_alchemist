@@ -1,0 +1,21 @@
+scriptName KvatchGateScript02
+
+short opened
+
+begin onActivate
+
+if IsActionRef player == 1
+
+if opened == 0
+;GateLever02.playgroup forward, 1
+;Portcullis02.playgroup forward, 1
+set opened to 1
+elseif opened == 1
+;GateLever02.playgroup backward, 1
+;Portcullis02.playgroup backward, 1
+set opened to 0
+endif
+
+endif
+
+end

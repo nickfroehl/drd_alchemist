@@ -1,0 +1,12 @@
+ScriptName ZombieLordScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals creatureEffectZombieDread
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals creatureEffectZombieDread
+end
+
+

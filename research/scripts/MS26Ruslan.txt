@@ -1,0 +1,8 @@
+ScriptName MS26Ruslan
+
+Begin OnPackageChange MS26RuslanFindItiusHayn
+	SetStage MS26 71
+	If GetStageDone MS26 76 == 1
+		SetStage MS26 90
+	EndIf
+End

@@ -1,0 +1,9 @@
+scn FGC01PiranusScript
+
+short packageVAR
+
+
+Begin OnPackageEnd FGC01PinarusEscort
+	set packageVAR to 2
+	StartConversation Player
+End

@@ -1,0 +1,13 @@
+ScriptName EffectUndeadBladeScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals creatureEffectUndeadBlade
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals creatureEffectUndeadBlade
+end
+
+
+

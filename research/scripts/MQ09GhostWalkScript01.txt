@@ -1,0 +1,7 @@
+scn MQ09GhostWalkScript01
+
+begin OnActivate
+	if IsActionRef MQ09GhostBladeCatacombs == 1
+		Activate
+	endif
+end

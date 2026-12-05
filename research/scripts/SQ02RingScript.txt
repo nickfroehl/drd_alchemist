@@ -1,0 +1,9 @@
+Scriptname SQ02RingScript	
+
+begin OnAdd player
+
+if ( GetStage SQ02 < 20 )
+	setstage SQ02 20
+endif
+
+end

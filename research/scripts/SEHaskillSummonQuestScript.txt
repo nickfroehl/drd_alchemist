@@ -1,0 +1,23 @@
+scn SEHaskillSummonQuestScript
+
+;this script keeps the player from breaking the Haskill summon by summoning and quickly fast travelling. With this, resetVAR is set
+;in the SESummonHaskillSpellScript on ScriptEffectFinish if the player isn't in the same cell. This script then resets all of Haskill's variable
+;as they would be if the player remained in the cell with him and Haskills script were still updating every frame
+
+short resetVAR
+
+Begin GameMode
+
+if ( resetVAR == 1 )
+	Set SEHaskillREF.HaskillAlpha to 0
+	Set SEHaskillREF.FadeOnce to 2
+	Set SEHaskillREF.FadeTimer to 0
+	SEHaskillREF.MoveTo SEHaskillSummonReturnMarker
+	set SEHaskillREF.resetAlpha to 1
+	set SEHaskillREF.summoned to 0
+	set SEHaskillREF.summontimer to 0
+	set SEHaskillREF.summonblocker to 0
+	set resetVAR to 0
+endif
+
+End

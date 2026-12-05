@@ -1,0 +1,12 @@
+Scriptname HouseFurnReceiptScript
+
+short Doonce
+
+begin OnAdd
+
+if ( Doonce == 0 )
+	SetItemValue 0
+	set Doonce to 1
+endif
+
+end

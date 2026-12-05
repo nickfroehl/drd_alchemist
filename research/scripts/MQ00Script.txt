@@ -1,0 +1,9 @@
+Scriptname MQ00Script
+
+short openGates					; number of gates currently open
+short maxOpenGates				; max number of gates to be open; if openGates >= maxOpenGates, new gates will not open
+short randomGateChance		; chance a random gate will open when the player is nearby
+short destroyedGates			; number of random gates that have been destroyed
+short maxCreatureCount			; max number of creatures to spawn at a single gate
+short allowGatesToReopen		; set to 1 to allow destroyed gates to reopen
+ref nearOblivionGate				; set to the formID of the gate the player is currently near

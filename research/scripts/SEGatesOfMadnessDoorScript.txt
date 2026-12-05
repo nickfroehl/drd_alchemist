@@ -1,0 +1,41 @@
+scn SEGatesOfMadnessDoorScript
+
+;SE02.HaskillGreet 	means Haskill has appeared and talked to the player
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		if getStage SE02 < 7
+			setStage SE02 7				;Tells the player he needs to get the keys from the Gatekeeper
+			activate
+		endif
+		
+		if getStage SE02 >= 160 && SE02.HaskillGreet < 2		;the player needs to talk to Haskill before going in
+			message "You must speak with Haskill first."
+		endif
+	
+		If GetStage SE02 >= 160 && SE02.HaskillGreet >= 2
+			if SE02.pickedDoor == 0
+				if getIsID SEGatesOfMadnessDementiaGate01 == 1
+					player.addSpell SE02BlessingDementia
+					SEFringeToManiaREF.unlock
+
+				endif
+				if getIsID SEGatesOfMadnessManiaGate01 == 1
+					player.addSpell SE02BlessingMania
+					SEFringeToDementiaREF.unlock
+				endif
+ 
+				set SE02.pickedDoor to 1
+
+			endif
+
+			autosave
+			activate
+		endIf
+
+	Else		;anyone else using the door should be normal
+		activate
+	Endif
+	
+		
+End

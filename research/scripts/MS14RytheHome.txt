@@ -1,0 +1,19 @@
+Scriptname MS14RytheHome
+
+short Doonce3
+
+;sets stage 80 on return home
+
+begin gamemode
+
+if ( Doonce3 == 0 )
+	if ( GetStage MS14 >= 75 ) && ( Player.GetDistance MS14RytheReturnMarker <= 400 )
+		RytheRef.Moveto MS14RytheAppearsHomeMarker
+		setstage MS14 80
+		set MS14.GoHomeRythe to 2
+		RytheRef.EvaluatePackage
+		Set Doonce3 to 1
+	endif
+endif
+
+end

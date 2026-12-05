@@ -1,0 +1,75 @@
+Scriptname MG14Script
+
+short doonce
+short castonce
+short sayonce		;used to track Necromancer's taunts to J'skar before player arrives. 
+short camillacombat
+short creaturedeadcount
+
+float fQuestDelayTime
+
+begin gamemode
+
+
+
+
+
+
+
+;Update Quest Stage when player first enters cell
+if ( GetStage MG14Plot == 10 )
+	if ( Player.GetInCell BrumaMagesGuildDestroyed == 1 )
+		SetStage MG14Plot 20
+	endif
+
+endif
+
+
+
+
+if ( GetStage MG14Plot >= 20 )
+	if ( GetDeadCount CamillaLollia  >= 1 )
+;		if ( CreatureDeadCount >= 9 )
+			if ( Player.GetInCell BrumaMagesGuildDestroyed == 1 )
+				if ( castonce ==  0 )
+					JskarRef1.cast StandardDispelSelf3Journeyman JskarRef1
+					JskarRef1.removespell MG06JskarInvis
+;					JskarRef1.startconversation Player
+					set castonce to 1
+				endif
+			endif
+;		endif
+	endif
+endif
+
+if ( castonce == 1 )
+	JskarRef1.Startconversation player
+	set castonce to 2
+endif
+
+if ( Player.GetDistance MG14PlayerDistanceCheckMark < 200 )
+	if ( sayonce == 0 )
+		if ( GetDeadCount CamillaLollia == 0 )
+			CamillaLolliaRef.say MG14CamillaTaunts
+			set sayonce to 1
+		endif
+	endif
+endif
+
+if ( Player.GetDistance CamillaLolliaRef < 200 )
+	if ( doonce == 0 )
+		if ( GetDeadCount CamillaLollia == 0 )
+			set doonce to 1
+			CamillaLolliaRef.EvaluatePackage
+
+		endif
+	endif
+endif
+
+if ( camillacombat == 1 )
+	CamillaLolliaRef.SetAV Aggression 40
+	CamillaLolliaRef.Startcombat Player
+	set camillacombat to 2
+endif
+
+End

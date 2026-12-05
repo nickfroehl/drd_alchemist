@@ -1,0 +1,45 @@
+scriptName DABoethiaCageOpenScript01
+
+short Opened
+short Busy
+Short Salutation
+
+begin onactivate
+
+if Busy == 0
+
+	if IsActionRef player == 1 && Opened == 0
+		playgroup Forward 0
+		set Opened to 2
+		set Busy to 1
+		set salutation to 1
+	endif
+
+	elseif IsActionRef player == 1 && Opened == 2
+		playgroup Backward 0
+		set Opened to 0
+		set Busy to 1
+	endif
+
+endif
+
+activate
+
+end
+
+begin gameMode
+
+	; check if animation is done playing
+	if Busy == 1 && isAnimPlaying == 0
+		set busy to 0
+	endif
+
+
+if ( Salutation == 1 )
+	DABoethiaEntranceMarker.say Salutation 1 DABoethiaVoice 1
+	;messagebox "Salutation Speech. Go through gates to the right and kill Chosen."
+	set salutation to 2
+endif
+
+
+end

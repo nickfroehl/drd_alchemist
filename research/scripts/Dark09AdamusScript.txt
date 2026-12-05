@@ -1,0 +1,27 @@
+Scriptname Dark09AdamusScript
+
+short Dead
+short Arrow
+
+
+Begin OnHitWith Dark09RoseofSithis
+
+if Arrow == 0 
+	if AdamusPhillidaRef.GetArmorRating == 0
+		AdamusPhillidaRef.Kill
+		set Dark09Retirement.PhillidaDie to 1
+		set Arrow to 1
+	endif
+endif
+
+end
+
+Begin OnDeath
+	
+if GetStage Dark09Retirement == 10  
+	SetStage Dark09Retirement 20
+endif
+
+End
+
+

@@ -1,0 +1,5 @@
+Scriptname MS12FirstSkeletonKilled
+
+begin OnDeath
+	setstage MS12 90
+end

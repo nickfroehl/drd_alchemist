@@ -1,0 +1,33 @@
+scn TG11cTrigPressurePlate01SCRIPT
+
+; Activates trap linked as Parent
+
+Short Activated
+
+Begin GameMode
+
+	If Activated == 0
+		If GetDistance Player < 64
+			PlayGroup Forward 1
+			TG11ColController.disable
+			TG11cHiddenStairsREF.Playgroup Forward 1
+			Set Activated to 1
+		Endif
+	Endif
+
+		If Activated == 1
+		If GetStage TG11Heist <73
+			If GetDistance Player > 256
+				PlayGroup Forward 1
+				TG11cHiddenStairsREF.Playgroup Unequip 1
+				Set Activated to 0
+			EndIf
+		Endif
+	Endif
+
+	If GetStage TG11Heist < 72
+		If GetDistance Player < 64
+			SetStage TG11Heist 72
+		EndIF
+	EndIF
+End

@@ -1,0 +1,60 @@
+scn drdHandlerIngSelectClose
+
+short menu
+
+ref rIng1
+ref rIng2
+ref rIng3
+ref rIng4
+
+short iCount
+
+begin Function { menu }
+	if GetMenuFloatValue "user0" 1035 != 3
+		return
+	endif
+	tile_SetFloat "alchemy_background\effect_list\visible" 1040 1 1
+	if drd.NUI
+		tile_SetFloat "current_potion_card\content_box\current_potion_name\value\visible" 1040 1 1
+	endif
+
+	Let rIng1 := GetAlchMenuIngredient 0
+	Let rIng2 := GetAlchMenuIngredient 1
+	Let rIng3 := GetAlchMenuIngredient 2
+	Let rIng4 := GetAlchMenuIngredient 3
+
+	if IsFormValid rIng1
+		if Player.GetItemCount rIng1 == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+		else
+			Let iCount += 1
+		endif
+	endif
+	if IsFormValid rIng2
+		if Player.GetItemCount rIng2 == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+		else
+			Let iCount += 1
+		endif
+	endif
+	if IsFormValid rIng3
+		if Player.GetItemCount rIng3 == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+		else
+			Let iCount += 1
+		endif
+	endif
+	if IsFormValid rIng4
+		if Player.GetItemCount rIng4 == 0
+			tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 1
+		else
+			Let iCount += 1
+		endif
+	endif
+
+	tile_SetString "alchemy_background/batch_count/string|1" 1040
+	Let drd.iBatchCurrent := 1
+	if iCount > 1 || Player.GetAVSkillMasteryLevel Alchemy == 4
+		Let drd.CalculatePotion := 1
+	endif
+end

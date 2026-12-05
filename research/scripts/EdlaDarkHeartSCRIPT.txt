@@ -1,0 +1,11 @@
+scn EdlaDarkHeartSCRIPT
+
+short arrowcount
+
+begin OnLoad
+	set arrowcount to getitemcount Arrow2Steel
+	if arrowcount > 13
+		set arrowcount to arrowcount - 13
+		removeitem Arrow2Steel arrowcount
+	endif
+end

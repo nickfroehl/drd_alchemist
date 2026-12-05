@@ -1,0 +1,243 @@
+ScriptName MG09Script
+
+;This handles all variables and scripting for quest MG09Motives
+
+short MercAtPost
+short talkedtoMerc
+short day1
+short hour1
+short MercPos
+short MercinCombat
+short JanusDialogue
+short Raminusconv
+short AltMark
+short necrosdead
+
+ref target
+
+float fQuestDelayTime
+
+begin gamemode
+
+
+;Set a variable based on whether Mercator is in The County Hall
+;for dialogue purposes; so others can reference player to wait if he's not around
+
+if ( MercAtPost == 0 )
+	if ( MercatorHosidusRef.GetinCell SkingradCastleSkingrad == 1 )
+		set MercAtPost to 1
+	endif
+elseif ( MercAtPost == 1 )
+	if ( MercatorHosidusRef.GetinCell SkingradCastleSkingrad == 0 )
+		set MercAtPost to 0
+	endif
+endif
+
+;When player first talks to Mercator, Quest Stage updates to 20
+;timer begins running, until one day has passed.
+
+if ( day1 == 0 )
+	if ( GetStage MG09Motives == 20 )
+		set day1 to GameDay
+		set hour1 to GameHour
+	endif
+elseif ( day1 > 0 )
+	if ( day1 != GameDay )
+		if ( hour1 < GameHour )
+
+				set talkedtoMerc to 1
+				set day1 to -1
+
+			endif
+	
+		endif
+	endif
+endif
+
+;Once the variable has updated, have Mercator forcegreet the player the next time he's on Castle Grounds
+
+if ( talkedtoMerc == 1 )
+	if ( Player.GetInCell SkingradCastleSkingrad == 1 )
+		MercatorHosidusRef.StartConversation Player
+		set talkedtoMerc to 2
+	elseif ( Player.GetInCell SkingradCastleCourtyard == 1 )
+		MercatorHosidusRef.StartConversation Player
+		set talkedtoMerc to 2
+	endif
+endif
+	
+;After the trap is set, move Mercator to the ambush spot and enable his buddies
+;do so only if the hour is correct, and the player is not within visual distance
+
+if ( MercPos == 0 )
+	if ( GetStage MG09Motives == 30 )
+		if ( GameHour >= 22 )
+			if ( Player.GetDistance MG09MercMark > 8000 )
+				MercatorHosidusRef.Moveto MG09MercMark
+				MercatorHosidusRef.setfactionrank NecromancerFaction 0
+				MercatorHosidusRef.setfactionrank SkingradCastleFaction -1
+				MercatorHosidusRef.setfactionrank SkingradFaction -1
+				SetEssential MercatorHosidus 0
+				ArterionRef.Enable
+				MondrarHenimRef.Enable
+				set MercPos to 1
+			else
+				MercatorHosidusRef.Moveto MG09MercMarkAlt
+				MercatorHosidusRef.setfactionrank NecromancerFaction 0
+				MercatorHosidusRef.setfactionrank SkingradCastleFaction -1
+				MercatorHosidusRef.setfactionrank SkingradFaction -1
+				SetEssential MercatorHosidus 0
+				ArterionRef.Moveto MG09ArterionMarkAlt
+				MondrarHenimRef.Moveto MG09MondrarMarkAlt
+				ArterionRef.Enable
+				MondrarHenimRef.Enable
+				set MercPos to 1
+				set AltMark to 1
+			endif
+		elseif ( GameHour < 4 )
+			if ( Player.GetDistance MG09MercMark > 8000 )
+				MercatorHosidusRef.Moveto MG09MercMark
+				MercatorHosidusRef.setfactionrank NecromancerFaction 0
+				MercatorHosidusRef.setfactionrank SkingradCastleFaction -1
+				MercatorHosidusRef.setfactionrank SkingradFaction -1
+				SetEssential MercatorHosidus 0
+
+				ArterionRef.Enable
+				MondrarHenimRef.Enable
+				set MercPos to 1
+			else
+				MercatorHosidusRef.Moveto MG09MercMarkAlt
+				MercatorHosidusRef.setfactionrank NecromancerFaction 0
+				MercatorHosidusRef.setfactionrank SkingradCastleFaction -1
+				MercatorHosidusRef.setfactionrank SkingradFaction -1
+				SetEssential MercatorHosidus 0
+				ArterionRef.Moveto MG09ArterionMarkAlt
+				MondrarHenimRef.Moveto MG09MondrarMarkAlt
+				ArterionRef.Enable
+				MondrarHenimRef.Enable
+				set MercPos to 1
+				set AltMark to 1
+			endif
+		endif
+	endif
+
+;contingency - if player is too close, NPCs are enabled at Alt marks (above)
+;Move them to proper locations in this case
+
+if ( AltMark == 1 )
+	MercatorHosidusRef.EvaluatePackage
+	ArterionRef.EvaluatePackage
+	MondrarHenimRef.EvaluatePackage
+	set AltMark to 2
+endif`
+
+
+;Move Mercator back and disable his buddies if the player doesn't show up on time
+
+elseif ( MercPos == 1 )
+	if ( GetStage MG09Motives == 30 )
+		if ( GameHour >= 4 && GameHour < 22 )
+			if ( MercatorHosidusRef.GetDistance Player > 8000 )
+				SetEssential MercatorHosidus 1
+				MercatorHosidusRef.setfactionrank NecromancerFaction -1
+				MercatorHosidusRef.setfactionrank SkingradCastleFaction 0
+				MercatorHosidusRef.setfactionrank SkingradFaction 0
+				MercatorHosidusRef.Moveto Mg09MercatorSleepMark
+				MercatorHosidusRef.additem NecromancerRobe 1
+				ArterionRef.Disable
+				MondrarHenimRef.Disable
+				set MercPos to 0
+				set AltMark to 0
+			endif
+		endif
+	endif
+endif
+
+;Have Mercator Forcegreet the player once he shows up at the location
+
+if ( MercPos == 1 )
+	if ( MercatorHosidusRef.GetDistance Player < 500 )
+		set MercPos to 2
+		MercatorHosidusRef.startconversation Player
+	endif
+endif
+
+;Or have Mercator forcegreet if the player has attacked him
+
+if ( MercPos == 1 )
+	if ( MercatorHosidusRef.IsInCombat == 1 )
+		set target to MercatorHosidusRef.GetCombatTarget
+		if ( target == player )
+			set MercPos to 2
+			MercatorHosidusRef.stopcombat
+			MercatorHosidusRef.Startconversation Player
+		endif
+	elseif ( MondrarHenimRef.IsInCombat == 1 )
+		set target to MondrarHenimRef.GetCombatTarget
+		if ( target == player )
+			set MercPos to 2
+			MercatorHosidusRef.stopcombat
+			MercatorHosidusRef.Startconversation Player
+		endif
+	elseif ( ArterionRef.IsInCombat == 1 )
+		set target to ArterionRef.GetCombatTarget
+		if ( target == player ) 
+			set MercPos to 2
+			MercatorHosidusRef.stopcombat
+			MercatorHosidusRef.Startconversation Player
+		endif
+	endif
+endif
+
+;Contingency for any of the Necromancers being killed before Mercator talks to the player:
+;Skip the conversation, set the MercinCombat var, and have Hassildor show up to whoop some ass.
+if ( GetStage MG09Motives == 30 )
+	if ( MercInCombat == 0 )
+		if ( ArterionRef.GetDead == 1 )
+			set MercinCombat to 1
+		elseif ( MondrarHenimRef.GetDead == 1 )	
+			set MercinCombat to 1
+		elseif ( MercatorHosidusRef.GetDead == 1 )
+			set MercinCombat to 1
+		endif
+	endif
+endif
+
+
+;Once Mercator's in combat, Count Hassildor shows up and starts combat with him
+
+if ( GetStage MG09Motives == 30 && MercPos == 2 )
+	if ( MercinCombat == 1 )
+		MercatorHosidusRef.StartCombat Player
+		MercatorHosidusRef.SetAV Aggression 30
+		MondrarHenimRef.startcombat player
+		MondrarHenimRef.SetAV Aggression 30
+		ArterionRef.Startcombat Player
+		ArterionRef.SetAV Aggression 30
+		JanusHassildorRef.Moveto MG09HassildorMark
+		if ( MercatorHosidusRef.GetDead == 0 )
+			JanusHassildorRef.StartCombat MercatorHosidusRef
+		elseif ( ArterionRef.GetDead == 0 )
+			JanusHassildorRef.StartCombat ArterionRef
+		elseif ( MondrarHenimRef.GetDead == 0 )
+			JanusHassildorRef.StartCombat MondrarHenimRef
+		else
+			JanusHassildorRef.StartConversation Player
+		endif
+		set MercinCombat to 2
+	endif
+endif
+
+;Once all three Necromancers are dead, Hassildor forcegreets the player
+
+if ( MercinCombat == 2 )
+	if ( MercatorHosidusRef.GetDead == 1 && ArterionRef.GetDead == 1 && MondrarHenimRef.GetDead == 1 )
+		set necrosdead to 1
+		JanusHassildorRef.EvaluatePackage
+	
+		set MercinCombat to 3
+	endif
+endif
+
+
+End

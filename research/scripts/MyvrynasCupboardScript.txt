@@ -1,0 +1,32 @@
+ScriptName MyvrynasCupboardScript
+
+Short LexSpeech
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		If Player.GetItemCount TG03LlathasasBust == 1 && GetQuestRunning TG03Elven
+			Player.RemoveItem TG03LlathasasBust 1
+			TG03MyvrynasCupboardRef.AddItem TG03LlathasasBust 1
+			SetStage TG03Elven 60
+		Else
+			Activate
+		EndIf
+	Else
+		Activate
+	EndIf
+End
+
+Begin GameMode
+	If GetStage TG03Elven == 70 && LexSpeech == 0
+		If Player.GetInCell ICWaterfrontMyvrynaAranoHouse == 1
+			If Player.GetInSameCell HieronymusLexRef == 1
+				DisablePlayerControls
+				Set LexSpeech to 1
+			EndIf
+		EndIf
+	EndIf
+	If GetStage TG03Elven == 75 && LexSpeech == 1
+		EnablePlayerControls
+		Set LexSpeech to 0
+	Endif
+End

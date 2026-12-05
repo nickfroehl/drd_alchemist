@@ -1,0 +1,5 @@
+scn SEHillOfSuicidesGhostScript
+
+BEGIN OnActivate
+
+END

@@ -1,0 +1,18 @@
+scn SEKnightHeartEffectSCRIPT
+
+; An attempt was made to have eating a seond heart just extend the duration of the first (quick remove and add).
+; I tried adding a tracking variable to confirm the status (and delay addspell by a frame), but that didn't work.
+; At this point, it is intentional that eating a second heart removes the effects of the first.
+
+begin ScriptEffectStart
+	; remove abilities (in case eating multiple)
+	removespell SEAbKnightHeart
+end
+
+begin ScriptEffectUpdate
+	if getSelf == player
+		; add ability
+		addspell SEAbKnightHeart
+	endif
+end
+

@@ -1,0 +1,9 @@
+scriptname OrokgroGhothScript
+
+begin gamemode
+
+If ( gamehour == 18 )
+	removeitem venison 4
+endif
+
+end

@@ -1,0 +1,87 @@
+scriptname MS49Script
+
+
+short talkedtoSavlian
+short unlocktrapdoor
+short savlianposition
+short doonce
+short guardsfollow
+short berichunlock
+short courtyardkilled
+
+begin gamemode
+
+float fQuestDelayTime
+
+if ( GetStage MS49 < 10 )
+	return
+endif
+
+if ( GetStage MS49 == 30 )
+	if ( MS49LegionRef.GetDisabled == 1 )
+		MS49LegionRef.Enable
+		set fQuestDelayTime to 0.5
+	endif
+endif
+
+
+if ( GetStage MS49 == 20 )
+	if ( doonce == 0 )
+		JesanRilianRef.EvaluatePackage
+		MerandilRef.EvaluatePackage
+		set doonce to 1
+	endif
+endif
+
+;Update Quest Stage to 50 when player gets inside Castle Passageway
+
+if ( GetStage MS49 >= 40 )
+	if ( Player.GetInCell KvatchCastlePassageway== 1 )
+		SetStage MS49 50
+		MS49DremoraEnableRef.Disable
+	endif
+endif
+
+
+;Savlian forcegreets player when courtyard is clear
+
+if ( GetStage MS49 == 60 )
+	if ( Courtyardkilled >= 9 )
+		SavlianMatiusRef.startconversation Player
+		set courtyardkilled to -1
+	endif
+endif
+
+
+;Update Packages when Stage hits 70 (Courtyard is clear)
+
+If ( GetStage MS49 == 70 )
+	if ( savlianposition == 0 )
+		SavlianMatiusRef.EvaluatePackage
+		JesanRilianRef.EvaluatePackage
+		MerandilRef.EvaluatePackage
+		BerichInianRef.EvaluatePackage
+		TierraRef.EvaluatePackage
+		set savlianposition to 1
+
+;Once inside the castle, have Savlian forcegreet player to give him orders
+
+	elseif ( SavlianPosition == 1 )
+		if ( SavlianMatiusRef.GetDistance MS49SavlianCastleMark < 300 )
+			if ( SavlianMatiusRef.GetDistance Player < 500 )
+				set SavlianPosition to 2
+				SavlianMatiusRef.StartConversation Player
+			endif
+		endif
+	endif
+
+
+
+
+endif
+
+
+
+
+
+End

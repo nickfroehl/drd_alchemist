@@ -1,0 +1,9 @@
+scriptName CGSewerDoor01Script
+
+begin onActivate
+
+	if IsActionRef player == 1
+		message "This gate is opened elsewhere..."
+	endif
+
+end

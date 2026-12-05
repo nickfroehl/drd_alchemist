@@ -1,0 +1,25 @@
+Scriptname Dark17DiaryScript
+
+Short Enabled
+
+Begin OnActivate
+
+
+if IsActionRef player == 1
+	if GetStage Dark17Following >= 20
+ 		Activate Player
+		Set Dark17Following.TookJournal to 1	
+	endif
+endif
+
+else
+	Activate Player
+endif
+
+End
+
+
+ 
+
+
+ 

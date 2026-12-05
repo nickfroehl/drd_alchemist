@@ -1,0 +1,16 @@
+ScriptName SE42Script
+
+Short CaliperCount			; Number of calipers and tongs the player has in his inventory
+Short TotalCalipers			; Total calipers and tongs the player has sold to Tove
+Short CaliperGold				; gold value of the player's current haul of calipers and tongs
+
+; These objects have scripts used by this quest
+;		SEToveTheUnrestfulRef 
+
+
+Begin MenuMode
+	Set CaliperCount to Player.GetItemCount Callipers01
+	Set CaliperCount to CaliperCount + Player.GetItemCount Tongs01
+	Set CaliperCount to CaliperCount + Player.GetItemCount TongsFarm01			; adding up the calipers in the player's inventory
+	Set CaliperGold to CaliperCount * 5														; 10 gold per caliper
+End

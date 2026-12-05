@@ -1,0 +1,8 @@
+scn ICElderCouncilChamberDoorSCRIPT
+
+begin OnActivate
+	; prevent door from opening and closing during battle
+	if ( getstage MQ16 <= 10 || getstage MQ16 >= 100 )
+		Activate
+	endif
+end

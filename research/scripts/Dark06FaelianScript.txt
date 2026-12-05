@@ -1,0 +1,15 @@
+Scriptname Dark06FaelianScript
+
+short FaelianDead
+
+begin OnDeath
+	set FaelianDead to 1
+
+	if GetStage Dark06Wanderer >= 10 && GetStage Dark06Wanderer < 30
+		if GetInCell ICElvenGardensLorkmirsHouse == 1
+			setstage Dark06Wanderer 40
+		else
+			setstage Dark06Wanderer 30
+		endif
+	endif
+end

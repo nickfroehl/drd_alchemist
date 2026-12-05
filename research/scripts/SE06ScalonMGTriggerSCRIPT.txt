@@ -1,0 +1,70 @@
+scn SE06ScalonMGTriggerSCRIPT
+
+; Fires the two facing Scalon statues in XPCylarne02; once triggered, statues will continue to fire until turned off
+; Can be turned off by linked switch in next room & is ON by default
+
+short triggered		; set to 1 when triggered by someone entering trigger zone
+short active			; set to 1 when trap is active
+ref mySelf
+ref myTrigger
+float timer
+
+begin onActivate
+	; when activated by button, toggle state (turn on or off)
+	if active == 1
+		set active to 0
+		; turn off automated firing scalon traps
+		set SE06ScalonMG01REF.automate to 0
+		set SE06ScalonMG02REF.automate to 0
+	else
+		set active to 1
+		; turn on automated firing scalon traps
+		set SE06ScalonMG01REF.automate to 5		; 5 shots in initial volley
+		set SE06ScalonMG01REF.fireRate to 5		; every 5 seconds
+
+		set SE06ScalonMG02REF.automate to 5		; ditto
+		set SE06ScalonMG02REF.fireRate to 5
+	endif
+
+end
+
+
+begin onTriggerActor
+
+	if triggered == 0 && active == 1
+		set mySelf to getSelf
+		set myTrigger to GetActionRef
+		; don't fire spells at Dark Seducers
+		if myTrigger.GetInFaction SE06DarkSeducerFaction == 0
+			if SE06ScalonMG01REF.automate == 0
+				set active to 1
+				set SE06ScalonMG01REF.automate to 5		; 5 shots
+				set SE06ScalonMG01REF.fireRate to 5		; shoot every 5 seconds
+				set SE06ScalonMG01REF.timer to 5			; start timer
+				SE06ScalonMG01REF.activate mySelf 1		; tell it to go
+
+				set SE06ScalonMG02REF.automate to 5		; 5 shots
+				set SE06ScalonMG02REF.fireRate to 5		; shoot every 5 seconds
+				set SE06ScalonMG02REF.timer to 5			; start timer
+				SE06ScalonMG02REF.activate mySelf 1		; tell it to go
+			endif
+		endif
+		set triggered to 1											; I've been triggered
+		set timer to 5.5												; don't check again for a few seconds
+	endif
+
+end
+
+begin gameMode
+
+	; reset triggered state after timer expires
+	if triggered == 1 && timer <= 0
+		set triggered to 0
+	endif
+
+	if timer >= 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+

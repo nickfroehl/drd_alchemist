@@ -1,0 +1,9 @@
+Scriptname MS05DreamworldBedScript
+
+begin OnActivate
+	if isActionRef player == 1
+		Messagebox "Can't sleep when you're in a dream"
+	endif
+endif
+
+end

@@ -1,0 +1,97 @@
+scn drdHandlerAlchemyOpen
+
+short menu
+string_var sBasePath
+short iCount
+
+begin Function { menu }
+	if Player.GetItemCount MG01Bonemeal
+		Let iCount := Player.GetItemCount MG01Bonemeal
+		Player.RemoveItemNS MG01Bonemeal iCount
+		Player.AddItemNS Bonemeal iCount
+	endif
+	if Player.GetItemCount SEMFlameStalkBruscusDannus
+		Let iCount := Player.GetItemCount SEMFlameStalkBruscusDannus
+		Player.RemoveItemNS SEMFlameStalkBruscusDannus iCount
+		Player.AddItemNS SEMFlameStalk iCount
+	endif
+	if Player.GetItemCount DarkHumanheart
+		Let iCount := Player.GetItemCount DarkHumanheart
+		Player.RemoveItemNS DarkHumanheart iCount
+		Player.AddItemNS HumanHeart iCount
+	endif
+	if Player.GetItemCount MG13VampireDust && GetStage MG13Information >= 60
+		Let iCount := Player.GetItemCount MG13VampireDust
+		Player.RemoveItemNS MG13VampireDust iCount
+		Player.AddItemNS VampireDust iCount
+	endif
+
+	if GetMenuHasTrait "alch_base\visible" 1040
+		InsertXML "DRD\AlchemyRequirementsTextNUI.xml|alch_base\ingredients" 1040
+		Let sBasePath := "alch_base\ingredients"
+	else
+		InsertXML "DRD\AlchemyRequirementsText.xml|alchemy_background" 1040
+		Let sBasePath := "alchemy_background"
+	endif
+	if drd.NoBatchCrafting == 0
+		InsertXML "DRD\AlchemyBatch.xml|alchemy_background" 1040
+		tile_SetString "alchemy_background/batch_count/string|1" 1040
+		Let drd.iBatchCurrent := 1
+	endif
+	if drd.NUI == 0
+		InsertXML "DRD\RemoveButtonCounter.xml|%z" sBasePath 1040
+	endif
+	if Player.GetAVSkillMasteryLevel Alchemy == 0
+		tile_SetFloat "%z\ingredient_three\visible" sBasePath 1040 1 1
+		tile_SetFloat "%z\ingredient_three_req_text\visible" sBasePath 1040 2 1
+		tile_SetFloat "%z\ingredient_four\visible" sBasePath 1040 1 1
+		tile_SetFloat "%z\ingredient_four_req_text\visible" sBasePath 1040 2 1
+	elseif Player.GetAVSkillMasteryLevel Alchemy == 1
+		tile_SetFloat "%z\ingredient_three\visible" sBasePath 1040 2 1
+		tile_SetFloat "%z\ingredient_three_req_text\visible" sBasePath 1040 1 1
+		tile_SetFloat "%z\ingredient_four\visible" sBasePath 1040 1 1
+		tile_SetFloat "%z\ingredient_four_req_text\visible" sBasePath 1040 2 1
+	elseif Player.GetAVSkillMasteryLevel Alchemy == 2
+		tile_SetFloat "%z\ingredient_three\visible" sBasePath 1040 2 1
+		tile_SetFloat "%z\ingredient_three_req_text\visible" sBasePath 1040 1 1
+		tile_SetFloat "%z\ingredient_four\visible" sBasePath 1040 2 1
+		tile_SetFloat "%z\ingredient_four_req_text\visible" sBasePath 1040 1 1
+	endif
+	Let drd.AlchemySkill := Call drdFnCalculateEffectiveAlchemy
+	Let drd.iMaxRemovedEffects := Call drdFnCalculateMaxRemovedEffects
+	tile_SetString "%z\remove_counter_max\string|%.0f" sBasePath drd.iMaxRemovedEffects 1040 0
+	tile_SetString "%z\remove_counter_current\string|0" sBasePath 1040 0
+	if drd.iMaxRemovedEffects == 0
+		tile_SetFloat "%z\remove_counter_icon\visible" sBasePath 1040 1 1
+	endif
+	sv_Destruct sBasePath
+
+	Let drd.aMGEFCosts := ar_Construct Array
+	Call drdFnSetMEAlchCost (GetMECode WABR) 11.18
+	Call drdFnSetMEAlchCost (GetMECode WAWA) 16.77
+	Call drdFnSetMEAlchCost (GetMECode INVI) 67
+	Call drdFnSetMEAlchCost (GetMECode NEYE) 11.18
+	Call drdFnSetMEAlchCost (GetMECode SLNC) 95
+	Call drdFnSetMEAlchCost (GetMECode PARA) 285
+	Call drdFnSetMEAlchCost (GetMECode CHML) 2.55
+	Call drdFnSetMEAlchCost (GetMECode FISH) 1.3
+	Call drdFnSetMEAlchCost (GetMECode LISH) 1.3
+	Call drdFnSetMEAlchCost (GetMECode FRSH) 1.3
+	Call drdFnSetMEAlchCost (GetMECode FOHE) 0.065
+	Call drdFnSetMEAlchCost (GetMECode FOAT) 0.515
+	Call drdFnSetMEAlchCost (GetMECode FOFA) 0.0304
+	Call drdFnSetMEAlchCost (GetMECode FOSP) 0.043
+	Call drdFnSetMEAlchCost (GetMECode LGHT) 0.21
+	Call drdFnSetMEAlchCost (GetMECode REDG) 4.05
+	Call drdFnSetMEAlchCost (GetMECode RFLC) 5.8
+	Call drdFnSetMEAlchCost (GetMECode RSDI) 0.109
+	Call drdFnSetMEAlchCost (GetMECode RSFI) 0.8
+	Call drdFnSetMEAlchCost (GetMECode RSFR) 0.8
+	Call drdFnSetMEAlchCost (GetMECode RSSH) 0.8
+	Call drdFnSetMEAlchCost (GetMECode RSPO) 0.8
+	Call drdFnSetMEAlchCost (GetMECode RSPA) 0.21
+	Call drdFnSetMEAlchCost (GetMECode REHE) 5.8
+	Call drdFnSetMEAlchCost (GetMECode RESP) 4
+	Call drdFnSetMEAlchCost (GetMECode SHLD) 0.8
+
+end

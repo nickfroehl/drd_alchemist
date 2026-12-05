@@ -1,0 +1,21 @@
+scn MS27LindaiInnerDoorScript
+
+short done
+
+begin onActivate
+if done == 0
+if IsActionRef player == 1
+	if player.getitemcount MS27AyleidKey > 0
+		MessageBox "The carved stone that Herminia Cinna gave you fits seamlessly into the hole in the door."
+		player.removeitem ms27AyleidKey, 1
+	
+		playgroup forward 0
+		playsound DRSStoneOpen
+		set done to 1
+	else
+		MessageBox "The block has a irregular gap in it which looks like it could be a keyhole of some kind, but there is no other sign of how to operate it."
+	endif
+endif
+endif
+
+end

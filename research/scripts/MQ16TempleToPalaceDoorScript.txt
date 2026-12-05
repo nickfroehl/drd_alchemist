@@ -1,0 +1,11 @@
+scn MQ16TempleToPalaceDoorScript
+
+begin OnActivate
+	if IsActionRef player == 1
+		if MartinRef.getinworldspace ICImperialPalaceMQ16 == 0
+			messageBox "The guards have barred the door from the other side. The only way is forward now."
+		else
+			Activate
+		endif
+	endif
+end

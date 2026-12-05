@@ -1,0 +1,59 @@
+ScriptName SELpMiriliParalyzeScript
+
+Begin ScriptEffectStart
+	If GetStage SE37 == 20
+		If GetInFaction SEBaliwogFaction == 1
+			Set SEMiriliUlvenRef.BaliwogCaught to 1
+			ModDisposition SEMiriliUlvenRef 100
+			ModDisposition SEBruscusDannusRef 100
+			ModDisposition SERunsInCirclesRef 100
+			StopCombat
+			SetGhost 1
+		EndIf
+	ElseIf GetStage SE37 == 30
+		If GetInFaction SEElytraFaction == 1
+			Set SEMiriliUlvenRef.ElytraCaught to 1
+			ModDisposition SEMiriliUlvenRef 100
+			ModDisposition SEBruscusDannusRef 100
+			ModDisposition SERunsInCirclesRef 100
+			StopCombat
+			SetGhost 1
+		EndIf
+	ElseIf GetStage SE37 == 40
+		If GetInFaction SEGnarlFaction == 1
+			Set SEMiriliUlvenRef.GnarlCaught to 1
+			ModDisposition SEBruscusDannusRef 100
+			ModDisposition SERunsInCirclesRef 100
+			ModDisposition SEMiriliUlvenRef 100
+			StopCombat
+			SetGhost 1
+		EndIf
+	ElseIf GetStage SE37 == 50
+		If GetInFaction SEScalonFaction == 1
+			Set SEMiriliUlvenRef.ScalonCaught to 1
+			ModDisposition SEBruscusDannusRef 100
+			ModDisposition SERunsInCirclesRef 100
+			ModDisposition SEMiriliUlvenRef 100
+			StopCombat
+			SetGhost 1
+		EndIf
+	EndIf
+	If GetSelf == Player
+		Set SE37.SpellTimer to 3
+	EndIf
+End
+
+Begin ScriptEffectUpdate
+	If GetSelf == Player
+		If SE37.SpellTimer > 0
+			Set SE37.SpellTimer to SE37.SpellTimer - ScriptEffectElapsedSeconds
+		Else
+			Dispel SELpMiriliParalyze
+			Set SE37.SpellTimer to 0
+		EndIf
+	EndIf
+End
+
+Begin ScriptEffectFinish
+	SetGhost 0
+End

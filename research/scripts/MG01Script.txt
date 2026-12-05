@@ -1,0 +1,51 @@
+Scriptname MG01Script
+
+;This script contains all variables and script commands needed for running quest MG01DestructionLesson
+
+short talkedtoAdrienne
+short talkedtoSulinus
+short Sulinustravel
+short erthortalked
+short conv1
+short conv2
+short doonce 
+short SulinusTarget
+short monsterskilled
+short cavetarget
+
+float SulinusMagicka
+float SulinusHealth
+
+
+begin gamemode
+
+
+
+if ( GetStage MG01Destruct < 10 )
+	return
+endif
+
+
+
+
+if ( monsterskilled == 0 )
+	if ( GetDeadCount MG01Zombie2 == 7 )
+		set monsterskilled to 1
+	elseif ( GetDeadCount MG01Zombie4 == 7 )
+		set monsterskilled to 1
+	elseif ( GetDeadCount MG01Zombie6 == 7 )
+		set monsterskilled to 1
+	elseif ( GetDeadCount MG01ZombieHeadless8 == 7 )
+		set monsterskilled to 1
+	elseif ( GetDeadCount MG01ZombieHeadless10 == 7 )
+		set monsterskilled to 1
+	elseif ( GetDeadCount MG01ZombieHeadless12 == 7 )
+		set monsterskilled to 1
+	elseif ( GetDeadCount MG01ZombieHeadless14 == 7 )
+		set monsterskilled to 1 
+	endif
+endif
+
+
+
+End

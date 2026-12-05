@@ -1,0 +1,41 @@
+ScriptName AltarofJulianos
+
+short doonce
+short DayofLastUse
+ref target
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+	If Player.GetCrimeGold > 0 || GetPCInfamy > GetPCFame
+		MessageBox "Lawbreaker! You tempt the wrath of Julianos!"
+	elseif FameJulianos == 0
+		MessageBox "Make a pilgrimage to a Wayshrine of Julianos, and henceforth receive a blessing at Julianos' holy altars."
+	elseif FameJulianos > 0
+		if GetDayofWeek == DayofLastUse
+			MessageBox "You've already been blessed this day."
+		else
+			MessageBox "Your weight is true in the scales of Julianos!"
+			Cast AltarJulianos Player
+			Set DayofLastUse to GetDayofWeek
+		endif
+	endif
+
+else
+	
+	set target to GetActionRef
+	Cast AltarJulianos target
+
+endif
+
+end
+
+begin gamemode
+
+if doonce == 0											;days are numbered 0-6 - prevents first visit on 0 day and being told you've used it today
+	set DayofLastUse to 10
+	set doonce to 1
+endif
+
+end

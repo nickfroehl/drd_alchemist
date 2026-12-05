@@ -1,0 +1,25 @@
+scriptName OblivionSwitchKvatch
+
+short Doonce
+
+begin onActivate
+
+	if ( doonce == 0 )
+
+		if IsActionRef player == 1
+			message "You have opened the War Gates."
+			playgroup Forward, 1
+			OblivionKvatchLatch01.playgroup Forward, 0
+			OblivionKvatchLatch02.playgroup Forward, 0
+			OblivionKvatchLatch03.playgroup Forward, 0
+			OblivionKvatchBridgeGate01.playgroup Forward, 0
+			OblivionKvatchBridgeGate02.playgroup Forward, 0
+			;OblivionKvatchBridgeGate03.playgroup Forward, 0
+			set Doonce to 1
+		else
+			message "The War Gates are already open."
+		endif
+
+	endif
+
+end

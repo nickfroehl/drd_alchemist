@@ -1,0 +1,16 @@
+ScriptName MannimarcoScript
+
+
+
+
+Begin OnDeath
+
+if ( GetStage MG18KingofWorms == 20 )
+	SetStage MG18KingofWorms 30
+	MannimarcoClawWallRef.Activate MannimarcoRef 1
+	HannibalTravenRef.disable
+	ClawTrapHoleFixRef.Disable
+	EchoCave01To02B.Unlock
+endif
+
+End

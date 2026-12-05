@@ -1,0 +1,16 @@
+scn SE02GardenCourtyardGateScript
+
+short doOnce
+
+Begin GameMode
+	if doOnce == 0
+		if getLocked == 0
+			SE02GardensSpawn1Ref.enable
+			SE02GardensSpawn2Ref.enable
+			SE02GardensSpawn3Ref.enable
+			set doOnce to 1
+		endif
+
+	endif
+
+End

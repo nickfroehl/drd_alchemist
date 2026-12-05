@@ -1,0 +1,26 @@
+scn SE09SpookActorSCRIPT
+
+short StopDraining
+
+begin onLoad
+
+	forceav fatigue 0													; start with negative fatigue
+	modav fatigue -255
+
+end
+
+begin gameMode
+
+	if StopDraining != 1												; Trigger will make this statement pass and break drain loop
+		if getav fatigue >= 1
+			set StopDraining to 1
+		endif
+	endif
+
+	if StopDraining != 1												; Don't let fatigue reach positive status
+		if getav fatigue >= -100
+			modav fatigue -255
+		endif
+	endif
+
+end

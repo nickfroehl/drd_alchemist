@@ -1,0 +1,36 @@
+ScriptName ElvenStatueScript
+
+Short NewAmbush
+Short SetIdle
+
+begin OnLoad
+	equipitem TG11ElvenLongsword
+	setalert 1
+	setghost 1
+	pickidle
+	setunconscious 1
+	setdestroyed 1		; so you can't activate
+	pms effectTG11stone
+end
+
+Begin OnDeath
+	setdestroyed 1
+End
+
+Begin GameMode
+	If GetStage TG11Heist >=73 && NewAmbush == 0
+		If GetDistance Player <= 1600
+			Set NewAmbush to 1
+			TG11Statue01.SetGhost 0
+			TG11Statue01.SetUnconscious 0
+			TG11Statue01.SetDestroyed 0
+			TG11Statue02.SetGhost 0
+			TG11Statue02.SetUnconscious 0
+			TG11Statue02.SetDestroyed 0
+			Set SetIdle to 0
+		ElseIf SetIdle == 0
+			PickIdle
+			Set SetIdle to 1
+		EndIf
+	EndIf
+End	

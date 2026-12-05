@@ -1,0 +1,12 @@
+scn SE03Grummite01TempSCRIPT
+
+short doOnceA
+
+begin gameMode
+
+	if ( GetStage SE03A >= 10 ) && doOnceA == 0
+		set doOnceA to 1
+		disable
+	endif
+
+end

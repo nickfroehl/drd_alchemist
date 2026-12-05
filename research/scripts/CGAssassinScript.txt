@@ -1,0 +1,37 @@
+scn CGAssassinScript
+
+short target
+
+begin gamemode
+; talk when it is time
+if CharacterGen.speaker == 6 && CharacterGen.convTimer <= 0 && getdead == 0
+	set target to CharacterGen.target
+
+	if target == 0
+		set CharacterGen.convTimer to Say CharGenMain
+	elseif target == 1
+		set CharacterGen.convTimer to SayTo BaurusRef, CharGenMain
+	elseif target == 2
+		set CharacterGen.convTimer to SayTo RenoteRef, CharGenMain
+	elseif target == 3
+		set CharacterGen.convTimer to SayTo GlenroyRef, CharGenMain
+	elseif target == 4
+		set CharacterGen.convTimer to SayTo UrielSeptimRef, CharGenMain
+	elseif target == 5
+		set CharacterGen.convTimer to SayTo player, CharGenMain
+	elseif target == 6
+		
+	endif
+
+	set charactergen.convTimer to CharacterGen.convTimer + 3	; pause between taunts
+
+endif
+end
+
+begin OnDeath
+	setstage CharacterGen 84
+end
+
+begin OnHit
+	set charactergen.finalTauntCount to charactergen.finalTauntCount + 1
+end

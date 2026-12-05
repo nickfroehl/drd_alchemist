@@ -1,0 +1,7 @@
+Scriptname FGC01BatsScript
+
+Begin Ondeath
+
+set FGC01Rats.deadbats to ( FGC01Rats.deadbats + 1 )
+
+End

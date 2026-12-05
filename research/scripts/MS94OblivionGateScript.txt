@@ -1,0 +1,80 @@
+scn MS94OblivionGateScript
+
+begin OnLoad
+	; destroy me if open after MQ16 finishes
+	if getdestroyed == 0 && getdisabled == 0 && getstage MQ16 >= 100
+		ForceCloseOblivionGate 
+	endif
+end
+
+begin OnActivate
+	if isActionRef player == 1
+		; we aren't "near" any gate anymore (we're in Oblivion!)
+		set MQ00.nearOblivionGate to 0
+		ReleaseWeatherOverride
+	endif
+	Activate
+end
+
+
+begin gamemode
+	if getdisabled == 1
+		return
+	endif
+
+	if getdestroyed == 1 && getstage ms94 < 80
+		setstage ms94 80
+	endif
+
+	if getdestroyed == 1
+		return
+	endif
+
+	; pathing optimization functions
+	SetNoAvoidance 1
+	SetAllReachable 1
+	SetAllVisible 1
+	SetSceneIsComplex 1
+
+	if IsAnimPlaying == 0
+		playgroup specialidle 1
+	endif
+
+	; make sure weather is eeeevil gate weather
+	if getiscurrentweather OblivionStormTamriel == 0
+		if getdistance player < 4000
+				if MQ00.nearOblivionGate == 0 && getdistance player < 1000
+					; this should only happen when I come out an Oblivion gate into Tamriel -- I'm suddenly close but the "near" variable hasn't been set
+					forceweather OblivionStormTamriel 1
+				else
+					setweather OblivionStormTamriel 1
+				endif
+				set MQ00.nearOblivionGate to GetSelf
+		endif
+	else
+		if getdistance player > 5000
+			ReleaseWeatherOverride
+		endif
+	endif
+
+	if getquestrunning ms94 == 1 && getstage ms94 < 40
+		if getdistance player < 5000
+			setstage ms94 40
+		endif
+	endif
+
+	; trigger soldiers to charge if player nears gate
+	if getstage ms94 >= 40 && getstage ms94 < 50
+		if getdistance player < 2000
+			setstage ms94 50
+		endif
+	endif
+
+	; trigger dremora lord if player approaches gate
+	if getstage ms94 >= 40 && getstage ms94 < 60
+		if getdistance player < 500
+			setstage ms94 60
+		endif
+	endif
+
+end

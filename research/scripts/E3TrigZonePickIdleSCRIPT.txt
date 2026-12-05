@@ -1,0 +1,14 @@
+scn E3TrigZonePickIdleSCRIPT
+
+short triggered
+ref target
+
+begin onTrigger player
+
+	if triggered == 0
+		set target to getParentRef
+		set triggered to 1
+		target.pickidle
+	endif
+
+end

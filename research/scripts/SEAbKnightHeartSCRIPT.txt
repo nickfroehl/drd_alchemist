@@ -1,0 +1,33 @@
+scn SEAbKnightHeartSCRIPT
+
+float alchemySkill
+short healOnce
+float timer
+
+begin ScriptEffectStart
+	; initialize vars (needed in case of multiple items consumed at once)
+	set healOnce to 0
+	set timer to 0
+	; add heal ability
+	addspell SEAbKnightHeartHeal
+end
+
+begin ScriptEffectUpdate
+	if healOnce == 0 && timer >= 1
+		set healOnce to 1
+		removespell SEAbKnightHeartHeal
+	endif
+	; run timer for duration
+	set timer to timer + ScriptEffectElapsedSeconds
+	if timer > 15
+		removespell SEAbKnightHeartHeal
+		removespell SEAbKnightHeart
+	endif
+end
+
+begin ScriptEffectFinish
+	removespell SEAbKnightHeartHeal
+end
+
+
+

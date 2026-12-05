@@ -1,0 +1,9 @@
+scriptname HonditarScript
+
+begin gamemode
+
+If ( gamehour == 10 )
+	removeitem venison 4
+endif
+
+end

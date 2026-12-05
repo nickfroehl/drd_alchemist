@@ -1,0 +1,10 @@
+scn MQ16PalaceDoorSCRIPT
+
+; this script exists only as a way to set the complex scene flag
+
+begin gamemode
+	; wait until Martin arrives to set complex (or he will never get out of the interior)
+	if getstagedone mq16 26 == 1
+		setsceneiscomplex 1
+	endif
+end

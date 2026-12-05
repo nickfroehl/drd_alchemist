@@ -1,0 +1,15 @@
+scn SESheoKillboxScript
+
+short doOnce
+
+Begin OnTrigger Player
+;script makes sure that the extra buff or cheated player dies when he hits the ground
+
+	if ( SESheogorathREF.HitOnce > 0 )
+		if ( doOnce == 0 )
+			player.kill
+			set doOnce to 1
+		endif
+	endif
+
+End

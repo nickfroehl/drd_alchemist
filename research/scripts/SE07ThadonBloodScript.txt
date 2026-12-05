@@ -1,0 +1,7 @@
+scn SE07ThadonBloodScript
+
+;This sets journal when Thadon's Blood is taken from her corpse... it is a Death Item
+
+begin OnAdd Player
+	SetStage SE07B 45
+end

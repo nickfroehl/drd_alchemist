@@ -1,0 +1,15 @@
+scn SE12OrderPriestGenericSCRIPT
+
+; when priest dies, parent pool becomes unordered
+ref myParent
+ref mySelf
+
+begin OnDeath
+	; notify parent (pool) that I've died
+;	if getstage SE12 < 180
+		set myParent to GetParentRef
+		set mySelf to GetSelf
+		myParent.activate mySelf 1
+;	endif
+end
+

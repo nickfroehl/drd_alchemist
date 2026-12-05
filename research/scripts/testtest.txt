@@ -1,0 +1,7 @@
+scn testtest
+
+begin gamemode
+
+Message "Dummy"
+
+end

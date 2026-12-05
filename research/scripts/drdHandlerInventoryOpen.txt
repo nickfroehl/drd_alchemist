@@ -1,0 +1,29 @@
+scn drdHandlerInventoryOpen
+
+short menu
+short poisonUses
+
+begin Function { menu }
+	if drd.NUI
+		if GetMenuHasTrait "bottom_bar\right_side_info\potions_counter\_maximum" 1002 == 0
+			InsertXML "DRD\PotionCounterNUI.xml|bottom_bar\right_side_info" 1002
+		endif
+	else
+		if GetMenuHasTrait "inv_background\inv_extra_data\potion_counter_icon\width" 1002 == 0
+			InsertXML "DRD\PotionCounter.xml|inv_background\inv_extra_data" 1002
+		endif
+	endif
+	Let drd.PotionMax := Call drdFnGetMaxActorPotions PlayerRef
+	Let drd.PotionCur := Call drdFnGetNumActorPotions PlayerRef
+	Call drdFnSetCanDrinkPotion
+	Call drdFnUIUpdatePotionCount
+
+	Let poisonUses := Call drdFnGetMaxPoisonHits PlayerRef
+	if poisonUses == 1
+		SetStringGameSettingEX "sPoisonBowConfirmMessage|Do you want to poison your next shot with the "
+		SetStringGameSettingEX "sPoisonConfirmMessage|Do you want to poison one hit with the "
+	else
+		SetStringGameSettingEX "sPoisonBowConfirmMessage|Do you want to poison your next %.0f shots with the " poisonUses
+		SetStringGameSettingEX "sPoisonConfirmMessage|Do you want to poison %0.f hits with the " poisonUses
+	endif
+end

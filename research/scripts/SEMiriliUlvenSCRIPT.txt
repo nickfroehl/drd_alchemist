@@ -1,0 +1,390 @@
+scn SEMiriliUlvenSCRIPT
+
+short schedule		; tracks progress through her schedule -- if interrupted, has to start over
+Short BaliwogCaught
+Short ElytraCaught
+Short GnarlCaught
+Short ScalonCaught
+Short CountItems
+Short NewItems
+Ref CaughtRef
+
+Begin OnLoad
+	Set SE37.ItemValue to 10
+	If GetStage SE37 >= 200
+		RemoveSpell SEMiriliHealthBoost			; If quest is over, remove artificial health boost that helps her survive creature attacks
+	EndIf
+End
+
+Begin MenuMode											; SE37, test for items acquired
+	If CountItems == 1
+		; Message "Counting the items"
+		Set NewItems to 0
+		If SE37.AlocasiaFruit == 0 && Player.GetItemCount SEMAlocasiaFruit >=1
+			Set NewItems to 1
+		ElseIf SE37.AsterBloom == 0 && Player.GetItemCount SEMAsterBloomCore >=1
+			Set NewItems to 1
+		ElseIf SE37.BlackTar == 0 && Player.GetItemCount SEDBlackTar >=1
+			Set NewItems to 1
+		ElseIf SE37.BlisterPod == 0 && Player.GetItemCount SEDBlisterPodCap >=1
+			Set NewItems to 1
+		ElseIf SE37.CongealedPutrescence == 0 && Player.GetItemCount SEDCongealedPutrescence >=1
+			Set NewItems to 1
+		ElseIf SE37.DigestiveSlime == 0 && Player.GetItemCount SEDDigestiveSlime >=1
+			Set NewItems to 1
+		ElseIf SE37.ElytraIchor == 0 && Player.GetItemCount SEElytraIchor >=1
+			Set NewItems to 1
+		ElseIf SE37.FlameStalk == 0 && Player.GetItemCount SEMFlameStalk >=1
+			Set NewItems to 1
+		ElseIf SE37.FungusStalk == 0 && Player.GetItemCount SEDFungusStalk >=1
+			Set NewItems to 1
+		ElseIf SE37.GasBladder == 0 && Player.GetItemCount SEMKelpGasBladder >=1
+			Set NewItems to 1
+		ElseIf SE37.GnarlBark == 0 && Player.GetItemCount SEGnarlBark >=1
+			Set NewItems to 1
+		ElseIf SE37.GrummiteEggs == 0 && Player.GetItemCount SEDGrummiteEggs >=1
+			Set NewItems to 1
+		ElseIf SE37.HoundTooth == 0 && Player.GetItemCount SESkeletalHoundTooth >=1
+			Set NewItems to 1
+		ElseIf SE37.HungerTongue == 0 && Player.GetItemCount SEHungerTongue >=1
+			Set NewItems to 1
+		ElseIf SE37.HydnumAzureGiantSpore == 0 && Player.GetItemCount SEMHydnumAzureGiantSpore >=1
+			Set NewItems to 1
+		ElseIf SE37.PodPit == 0 && Player.GetItemCount SEDPodPit >=1
+			Set NewItems to 1
+		ElseIf SE37.RotScale == 0 && Player.GetItemCount SEDRotScale >=1
+			Set NewItems to 1
+		ElseIf SE37.ScalonFin == 0 && Player.GetItemCount SEScalonFin >=1
+			Set NewItems to 1
+		ElseIf SE37.ScreamingMaw == 0 && Player.GetItemCount SEMScreamingMaw >=1
+			Set NewItems to 1
+		ElseIf SE37.ShamblesMarrow == 0 && Player.GetItemCount SEShamblesMarrow >=1
+			Set NewItems to 1
+		ElseIf SE37.SwampTentacle == 0 && Player.GetItemCount SEDSwampTentacleIngred >=1
+			Set NewItems to 1
+		ElseIf SE37.ThornHook == 0 && Player.GetItemCount SEDThornHook >=1
+			Set NewItems to 1
+		ElseIf SE37.VoidEssence == 0 && Player.GetItemCount SEVoidEssence >=1
+			Set NewItems to 1
+		ElseIf SE37.WatchersEye == 0 && Player.GetItemCount SEMWatchersEye >=1
+			Set NewItems to 1
+		ElseIf SE37.WitheringMoon == 0 && Player.GetItemCount SEDWitheringMoon >=1
+			Set NewItems to 1
+		ElseIf SE37.WormsHead == 0 && Player.GetItemCount SEMWormsHeadCap >=1
+			Set NewItems to 1
+		EndIf
+		Set CountItems to 0
+	EndIf
+
+	If SE37.TakeItems == 1
+		If SE37.AlocasiaFruit == 0 && Player.GetItemCount SEMAlocasiaFruit >=1
+			Player.RemoveItem SEMAlocasiaFruit 1
+			Set SE37.AlocasiaFruit to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.AsterBloom == 0 && Player.GetItemCount SEMAsterBloomCore >=1
+			Player.RemoveItem SEMAsterBloomCore 1
+			Set SE37.AsterBloom to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.BlackTar == 0 && Player.GetItemCount SEDBlackTar >=1
+			Player.RemoveItem SEDBlackTar 1
+			Set SE37.BlackTar to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.BlisterPod == 0 && Player.GetItemCount SEDBlisterPodCap >=1
+			Player.RemoveItem SEDBlisterPodCap 1
+			Set SE37.BlisterPod to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.CongealedPutrescence == 0 && Player.GetItemCount SEDCongealedPutrescence >=1
+			Player.RemoveItem SEDCongealedPutrescence 1
+			Set SE37.CongealedPutrescence to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.DigestiveSlime == 0 && Player.GetItemCount SEDDigestiveSlime >=1
+			Player.RemoveItem SEDDigestiveSlime 1
+			Set SE37.DigestiveSlime to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.ElytraIchor == 0 && Player.GetItemCount SEElytraIchor >=1
+			Player.RemoveItem SEElytraIchor 1
+			Set SE37.ElytraIchor to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.FlameStalk == 0 && Player.GetItemCount SEMFlameStalk >=1
+			Player.RemoveItem SEMFlameStalk 1
+			Set SE37.FlameStalk to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.FungusStalk == 0 && Player.GetItemCount SEDFungusStalk >=1
+			Player.RemoveItem SEDFungusStalk 1
+			Set SE37.FungusStalk to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.GasBladder == 0 && Player.GetItemCount SEMKelpGasBladder >=1
+			Player.RemoveItem SEMKelpGasBladder 1
+			Set SE37.GasBladder to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.GnarlBark == 0 && Player.GetItemCount SEGnarlBark >=1
+			Player.RemoveItem SEGnarlBark 1
+			Set SE37.GnarlBark to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.GrummiteEggs == 0 && Player.GetItemCount SEDGrummiteEggs >=1
+			Player.RemoveItem SEDGrummiteEggs 1
+			Set SE37.GrummiteEggs to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.HoundTooth == 0 && Player.GetItemCount SESkeletalHoundTooth >=1
+			Player.RemoveItem SESkeletalHoundTooth 1
+			Set SE37.HoundTooth to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.HungerTongue == 0 && Player.GetItemCount SEHungerTongue >=1
+			Player.RemoveItem SEHungerTongue 1
+			Set SE37.HungerTongue to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.HydnumAzureGiantSpore == 0 && Player.GetItemCount SEMHydnumAzureGiantSpore >=1
+			Player.RemoveItem SEMHydnumAzureGiantSpore 1
+			Set SE37.HydnumAzureGiantSpore to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.PodPit == 0 && Player.GetItemCount SEDPodPit >=1
+			Player.RemoveItem SEDPodPit 1
+			Set SE37.PodPit to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.RotScale == 0 && Player.GetItemCount SEDRotScale >=1
+			Player.RemoveItem SEDRotScale 1
+			Set SE37.RotScale to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.ScalonFin == 0 && Player.GetItemCount SEScalonFin >=1
+			Player.RemoveItem SEScalonFin 1
+			Set SE37.ScalonFin to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.ScreamingMaw == 0 && Player.GetItemCount SEMScreamingMaw >=1
+			Player.RemoveItem SEMScreamingMaw 1
+			Set SE37.ScreamingMaw to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.ShamblesMarrow == 0 && Player.GetItemCount SEShamblesMarrow >=1
+			Player.RemoveItem SEShamblesMarrow 1
+			Set SE37.ShamblesMarrow to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.SwampTentacle == 0 && Player.GetItemCount SEDSwampTentacleIngred >=1
+			Player.RemoveItem SEDSwampTentacleIngred 1
+			Set SE37.SwampTentacle to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.ThornHook == 0 && Player.GetItemCount SEDThornHook >=1
+			Player.RemoveItem SEDThornHook 1
+			Set SE37.ThornHook to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.VoidEssence == 0 && Player.GetItemCount SEVoidEssence >=1
+			Player.RemoveItem SEVoidEssence 1
+			Set SE37.VoidEssence to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.WatchersEye == 0 && Player.GetItemCount SEMWatchersEye >=1
+			Player.RemoveItem SEMWatchersEye 1
+			Set SE37.WatchersEye to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.WitheringMoon == 0 && Player.GetItemCount SEDWitheringMoon >=1
+			Player.RemoveItem SEDWitheringMoon 1
+			Set SE37.WitheringMoon to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		If SE37.WormsHead == 0 && Player.GetItemCount SEMWormsHeadCap >=1
+			Player.RemoveItem SEMWormsHeadCap 1
+			Set SE37.WormsHead to 1
+			Player.AddItem Gold001 SE37.ItemValue
+		EndIf
+		Set SE37.TakeItems to 0
+		Set SE37.AllItems to SE37.AlocasiaFruit + SE37.AsterBloom + SE37.BlackTar + SE37.BlisterPod + SE37.CongealedPutrescence + SE37.DigestiveSlime
+		Set SE37.AllItems to SE37.AllItems + SE37.ElytraIchor + SE37.FlameStalk + SE37.FungusStalk + SE37.GasBladder + SE37.GnarlBark + SE37.GrummiteEggs
+		Set SE37.AllItems to SE37.AllItems + SE37.HoundTooth + SE37.HungerTongue + SE37.HydnumAzureGiantSpore + SE37.PodPit + SE37.RotScale
+		Set SE37.AllItems to SE37.AllItems + SE37.ScalonFin + SE37.ScreamingMaw + SE37.ShamblesMarrow + SE37.SwampTentacle + SE37.ThornHook
+		Set SE37.AllItems to SE37.AllItems + SE37.VoidEssence + SE37.WatchersEye + SE37.WitheringMoon + SE37.WormsHead
+	EndIf
+End
+
+Begin GameMode
+	If BaliwogCaught == 1
+		Set CaughtRef to GetCombatTarget
+		StopCombat
+		SERunsInCirclesRef.StopCombat
+		SEBruscusDannusRef.StopCombat
+		CaughtRef.StopCombat
+		Set BaliwogCaught to 2
+		EvaluatePackage
+	ElseIf BaliwogCaught == 3
+		If GetIsCurrentPackage SE37MiriliToHouse == 0 && Player.GetDistance SEHighCrossTownCenter <= 8000
+			SEMiriliUlvenRef.AddScriptPackage SE37MiriliToHouse
+		EndIf
+		If Player.GetInCell SEHighCrossMiriliUlvensHouse == 1
+			SEMiriliUlvenRef.AddScriptPackage SE37FindPC
+			SEMiriliBaliwogRef.Enable
+			CaughtRef.Disable
+		EndIf
+	EndIf
+
+	If ElytraCaught == 1
+		Set CaughtRef to GetCombatTarget
+		StopCombat
+		SERunsInCirclesRef.StopCombat
+		SEBruscusDannusRef.StopCombat
+		CaughtRef.StopCombat
+		Set ElytraCaught to 2
+		EvaluatePackage
+	ElseIf ElytraCaught == 3
+		If GetIsCurrentPackage SE37MiriliToHouse == 0 && Player.GetDistance SEHighCrossTownCenter <= 8000
+			SEMiriliUlvenRef.AddScriptPackage SE37MiriliToHouse
+		EndIf
+		If Player.GetInCell SEHighCrossMiriliUlvensHouse == 1
+			SEMiriliUlvenRef.AddScriptPackage SE37FindPC
+			SEMiriliElytraRef.Enable
+			CaughtRef.Disable
+		EndIf
+	EndIf
+
+	If ScalonCaught == 1
+		Set CaughtRef to GetCombatTarget
+		StopCombat
+		SERunsInCirclesRef.StopCombat
+		SEBruscusDannusRef.StopCombat
+		CaughtRef.StopCombat
+		Set ScalonCaught to 2
+		EvaluatePackage
+	ElseIf ScalonCaught == 3
+		If GetIsCurrentPackage SE37MiriliToHouse == 0 && Player.GetDistance SEHighCrossTownCenter <= 8000
+			SEMiriliUlvenRef.AddScriptPackage SE37MiriliToHouse
+		EndIf
+		If Player.GetInCell SEHighCrossMiriliUlvensHouse == 1
+			SEMiriliUlvenRef.AddScriptPackage SE37FindPC
+			SEMiriliScalonRef.Enable
+			CaughtRef.Disable
+		EndIf
+	EndIf
+
+	If GnarlCaught == 1
+		Set CaughtRef to GetCombatTarget
+		StopCombat
+		SERunsInCirclesRef.StopCombat
+		SEBruscusDannusRef.StopCombat
+		CaughtRef.StopCombat
+		Set GnarlCaught to 2
+		EvaluatePackage
+	ElseIf GnarlCaught == 3
+		If GetIsCurrentPackage SE37MiriliToHouse == 0 && Player.GetDistance SEHighCrossTownCenter <= 8000
+			SEMiriliUlvenRef.AddScriptPackage SE37MiriliToHouse
+		EndIf
+		If Player.GetInCell SEHighCrossMiriliUlvensHouse == 1
+			SEMiriliUlvenRef.AddScriptPackage SE37FindPC
+			SEMiriliGnarlRef.Enable
+			CaughtRef.Disable
+		EndIf
+	EndIf
+End
+
+begin OnPackageStart SEMiriliUlvenSleep1x4
+	; reset schedule when time to sleep
+	set schedule to 0
+end
+
+begin OnPackageDone SEMiriliUlven0Start
+	set schedule to 1
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven1Measure
+	set schedule to 2
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven2Measure
+	set schedule to 3
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven3Measure
+	set schedule to 4
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven4Measure
+	set schedule to 5
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven5TreeGrowth
+	set schedule to 6
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven6TreeGrowth
+	set schedule to 7
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven7TreeGrowth
+	set schedule to 8
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven8TreeGrowth
+	set schedule to 9
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven9Collect
+	set schedule to 10
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven10Collect
+	set schedule to 11
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven11Collect
+	set schedule to 12
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven12Collect
+	set schedule to 13
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven13Measure
+	set schedule to 14
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven14Measure
+	set schedule to 15
+	evp
+end
+
+begin OnPackageDone SEMiriliUlven15Measure
+	set schedule to 16
+	evp
+end
+
+begin OnPackageChange SEMiriliUlven16Finish
+	set schedule to 0
+	evp
+end
+
+Begin OnDeath
+	SetStage SE37 210
+End
+

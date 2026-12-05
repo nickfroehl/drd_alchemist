@@ -1,0 +1,11 @@
+scn CGDungeon05To02DoorScript
+
+begin OnActivate
+
+if IsActionRef player == 1
+	player.scaonactor
+endif
+
+Activate
+
+end

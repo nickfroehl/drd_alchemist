@@ -1,0 +1,13 @@
+ScriptName HolgerScript
+
+Begin OnPackageEnd HolgerOpensCatacombDoor
+	SetStage TG08Blind 28
+	TG08CatacombDoorRef.Unlock
+End
+
+Begin OnDeath Player
+	If GetStage TG08Blind >= 20 && GetStage TG08Blind < 50
+		Set TG08Blind.TotalDead to TG08Blind.TotalDead + 1
+		SetStage TG08BloodPrice 80 
+	EndIf
+End

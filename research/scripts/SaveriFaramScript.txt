@@ -1,0 +1,7 @@
+ScriptName SaveriFaramScript
+;MQ07
+
+Begin OnDeath
+	setstage MQ07 31
+	set MQ07.deadAgentCount to MQ07.deadAgentCount + 1
+end

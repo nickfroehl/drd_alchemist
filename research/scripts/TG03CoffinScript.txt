@@ -1,0 +1,14 @@
+ScriptName TG03CoffinScript
+
+Short NoScream
+
+Begin OnActivate
+	Activate
+	if isActionRef player == 1
+		If NoScream == 0
+			TG03LlathasasGhostRef.Enable
+			PlaySound3D AMBFemaleScream
+			Set NoScream to 1
+		EndIf
+	endif
+End

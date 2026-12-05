@@ -1,0 +1,13 @@
+Scriptname ArenaRaimentScript
+
+Begin OnEquip Player
+	set ICArenaMatchGateRef.WearingArmor to 1
+	 
+End
+
+Begin OnUnequip Player
+	set ICArenaMatchGateRef.WearingArmor to 0
+	set ICArenaRedRoomGateRef.WearingArmor to 0
+
+
+End

@@ -1,0 +1,15 @@
+scn drdFnGetMaxPoisonHits
+
+ref actor
+int numUses
+
+begin Function { actor }
+	Let numUses := 1
+	if actor.GetAVSkillMasteryLevel Alchemy >= 1
+		Let numUses += 1
+	endif
+	if actor.GetAVSkillMasteryLevel Alchemy >= 3
+		Let numUses += 1
+	endif
+	SetFunctionValue numUses
+end

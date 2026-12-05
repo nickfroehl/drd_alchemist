@@ -1,0 +1,56 @@
+ScriptName MG15Script
+
+
+;This handles all scripting and variables for quest MG15Helm
+
+
+short doonce
+
+
+begin gamemode
+
+;Enable Dead Version of Irlav Jarol at beginning of quest
+
+if ( doonce == 0 )
+	IrlavJarolRef.Disable
+	IrlavJarolDeadRef.Enable
+	set doonce to 1
+endif
+
+;Update Journal when player arrives at Fort Teleman and sets foot inside
+
+if ( GetStage MG15Helm == 10 )
+	if ( Player.GetDistance FortTelemanInteriorDoorRef < 1000 )
+		SetStage MG15Helm 20
+	endif
+endif
+
+
+
+;Update Journal when player gets his hands on the Helm
+
+if ( GetStage MG15Helm < 30 )
+	if ( Player.GetItemCount BloodwormHelm01 >= 1 )
+		SetStage MG15Helm 30
+		FortTeleman01To02B.unlock
+	elseif ( Player.GetItemCount BloodwormHelm05 >= 1 )
+		SetStage MG15Helm 30
+		FortTeleman01To02B.unlock
+	elseif ( Player.GetItemCount BloodwormHelm10 >= 1 )
+		SetStage MG15Helm 30
+		FortTeleman01To02B.unlock
+	elseif ( Player.GetItemCount BloodwormHelm15 >= 1 )
+		SetStage MG15Helm 30
+		FortTeleman01To02B.unlock
+	elseif ( Player.GetItemCount BloodwormHelm20 >= 1 )
+		SetStage MG15Helm 30
+		FortTeleman01To02B.unlock
+	elseif ( Player.GetItemCount BloodwormHelm25 >= 1 )
+		SetStage MG15Helm 30
+		FortTeleman01To02B.unlock
+	endif
+endif
+
+
+
+End

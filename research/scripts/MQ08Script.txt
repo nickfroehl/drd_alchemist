@@ -1,0 +1,4 @@
+ScriptName MQ08Script
+
+; MQ08 Blood of Daedra quest
+short startDay		; day Martin gives you MQ08

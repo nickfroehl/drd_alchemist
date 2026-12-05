@@ -1,0 +1,19 @@
+ScriptName PublicanBrinaCrossTriggerScript
+
+short doonce 
+
+
+Begin Gamemode
+
+if ( ChristopheMaraneRef.rent == 1 )
+	if ( ChristopheMaraneRef.Cleanup == 1 )
+		if ( doonce == 0 )
+			if ( GetDistance Player < 600 )
+				ChristopheMaraneRef.EvaluatePackage
+				set doonce to 1
+			endif
+		endif
+	endif
+endif
+
+End

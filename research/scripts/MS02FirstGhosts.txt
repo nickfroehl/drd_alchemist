@@ -1,0 +1,13 @@
+Scriptname MS02FirstGhosts
+
+short FirstGhosts
+
+begin onDeath
+	;This part of the script enables the inital Ghost Generation & Sets Journal 40
+	set MS02.GhostJournal to MS02.GhostJournal + 1
+	if ( MS02.GhostJournal == 3) && ( GetStage MS02 <=35 )
+		SetStage MS02 40
+		VelwynBenirusRef.EvaluatePackage
+		VelwynBenirusRef.MoveTo MS02VelwynArrivalMarker
+	endif
+end

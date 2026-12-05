@@ -1,0 +1,14 @@
+ScriptName DABoethiaScript
+
+short raceVAR
+short warriorVAR
+
+Begin GameMode
+
+if ( warriorVAR == 11 ) && ( GetStage DABoethia < 30 )
+	SetStage DABoethia 30
+	DABoethiaPortalRef.disable
+	DABoethiaExitPortalRef.enable
+endif
+
+End

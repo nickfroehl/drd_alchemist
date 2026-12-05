@@ -1,0 +1,36 @@
+scn ARWelkyndCage01SCRIPT
+
+short raised
+float timer
+ref myParent
+ref mySelf
+
+begin onActivate
+
+	if isActionRef player == 1 && raised == 0
+		
+		message "This cage is raised remotely."
+
+	elseif isActionRef player == 0 && raised == 0
+		set raised to 1
+		set timer to 1
+		playgroup forward 0
+	endif
+
+end
+
+begin gameMode
+
+	if raised == 1 && timer <= 0
+		set myParent to getParentRef
+		set mySelf to getSelf
+		myParent.activate mySelf 1
+		set raised to 2
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+

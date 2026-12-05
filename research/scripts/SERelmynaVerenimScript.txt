@@ -1,0 +1,410 @@
+scn SERelmynaVerenimScript
+
+;This script creates the visiting scene in SE02 and ceremony scene in SE09 
+
+float RelmynaSayLength		 	;this holds the length of the info response to wait until its done being spoken before
+
+short RelmynaVisitStage		;controls the flow of the visit with the Gatekeeper scene in SE02
+short RelmynaVisitDone			;Once the player sees the scene that night, this variable is true. This is a condition on her visit package. She stands around for awhile to give the player a chance to see it, but leaves as soon as the player sees the scene
+short RelmynaVisitDistance	;Determines the distance which the visit scene requires the player to be in to start and finish
+short GatekeeperReached		;used as a condition in the idle manager so that the Gatekeeper only reaches towards Relmyna once during the visit scene
+
+short runDropTimer
+float dropTimer						;timer that runs to allow the visit scene to finish before popping up the quest journal
+
+
+ref GatekeeperRef					;will be set to the same reference as in SE02.GatekeeperRef
+
+short RelmynaSayToCorpse						;used to time conditions for packages, so Relmyna will go up to the corpse and say something if she see's a dead Gatekeeper, and then leave
+short RelmynaSaidToCorpse
+
+
+short playerSeenExperiment	;used to as condition on packages to make sure the player sees her experiment on victims
+short prayed						;used as a condition on a praying package
+short experimentStage			;used as a condition on scripted dialog (SE09Misc) during pakages when Relmyna is experimenting on her victims
+short takeNotes					;used as a condition on taking notes package during experimenting scenes
+
+short ceremonyCastStage		;used in SE09 ceremony scene to get Relmyna to cast spells once per certain quest stage
+short ceremonyAnimStage		;used in SE09 ceremony scene to conditionalize the running of animations
+
+short pickIdleFlag					;holds a variable that is used by unique idle anim in idle manager, might be set in this script or in dialog results of scripted scenes
+
+short playerSacrifice				;0 = unset, 1 = player accdepted sacrifice, 2 = spell has been cast at player, 3 = NPCs have been disabled
+										;set in SE09VictimChoice topics if the player sacrifices himself to relmyna in place of the victims she is torturing, she stops torturing them and lets them go, victims are disabled in SE09XaselmDoorScript
+
+
+Begin MenuMode 1012 			;sleep/wait
+	if getStage SE02 < 150
+		;reset the flag that allows her visit package to take effect
+		if RelmynaVisitDone == 1
+			if getCurrentTime > 2 
+				if getCurrentTime < 21
+					set RelmynaVisitDone to 0
+				endif
+			endif
+		endif
+	endif
+End
+
+Begin GameMode
+
+	;Spying on the Sorceress and gatekeeper scene (after stage 10 this happens every night before the Gatekeeper dies, but only advances the quest at the appropriate stage):
+	
+	;initialize variables
+	if RelmynaVisitDistance == 0   ;
+		set RelmynaVisitDistance to 4000
+	endif
+		
+	if getStage SE02 < 150
+		;reset the flag that allows her visit package to take effect
+		if RelmynaVisitDone == 1
+			if getCurrentTime > 2 
+				if getCurrentTime < 21
+					set RelmynaVisitDone to 0
+				endif
+			endif
+		endif
+	endif
+
+	if (GetIsCurrentPackage SE02RelmynaVisitGatekeeper && RelmynaVisitDone == 0) || RelmynaVisitStage  > 0
+		if RelmynaSayLength < 0 && SERelmynaVerenimRef.getDistance XSE02RelmynaStandHere < 256 && getKnockedState != 1
+			if RelmynaVisitStage == 0
+				if getDistance player < RelmynaVisitDistance 		;start the scene only if the player is near enough to eavesdrop
+					set RelmynaVisitStage to 1
+					
+					set GatekeeperRef to SE02.GatekeeperRef
+					SERelmynaVerenimRef.look GatekeeperRef 
+
+				endif	
+
+			elseif RelmynaVisitStage == 1
+				set  RelmynaSayLength to say SE02RelmynaVisit 
+				set RelmynaVisitStage to RelmynaVisitStage + 1
+
+			elseif RelmynaVisitStage == 2
+				set  RelmynaSayLength to say SE02RelmynaVisit 
+				set RelmynaVisitStage to RelmynaVisitStage + 1
+
+			elseif RelmynaVisitStage == 3
+				set  RelmynaSayLength to say SE02RelmynaVisit 
+				set RelmynaVisitStage to RelmynaVisitStage + 1
+
+
+			elseif RelmynaVisitStage == 4
+				set  RelmynaSayLength to say SE02RelmynaVisit 
+				set RelmynaVisitStage to RelmynaVisitStage + 1
+				pickidle
+
+			elseif RelmynaVisitStage == 5
+				set  RelmynaSayLength to say SE02RelmynaVisit 
+				set RelmynaVisitStage to RelmynaVisitStage + 1
+				;GatekeeperRef.evp ---- if i do this the idle anims are picked correctly but I evp out of the package if its near the end of the duration, it will swtich packages before the scene is done
+				GatekeeperRef.pickidle
+				set GatekeeperReached to 1
+				;evp ---- if i do this the idle anims are picked correctly but I evp out of the package if its near the end of the duration, it will swtich packages before the scene is done
+				pickidle
+
+			elseif RelmynaVisitStage == 6				;She always cries in this scene, but the relevent story things happen only during the proper quest stage" 
+				if getStageDone SE02 30  == 1 
+					if getDistance Player < RelmynaVisitDistance 
+						set dropTimer to 4
+						set runDropTimer to 1
+					endif
+				endif
+				
+				set RelmynaVisitDone to 1		
+				set RelmynaVisitStage to 0
+				set GatekeeperReached to 0
+				stopLook
+				evp
+				;GatekeeperRef.evp
+			endif
+		
+		else
+			set RelmynaSayLength to RelmynaSayLength - GetSecondsPassed
+
+		endif
+	endif
+
+	if runDropTimer == 1
+		if dropTimer > 0
+			set dropTimer to dropTimer - getSecondsPassed
+		else
+			set runDropTimer to 0
+			SE02TearfilledHankerchiefRef.enable
+			SetStage SE02 130
+		endif
+	endif
+
+
+	;If Relmyna chances by after the Gatekeeper is dead, evp her so she picks her inspect the corpse package
+	if getStageDone SE02 150 == 1
+		set GatekeeperRef to SE02.GatekeeperRef	
+		if SERelmynaVerenimRef.getDistance GatekeeperRef < 1000
+			;THESE ARE SEPERATE ELSEIF's BECAUSE ONE OR'd TOGETHER LINE EXCEEDS THE MAX LINE LENGTH
+			if getIsCurrentPackage SE02RelmynaCheckGatekeeper1Corpse == 1			
+			elseif getIsCurrentPackage SE02RelmynaCheckGatekeeper2Corpse == 1			
+			elseif getIsCurrentPackage SE02RelmynaCheckGatekeeper3Corpse == 1			
+			elseif getIsCurrentPackage SE02RelmynaCheckGatekeeper4Corpse == 1			
+			elseif getIsCurrentPackage SE02RelmynaCheckGatekeeper5Corpse == 1			
+			elseif getIsCurrentPackage SE02RelmynaCheckGatekeeper6Corpse == 1			
+			elseif getIsCurrentPackage SE02RelmynaCheckGatekeeper7Corpse == 1			
+			elseif getIsCurrentPackage SE02RelmynaCheckGatekeeper8Corpse == 1			
+			else 		;if she isn't doing one of the above tested for packages, evp her so she picks one of them
+				if RelmynaSaidToCorpse != 2
+					EVP			
+				endif
+			endif		
+		endif
+		
+		if RelmynaSayToCorpse <= 0
+			if RelmynaSaidToCorpse == 0
+				if getDistance GatekeeperRef < 256
+					set RelmynaSayToCorpse to SERelmynaVerenimRef.say SE02RelmynaSayToCorpse
+					set RelmynaSaidToCorpse to 1
+				endif
+			elseif RelmynaSaidToCorpse == 1
+				;she's said her corpse line, have her pick a new package
+				EVP
+				set RelmynaSaidToCorpse to 2				
+			endif
+		else
+			set RelmynaSayToCorpse to RelmynaSayToCorpse - getSecondsPassed
+		endif
+
+
+	endif
+
+
+	;Handles the noble sacrifice scene in SE09
+	if playerSacrifice == 1
+		SERelmynaVerenimRef.pushActorAway player 1
+		cast SE09SacrificeSpell player
+		player.playMagicShaderVisuals effectAtronachStorm 10
+		AddTopic SE09ExaltedPain
+		set playerSacrifice to 2
+			
+	endif
+
+	
+
+
+
+
+	;This performs the ceremony monologue in SE09
+	if getStage SE09 >= 100 && getStage SE09 < 170
+
+		if getStage SE09 == 100
+			if ceremonyAnimStage == 0
+				;Start the opening of the lid of pool
+				SE09PoolLidAnim.Playgroup Equip 0
+
+				;Start pool mist
+				SE09PoolFXMiscAnim.enable			;because it has collision and named for the mouse over
+				SE09PoolFXMiscAnim.Playgroup Equip 0
+
+				;turn on light
+				SE09GooLight01Ref.enable
+
+				set ceremonyAnimStage to 1
+			endif
+		endif	
+		
+		;continue opening the lid of the pool
+		if ceremonyAnimStage == 1
+			if SE09PoolLidAnim.isAnimPlaying == 0 
+				SE09PoolLidAnim.Playgroup Forward 0
+				set ceremonyAnimStage to 2
+			endif
+		endif
+		
+		;THIS MIGHT NEED DOONCE CONDITIONALIZATION
+		if getStage SE09 == 160
+			set GatekeeperRef to SE09.rebuiltGatekeeperRef
+			look GatekeeperRef
+		endif
+	
+
+		if RelmynaSayLength <= 0 && getKnockedState != 1
+			;DO THESE THINGS BEFORE SAYING LINE:
+				if getStage SE09 == 115
+					if ceremonyCastStage == 0			
+						cast SE09CeremonySpell SERelmynaVerenimRef
+						set ceremonyCastStage to ceremonyCastStage + 1
+					endif
+				endif
+				if getStage SE09 == 125
+					if ceremonyCastStage == 1			
+						cast SE09CeremonySpell SERelmynaVerenimRef
+						set ceremonyCastStage to ceremonyCastStage + 1
+					endif
+				endif
+				if getStage SE09 == 135
+					if ceremonyCastStage == 2			
+						cast SE09CeremonySpell SERelmynaVerenimRef
+						set ceremonyCastStage to ceremonyCastStage + 1
+					endif
+				endif
+				if getStage SE09 == 145
+					if ceremonyCastStage == 3			
+						cast SE09CeremonySpell SERelmynaVerenimRef
+						set ceremonyCastStage to ceremonyCastStage + 1
+					endif
+				endif
+				if getStage SE09 == 155
+					if ceremonyCastStage == 4			
+						cast SE09CeremonySpell SERelmynaVerenimRef
+						set ceremonyCastStage to ceremonyCastStage + 1
+					endif
+				endif
+
+			;SAY LINE
+			set RelmynaSayLength to Say SE09Ceremony 		;The topics are conditioned and say once'd so that repeated says of the same topic drop through the stack
+
+			;when she is repeating instructions to the player "Place the X into the cistern" add a delay so she doesn't repeat it immediately
+			if getStage SE09 == 100 || getStage SE09 == 110 || getStage SE09 == 120 || getStage SE09 == 130 || getStage SE09 == 140 || getStage SE09 == 150 
+				set RelmynaSayLength to RelmynaSayLength + 4
+			endif
+						
+
+		else
+			Set RelmynaSayLength to RelmynaSayLength - GetSecondsPassed
+		endif
+	
+	endif
+
+
+	;This makes Relmyna say things to her victims when she experiments on them
+		if ( getIsCurrentPackage SERelmynaExperimentVictim1 == 1 && getDistance XSE09ExperimentHere1 < 100)  || ( getIsCurrentPackage SERelmynaExperimentVictim2 == 1 && getDistance XSE09ExperimentHere2 < 100 ) || (getIsCurrentPackage SERelmynaExperimentVictim3 == 1 &&  getDistance XSE09ExperimentHere3 < 100)  || getIsCurrentPackage SERelmynaExperimentTakeNotes == 1
+			if RelmynaSayLength <= 0 && getKnockedState != 1
+				set takeNotes to 0			;this was set to 1 in SE09VictimsScript when they get hit with her spell				
+				evp
+				set RelmynaSayLength to Say SE09MiscRelmynaExperiment		;infos in SE09Misc quest
+				set RelmynaSayLength to RelmynaSayLength + 4		;pad it so see takes a moment before continuing
+
+			else
+				Set RelmynaSayLength to RelmynaSayLength - GetSecondsPassed
+			endif
+		endif
+
+End ;GameMode
+
+
+Begin OnHit Player
+	
+	;End the visit with Gatekeeper Scene early
+		if GetIsCurrentPackage SE02RelmynaVisitGatekeeper == 1
+		set RelmynaVisitDone to 1		
+		set RelmynaVisitStage to 0
+		stopLook
+		EVP
+		gatekeeperRef.evp
+	endif
+End
+
+
+
+Begin OnActivate
+
+	;here i am faking a greeting so i can reuse the SE09Ceremony infos, and not let the player interrupt Relymna Verenim at other times during SE09 Ceremony scene
+	if getStage SE09 == 100
+		startConversation Player SE09CeremonyStart 
+	Elseif getStage SE09 == 110 || getStage SE09 == 120 || getStage SE09 == 130 || getStage SE09 == 140 
+		startConversation Player SE09Ceremony
+	Elseif getStage SE09 >= 105 && getStage SE09 < 170
+		Message "Relmyna Verenim is busy and can't talk to you at the moment."
+	Elseif RelmynaVisitStage > 0
+		;don't let the player interup the discussion she has with the Gatekeeper in SE02
+		Message "Relmyna Verenim can't talk to you at the moment."
+	Else
+		Activate
+	endif
+
+
+End ;OnActivate
+
+
+
+Begin OnPackageChange SE02RelmynaVisitGatekeeper
+		;if for some reason she changes packages before she is done with the crying scene, reset the variables associated with that scene (could happen if the player kills the Gatekeeper while she is talking to him)
+		set RelmynaVisitDone to 1		
+		set RelmynaVisitStage to 0
+End 
+
+Begin OnPackageChange SE09RelmynaPerfomCeremony
+	stopLook
+End 
+
+
+Begin OnPackageStart SERelmynaResurrectVictim1
+	ResurrectSpellTargetRef.moveto SE09CagedVictim01REF			;can't aim properly at a dead NPC so move one of these invisible objects you can shoot at to the location of the dead NPC -- its in the X Target Data of the XHeadingMaker used by the package as the location
+End			
+
+Begin OnPackageStart SERelmynaResurrectVictim2
+	ResurrectSpellTargetRef.moveto SE09CagedVictim02REF			;can't aim properly at a dead NPC so move one of these invisible objects you can shoot at to the location of the dead NPC -- its in the X Target Data of the XHeadingMaker used by the package as the location
+End
+
+Begin OnPackageStart SERelmynaResurrectVictim3
+	ResurrectSpellTargetRef.moveto SE09CagedVictim03REF		;can't aim properly at a dead NPC so move one of these invisible objects you can shoot at to the location of the dead NPC -- its in the X Target Data of the XHeadingMaker used by the package as the location
+End
+
+
+Begin OnPackageStart SERelmynaExperimentVictim1
+	if playerSeenExperiment == 0
+		if getDistance Player < 512
+			set playerSeenExperiment to 1
+			addTopic SE09Victims
+		endif
+	endif
+End
+
+Begin OnPackageEnd SERelmynaResurrectVictim1
+	set SE09CagedVictim01REF.imDead to 0
+	evp
+	SE09CagedVictim01REF.playMagicShaderVisuals effectReanimate 5
+	SE09CagedVictim01REF.resurrect 1
+	if playerSeenExperiment == 0
+		if getDistance Player < 512
+			set playerSeenExperiment to 1
+			addTopic SE09Victims
+		endif
+	endif
+End
+
+
+Begin OnPackageEnd SERelmynaResurrectVictim2
+	set SE09CagedVictim02REF.imDead to 0
+	evp
+	SE09CagedVictim02REF.playMagicShaderVisuals effectReanimate 5
+	SE09CagedVictim02REF.resurrect 1
+End
+
+Begin OnPackageEnd SERelmynaVerenimWorship
+	set prayed to 1
+	evp
+end
+
+Begin OnPackageEnd SERelmynaResurrectVictim3
+	set SE09CagedVictim03REF.imDead to 0
+	evp
+	SE09CagedVictim03REF.playMagicShaderVisuals effectReanimate 5
+	SE09CagedVictim03REF.resurrect 1
+
+	;Clear out the diedCount variable on the victims so she will pick their Experiment/Resurrect packages again
+	set SE09CagedVictim01REF.diedCounter to 0
+	set SE09CagedVictim02REF.diedCounter to 0
+	set SE09CagedVictim03REF.diedCounter to 0
+	set Prayed to 0
+
+End
+
+
+Begin OnPackageStart SE09RelmynaPerfomCeremony
+	SetGhost 1
+
+End
+
+Begin OnPackageChange SE09RelmynaPerfomCeremony
+	SetGhost 0
+
+End

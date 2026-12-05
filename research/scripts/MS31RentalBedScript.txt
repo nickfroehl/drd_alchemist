@@ -1,0 +1,12 @@
+Scriptname MS31RentalBedScript
+
+begin OnActivate
+
+if ( GetStage MS31 < 10 ) && ( IsActionRef Player == 1 )
+	set MS31.fQuestDelayTime to .1
+	Activate
+else
+	Activate
+endif
+
+end

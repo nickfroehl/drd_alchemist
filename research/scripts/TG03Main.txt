@@ -1,0 +1,10 @@
+ScriptName TG03Main
+
+Short TrackConversation
+Short GuardsTrack
+Short TotalDead
+Float BloodPrice
+Short PChasBloodPrice
+Short UmogAtHome
+Short BustInCupboard
+

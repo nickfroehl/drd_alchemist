@@ -1,0 +1,16 @@
+ScriptName TG09EnableMonsters
+
+Begin GameMode
+	If GetStage TG09Arrow >=20 && GetStage TG09Arrow < 100
+		If Player.GetDistance ClimbingStairsMarker <= 128
+			TG09CreatureSideRoom.Enable
+			TG09CreatureBackRoom.Enable
+		Endif
+		If Player.GetDistance ClimbingTopStairsMarker <= 128
+			TG09CreatureBalconyLeft.Enable
+			TG09CreatureBalconyRight.Enable
+			TG09CreatureFinal.Enable
+			SetStage TG09Arrow 5
+		EndIf
+	Endif
+End

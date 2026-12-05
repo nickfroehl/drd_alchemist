@@ -1,0 +1,7 @@
+scn DaedricSiegeEngineSCRIPT
+
+begin OnLoad
+	; all the stuff to keep player from messing with it
+	setghost 1
+end
+

@@ -1,0 +1,43 @@
+ScriptName SE37MiriliCommandSpellScript
+
+Ref MyRef
+Short SpellCast
+
+Begin ScriptEffectUpdate
+	If SpellCast == 0
+		If GetStage SE37 == 20
+			If GetInFaction SEBaliwogFaction == 1									; Creature is a Baliwog if it is in the faction
+				If GetDistance SEMiriliUlvenRef < 768								; If Mirili is close enough, she will attemp to paralyze it
+					Set MyRef to GetSelf													; creature running this spell script tells Mirili to cast the spell
+					SEMiriliUlvenRef.Cast SELpMiriliParalyze MyRef
+					Set SpellCast to 1
+				EndIf
+			EndIf
+		ElseIf GetStage SE37 == 30
+			If GetInFaction SEElytraFaction == 1										; duplicated for Elytra
+				Message "right type"
+				If GetDistance SEMiriliUlvenRef < 768
+					Set MyRef to GetSelf
+					SEMiriliUlvenRef.Cast SELpMiriliParalyze MyRef
+					Set SpellCast to 1
+				EndIf
+			EndIf
+		ElseIf GetStage SE37 == 40
+			If GetInFaction SEGnarlFaction == 1										; duplicated for Gnarl
+				If GetDistance SEMiriliUlvenRef < 768
+					Set MyRef to GetSelf
+					SEMiriliUlvenRef.Cast SELpMiriliParalyze MyRef
+					Set SpellCast to 1
+				EndIf
+			EndIf
+		ElseIf GetStage SE37 == 50			
+			If GetInFaction SEScalonFaction == 1										; duplicated for Scalon
+				If GetDistance SEMiriliUlvenRef < 768
+					Set MyRef to GetSelf
+					SEMiriliUlvenRef.Cast SELpMiriliParalyze MyRef
+					Set SpellCast to 1
+				EndIf
+			EndIf
+		EndIf
+	EndIf
+End

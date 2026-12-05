@@ -1,0 +1,68 @@
+scn RuinsTrapFloorLoopingSCRIPT
+
+short timer
+ref mySelf
+ref myParent
+short busy
+short LoopActive
+short TrapOpen
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onLoad
+
+	set mySelf to getSelf
+	set myParent to getParentRef
+	set LoopActive to 1
+	set TrapOpen to 0
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onActivate
+
+	if LoopActive == 1
+		set LoopActive to 0
+	elseif LoopActive != 1
+		set LoopActive to 1
+	endif
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin gameMode
+
+	if Timer > 0
+		set Timer to (timer - getSecondsPassed)
+	endif
+
+	if timer <= 0 && LoopActive == 1
+		if TrapOpen == 0
+			playgroup forward 0
+			set TrapOpen to 1
+			disableLinkedPathpoints
+		elseIf TrapOpen == 1
+			playgroup backward 0
+			set TrapOpen to 0
+			enableLinkedPathpoints
+		endif
+
+		set timer to 70
+	endif
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onReset
+
+	reset3DState
+	enableLinkedPathPoints
+	set mySelf to getSelf
+	set myParent to getParentRef
+	set LoopActive to 1
+	set TrapOpen to 0
+	
+end

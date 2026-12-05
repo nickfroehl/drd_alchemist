@@ -1,0 +1,58 @@
+Scriptname Dark19StatueScript
+
+short Move
+short Cast
+ref ActorRef
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+if GetStage Dark19Whispers < 10
+	if Cast == 0
+		MessageBox "You reach up, kiss the Lucky Old Lady on the cheek, and hope you'll get your wish."
+		set Cast to 1
+	endif	
+endif
+
+
+if GetStage Dark19Whispers == 10 && Dark19Whispers.Speak == 0
+	LadyLuckAfter.Say Dark19StatueTalk1 1 TheNightMother
+	set Dark19Whispers.Speak to 1
+	set Dark19Whispers.ArquenMarker to 0
+endif
+
+
+if GetStage Dark19Whispers == 10 && Dark19Whispers.Speak >= 4 	
+	MessageBox "You have already spoken to the Night Mother. You must take the information she gave you to Arquen, at the Cheydinhal Sanctuary. After you have spoken to Arquen, you may return to the Night Mother statue again in one week's time."
+endif
+
+	else
+		set cast to 1
+
+endif
+
+ 
+set ActorRef to GetActionRef
+
+End
+
+
+
+
+
+
+Begin GameMode
+
+if Dark18Mother.StatueMove == 1 && Move == 0
+	playgroup equip 1
+	set Move to 1
+endif
+
+if Cast == 1
+	LadyCastRef.Cast DarkLadyLuck ActorRef
+	set Cast to 0
+endif
+
+
+End

@@ -1,0 +1,657 @@
+form_id,editor_id,ingredient,si_editor_prefix,slot,effect_id,effect,code,actor_value,hostile,provenance
+0003365C,AlkanetFlower,Alkanet Flower,0,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+0003365C,AlkanetFlower,Alkanet Flower,0,2,RSPO,Resist Poison,RSPO,,0,vanilla
+0003365C,AlkanetFlower,Alkanet Flower,0,3,LGHT,Light,LGHT,,0,vanilla
+0003365C,AlkanetFlower,Alkanet Flower,0,4,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0001AE7A,SEMAlocasiaFruit,Alocasia Fruit,1,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0001AE7A,SEMAlocasiaFruit,Alocasia Fruit,1,2,LGHT,Light,LGHT,,0,vanilla
+0001AE7A,SEMAlocasiaFruit,Alocasia Fruit,1,3,REHE,Restore Health,REHE,,0,vanilla
+0001AE7A,SEMAlocasiaFruit,Alocasia Fruit,1,4,DGSP,Damage Magicka,DGSP,,1,vanilla
+000A7924,AloeVeraLeaves,Aloe Vera Leaves,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+000A7924,AloeVeraLeaves,Aloe Vera Leaves,0,2,REHE,Restore Health,REHE,,0,vanilla
+000A7924,AloeVeraLeaves,Aloe Vera Leaves,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+000A7924,AloeVeraLeaves,Aloe Vera Leaves,0,4,INVI,Invisibility,INVI,,0,vanilla
+000704A0,Ambrosia,Ambrosia,0,1,REHE,Restore Health,REHE,,0,vanilla
+0003365D,Apple,Apple,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003365D,Apple,Apple,0,2,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+0003365D,Apple,Apple,0,3,FOAT:2,Fortify Willpower,FOAT,2,0,vanilla
+0003365D,Apple,Apple,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+00040CC0,SEBruscusDannusApple,Apple,1,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00040CC0,SEBruscusDannusApple,Apple,1,2,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00040CC0,SEBruscusDannusApple,Apple,1,3,FOAT:2,Fortify Willpower,FOAT,2,0,vanilla
+00040CC0,SEBruscusDannusApple,Apple,1,4,DGHE,Damage Health,DGHE,,1,vanilla
+00052F85,SE32Apple,Apple,1,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00052F85,SE32Apple,Apple,1,2,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00052F85,SE32Apple,Apple,1,3,FOAT:2,Fortify Willpower,FOAT,2,0,vanilla
+00052F85,SE32Apple,Apple,1,4,DGHE,Damage Health,DGHE,,1,vanilla
+0003365E,Arrowroot,Arrowroot,0,1,REAT:3,Restore Agility,REAT,3,0,vanilla
+0003365E,Arrowroot,Arrowroot,0,2,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+0003365E,Arrowroot,Arrowroot,0,3,FOAT:0,Fortify Strength,FOAT,0,0,vanilla
+0003365E,Arrowroot,Arrowroot,0,4,BRDN,Burden,BRDN,,1,vanilla
+00081A68,SEAshenRemains,Ashen Remains,1,1,FOFA,Fortify Fatigue,FOFA,,0,drd_script
+00081A68,SEAshenRemains,Ashen Remains,1,2,FOAT:7,Fortify Luck,FOAT,7,0,drd_script
+00081A68,SEAshenRemains,Ashen Remains,1,3,SLNC,Silence,SLNC,,1,drd_script
+00081A68,SEAshenRemains,Ashen Remains,1,4,FIDG,Fire Damage,FIDG,,1,drd_script
+000977DD,MS40VampireDust,Ashes of Hindaril,0,1,SLNC,Silence,SLNC,,1,vanilla
+000977DD,MS40VampireDust,Ashes of Hindaril,0,2,RSDI,Resist Disease,RSDI,,0,vanilla
+000977DD,MS40VampireDust,Ashes of Hindaril,0,3,FRDG,Frost Damage,FRDG,,1,vanilla
+000977DD,MS40VampireDust,Ashes of Hindaril,0,4,INVI,Invisibility,INVI,,0,vanilla
+0001B035,SEMAsterBloomCore,Aster Bloom Core,1,1,REAT:3,Restore Agility,REAT,3,0,vanilla
+0001B035,SEMAsterBloomCore,Aster Bloom Core,1,2,DSPL,Dispel,DSPL,,0,vanilla
+0001B035,SEMAsterBloomCore,Aster Bloom Core,1,3,SHLD,Shield,SHLD,,0,vanilla
+0001B035,SEMAsterBloomCore,Aster Bloom Core,1,4,BRDN,Burden,BRDN,,1,vanilla
+0003365F,Beef,Beef,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003365F,Beef,Beef,0,2,SHLD,Shield,SHLD,,0,vanilla
+0003365F,Beef,Beef,0,3,FOAT:3,Fortify Agility,FOAT,3,0,vanilla
+0003365F,Beef,Beef,0,4,DSPL,Dispel,DSPL,,0,vanilla
+000A7933,BergamotSeeds,Bergamot Seeds,0,1,RSDI,Resist Disease,RSDI,,0,vanilla
+000A7933,BergamotSeeds,Bergamot Seeds,0,2,DSPL,Dispel,DSPL,,0,vanilla
+000A7933,BergamotSeeds,Bergamot Seeds,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+000A7933,BergamotSeeds,Bergamot Seeds,0,4,SLNC,Silence,SLNC,,1,vanilla
+0003BABD,SEDBlackTar,Black Tar,1,1,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0003BABD,SEDBlackTar,Black Tar,1,2,DGAT:4,Damage Speed,DGAT,4,1,vanilla
+0003BABD,SEDBlackTar,Black Tar,1,3,DGHE,Damage Health,DGHE,,1,vanilla
+0003BABD,SEDBlackTar,Black Tar,1,4,SHDG,Shock Damage,SHDG,,1,vanilla
+00033663,Blackberry,Blackberry,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00033663,Blackberry,Blackberry,0,2,RSSH,Resist Shock,RSSH,,0,vanilla
+00033663,Blackberry,Blackberry,0,3,FOAT:5,Fortify Endurance,FOAT,5,0,vanilla
+00033663,Blackberry,Blackberry,0,4,RESP,Restore Magicka,RESP,,0,vanilla
+0004340E,SE38Item1,Blind Watcher's Eye,1,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+0004340E,SE38Item1,Blind Watcher's Eye,1,2,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0004340E,SE38Item1,Blind Watcher's Eye,1,3,LGHT,Light,LGHT,,0,vanilla
+0004340E,SE38Item1,Blind Watcher's Eye,1,4,RFLC,Reflect Spell,RFLC,,0,vanilla
+00043430,SE38MuseumItem1,Blind Watcher's Eye,1,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+00043430,SE38MuseumItem1,Blind Watcher's Eye,1,2,FOSP,Fortify Magicka,FOSP,,0,vanilla
+00043430,SE38MuseumItem1,Blind Watcher's Eye,1,3,LGHT,Light,LGHT,,0,vanilla
+00043430,SE38MuseumItem1,Blind Watcher's Eye,1,4,RFLC,Reflect Spell,RFLC,,0,vanilla
+0001F3AA,SEDBlisterPodCap,Blister Pod Cap,1,1,RESP,Restore Magicka,RESP,,0,vanilla
+0001F3AA,SEDBlisterPodCap,Blister Pod Cap,1,2,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0001F3AA,SEDBlisterPodCap,Blister Pod Cap,1,3,NEYE,Night-Eye,NEYE,,0,vanilla
+0001F3AA,SEDBlisterPodCap,Blister Pod Cap,1,4,INVI,Invisibility,INVI,,0,vanilla
+00033664,Bloodgrass,Bloodgrass,0,1,CHML,Chameleon,CHML,,0,vanilla
+00033664,Bloodgrass,Bloodgrass,0,2,RSPA,Resist Paralysis,RSPA,,0,vanilla
+00033664,Bloodgrass,Bloodgrass,0,3,BRDN,Burden,BRDN,,1,vanilla
+00033664,Bloodgrass,Bloodgrass,0,4,FOHE,Fortify Health,FOHE,,0,vanilla
+00033665,BoarMeat,Boar Meat,0,1,REHE,Restore Health,REHE,,0,vanilla
+00033665,BoarMeat,Boar Meat,0,2,DGAT:4,Damage Speed,DGAT,4,1,vanilla
+00033665,BoarMeat,Boar Meat,0,3,FOHE,Fortify Health,FOHE,,0,vanilla
+00033665,BoarMeat,Boar Meat,0,4,BRDN,Burden,BRDN,,1,vanilla
+0008446C,BogBeaconAscoCap01,Bog Beacon Asco Cap,0,1,RESP,Restore Magicka,RESP,,0,drd_script
+0008446C,BogBeaconAscoCap01,Bog Beacon Asco Cap,0,2,SHLD,Shield,SHLD,,0,drd_script
+0008446C,BogBeaconAscoCap01,Bog Beacon Asco Cap,0,3,WABR,Water Breathing,WABR,,0,drd_script
+0008446C,BogBeaconAscoCap01,Bog Beacon Asco Cap,0,4,SLNC,Silence,SLNC,,1,drd_script
+00044E61,SEShamblesMarrow,Bone Marrow,1,1,DGHE,Damage Health,DGHE,,1,vanilla
+00044E61,SEShamblesMarrow,Bone Marrow,1,2,FRDG,Frost Damage,FRDG,,1,vanilla
+00044E61,SEShamblesMarrow,Bone Marrow,1,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+00044E61,SEShamblesMarrow,Bone Marrow,1,4,PARA,Paralyze,PARA,,1,vanilla
+00052443,SEBoneShard,Bone Shard,1,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+00052443,SEBoneShard,Bone Shard,1,2,FRSH,Frost Shield,FRSH,,0,vanilla
+00052443,SEBoneShard,Bone Shard,1,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+00052443,SEBoneShard,Bone Shard,1,4,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+0001EBFF,Bonemeal,Bonemeal,0,1,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0001EBFF,Bonemeal,Bonemeal,0,2,RSFI,Resist Fire,RSFI,,0,vanilla
+0001EBFF,Bonemeal,Bonemeal,0,3,FOAT:7,Fortify Luck,FOAT,7,0,vanilla
+0001EBFF,Bonemeal,Bonemeal,0,4,NEYE,Night-Eye,NEYE,,0,vanilla
+00048734,MG01Bonemeal,Bonemeal,0,1,DGFA,Damage Fatigue,DGFA,,1,vanilla
+00048734,MG01Bonemeal,Bonemeal,0,2,RSFI,Resist Fire,RSFI,,0,vanilla
+00048734,MG01Bonemeal,Bonemeal,0,3,FOAT:7,Fortify Luck,FOAT,7,0,vanilla
+00048734,MG01Bonemeal,Bonemeal,0,4,NEYE,Night-Eye,NEYE,,0,vanilla
+00023D89,Breadloaf,Bread Loaf,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00023D89,Breadloaf,Bread Loaf,0,2,DTCT,Detect Life,DTCT,,0,vanilla
+00023D89,Breadloaf,Bread Loaf,0,3,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+00023D89,Breadloaf,Bread Loaf,0,4,DGAT:0,Damage Strength,DGAT,0,1,vanilla
+0006251E,CairnBoleteCap,Cairn Bolete Cap,0,1,REHE,Restore Health,REHE,,0,vanilla
+0006251E,CairnBoleteCap,Cairn Bolete Cap,0,2,DGAT:1,Damage Intelligence,DGAT,1,1,vanilla
+0006251E,CairnBoleteCap,Cairn Bolete Cap,0,3,RSPA,Resist Paralysis,RSPA,,0,vanilla
+0006251E,CairnBoleteCap,Cairn Bolete Cap,0,4,SHDG,Shock Damage,SHDG,,1,vanilla
+00033666,Carrot,Carrot,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00033666,Carrot,Carrot,0,2,NEYE,Night-Eye,NEYE,,0,vanilla
+00033666,Carrot,Carrot,0,3,FOAT:1,Fortify Intelligence,FOAT,1,0,vanilla
+00033666,Carrot,Carrot,0,4,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+00082DE2,DarkCarrot,Carrot of Seeing,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00082DE2,DarkCarrot,Carrot of Seeing,0,2,NEYE,Night-Eye,NEYE,,0,vanilla
+00082DE2,DarkCarrot,Carrot of Seeing,0,3,FOAT:1,Fortify Intelligence,FOAT,1,0,vanilla
+00082DE2,DarkCarrot,Carrot of Seeing,0,4,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+00033668,CheeseWedge,Cheese Wedge,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00033668,CheeseWedge,Cheese Wedge,0,2,RSFI,Resist Fire,RSFI,,0,vanilla
+00033668,CheeseWedge,Cheese Wedge,0,3,FISH,Fire Shield,FISH,,0,vanilla
+00033668,CheeseWedge,Cheese Wedge,0,4,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+00033669,CheeseWheel,Cheese Wheel,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00033669,CheeseWheel,Cheese Wheel,0,2,RSPA,Resist Paralysis,RSPA,,0,vanilla
+00033669,CheeseWheel,Cheese Wheel,0,3,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00033669,CheeseWheel,Cheese Wheel,0,4,FOAT:2,Fortify Willpower,FOAT,2,0,vanilla
+0008529C,CinnabarPolyporeCap02,Cinnabar Polypore Red Cap,0,1,RSPO,Resist Poison,RSPO,,0,drd_script
+0008529C,CinnabarPolyporeCap02,Cinnabar Polypore Red Cap,0,2,WAWA,Water Walking,WAWA,,0,drd_script
+0008529C,CinnabarPolyporeCap02,Cinnabar Polypore Red Cap,0,3,DGFA,Damage Fatigue,DGFA,,1,drd_script
+0008529C,CinnabarPolyporeCap02,Cinnabar Polypore Red Cap,0,4,PARA,Paralyze,PARA,,1,drd_script
+0008529B,CinnabarPolyporeCap01,Cinnabar Polypore Yellow Cap,0,1,REAT:5,Restore Endurance,REAT,5,0,drd_script
+0008529B,CinnabarPolyporeCap01,Cinnabar Polypore Yellow Cap,0,2,FOAT:5,Fortify Endurance,FOAT,5,0,drd_script
+0008529B,CinnabarPolyporeCap01,Cinnabar Polypore Yellow Cap,0,3,FOAT:6,Fortify Personality,FOAT,6,0,drd_script
+0008529B,CinnabarPolyporeCap01,Cinnabar Polypore Yellow Cap,0,4,RFLC,Reflect Spell,RFLC,,0,drd_script
+0003366A,ClannfearClaws,Clannfear Claws,0,1,DGHE,Damage Health,DGHE,,1,drd_script
+0003366A,ClannfearClaws,Clannfear Claws,0,2,RSDI,Resist Disease,RSDI,,0,drd_script
+0003366A,ClannfearClaws,Clannfear Claws,0,3,PARA,Paralyze,PARA,,1,drd_script
+0003366A,ClannfearClaws,Clannfear Claws,0,4,CUDI,Cure Disease,CUDI,,0,drd_script
+00084472,CloudedFunnelCap,Clouded Funnel Cap,0,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+00084472,CloudedFunnelCap,Clouded Funnel Cap,0,2,FOAT:1,Fortify Intelligence,FOAT,1,0,vanilla
+00084472,CloudedFunnelCap,Clouded Funnel Cap,0,3,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+00084472,CloudedFunnelCap,Clouded Funnel Cap,0,4,DGSP,Damage Magicka,DGSP,,1,vanilla
+000A7925,ColumbineRootPulp,Columbine Root Pulp,0,1,REAT:6,Restore Personality,REAT,6,0,vanilla
+000A7925,ColumbineRootPulp,Columbine Root Pulp,0,2,RSFR,Resist Frost,RSFR,,0,vanilla
+000A7925,ColumbineRootPulp,Columbine Root Pulp,0,3,FOSP,Fortify Magicka,FOSP,,0,vanilla
+000A7925,ColumbineRootPulp,Columbine Root Pulp,0,4,CHML,Chameleon,CHML,,0,vanilla
+000402E9,SEDCongealedPutrescence,Congealed Putrescence,1,1,REAT:0,Restore Strength,REAT,0,0,vanilla
+000402E9,SEDCongealedPutrescence,Congealed Putrescence,1,2,FIDG,Fire Damage,FIDG,,1,vanilla
+000402E9,SEDCongealedPutrescence,Congealed Putrescence,1,3,RESP,Restore Magicka,RESP,,0,vanilla
+000402E9,SEDCongealedPutrescence,Congealed Putrescence,1,4,DGHE,Damage Health,DGHE,,1,vanilla
+0003366B,Corn,Corn,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003366B,Corn,Corn,0,2,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+0003366B,Corn,Corn,0,3,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+0003366B,Corn,Corn,0,4,LISH,Shock Shield,LISH,,0,vanilla
+00052F87,SE32Corn,Corn,1,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00052F87,SE32Corn,Corn,1,2,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+00052F87,SE32Corn,Corn,1,3,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+00052F87,SE32Corn,Corn,1,4,LISH,Shock Shield,LISH,,0,vanilla
+0003366C,CrabMeat,Crab Meat,0,1,REAT:5,Restore Endurance,REAT,5,0,vanilla
+0003366C,CrabMeat,Crab Meat,0,2,RSSH,Resist Shock,RSSH,,0,vanilla
+0003366C,CrabMeat,Crab Meat,0,3,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0003366C,CrabMeat,Crab Meat,0,4,FISH,Fire Shield,FISH,,0,vanilla
+0001EC8F,DaedraHeart,Daedra Heart,0,1,REHE,Restore Health,REHE,,0,vanilla
+0001EC8F,DaedraHeart,Daedra Heart,0,2,LISH,Shock Shield,LISH,,0,vanilla
+0001EC8F,DaedraHeart,Daedra Heart,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+0001EC8F,DaedraHeart,Daedra Heart,0,4,SLNC,Silence,SLNC,,1,vanilla
+00033670,DaedraSilk,Daedra Silk,0,1,BRDN,Burden,BRDN,,1,vanilla
+00033670,DaedraSilk,Daedra Silk,0,2,NEYE,Night-Eye,NEYE,,0,vanilla
+00033670,DaedraSilk,Daedra Silk,0,3,CHML,Chameleon,CHML,,0,vanilla
+00033670,DaedraSilk,Daedra Silk,0,4,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+00033671,DaedraVenin,Daedra Venin,0,1,PARA,Paralyze,PARA,,1,vanilla
+00033671,DaedraVenin,Daedra Venin,0,2,REFA,Restore Fatigue,REFA,,0,vanilla
+00033671,DaedraVenin,Daedra Venin,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+00033671,DaedraVenin,Daedra Venin,0,4,REDG,Reflect Damage,REDG,,0,vanilla
+00033672,DaedrothTeeth,Daedroth Teeth,0,1,NEYE,Night-Eye,NEYE,,0,vanilla
+00033672,DaedrothTeeth,Daedroth Teeth,0,2,FRSH,Frost Shield,FRSH,,0,vanilla
+00033672,DaedrothTeeth,Daedroth Teeth,0,3,BRDN,Burden,BRDN,,1,vanilla
+00033672,DaedrothTeeth,Daedroth Teeth,0,4,LGHT,Light,LGHT,,0,vanilla
+00043410,SE38Item2,Deformed Swamp Tentacle,1,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00043432,SE38MuseumItem2,Deformed Swamp Tentacle,1,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00071FC8,SE43DogFood,Dog Food,1,1,FOHE,Fortify Health,FOHE,,0,vanilla
+00071FC8,SE43DogFood,Dog Food,1,2,DGFA,Damage Fatigue,DGFA,,1,vanilla
+00071FC8,SE43DogFood,Dog Food,1,3,DSPL,Dispel,DSPL,,0,vanilla
+00071FC8,SE43DogFood,Dog Food,1,4,DGSP,Damage Magicka,DGSP,,1,vanilla
+00025039,DragonsTongue,Dragon's Tongue,0,1,RSFI,Resist Fire,RSFI,,0,vanilla
+00025039,DragonsTongue,Dragon's Tongue,0,2,DGHE,Damage Health,DGHE,,1,vanilla
+00025039,DragonsTongue,Dragon's Tongue,0,3,REHE,Restore Health,REHE,,0,vanilla
+00025039,DragonsTongue,Dragon's Tongue,0,4,FISH,Fire Shield,FISH,,0,vanilla
+00033673,DreughWax,Dreugh Wax,0,1,DGFA,Damage Fatigue,DGFA,,1,vanilla
+00033673,DreughWax,Dreugh Wax,0,2,RSPO,Resist Poison,RSPO,,0,vanilla
+00033673,DreughWax,Dreugh Wax,0,3,WABR,Water Breathing,WABR,,0,vanilla
+00033673,DreughWax,Dreugh Wax,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+0008529D,DryadSaddlePolyporeCap,Dryad Saddle Polypore Cap,0,1,REAT:7,Restore Luck,REAT,7,0,vanilla
+0008529D,DryadSaddlePolyporeCap,Dryad Saddle Polypore Cap,0,2,RSFR,Resist Frost,RSFR,,0,vanilla
+0008529D,DryadSaddlePolyporeCap,Dryad Saddle Polypore Cap,0,3,DGAT:4,Damage Speed,DGAT,4,1,vanilla
+0008529D,DryadSaddlePolyporeCap,Dryad Saddle Polypore Cap,0,4,FRDG,Frost Damage,FRDG,,1,vanilla
+0001EBFE,Ectoplasm,Ectoplasm,0,1,SHDG,Shock Damage,SHDG,,1,vanilla
+0001EBFE,Ectoplasm,Ectoplasm,0,2,DSPL,Dispel,DSPL,,0,vanilla
+0001EBFE,Ectoplasm,Ectoplasm,0,3,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0001EBFE,Ectoplasm,Ectoplasm,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+0008529E,ElfCupCap,Elf Cup Cap,0,1,DGAT:2,Damage Willpower,DGAT,2,1,vanilla
+0008529E,ElfCupCap,Elf Cup Cap,0,2,CUDI,Cure Disease,CUDI,,0,vanilla
+0008529E,ElfCupCap,Elf Cup Cap,0,3,FOAT:0,Fortify Strength,FOAT,0,0,vanilla
+0008529E,ElfCupCap,Elf Cup Cap,0,4,DGAT:1,Damage Intelligence,DGAT,1,1,vanilla
+00044E5D,SEElytraIchor,Elytra Ichor,1,1,RESP,Restore Magicka,RESP,,0,vanilla
+00044E5D,SEElytraIchor,Elytra Ichor,1,2,BRDN,Burden,BRDN,,1,vanilla
+00044E5D,SEElytraIchor,Elytra Ichor,1,3,CHML,Chameleon,CHML,,0,vanilla
+00044E5D,SEElytraIchor,Elytra Ichor,1,4,SLNC,Silence,SLNC,,1,vanilla
+0008529F,EmeticRussulaCap,Emetic Russula Cap,0,1,DGFA,Damage Fatigue,DGFA,,1,drd_script
+0008529F,EmeticRussulaCap,Emetic Russula Cap,0,2,SHLD,Shield,SHLD,,0,drd_script
+0008529F,EmeticRussulaCap,Emetic Russula Cap,0,3,NEYE,Night-Eye,NEYE,,0,drd_script
+0008529F,EmeticRussulaCap,Emetic Russula Cap,0,4,SHDG,Shock Damage,SHDG,,1,drd_script
+00013186,SE04Felldew,Felldew,1,1,SEFF:00013185:Felldew Effect,Felldew Effect,SEFF,,0,vanilla
+000A7926,FennelSeeds,Fennel Seeds,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+000A7926,FennelSeeds,Fennel Seeds,0,2,DGAT:1,Damage Intelligence,DGAT,1,1,vanilla
+000A7926,FennelSeeds,Fennel Seeds,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+000A7926,FennelSeeds,Fennel Seeds,0,4,PARA,Paralyze,PARA,,1,vanilla
+00033675,FireSalts,Fire Salts,0,1,FIDG,Fire Damage,FIDG,,1,vanilla
+00033675,FireSalts,Fire Salts,0,2,RSFR,Resist Frost,RSFR,,0,vanilla
+00033675,FireSalts,Fire Salts,0,3,RESP,Restore Magicka,RESP,,0,vanilla
+00033675,FireSalts,Fire Salts,0,4,FISH,Fire Shield,FISH,,0,vanilla
+0001B6AE,SEMFlameStalk,Flame Stalk,1,1,REHE,Restore Health,REHE,,0,vanilla
+0001B6AE,SEMFlameStalk,Flame Stalk,1,2,FIDG,Fire Damage,FIDG,,1,vanilla
+0001B6AE,SEMFlameStalk,Flame Stalk,1,3,FRSH,Frost Shield,FRSH,,0,vanilla
+0001B6AE,SEMFlameStalk,Flame Stalk,1,4,INVI,Invisibility,INVI,,0,vanilla
+00097613,SEMFlameStalkBruscusDannus,Flame Stalk,1,1,REHE,Restore Health,REHE,,0,vanilla
+00097613,SEMFlameStalkBruscusDannus,Flame Stalk,1,2,FIDG,Fire Damage,FIDG,,1,vanilla
+00097613,SEMFlameStalkBruscusDannus,Flame Stalk,1,3,FRSH,Frost Shield,FRSH,,0,vanilla
+00097613,SEMFlameStalkBruscusDannus,Flame Stalk,1,4,INVI,Invisibility,INVI,,0,vanilla
+000A7927,FlaxSeeds,Flax Seeds,0,1,RESP,Restore Magicka,RESP,,0,vanilla
+000A7927,FlaxSeeds,Flax Seeds,0,2,FTHR,Feather,FTHR,,0,vanilla
+000A7927,FlaxSeeds,Flax Seeds,0,3,SHLD,Shield,SHLD,,0,vanilla
+000A7927,FlaxSeeds,Flax Seeds,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+00033674,Flour,Flour,0,1,REFA,Restore Fatigue,REFA,,0,drd_script
+00033674,Flour,Flour,0,2,FOAT:6,Fortify Personality,FOAT,6,0,drd_script
+00033674,Flour,Flour,0,3,FOFA,Fortify Fatigue,FOFA,,0,drd_script
+00033674,Flour,Flour,0,4,RSSH,Resist Shock,RSSH,,0,drd_script
+00084471,FlyAmanitaCap,Fly Amanita Cap,0,1,REAT:3,Restore Agility,REAT,3,0,vanilla
+00084471,FlyAmanitaCap,Fly Amanita Cap,0,2,BRDN,Burden,BRDN,,1,vanilla
+00084471,FlyAmanitaCap,Fly Amanita Cap,0,3,REHE,Restore Health,REHE,,0,vanilla
+00084471,FlyAmanitaCap,Fly Amanita Cap,0,4,SHDG,Shock Damage,SHDG,,1,vanilla
+00033687,FoxgloveNectar,Foxglove Nectar,0,1,RSPO,Resist Poison,RSPO,,0,vanilla
+00033687,FoxgloveNectar,Foxglove Nectar,0,2,RSPA,Resist Paralysis,RSPA,,0,vanilla
+00033687,FoxgloveNectar,Foxglove Nectar,0,3,REAT:7,Restore Luck,REAT,7,0,vanilla
+00033687,FoxgloveNectar,Foxglove Nectar,0,4,RSDI,Resist Disease,RSDI,,0,vanilla
+00022E5B,FrostSalts,Frost Salts,0,1,FRDG,Frost Damage,FRDG,,1,vanilla
+00022E5B,FrostSalts,Frost Salts,0,2,RSFI,Resist Fire,RSFI,,0,vanilla
+00022E5B,FrostSalts,Frost Salts,0,3,SLNC,Silence,SLNC,,1,vanilla
+00022E5B,FrostSalts,Frost Salts,0,4,FRSH,Frost Shield,FRSH,,0,vanilla
+00019529,SEDFungusStalk,Fungus Stalk,1,1,REAT:0,Restore Strength,REAT,0,0,vanilla
+00019529,SEDFungusStalk,Fungus Stalk,1,2,WAWA,Water Walking,WAWA,,0,vanilla
+00019529,SEDFungusStalk,Fungus Stalk,1,3,FOHE,Fortify Health,FOHE,,0,vanilla
+00019529,SEDFungusStalk,Fungus Stalk,1,4,RESP,Restore Magicka,RESP,,0,vanilla
+00033677,Garlic,Garlic,0,1,RSDI,Resist Disease,RSDI,,0,vanilla
+00033677,Garlic,Garlic,0,2,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+00033677,Garlic,Garlic,0,3,FRSH,Frost Shield,FRSH,,0,vanilla
+00033677,Garlic,Garlic,0,4,FOAT:0,Fortify Strength,FOAT,0,0,vanilla
+00033678,GinkgoLeaf,Ginkgo Leaf,0,1,REAT:4,Restore Speed,REAT,4,0,vanilla
+00033678,GinkgoLeaf,Ginkgo Leaf,0,2,FOSP,Fortify Magicka,FOSP,,0,vanilla
+00033678,GinkgoLeaf,Ginkgo Leaf,0,3,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00033678,GinkgoLeaf,Ginkgo Leaf,0,4,SHDG,Shock Damage,SHDG,,1,vanilla
+00033679,Ginseng,Ginseng,0,1,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00033679,Ginseng,Ginseng,0,2,CUPO,Cure Poison,CUPO,,0,vanilla
+00033679,Ginseng,Ginseng,0,3,BRDN,Burden,BRDN,,1,vanilla
+00033679,Ginseng,Ginseng,0,4,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0001EBE8,GlowDust,Glow Dust,0,1,REAT:4,Restore Speed,REAT,4,0,vanilla
+0001EBE8,GlowDust,Glow Dust,0,2,LGHT,Light,LGHT,,0,vanilla
+0001EBE8,GlowDust,Glow Dust,0,3,RFLC,Reflect Spell,RFLC,,0,vanilla
+0001EBE8,GlowDust,Glow Dust,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+00044E5E,SEGnarlBark,Gnarl Bark,1,1,REAT:5,Restore Endurance,REAT,5,0,vanilla
+00044E5E,SEGnarlBark,Gnarl Bark,1,2,SHLD,Shield,SHLD,,0,vanilla
+00044E5E,SEGnarlBark,Gnarl Bark,1,3,FISH,Fire Shield,FISH,,0,vanilla
+00044E5E,SEGnarlBark,Gnarl Bark,1,4,DGHE,Damage Health,DGHE,,1,vanilla
+0003367B,Grapes,Grapes,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003367B,Grapes,Grapes,0,2,WAWA,Water Walking,WAWA,,0,vanilla
+0003367B,Grapes,Grapes,0,3,DSPL,Dispel,DSPL,,0,vanilla
+0003367B,Grapes,Grapes,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+0008446A,GreenStainCupCap,Green Stain Cup Cap,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0008446A,GreenStainCupCap,Green Stain Cup Cap,0,2,DGAT:4,Damage Speed,DGAT,4,1,vanilla
+0008446A,GreenStainCupCap,Green Stain Cup Cap,0,3,REDG,Reflect Damage,REDG,,0,vanilla
+0008446A,GreenStainCupCap,Green Stain Cup Cap,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+0008529A,GreenStainShelfCap,Green Stain Shelf Cap,0,1,REAT:7,Restore Luck,REAT,7,0,vanilla
+0008529A,GreenStainShelfCap,Green Stain Shelf Cap,0,2,FOAT:7,Fortify Luck,FOAT,7,0,vanilla
+0008529A,GreenStainShelfCap,Green Stain Shelf Cap,0,3,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0008529A,GreenStainShelfCap,Green Stain Shelf Cap,0,4,REHE,Restore Health,REHE,,0,vanilla
+0005589A,SE07Greenmote,Greenmote,1,1,SEFF:000558C8:Greenmote Rapture,Greenmote Rapture,SEFF,,1,vanilla
+0001AE82,SEDGrummiteEggs,Grummite Eggs,1,1,DGSP,Damage Magicka,DGSP,,1,vanilla
+0001AE82,SEDGrummiteEggs,Grummite Eggs,1,2,DSPL,Dispel,DSPL,,0,vanilla
+0001AE82,SEDGrummiteEggs,Grummite Eggs,1,3,CHML,Chameleon,CHML,,0,vanilla
+0001AE82,SEDGrummiteEggs,Grummite Eggs,1,4,SLNC,Silence,SLNC,,1,vanilla
+0003367C,Ham,Ham,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003367C,Ham,Ham,0,2,REHE,Restore Health,REHE,,0,vanilla
+0003367C,Ham,Ham,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+0003367C,Ham,Ham,0,4,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+0003367D,Harrada,Harrada,0,1,DGHE,Damage Health,DGHE,,1,vanilla
+0003367D,Harrada,Harrada,0,2,DGSP,Damage Magicka,DGSP,,1,vanilla
+0003367D,Harrada,Harrada,0,3,SLNC,Silence,SLNC,,1,vanilla
+0003367D,Harrada,Harrada,0,4,PARA,Paralyze,PARA,,1,vanilla
+0004A863,SEKnightHeart,Heart of Order,1,1,SEFF:0004B082:Jyggalag's Favor,Jyggalag's Favor,SEFF,,0,vanilla
+00044E62,SESkeletalHoundTooth,Hound Tooth,1,1,CUPO,Cure Poison,CUPO,,0,vanilla
+00044E62,SESkeletalHoundTooth,Hound Tooth,1,2,DTCT,Detect Life,DTCT,,0,vanilla
+00044E62,SESkeletalHoundTooth,Hound Tooth,1,3,BRDN,Burden,BRDN,,1,vanilla
+00044E62,SESkeletalHoundTooth,Hound Tooth,1,4,INVI,Invisibility,INVI,,0,vanilla
+00071F36,DarkHumanheart,Human Heart,0,1,REHE,Restore Health,REHE,,0,vanilla
+00071F36,DarkHumanheart,Human Heart,0,2,LISH,Shock Shield,LISH,,0,vanilla
+00071F36,DarkHumanheart,Human Heart,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+00071F36,DarkHumanheart,Human Heart,0,4,SLNC,Silence,SLNC,,1,vanilla
+000CD51C,HumanHeart,Human Heart,0,1,DGHE,Damage Health,DGHE,,1,drd_script
+000CD51C,HumanHeart,Human Heart,0,2,WABR,Water Breathing,WABR,,0,drd_script
+000CD51C,HumanHeart,Human Heart,0,3,RESP,Restore Magicka,RESP,,0,drd_script
+000CD51C,HumanHeart,Human Heart,0,4,PARA,Paralyze,PARA,,1,drd_script
+00071F35,DarkHumanSkin,Human Skin,0,1,DGSP,Damage Magicka,DGSP,,1,vanilla
+00071F35,DarkHumanSkin,Human Skin,0,2,RSSH,Resist Shock,RSSH,,0,vanilla
+00071F35,DarkHumanSkin,Human Skin,0,3,REDG,Reflect Damage,REDG,,0,vanilla
+00071F35,DarkHumanSkin,Human Skin,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+00044E60,SEHungerTongue,Hunger Tongue,1,1,CUPO,Cure Poison,CUPO,,0,vanilla
+00044E60,SEHungerTongue,Hunger Tongue,1,2,CUDI,Cure Disease,CUDI,,0,vanilla
+00044E60,SEHungerTongue,Hunger Tongue,1,3,FIDG,Fire Damage,FIDG,,1,vanilla
+00044E60,SEHungerTongue,Hunger Tongue,1,4,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0003BAD3,SEMHydnumAzureGiantSpore,Hydnum Azure Giant Spore,1,1,REAT:5,Restore Endurance,REAT,5,0,vanilla
+0003BAD3,SEMHydnumAzureGiantSpore,Hydnum Azure Giant Spore,1,2,DTCT,Detect Life,DTCT,,0,vanilla
+0003BAD3,SEMHydnumAzureGiantSpore,Hydnum Azure Giant Spore,1,3,FOHE,Fortify Health,FOHE,,0,vanilla
+0003BAD3,SEMHydnumAzureGiantSpore,Hydnum Azure Giant Spore,1,4,FRSH,Frost Shield,FRSH,,0,vanilla
+000549BE,FG0xxxImpFluid,Imp Fluid,0,1,DGHE,Damage Health,DGHE,,1,vanilla
+0002EE72,ImpGall,Imp Gall,0,1,FOAT:6,Fortify Personality,FOAT,6,0,vanilla
+0002EE72,ImpGall,Imp Gall,0,2,CUPA,Cure Paralysis,CUPA,,0,vanilla
+0002EE72,ImpGall,Imp Gall,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+0002EE72,ImpGall,Imp Gall,0,4,FIDG,Fire Damage,FIDG,,1,vanilla
+0003367E,IronwoodNut,Ironwood Nut,0,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+0003367E,IronwoodNut,Ironwood Nut,0,2,RSFI,Resist Fire,RSFI,,0,vanilla
+0003367E,IronwoodNut,Ironwood Nut,0,3,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0003367E,IronwoodNut,Ironwood Nut,0,4,FOHE,Fortify Health,FOHE,,0,vanilla
+00177A2A,SQ01Potato,Jumbo Potato,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00177A2A,SQ01Potato,Jumbo Potato,0,2,SHLD,Shield,SHLD,,0,vanilla
+00177A2A,SQ01Potato,Jumbo Potato,0,3,BRDN,Burden,BRDN,,1,vanilla
+00177A2A,SQ01Potato,Jumbo Potato,0,4,FRSH,Frost Shield,FRSH,,0,vanilla
+000A7928,LadysMantleLeaves,Lady's Mantle Leaves,0,1,REHE,Restore Health,REHE,,0,vanilla
+000A7928,LadysMantleLeaves,Lady's Mantle Leaves,0,2,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+000A7928,LadysMantleLeaves,Lady's Mantle Leaves,0,3,NEYE,Night-Eye,NEYE,,0,vanilla
+000A7928,LadysMantleLeaves,Lady's Mantle Leaves,0,4,FTHR,Feather,FTHR,,0,vanilla
+000A7929,LadysSmockLeaves,Lady's Smock Leaves,0,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+000A7929,LadysSmockLeaves,Lady's Smock Leaves,0,2,RSFI,Resist Fire,RSFI,,0,vanilla
+000A7929,LadysSmockLeaves,Lady's Smock Leaves,0,3,DGFA,Damage Fatigue,DGFA,,1,vanilla
+000A7929,LadysSmockLeaves,Lady's Smock Leaves,0,4,FOHE,Fortify Health,FOHE,,0,vanilla
+000A792A,LavenderSprig,Lavender Sprig,0,1,REAT:6,Restore Personality,REAT,6,0,vanilla
+000A792A,LavenderSprig,Lavender Sprig,0,2,FOAT:2,Fortify Willpower,FOAT,2,0,vanilla
+000A792A,LavenderSprig,Lavender Sprig,0,3,REHE,Restore Health,REHE,,0,vanilla
+000A792A,LavenderSprig,Lavender Sprig,0,4,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00033680,Leek,Leek,0,1,REFA,Restore Fatigue,REFA,,0,drd_script
+00033680,Leek,Leek,0,2,FOAT:3,Fortify Agility,FOAT,3,0,drd_script
+00033680,Leek,Leek,0,3,FOSP,Fortify Magicka,FOSP,,0,drd_script
+00033680,Leek,Leek,0,4,DGAT:0,Damage Strength,DGAT,0,1,drd_script
+0003E632,SEDDigestiveSlime,Letifer Orca Digestive Slime,1,1,DGHE,Damage Health,DGHE,,1,vanilla
+0003E632,SEDDigestiveSlime,Letifer Orca Digestive Slime,1,2,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0003E632,SEDDigestiveSlime,Letifer Orca Digestive Slime,1,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+0003E632,SEDDigestiveSlime,Letifer Orca Digestive Slime,1,4,REFA,Restore Fatigue,REFA,,0,vanilla
+00033681,Lettuce,Lettuce,0,1,REFA,Restore Fatigue,REFA,,0,drd_script
+00033681,Lettuce,Lettuce,0,2,REAT:7,Restore Luck,REAT,7,0,drd_script
+00033681,Lettuce,Lettuce,0,3,CUPO,Cure Poison,CUPO,,0,drd_script
+00033681,Lettuce,Lettuce,0,4,FOAT:5,Fortify Endurance,FOAT,5,0,drd_script
+0007049E,Lichor,Lichor,0,1,RESP,Restore Magicka,RESP,,0,vanilla
+00033683,MandrakeRoot,Mandrake Root,0,1,RSPO,Resist Poison,RSPO,,0,drd_script
+00033683,MandrakeRoot,Mandrake Root,0,2,CUDI,Cure Disease,CUDI,,0,drd_script
+00033683,MandrakeRoot,Mandrake Root,0,3,CUPO,Cure Poison,CUPO,,0,drd_script
+00033683,MandrakeRoot,Mandrake Root,0,4,FOAT:2,Fortify Willpower,FOAT,2,0,drd_script
+000A792C,MilkThistleSeeds,Milk Thistle Seeds,0,1,LGHT,Light,LGHT,,0,vanilla
+000A792C,MilkThistleSeeds,Milk Thistle Seeds,0,2,FRDG,Frost Damage,FRDG,,1,vanilla
+000A792C,MilkThistleSeeds,Milk Thistle Seeds,0,3,CUPA,Cure Paralysis,CUPA,,0,vanilla
+000A792C,MilkThistleSeeds,Milk Thistle Seeds,0,4,PARA,Paralyze,PARA,,1,vanilla
+00033568,MinotaurHorn,Minotaur Horn,0,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+00033568,MinotaurHorn,Minotaur Horn,0,2,BRDN,Burden,BRDN,,1,vanilla
+00033568,MinotaurHorn,Minotaur Horn,0,3,FOAT:5,Fortify Endurance,FOAT,5,0,vanilla
+00033568,MinotaurHorn,Minotaur Horn,0,4,RSPA,Resist Paralysis,RSPA,,0,vanilla
+000A792E,MonkshoodRootPulp,Monkshood Root Pulp,0,1,REAT:0,Restore Strength,REAT,0,0,vanilla
+000A792E,MonkshoodRootPulp,Monkshood Root Pulp,0,2,DGAT:1,Damage Intelligence,DGAT,1,1,vanilla
+000A792E,MonkshoodRootPulp,Monkshood Root Pulp,0,3,FOAT:5,Fortify Endurance,FOAT,5,0,vanilla
+000A792E,MonkshoodRootPulp,Monkshood Root Pulp,0,4,BRDN,Burden,BRDN,,1,vanilla
+000A792F,MorningGloryRootPulp,Morning Glory Root Pulp,0,1,BRDN,Burden,BRDN,,1,vanilla
+000A792F,MorningGloryRootPulp,Morning Glory Root Pulp,0,2,DGAT:2,Damage Willpower,DGAT,2,1,vanilla
+000A792F,MorningGloryRootPulp,Morning Glory Root Pulp,0,3,FRSH,Frost Shield,FRSH,,0,vanilla
+000A792F,MorningGloryRootPulp,Morning Glory Root Pulp,0,4,DGSP,Damage Magicka,DGSP,,1,vanilla
+00033685,MortFlesh,Mort Flesh,0,1,DGFA,Damage Fatigue,DGFA,,1,vanilla
+00033685,MortFlesh,Mort Flesh,0,2,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00033685,MortFlesh,Mort Flesh,0,3,FOHE,Fortify Health,FOHE,,0,vanilla
+00033685,MortFlesh,Mort Flesh,0,4,SLNC,Silence,SLNC,,1,vanilla
+000A7930,MotherwortSprig,Motherwort Sprig,0,1,RSPO,Resist Poison,RSPO,,0,vanilla
+000A7930,MotherwortSprig,Motherwort Sprig,0,2,DGFA,Damage Fatigue,DGFA,,1,vanilla
+000A7930,MotherwortSprig,Motherwort Sprig,0,3,SLNC,Silence,SLNC,,1,vanilla
+000A7930,MotherwortSprig,Motherwort Sprig,0,4,INVI,Invisibility,INVI,,0,vanilla
+000A7931,MugwortSeeds,Mugwort Seeds,0,1,REHE,Restore Health,REHE,,0,vanilla
+00081E9A,SE38Item12,Mute Screaming Maw,1,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+00081E9A,SE38Item12,Mute Screaming Maw,1,2,DTCT,Detect Life,DTCT,,0,vanilla
+00081E9A,SE38Item12,Mute Screaming Maw,1,3,CHML,Chameleon,CHML,,0,vanilla
+00081E9A,SE38Item12,Mute Screaming Maw,1,4,REHE,Restore Health,REHE,,0,vanilla
+00081EA5,SE38MuseumItem12,Mute Screaming Maw,1,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+00081EA5,SE38MuseumItem12,Mute Screaming Maw,1,2,DTCT,Detect Life,DTCT,,0,vanilla
+00081EA5,SE38MuseumItem12,Mute Screaming Maw,1,3,CHML,Chameleon,CHML,,0,vanilla
+00081EA5,SE38MuseumItem12,Mute Screaming Maw,1,4,REHE,Restore Health,REHE,,0,vanilla
+00033686,Mutton,Mutton,0,1,FOHE,Fortify Health,FOHE,,0,vanilla
+00033686,Mutton,Mutton,0,2,DGFA,Damage Fatigue,DGFA,,1,vanilla
+00033686,Mutton,Mutton,0,3,DSPL,Dispel,DSPL,,0,vanilla
+00033686,Mutton,Mutton,0,4,DGSP,Damage Magicka,DGSP,,1,vanilla
+00033688,Nightshade,Nightshade,0,1,DGHE,Damage Health,DGHE,,1,vanilla
+00033688,Nightshade,Nightshade,0,2,BRDN,Burden,BRDN,,1,vanilla
+00033688,Nightshade,Nightshade,0,3,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+00033688,Nightshade,Nightshade,0,4,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0004E940,MS39Nirnroot,Nirnroot,0,1,DGHE,Damage Health,DGHE,,1,drd_script
+0004E940,MS39Nirnroot,Nirnroot,0,2,NEYE,Night-Eye,NEYE,,0,drd_script
+0004E940,MS39Nirnroot,Nirnroot,0,3,FOHE,Fortify Health,FOHE,,0,drd_script
+0004E940,MS39Nirnroot,Nirnroot,0,4,FOFA,Fortify Fatigue,FOFA,,0,drd_script
+00033689,OgresTeeth,Ogre's Teeth,0,1,DGAT:1,Damage Intelligence,DGAT,1,1,vanilla
+00033689,OgresTeeth,Ogre's Teeth,0,2,RSPA,Resist Paralysis,RSPA,,0,vanilla
+00033689,OgresTeeth,Ogre's Teeth,0,3,SHDG,Shock Damage,SHDG,,1,vanilla
+00033689,OgresTeeth,Ogre's Teeth,0,4,FOAT:0,Fortify Strength,FOAT,0,0,vanilla
+0003368A,Onion,Onion,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003368A,Onion,Onion,0,2,WABR,Water Breathing,WABR,,0,vanilla
+0003368A,Onion,Onion,0,3,DTCT,Detect Life,DTCT,,0,vanilla
+0003368A,Onion,Onion,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+0007588E,Orange,Orange,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0007588E,Orange,Orange,0,2,DTCT,Detect Life,DTCT,,0,vanilla
+0007588E,Orange,Orange,0,3,BRDN,Burden,BRDN,,1,vanilla
+0007588E,Orange,Orange,0,4,SHLD,Shield,SHLD,,0,vanilla
+0009209E,PaintedTrollFat,Painted Troll Fat,0,1,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0009209E,PaintedTrollFat,Painted Troll Fat,0,2,REHE,Restore Health,REHE,,0,vanilla
+0009209E,PaintedTrollFat,Painted Troll Fat,0,3,FOHE,Fortify Health,FOHE,,0,vanilla
+0009209E,PaintedTrollFat,Painted Troll Fat,0,4,RESP,Restore Magicka,RESP,,0,vanilla
+0003368B,Pear,Pear,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003368B,Pear,Pear,0,2,DGAT:4,Damage Speed,DGAT,4,1,vanilla
+0003368B,Pear,Pear,0,3,FOAT:4,Fortify Speed,FOAT,4,0,vanilla
+0003368B,Pear,Pear,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+000A7932,PeonySeeds,Peony Seeds,0,1,REAT:0,Restore Strength,REAT,0,0,vanilla
+000A7932,PeonySeeds,Peony Seeds,0,2,DGHE,Damage Health,DGHE,,1,vanilla
+000A7932,PeonySeeds,Peony Seeds,0,3,DGAT:4,Damage Speed,DGAT,4,1,vanilla
+000A7932,PeonySeeds,Peony Seeds,0,4,REFA,Restore Fatigue,REFA,,0,vanilla
+000CBD45,MS04HornGift,Pinarus' Prize Minotaur Horn,0,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+000CBD45,MS04HornGift,Pinarus' Prize Minotaur Horn,0,2,BRDN,Burden,BRDN,,1,vanilla
+000CBD45,MS04HornGift,Pinarus' Prize Minotaur Horn,0,3,FOAT:5,Fortify Endurance,FOAT,5,0,vanilla
+000CBD45,MS04HornGift,Pinarus' Prize Minotaur Horn,0,4,RSPA,Resist Paralysis,RSPA,,0,vanilla
+000918F0,Dark10Apple,Poisoned Apple,0,1,SEFF:000C4319:Deadly Poison (bypasses poison resistances),Deadly Poison (bypasses poison resistances),SEFF,,0,vanilla
+0003368C,Potato,Potato,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003368C,Potato,Potato,0,2,SHLD,Shield,SHLD,,0,vanilla
+0003368C,Potato,Potato,0,3,BRDN,Burden,BRDN,,1,vanilla
+0003368C,Potato,Potato,0,4,FRSH,Frost Shield,FRSH,,0,vanilla
+000A7934,PrimroseLeaves,Primrose Leaves,0,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+000A7934,PrimroseLeaves,Primrose Leaves,0,2,REAT:6,Restore Personality,REAT,6,0,vanilla
+000A7934,PrimroseLeaves,Primrose Leaves,0,3,FOAT:7,Fortify Luck,FOAT,7,0,vanilla
+000A7934,PrimroseLeaves,Primrose Leaves,0,4,DGAT:0,Damage Strength,DGAT,0,1,vanilla
+0003368D,Pumpkin,Pumpkin,0,1,REFA,Restore Fatigue,REFA,,0,drd_script
+0003368D,Pumpkin,Pumpkin,0,2,REAT:3,Restore Agility,REAT,3,0,drd_script
+0003368D,Pumpkin,Pumpkin,0,3,FOAT:0,Fortify Strength,FOAT,0,0,drd_script
+0003368D,Pumpkin,Pumpkin,0,4,DTCT,Detect Life,DTCT,,0,drd_script
+0003368E,Radish,Radish,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003368E,Radish,Radish,0,2,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+0003368E,Radish,Radish,0,3,CHML,Chameleon,CHML,,0,vanilla
+0003368E,Radish,Radish,0,4,BRDN,Burden,BRDN,,1,vanilla
+0003368F,Ratmeat,Rat Meat,0,1,DGFA,Damage Fatigue,DGFA,,1,vanilla
+0003368F,Ratmeat,Rat Meat,0,2,DTCT,Detect Life,DTCT,,0,vanilla
+0003368F,Ratmeat,Rat Meat,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+0003368F,Ratmeat,Rat Meat,0,4,SLNC,Silence,SLNC,,1,vanilla
+00026B08,DASheogorathRatPoison,Rat Poison,0,1,SEFF:00000000:Rat Poison,Rat Poison,SEFF,,0,vanilla
+0001A16E,SEMKelpGasBladder,Red Kelp Gas Bladder,1,1,REAT:4,Restore Speed,REAT,4,0,vanilla
+0001A16E,SEMKelpGasBladder,Red Kelp Gas Bladder,1,2,WABR,Water Breathing,WABR,,0,vanilla
+0001A16E,SEMKelpGasBladder,Red Kelp Gas Bladder,1,3,CUDI,Cure Disease,CUDI,,0,vanilla
+0001A16E,SEMKelpGasBladder,Red Kelp Gas Bladder,1,4,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0002503A,RedwortFlower,Redwort Flower,0,1,RSFR,Resist Frost,RSFR,,0,vanilla
+0002503A,RedwortFlower,Redwort Flower,0,2,CUPO,Cure Poison,CUPO,,0,vanilla
+0002503A,RedwortFlower,Redwort Flower,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+0002503A,RedwortFlower,Redwort Flower,0,4,INVI,Invisibility,INVI,,0,vanilla
+00022F1A,MS37FrostSalts,Refined Frost Salts,0,1,FRDG,Frost Damage,FRDG,,1,vanilla
+00022F1A,MS37FrostSalts,Refined Frost Salts,0,2,FRSH,Frost Shield,FRSH,,0,vanilla
+00022F1A,MS37FrostSalts,Refined Frost Salts,0,3,RSFI,Resist Fire,RSFI,,0,vanilla
+00022F1A,MS37FrostSalts,Refined Frost Salts,0,4,SLNC,Silence,SLNC,,1,vanilla
+00033690,Rice,Rice,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00033690,Rice,Rice,0,2,SLNC,Silence,SLNC,,1,vanilla
+00033690,Rice,Rice,0,3,LISH,Shock Shield,LISH,,0,vanilla
+00033690,Rice,Rice,0,4,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+00033691,RootPulp,Root Pulp,0,1,FOAT:0,Fortify Strength,FOAT,0,0,drd_script
+00033691,RootPulp,Root Pulp,0,2,LISH,Shock Shield,LISH,,0,drd_script
+00033691,RootPulp,Root Pulp,0,3,CUDI,Cure Disease,CUDI,,0,drd_script
+00033691,RootPulp,Root Pulp,0,4,CUPA,Cure Paralysis,CUPA,,0,drd_script
+0001B6B2,SEDRotScale,Rot Scale,1,1,BRDN,Burden,BRDN,,1,vanilla
+0001B6B2,SEDRotScale,Rot Scale,1,2,DGHE,Damage Health,DGHE,,1,vanilla
+0001B6B2,SEDRotScale,Rot Scale,1,3,SLNC,Silence,SLNC,,1,vanilla
+0001B6B2,SEDRotScale,Rot Scale,1,4,PARA,Paralyze,PARA,,1,vanilla
+00185FE2,SQ09SlaughterfishScales,Rumare Slaughterfish Scales,0,1,DGAT:2,Damage Willpower,DGAT,2,1,vanilla
+00185FE2,SQ09SlaughterfishScales,Rumare Slaughterfish Scales,0,2,WABR,Water Breathing,WABR,,0,vanilla
+00185FE2,SQ09SlaughterfishScales,Rumare Slaughterfish Scales,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+00185FE2,SQ09SlaughterfishScales,Rumare Slaughterfish Scales,0,4,WAWA,Water Walking,WAWA,,0,vanilla
+00177A29,SQ01PotatoBreadLoaf,S'jirra's Famous Potato Bread,0,1,DTCT,Detect Life,DTCT,,0,vanilla
+00177A29,SQ01PotatoBreadLoaf,S'jirra's Famous Potato Bread,0,2,REHE,Restore Health,REHE,,0,vanilla
+00177A29,SQ01PotatoBreadLoaf,S'jirra's Famous Potato Bread,0,3,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+00177A29,SQ01PotatoBreadLoaf,S'jirra's Famous Potato Bread,0,4,DGAT:0,Damage Strength,DGAT,0,1,vanilla
+000A7936,SacredLotusSeeds,Sacred Lotus Seeds,0,1,RSFR,Resist Frost,RSFR,,0,vanilla
+000A7936,SacredLotusSeeds,Sacred Lotus Seeds,0,2,DGHE,Damage Health,DGHE,,1,vanilla
+000A7936,SacredLotusSeeds,Sacred Lotus Seeds,0,3,FTHR,Feather,FTHR,,0,vanilla
+000A7936,SacredLotusSeeds,Sacred Lotus Seeds,0,4,DSPL,Dispel,DSPL,,0,vanilla
+00033692,Scales,Scales,0,1,DGAT:2,Damage Willpower,DGAT,2,1,vanilla
+00033692,Scales,Scales,0,2,WABR,Water Breathing,WABR,,0,vanilla
+00033692,Scales,Scales,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+00033692,Scales,Scales,0,4,WAWA,Water Walking,WAWA,,0,vanilla
+00044E5F,SEScalonFin,Scalon Fin,1,1,WABR,Water Breathing,WABR,,0,vanilla
+00044E5F,SEScalonFin,Scalon Fin,1,2,DGHE,Damage Health,DGHE,,1,vanilla
+00044E5F,SEScalonFin,Scalon Fin,1,3,SHDG,Shock Damage,SHDG,,1,vanilla
+00044E5F,SEScalonFin,Scalon Fin,1,4,BRDN,Burden,BRDN,,1,vanilla
+00033693,ScampSkin,Scamp Skin,0,1,DGSP,Damage Magicka,DGSP,,1,vanilla
+00033693,ScampSkin,Scamp Skin,0,2,RSSH,Resist Shock,RSSH,,0,vanilla
+00033693,ScampSkin,Scamp Skin,0,3,REDG,Reflect Damage,REDG,,0,vanilla
+00033693,ScampSkin,Scamp Skin,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+0001B6B0,SEMScreamingMaw,Screaming Maw,1,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+0001B6B0,SEMScreamingMaw,Screaming Maw,1,2,DTCT,Detect Life,DTCT,,0,vanilla
+0001B6B0,SEMScreamingMaw,Screaming Maw,1,3,CHML,Chameleon,CHML,,0,vanilla
+0001B6B0,SEMScreamingMaw,Screaming Maw,1,4,REHE,Restore Health,REHE,,0,vanilla
+000B97E9,HouseServantPie,Shepherd's Pie,0,1,CUDI,Cure Disease,CUDI,,0,vanilla
+000B97E9,HouseServantPie,Shepherd's Pie,0,2,SHLD,Shield,SHLD,,0,vanilla
+000B97E9,HouseServantPie,Shepherd's Pie,0,3,FOAT:3,Fortify Agility,FOAT,3,0,vanilla
+000B97E9,HouseServantPie,Shepherd's Pie,0,4,DSPL,Dispel,DSPL,,0,vanilla
+0007D048,SESmokedBaliwogLeg,Smoked Baliwog Leg,1,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0007D048,SESmokedBaliwogLeg,Smoked Baliwog Leg,1,2,FTHR,Feather,FTHR,,0,vanilla
+0007D048,SESmokedBaliwogLeg,Smoked Baliwog Leg,1,3,REHE,Restore Health,REHE,,0,vanilla
+0007D048,SESmokedBaliwogLeg,Smoked Baliwog Leg,1,4,DGFA,Damage Fatigue,DGFA,,1,vanilla
+00033696,SomnaliusFrond,Somnalius Frond,0,1,REAT:4,Restore Speed,REAT,4,0,vanilla
+00033696,SomnaliusFrond,Somnalius Frond,0,2,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+00033696,SomnaliusFrond,Somnalius Frond,0,3,FOHE,Fortify Health,FOHE,,0,vanilla
+00033696,SomnaliusFrond,Somnalius Frond,0,4,FTHR,Feather,FTHR,,0,vanilla
+00033697,SpiddalStick,Spiddal Stick,0,1,DGHE,Damage Health,DGHE,,1,vanilla
+00033697,SpiddalStick,Spiddal Stick,0,2,DGSP,Damage Magicka,DGSP,,1,vanilla
+00033697,SpiddalStick,Spiddal Stick,0,3,FIDG,Fire Damage,FIDG,,1,vanilla
+00033697,SpiddalStick,Spiddal Stick,0,4,REFA,Restore Fatigue,REFA,,0,vanilla
+000A7939,StJohnsWortNectar,St. Jahn's Wort Nectar,0,1,RSSH,Resist Shock,RSSH,,0,vanilla
+000A7939,StJohnsWortNectar,St. Jahn's Wort Nectar,0,2,DGHE,Damage Health,DGHE,,1,vanilla
+000A7939,StJohnsWortNectar,St. Jahn's Wort Nectar,0,3,CUPO,Cure Poison,CUPO,,0,vanilla
+000A7939,StJohnsWortNectar,St. Jahn's Wort Nectar,0,4,CHML,Chameleon,CHML,,0,vanilla
+0008446B,SteelBlueEntolomaCap,Steel-Blue Entoloma Cap,0,1,RESP,Restore Magicka,RESP,,0,vanilla
+0008446B,SteelBlueEntolomaCap,Steel-Blue Entoloma Cap,0,2,FIDG,Fire Damage,FIDG,,1,vanilla
+0008446B,SteelBlueEntolomaCap,Steel-Blue Entoloma Cap,0,3,RSFR,Resist Frost,RSFR,,0,vanilla
+0008446B,SteelBlueEntolomaCap,Steel-Blue Entoloma Cap,0,4,BRDN,Burden,BRDN,,1,vanilla
+0008446D,StinkhornCap,Stinkhorn Cap,0,1,DGHE,Damage Health,DGHE,,1,vanilla
+0008446D,StinkhornCap,Stinkhorn Cap,0,2,RESP,Restore Magicka,RESP,,0,vanilla
+0008446D,StinkhornCap,Stinkhorn Cap,0,3,WAWA,Water Walking,WAWA,,0,vanilla
+0008446D,StinkhornCap,Stinkhorn Cap,0,4,INVI,Invisibility,INVI,,0,vanilla
+00033699,Strawberry,Strawberry,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+00033699,Strawberry,Strawberry,0,2,CUPO,Cure Poison,CUPO,,0,vanilla
+00033699,Strawberry,Strawberry,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+00033699,Strawberry,Strawberry,0,4,REDG,Reflect Damage,REDG,,0,vanilla
+00084470,SummerBoleteCap,Summer Bolete Cap,0,1,REAT:3,Restore Agility,REAT,3,0,drd_script
+00084470,SummerBoleteCap,Summer Bolete Cap,0,2,RSDI,Resist Disease,RSDI,,0,drd_script
+00084470,SummerBoleteCap,Summer Bolete Cap,0,3,SHLD,Shield,SHLD,,0,drd_script
+00084470,SummerBoleteCap,Summer Bolete Cap,0,4,DGAT:5,Damage Endurance,DGAT,5,1,drd_script
+000413DC,SEDSwampTentacleIngred,Swamp Tentacle,1,1,REAT:6,Restore Personality,REAT,6,0,vanilla
+000413DC,SEDSwampTentacleIngred,Swamp Tentacle,1,2,WABR,Water Breathing,WABR,,0,vanilla
+000413DC,SEDSwampTentacleIngred,Swamp Tentacle,1,3,WAWA,Water Walking,WAWA,,0,vanilla
+000413DC,SEDSwampTentacleIngred,Swamp Tentacle,1,4,FOHE,Fortify Health,FOHE,,0,vanilla
+0003369A,Sweetcake,Sweetcake,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003369A,Sweetcake,Sweetcake,0,2,FTHR,Feather,FTHR,,0,vanilla
+0003369A,Sweetcake,Sweetcake,0,3,REHE,Restore Health,REHE,,0,vanilla
+0003369A,Sweetcake,Sweetcake,0,4,BRDN,Burden,BRDN,,1,vanilla
+0003369B,Sweetroll,Sweetroll,0,1,REFA,Restore Fatigue,REFA,,0,drd_script
+0003369B,Sweetroll,Sweetroll,0,2,RSDI,Resist Disease,RSDI,,0,drd_script
+0003369B,Sweetroll,Sweetroll,0,3,REAT:6,Restore Personality,REAT,6,0,drd_script
+0003369B,Sweetroll,Sweetroll,0,4,FOHE,Fortify Health,FOHE,,0,drd_script
+000AF06E,Taproot,Taproot,0,1,REAT:7,Restore Luck,REAT,7,0,vanilla
+000AF06E,Taproot,Taproot,0,2,DGAT:5,Damage Endurance,DGAT,5,1,vanilla
+000AF06E,Taproot,Taproot,0,3,RSPO,Resist Poison,RSPO,,0,vanilla
+000AF06E,Taproot,Taproot,0,4,LISH,Shock Shield,LISH,,0,vanilla
+0001B6B1,SEDThornHook,Thorn Hook,1,1,DGHE,Damage Health,DGHE,,1,vanilla
+0001B6B1,SEDThornHook,Thorn Hook,1,2,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+0001B6B1,SEDThornHook,Thorn Hook,1,3,RESP,Restore Magicka,RESP,,0,vanilla
+0001B6B1,SEDThornHook,Thorn Hook,1,4,FOHE,Fortify Health,FOHE,,0,vanilla
+000A792B,TigerLilyNectar,Tiger Lily Nectar,0,1,REAT:5,Restore Endurance,REAT,5,0,vanilla
+000A792B,TigerLilyNectar,Tiger Lily Nectar,0,2,DGAT:0,Damage Strength,DGAT,0,1,vanilla
+000A792B,TigerLilyNectar,Tiger Lily Nectar,0,3,WAWA,Water Walking,WAWA,,0,vanilla
+000A792B,TigerLilyNectar,Tiger Lily Nectar,0,4,DGAT:2,Damage Willpower,DGAT,2,1,vanilla
+0008446F,TinderPolyporeCap,Tinder Polypore Cap,0,1,REAT:2,Restore Willpower,REAT,2,0,vanilla
+0008446F,TinderPolyporeCap,Tinder Polypore Cap,0,2,RSDI,Resist Disease,RSDI,,0,vanilla
+0008446F,TinderPolyporeCap,Tinder Polypore Cap,0,3,INVI,Invisibility,INVI,,0,vanilla
+0008446F,TinderPolyporeCap,Tinder Polypore Cap,0,4,DGSP,Damage Magicka,DGSP,,1,vanilla
+0003369D,Tobacco,Tobacco,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003369D,Tobacco,Tobacco,0,2,RSPA,Resist Paralysis,RSPA,,0,vanilla
+0003369D,Tobacco,Tobacco,0,3,DGSP,Damage Magicka,DGSP,,1,vanilla
+0003369D,Tobacco,Tobacco,0,4,DSPL,Dispel,DSPL,,0,vanilla
+0003369E,Tomato,Tomato,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+0003369E,Tomato,Tomato,0,2,DTCT,Detect Life,DTCT,,0,vanilla
+0003369E,Tomato,Tomato,0,3,BRDN,Burden,BRDN,,1,vanilla
+0003369E,Tomato,Tomato,0,4,SHLD,Shield,SHLD,,0,vanilla
+00026B5C,TrollFat,Troll Fat,0,1,DGAT:3,Damage Agility,DGAT,3,1,vanilla
+00026B5C,TrollFat,Troll Fat,0,2,FOAT:6,Fortify Personality,FOAT,6,0,vanilla
+00026B5C,TrollFat,Troll Fat,0,3,DGAT:2,Damage Willpower,DGAT,2,1,vanilla
+00026B5C,TrollFat,Troll Fat,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+0001EC5B,UnicornHorn,Unicorn Horn,0,1,FOHE,Fortify Health,FOHE,,0,vanilla
+00077AD9,SE07RendilsUnrefinedGreenmote,Unrefined Greenmote,1,1,DGFA,Damage Fatigue,DGFA,,1,drd_script
+00077AD9,SE07RendilsUnrefinedGreenmote,Unrefined Greenmote,1,2,DGHE,Damage Health,DGHE,,1,drd_script
+00077AD9,SE07RendilsUnrefinedGreenmote,Unrefined Greenmote,1,3,DGSP,Damage Magicka,DGSP,,1,drd_script
+00077AD9,SE07RendilsUnrefinedGreenmote,Unrefined Greenmote,1,4,SLNC,Silence,SLNC,,1,drd_script
+00009182,VampireDust,Vampire Dust,0,1,SLNC,Silence,SLNC,,1,vanilla
+00009182,VampireDust,Vampire Dust,0,2,RSDI,Resist Disease,RSDI,,0,vanilla
+00009182,VampireDust,Vampire Dust,0,3,FRDG,Frost Damage,FRDG,,1,vanilla
+00009182,VampireDust,Vampire Dust,0,4,INVI,Invisibility,INVI,,0,vanilla
+0004872C,MG13VampireDust,Vampire Dust,0,1,SLNC,Silence,SLNC,,1,vanilla
+0004872C,MG13VampireDust,Vampire Dust,0,2,RSDI,Resist Disease,RSDI,,0,vanilla
+0004872C,MG13VampireDust,Vampire Dust,0,3,FRDG,Frost Damage,FRDG,,1,vanilla
+0004872C,MG13VampireDust,Vampire Dust,0,4,INVI,Invisibility,INVI,,0,vanilla
+0002229B,Venison,Venison,0,1,REHE,Restore Health,REHE,,0,vanilla
+0002229B,Venison,Venison,0,2,FTHR,Feather,FTHR,,0,vanilla
+0002229B,Venison,Venison,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+0002229B,Venison,Venison,0,4,CHML,Chameleon,CHML,,0,vanilla
+000A793B,VipersBuglossLeaves,Viper's Bugloss Leaves,0,1,RSPA,Resist Paralysis,RSPA,,0,vanilla
+000A793B,VipersBuglossLeaves,Viper's Bugloss Leaves,0,2,NEYE,Night-Eye,NEYE,,0,vanilla
+000A793B,VipersBuglossLeaves,Viper's Bugloss Leaves,0,3,BRDN,Burden,BRDN,,1,vanilla
+000A793B,VipersBuglossLeaves,Viper's Bugloss Leaves,0,4,CUPA,Cure Paralysis,CUPA,,0,vanilla
+00044E5C,SEVoidEssence,Void Essence,1,1,REHE,Restore Health,REHE,,0,vanilla
+00044E5C,SEVoidEssence,Void Essence,1,2,FOHE,Fortify Health,FOHE,,0,vanilla
+00044E5C,SEVoidEssence,Void Essence,1,3,FOAT:0,Fortify Strength,FOAT,0,0,vanilla
+00044E5C,SEVoidEssence,Void Essence,1,4,FOAT:5,Fortify Endurance,FOAT,5,0,vanilla
+0003369F,VoidSalts,Void Salts,0,1,RESP,Restore Magicka,RESP,,0,vanilla
+0003369F,VoidSalts,Void Salts,0,2,DGHE,Damage Health,DGHE,,1,vanilla
+0003369F,VoidSalts,Void Salts,0,3,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0003369F,VoidSalts,Void Salts,0,4,DSPL,Dispel,DSPL,,0,vanilla
+0001B6AF,SEMWatchersEye,Watcher's Eye,1,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+0001B6AF,SEMWatchersEye,Watcher's Eye,1,2,FOSP,Fortify Magicka,FOSP,,0,vanilla
+0001B6AF,SEMWatchersEye,Watcher's Eye,1,3,LGHT,Light,LGHT,,0,vanilla
+0001B6AF,SEMWatchersEye,Watcher's Eye,1,4,RFLC,Reflect Spell,RFLC,,0,vanilla
+000A793C,WaterHyacinthNectar,Water Hyacinth Nectar,0,1,DGAT:7,Damage Luck,DGAT,7,1,vanilla
+000A793C,WaterHyacinthNectar,Water Hyacinth Nectar,0,2,DGFA,Damage Fatigue,DGFA,,1,vanilla
+000A793C,WaterHyacinthNectar,Water Hyacinth Nectar,0,3,RESP,Restore Magicka,RESP,,0,vanilla
+000A793C,WaterHyacinthNectar,Water Hyacinth Nectar,0,4,FOSP,Fortify Magicka,FOSP,,0,vanilla
+00040CAF,SEDPodPit,Water Root Pod Pit,1,1,REHE,Restore Health,REHE,,0,vanilla
+00040CAF,SEDPodPit,Water Root Pod Pit,1,2,RSFI,Resist Fire,RSFI,,0,vanilla
+00040CAF,SEDPodPit,Water Root Pod Pit,1,3,FISH,Fire Shield,FISH,,0,vanilla
+00040CAF,SEDPodPit,Water Root Pod Pit,1,4,WABR,Water Breathing,WABR,,0,vanilla
+000336A0,Watermelon,Watermelon,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
+000336A0,Watermelon,Watermelon,0,2,LGHT,Light,LGHT,,0,vanilla
+000336A0,Watermelon,Watermelon,0,3,BRDN,Burden,BRDN,,1,vanilla
+000336A0,Watermelon,Watermelon,0,4,DGHE,Damage Health,DGHE,,1,vanilla
+000336A1,WheatGrain,Wheat Grain,0,1,REFA,Restore Fatigue,REFA,,0,drd_script
+000336A1,WheatGrain,Wheat Grain,0,2,DGSP,Damage Magicka,DGSP,,1,drd_script
+000336A1,WheatGrain,Wheat Grain,0,3,FOHE,Fortify Health,FOHE,,0,drd_script
+000336A1,WheatGrain,Wheat Grain,0,4,RSSH,Resist Shock,RSSH,,0,drd_script
+000336A2,GoldenRodSeedPod,White Seed Pod,0,1,REAT:0,Restore Strength,REAT,0,0,vanilla
+000336A2,GoldenRodSeedPod,White Seed Pod,0,2,WABR,Water Breathing,WABR,,0,vanilla
+000336A2,GoldenRodSeedPod,White Seed Pod,0,3,SLNC,Silence,SLNC,,1,vanilla
+000336A2,GoldenRodSeedPod,White Seed Pod,0,4,LGHT,Light,LGHT,,0,vanilla
+0007D04E,SERootWisp01,Wisp Core,1,1,REAT:1,Restore Intelligence,REAT,1,0,vanilla
+0007D04E,SERootWisp01,Wisp Core,1,2,BRDN,Burden,BRDN,,1,vanilla
+0007D04E,SERootWisp01,Wisp Core,1,3,LGHT,Light,LGHT,,0,vanilla
+0007D04E,SERootWisp01,Wisp Core,1,4,CHML,Chameleon,CHML,,0,vanilla
+0006251F,WispStalkCaps,Wisp Stalk Caps,0,1,DGHE,Damage Health,DGHE,,1,vanilla
+0006251F,WispStalkCaps,Wisp Stalk Caps,0,2,DGAT:2,Damage Willpower,DGAT,2,1,vanilla
+0006251F,WispStalkCaps,Wisp Stalk Caps,0,3,DGAT:1,Damage Intelligence,DGAT,1,1,vanilla
+0006251F,WispStalkCaps,Wisp Stalk Caps,0,4,FOAT:4,Fortify Speed,FOAT,4,0,vanilla
+0001B6B3,SEDWitheringMoon,Withering Moon,1,1,RESP,Restore Magicka,RESP,,0,vanilla
+0001B6B3,SEDWitheringMoon,Withering Moon,1,2,SHLD,Shield,SHLD,,0,vanilla
+0001B6B3,SEDWitheringMoon,Withering Moon,1,3,CUDI,Cure Disease,CUDI,,0,vanilla
+0001B6B3,SEDWitheringMoon,Withering Moon,1,4,RFLC,Reflect Spell,RFLC,,0,vanilla
+0001B5AA,SEMWormsHeadCap,Worm's Head Cap,1,1,REAT:7,Restore Luck,REAT,7,0,vanilla
+0001B5AA,SEMWormsHeadCap,Worm's Head Cap,1,2,NEYE,Night-Eye,NEYE,,0,vanilla
+0001B5AA,SEMWormsHeadCap,Worm's Head Cap,1,3,FOFA,Fortify Fatigue,FOFA,,0,vanilla
+0001B5AA,SEMWormsHeadCap,Worm's Head Cap,1,4,PARA,Paralyze,PARA,,1,vanilla
+000A793E,WormwoodLeaves,Wormwood Leaves,0,1,FOFA,Fortify Fatigue,FOFA,,0,vanilla
+000A793E,WormwoodLeaves,Wormwood Leaves,0,2,INVI,Invisibility,INVI,,0,vanilla
+000A793E,WormwoodLeaves,Wormwood Leaves,0,3,DGHE,Damage Health,DGHE,,1,vanilla
+000A793E,WormwoodLeaves,Wormwood Leaves,0,4,DGSP,Damage Magicka,DGSP,,1,vanilla

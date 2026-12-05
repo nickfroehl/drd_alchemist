@@ -1,0 +1,13 @@
+scn AngaWallSwitch01SCRIPT
+
+short open
+
+begin onActivate
+
+	if open == 0
+		playgroup forward 1
+		AngaSecretWall01REF.playgroup forward 0
+		set open to 1
+	endif
+
+end

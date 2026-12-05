@@ -1,0 +1,55 @@
+scn SEDumagGraBonkSCRIPT
+
+;This character was female and now is male, so the editorID and ref name are DumagGrABonk but name is Dumag grO-Bonk (gra/gro)
+
+;!!!NOTE: ANY CHANGES TO THE SMITH HAMMER IDLE ANIMATION SCRIPTING PROBABLY SHOULD BE MADE FOR SECutterScript AS WELL !!!
+;This script handles giving her a non-offers services pick idle package so that she is hammering when the player enters the cell
+;If the player approaches her or after a timer runs out, she evps to an offer services package so she can conduct business as normal
+
+float idleTimer			;used to make sure that after a little while she stops hammering and follows the player around per normal (switch to a OfferServices flagged package)
+short idleDone			;a flag used for the same purpose
+
+Begin GameMode
+	if getInCell SENSTheMissingPauldron
+		if getInSameCell Player
+			if getDistance Player < 200
+				if idleTimer > 0				
+					set idleTimer to -1
+				endif
+			endif
+
+			if idleTimer >= 0
+				set idleTimer to idleTimer - getSecondsPassed
+			else
+				if idleDone == 0
+					if getIsCurrentPackage SE30DumagGraBonkHammer8x12 == 1
+						set idleDone to 1						
+						evp
+					endif
+				endif
+			endif
+		endif
+	endif
+
+End
+
+Begin OnPackageStart SE30DumagGraBonkHammer8x12
+	set idleTimer to 30
+	set idleDone to 0
+End
+
+Begin OnPackageDone SE30DumagGraBonkServices8x12LockAtEnd512
+	set idleTimer to 30
+	set idleDone to 0
+End
+
+Begin OnPackageChange SE30DumagGraBonkServices8x12LockAtEnd512
+	set idleTimer to 30
+	set idleDone to 0
+End
+
+
+begin OnDeath
+	SETombstoneDumagGraBonkREF.enable
+end
+

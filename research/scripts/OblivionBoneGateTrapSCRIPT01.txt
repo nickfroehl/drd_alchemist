@@ -1,0 +1,57 @@
+scn OblivionBoneGateTrapSCRIPT01
+
+short triggered
+ref target
+ref mySelf
+ref myParent
+float timer
+short next
+
+
+
+begin onActivate
+
+	if isActionRef player 
+		return
+	endif
+
+	if triggered == 0
+		set myParent to getParentRef
+		set mySelf to getSelf
+		set triggered to 1
+	endif
+
+	if isActionRef mySelf == 0
+
+		set timer to 19
+		set next to 1
+		disableLinkedPathPoints
+		playgroup forward 1
+		
+	endif
+
+end
+
+begin gameMode
+
+	;daisy-chain
+	if next == 1 && timer <= 19
+		set mySelf to getSelf
+		set myParent to getParentRef
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+	;reset for next time
+	if timer <= 0 && triggered == 1
+		set triggered to 0
+		playgroup backward 0
+		enableLinkedPathPoints
+	endif
+
+	if timer >= 0 
+		set timer to timer - getSecondsPassed
+	endif
+	
+end
+

@@ -1,0 +1,8 @@
+scn CGRopeBucketScript
+
+begin OnHitWith Arrow1Iron
+	if getstagedone MQ01 58 == 0
+		set MQ01.stage to 58
+		set MQ01.timer to .5
+	endif
+end

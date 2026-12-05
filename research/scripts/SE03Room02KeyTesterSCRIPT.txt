@@ -1,0 +1,16 @@
+scn SE03Room02KeyTesterSCRIPT
+
+; Enables the key generators in the XPXedilian01 treasure room
+; No further documentation needed here -- when script is run, the keys fall from the ceiling
+
+short triggered
+
+begin onActivate
+
+	if triggered == 0
+		SE03KeysAnimREF.playgroup forward 0
+		set triggered to 1
+	endif
+
+end
+

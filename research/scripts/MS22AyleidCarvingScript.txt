@@ -1,0 +1,23 @@
+scn MS22AyleidCarvingScript
+
+short activated
+
+begin gameMode
+	if activated == 0
+		set activated to 1
+	endif
+end
+
+begin onAdd player
+	setstage ms22, 50
+
+	;collapse the wall
+	ARMaladaWall02REF.activate MS22AyleidCarvingRef 1
+end
+
+; only way Jollring can get it is if Maric delivers it
+begin onAdd JollringRef
+	set ms22.gotCarving to 2
+	removeme
+end
+

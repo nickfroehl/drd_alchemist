@@ -1,0 +1,10 @@
+scn AtronachStormScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals effectShockDamage
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals effectShockDamage
+end

@@ -1,0 +1,15 @@
+scriptname MS_16Script
+
+short brotalk
+
+begin gamemode
+float fQuestDelayTime
+
+;Quest Killer
+
+if ( GetStage MS16 < 10 )
+	Return
+endif
+
+end
+

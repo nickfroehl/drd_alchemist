@@ -1,0 +1,41 @@
+Scriptname SQ06Script
+
+short FangCount
+float fQuestDelayTime
+
+begin gamemode
+
+if ( GetStage SQ06 < 10 )
+	Return
+endif
+
+if ( GetStage SQ06 == 10 )
+	set FangCount to Player.GetItemCount SQ06BearFang
+endif
+
+if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 20 ) && ( FangCount == 1 )
+	setstage SQ06 20
+endif
+
+if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 30 ) && ( FangCount == 2 )
+	setstage SQ06 30
+endif
+
+if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 40 ) && ( FangCount == 3 )
+	setstage SQ06 40
+endif
+
+if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 50 ) && ( FangCount == 4 )
+	setstage SQ06 50
+endif
+
+if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 60 ) && ( FangCount == 5 )
+	setstage SQ06 60
+endif
+
+if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 70 ) && ( FangCount >= 6 )
+	setstage SQ06 70
+	set fQuestDelayTime to 0
+endif
+
+end

@@ -1,0 +1,28 @@
+scn TESTFlamesOfAgnon
+
+short FlameOn
+
+ref mySelf
+ref myParent
+
+
+begin onActivate
+	
+	if FlameOn == 0
+		playgroup equip 0		
+		set FlameOn to 1		
+	elseif Flameon == 2
+		playgroup specialIdle 0	
+		set FlameOn to 0		
+	endif
+
+end
+
+begin gameMode
+
+	if FlameOn == 1 && IsAnimPlaying == 0
+		playgroup forward 0
+		set FlameOn to 2
+	endif
+
+end

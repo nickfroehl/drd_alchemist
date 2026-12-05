@@ -1,0 +1,19 @@
+Scriptname MG14CreatureScript
+
+;This script is placed on template actor for MG14LeveledUndead list
+;variable in MG14Script increments every time one of these creatures is killed
+
+
+short doonce
+
+Begin Gamemode
+
+if ( doonce == 0 )
+	if ( GetDead == 1 )
+		set MG14Plot.creaturedeadcount to ( MG14Plot.CreatureDeadCount + 1 )
+		set doonce to 1
+	endif
+endif
+
+End
+

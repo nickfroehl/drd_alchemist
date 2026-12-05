@@ -1,0 +1,13 @@
+scn MQ13Gate3DaedraScript
+
+begin OnLoad
+	if getstage MQ14 >= 45 && getdead == 0
+		disable
+	endif
+end
+
+begin OnDeath
+	set MQ13.gate3Grunt to MQ13.gate3Grunt + 1
+end
+
+

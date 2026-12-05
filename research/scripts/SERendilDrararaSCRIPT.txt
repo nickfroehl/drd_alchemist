@@ -1,0 +1,6 @@
+scn SERendilDrararaSCRIPT
+
+begin OnDeath
+	SETombstoneRendilDrararaREF.enable
+end
+

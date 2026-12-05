@@ -1,0 +1,19 @@
+scn SE08HighGateTriggerSCRIPT
+
+; Activates linked Parent Gate if triggering ref is authorized (order knight)
+
+ref target
+ref mySelf
+ref ActorRef
+
+begin onTriggerActor
+
+	set actorRef to getActionRef
+
+	if actorRef.getInFaction SEOrderFaction == 1
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+	endif
+
+end

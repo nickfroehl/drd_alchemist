@@ -1,0 +1,77 @@
+scn drdFnSetIngredientEffects
+
+;	0: Strength
+;	1: Intelligence
+;	2: Willpower
+;	3: Agility
+;	4: Speed
+;	5: Endurance
+;	6: Personality
+;	7: Luck
+
+ref Ingr
+
+int code01
+int code02
+int code03
+int code04
+int AV01
+int AV02
+int AV03
+int AV04
+
+begin Function { Ingr, code01, AV01, code02, AV02, code03, AV03, code04, AV04 }
+	if IsIngredient Ingr == 0
+		return
+	endif
+
+	RemoveAllEffectItems Ingr
+	
+	AddEffectItemC code01 Ingr
+	if MEUsesAttributeC code01
+		SetNthEIAVC AV01 Ingr 0
+	endif
+	if MEHasNoMagnitudeC code01 == 0
+		SetNthEIMagnitude 15 Ingr 0
+	else
+		if MEHasNoDurationC code01 == 0
+			SetNthEIDuration 15 Ingr 0
+		endif
+	endif
+
+	AddEffectItemC code02 Ingr
+	if MEUsesAttributeC code02
+		SetNthEIAVC AV02 Ingr 1
+	endif
+	if MEHasNoMagnitudeC code02 == 0
+		SetNthEIMagnitude 30 Ingr 1
+	else
+		if MEHasNoDurationC code02 == 0
+			SetNthEIDuration 30 Ingr 1
+		endif
+	endif
+
+	AddEffectItemC code03 Ingr
+	if MEUsesAttributeC code03
+		SetNthEIAVC AV03 Ingr 2
+	endif
+	if MEHasNoMagnitudeC code03 == 0
+		SetNthEIMagnitude 45 Ingr 2
+	else
+		if MEHasNoDurationC code03 == 0
+			SetNthEIDuration 45 Ingr 2
+		endif
+	endif
+
+	AddEffectItemC code04 Ingr
+	if MEUsesAttributeC code04
+		SetNthEIAVC AV04 Ingr 3
+	endif
+	if MEHasNoMagnitudeC code04 == 0
+		SetNthEIMagnitude 60 Ingr 3
+	else
+		if MEHasNoDurationC code04 == 0
+			SetNthEIDuration 60 Ingr 3
+		endif
+	endif
+end

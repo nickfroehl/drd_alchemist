@@ -1,0 +1,10 @@
+scn MQ06AntechamberEntranceScript
+
+short locked
+
+begin gamemode
+	if locked == 0 && getinsamecell player == 1
+		set locked to 1
+		lock 100
+	endif
+end

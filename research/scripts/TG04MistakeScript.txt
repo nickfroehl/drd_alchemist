@@ -1,0 +1,11 @@
+ScriptName TG04MistakeScript
+
+Short TotalDead
+Short PChasBloodPrice
+Float BloodPrice
+Short RewardValue
+Float UnlockDoor
+Short TargetBasement
+Short AmuseiEscape
+
+

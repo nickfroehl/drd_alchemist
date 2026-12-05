@@ -1,0 +1,5 @@
+ScriptName SEGloorolrosScript
+
+begin OnDeath
+	SETombstoneGloorolrosRef2.enable
+end

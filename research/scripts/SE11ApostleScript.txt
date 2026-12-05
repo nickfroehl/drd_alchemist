@@ -1,0 +1,17 @@
+scriptname SE11ApostleScript
+
+short isHostile		;variable for apostle being hostile to player
+
+BEGIN GameMode
+	
+	if ( SE11.OutcomeRakheranBetrayCiirta == 0 )
+		if ( GetInSameCell Player == 1 )
+			if ( SE11.IsDisguised == 0 )
+				if ( GetDetectionLevel Player >= 3 )
+					ModDisposition Player -200
+				endif
+			endif
+		endif
+	endif
+
+END

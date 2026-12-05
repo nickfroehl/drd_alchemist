@@ -1,0 +1,21 @@
+scn drdFnUIUpdatePotionCount
+
+begin Function { }
+
+	if drd.NUI
+		SetMenuStringValue "bottom_bar\right_side_info\potions_counter\_maximum|%.0f" drd.PotionMax 1002
+		SetMenuStringValue "bottom_bar\right_side_info\potions_counter\_value|%.0f" drd.PotionCur 1002
+	else
+		SetMenuStringValue "inv_background\inv_extra_data\potion_counter_max\string|%.0f" drd.PotionMax 1002
+		SetMenuStringValue "inv_background\inv_extra_data\potion_counter_text\string|%.0f" drd.PotionCur 1002
+		if drd.PotionMax == drd.PotionCur
+			SetMenuFloatValue  "inv_background\inv_extra_data\potion_counter_text\red" 1002 208
+			SetMenuFloatValue  "inv_background\inv_extra_data\potion_counter_text\green" 1002 0
+			SetMenuFloatValue  "inv_background\inv_extra_data\potion_counter_text\blue" 1002 0
+		else
+			SetMenuFloatValue  "inv_background\inv_extra_data\potion_counter_text\red" 1002 117
+			SetMenuFloatValue  "inv_background\inv_extra_data\potion_counter_text\green" 1002 59
+			SetMenuFloatValue  "inv_background\inv_extra_data\potion_counter_text\blue" 1002 33
+		endif
+	endif
+end

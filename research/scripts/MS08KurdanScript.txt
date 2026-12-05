@@ -1,0 +1,45 @@
+Scriptname MS08KurdanScript
+
+short Doonce
+short Doonce1
+short Doonce2
+short Death3
+
+begin OnDeath
+
+if ( GetStage MS08 >= 10 ) && ( GetStage MS08 < 70 ) && ( Death3 == 0 )
+	setstage MS08 150
+	set Death3 to 1
+	elseif ( GetStage MS08 >= 70 ) && ( GetStage MS08 < 80 )
+		setstage MS08 80
+	endif
+end
+
+begin gamemode
+
+;Combat
+
+if ( MS08.GoAttack == 1 ) && ( Doonce1 == 0 )
+	MS08KurdanThugRef.Enable
+	StartCombat Player
+	MS08KurdanThugRef.StartCombat Player
+	set Doonce1 to 1
+endif
+
+if ( MSFin.KurdanGo == 1 ) && ( Doonce2 == 0 )
+	MS08KurdanThugRef.Enable
+	Startcombat Player
+	MS08KurdanThugRef.StartCombat Player
+	set Doonce2 to 1
+endif
+
+;Forcegreet player after Aleron Dies
+
+if ( GetStage MS08 == 75 )
+	if ( GetDistance Player <= 400 ) && ( Doonce == 0 )
+		StartConversation player, Greeting
+		set Doonce to 1
+	endif
+endif
+
+end

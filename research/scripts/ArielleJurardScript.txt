@@ -1,0 +1,23 @@
+ScriptName ArielleJurardScript
+
+short startconv
+short ignoreset
+
+Begin Gamemode
+
+
+	if ( GetStage MG04Restore == 30 )
+		if ( startconv == 0 )
+			set startconv to 1
+		endif
+	endif
+
+	if ( GetStage MG04Restore == 40 )
+		if ( ignoreset == 0 )
+			setignorefriendlyhits 1
+			set ignoreset to 1
+		endif
+	endif
+
+
+End

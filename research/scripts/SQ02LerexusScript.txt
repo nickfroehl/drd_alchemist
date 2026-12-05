@@ -1,0 +1,19 @@
+Scriptname SQ02LerexusScript
+
+short Doonce
+
+
+begin OnDeath
+if ( GetStage SQ02 >= 10 ) && ( GetStage SQ02 < 100 )
+	setstage SQ02 200
+endif
+
+end
+
+begin OnPackageEnd SQ2Leave
+if ( Doonce == 0 )
+	LerexusCallidusRef.Disable
+	set Doonce to 1
+endif
+
+end

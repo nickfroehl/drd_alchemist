@@ -1,0 +1,38 @@
+ScriptName SEFleshAtronach3Script
+
+Short NumHits				; tracks number of times the atronach has been hit with magic
+
+; The first three times the creature is hit with magic, it fortifies his magicka.
+
+Begin OnLoad
+	RemoveSpell SEAbFleshAtronachFortifyMagic1			; because these are applied to the base object, they must be removed on load
+	RemoveSpell SEAbFleshAtronachFortifyMagic2
+	RemoveSpell SEAbFleshAtronachFortifyMagic3
+End
+
+Begin OnMagicEffectHit
+	If NumHits == 0
+		Set NumHits to Numhits +1									; Adding the spell counts as a hit, so this discounts that event
+	ElseIf NumHits == 1
+		RemoveSpell SEAbFleshAtronachFortifyMagic1		; have to remove the effect before adding it because it goes onto the base object
+		AddSpell SEAbFleshAtronachFortifyMagic1				; otherwise it might fail to be added.
+		Set NumHits to Numhits +1
+		PME FOSP
+	ElseIf NumHits == 2
+		RemoveSpell SEAbFleshAtronachFortifyMagic2
+		AddSpell SEAbFleshAtronachFortifyMagic2
+		Set NumHits to NumHits +1
+		PME FOSP
+	ElseIf NumHits == 3
+		RemoveSpell SEAbFleshAtronachFortifyMagic3
+		AddSpell SEAbFleshAtronachFortifyMagic3
+		Set NumHits to NumHits + 1
+		PME FOSP
+	EndIf
+End
+
+Begin OnDeath
+	RemoveSpell SEAbFleshAtronachFortifyMagic1		; because these are applied to the base object, they must be removed on death
+	RemoveSpell SEAbFleshAtronachFortifyMagic2
+	RemoveSpell SEAbFleshAtronachFortifyMagic3
+End

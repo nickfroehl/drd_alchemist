@@ -1,0 +1,42 @@
+ScriptName AltarofDibella
+
+short doonce
+short DayofLastUse
+ref target
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+	If Player.GetCrimeGold > 0 || GetPCInfamy > GetPCFame
+		MessageBox "Not even Dibella loves a sinner!"
+	elseif FameDibella == 0
+		MessageBox "Make a pilgrimage to a Wayshrine of Dibella, and henceforth receive a blessing at Dibella's holy altars."
+	elseif FameDibella > 0
+		if GetDayofWeek == DayofLastUse
+			MessageBox "You've already been blessed this day."
+		else
+			MessageBox "Dibella loves you!"
+			Cast AltarDibella Player
+			Set DayofLastUse to GetDayofWeek
+		endif
+	endif
+
+else
+	
+	set target to GetActionRef
+	Cast AltarDibella target
+
+
+endif
+
+end
+
+begin gamemode
+
+if doonce == 0											;days are numbered 0-6 - prevents first visit on 0 day and being told you've used it today
+	set DayofLastUse to 10
+	set doonce to 1
+endif
+
+end

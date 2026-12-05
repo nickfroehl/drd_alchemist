@@ -1,0 +1,10 @@
+scn HackdirtTrapdoorSCRIPT
+
+begin OnActivate
+	Activate
+	if isActionRef player == 1
+		if getstage MS45 >= 10
+			setstage ms45 35
+		endif
+	endif
+end

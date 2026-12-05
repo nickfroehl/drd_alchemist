@@ -1,0 +1,130 @@
+scn E3CaptainScript
+
+float timer
+float spawnTimer	; times spawning of new daedra from gate
+ref enemyRef		; parent should be set to daedra to attack
+short daedraCount		; used to figure out how many daedra to spawn
+short spawning		; 1 = animating towards spawn
+						; 0 = gate is idling
+short temp
+short specialIdle	; 0 = normal
+						; 1 = kneel
+						; 2 = point forward
+short letsgo			; set to 1 to get him to talk
+short wellDeadCount	; count how many daedra dead at well attack
+
+
+begin gamemode
+	if timer > 0
+		set timer to timer - getsecondspassed
+	endif
+	if spawnTimer > 0
+		set spawnTimer to spawnTimer - getsecondspassed
+	endif
+
+	if spawnTimer <= 0 && getstage e3 >= 64 && spawning == 0 && daedraCount == 7
+		E3KvatchOblivionGateRef.playgroup equip 1
+		set spawnTimer to .83
+		set spawning to 1
+	endif
+
+	if spawning == 1 && spawnTimer <= 0
+		if daedraCount == 7
+			set spawning to 2	; done
+			setstage e3 66
+		else
+			if daedraCount < 2
+				set spawning to 0	; ready to spawn again
+				E3KvatchSpawnMarker.placeatme OGCreatureClannfearRunt 1
+			elseif daedraCount == 2
+				set spawning to 2	; done
+				setstage e3 55
+			endif
+			set spawnTimer to 5
+		endif
+		set daedraCount to daedraCount + 1
+	endif
+
+	if getstage e3 < 40 && getdistance player < 5000
+		setstage e3 40
+	endif
+
+	if getstage e3 == 52 && timer <= 0
+		setstage e3 53
+	endif
+
+	if getstage e3 == 53 && timer <= 0
+		setstage e3 54
+		SayTo E3KvatchStartSoldierRef OblivionGateConv
+	endif
+
+	if getisalerted == 0 && getstage e3 > 54
+		setalert 1
+	endif
+
+	if getstage e3 == 57
+		setstage e3 58
+	endif
+
+	if getstage e3 == 58 && timer <= 0
+		setstage e3 59
+		E3KvatchCaptain.sayto player OblivionGateConv
+	endif
+
+	if getstage e3 == 60 && getdistance player < 500 && getdistance E3KvatchCaptainGateMarker < 300
+		setstage e3 62
+		set timer to sayTo player OblivionGateConv
+		set timer to timer - .5
+	endif
+
+	if getstage e3 == 62 && timer <= 0
+		setstage e3 64
+		set daedraCount to 7
+	endif
+
+	if letsgo == 1 && timer <= 0
+		set timer to SayTo player OblivionGateConv
+		set letsgo to 0
+	endif
+
+end
+
+begin OnPackageDone E3KvatchCaptainToFountain
+;	message "E3KvatchCaptainToFountain done"
+	if getstage e3 < 50 && getdistance e3KvatchCaptainDismountMarker < 300
+		setstage e3 50
+		evp
+	endif
+end
+
+begin OnPackageDone E3KvatchCaptainToPlayer
+	if getstage e3 == 50 && getdistance E3KvatchStartSoldierRef < 300
+		setstage e3 52
+		set timer to SayTo E3KvatchStartSoldierRef OblivionGateConv
+	endif
+end
+
+begin OnPackageDone E3KvatchCaptainToGate
+	if getstage e3 < 60 && getdistance e3KvatchCaptainGateMarker < 300
+		setstage e3 60
+	endif
+end
+
+begin OnHit player
+	stopcombat player
+end
+
+begin OnHit E3DremoraLordKvatchRef
+	kill
+	E3DremoraLordKvatchRef.setav health 50
+	E3DremoraLordKvatchRef.startcombat player
+end
+
+begin OnHit
+	if getstage e3 < 60
+		; make sure he can't die
+		set temp to GetBaseActorValue health
+		forceav health, temp 
+	endif
+end
+

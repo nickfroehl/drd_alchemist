@@ -1,0 +1,36 @@
+Scriptname MG02Script
+
+;Handles all quest variables and scripting for Quest MG02Alter
+
+
+short talkedtoFalcar
+short talkedtoDeetsan
+
+Begin gamemode
+
+;update quest stage when the ring is added to the player's inventory
+;Also Disable Falcar to fit story
+
+if ( GetStage MG02Alter < 10 )
+	return
+endif
+
+
+
+if ( GetStage MG02Alter < 30 )
+	if ( player.getitemcount MG02RingofBurden == 1 )
+		SetStage MG02Alter 30 
+		FalcarRef.Disable
+		CheydinhalMGFalcarDoor.unlock
+	endif
+endif
+
+;Update Journal when player has picked up one of the Black Soul Gems
+
+if ( GetStage MG02Alter == 80 )
+	if ( Player.GetItemCount MG02BlackSoulGem > 0 )
+		SetStage MG02Alter 90
+	endif
+endif
+
+End

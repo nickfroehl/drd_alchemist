@@ -1,0 +1,45 @@
+scn OblivionCageSwitch01
+
+ref myParent
+ref mySelf
+
+short Busy
+short Open
+short AlreadyOpened
+float timer
+
+begin OnActivate
+	
+	if Busy == 0 && Open == 0
+		playgroup forward 0
+		set myParent to GetParentRef
+		set mySelf to getSelf
+		set Busy to 1
+		set Open to 1
+		set timer to 2
+		message "You have released a caged prisoner."
+	elseif Busy == 1
+		message "You may not use this switch at this time."
+	elseif Busy == 0 && Open == 1
+		message "The caged prisoner has already been released."
+		set Busy to 1
+	endif
+
+end
+
+begin Gamemode
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+	if timer <= 0 && Open == 1 && AlreadyOpened == 0
+		myparent.activate mySelf 1
+		set AlreadyOpened to 1
+	endif
+	
+	if IsAnimPlaying == 0
+		set Busy to 0	
+	endif
+end
+

@@ -1,0 +1,23 @@
+Scriptname OblivionTrap01
+
+short trapStage 
+float Timer
+
+
+Begin gamemode
+
+
+	if ( GetDistance Player < 20 ) && ( trapStage == 0 ) 
+		playgroup Forward, 1
+		set trapStage to 1
+		set Timer to 12
+	elseif ( trapStage ==1 ) && ( Timer <= 0 ) && ( GetDistance Player > 120 )
+		playgroup Backward, 1
+		set trapStage to 0
+	endif
+ 
+if Timer > 0
+set Timer to Timer - GetSecondsPassed
+endif
+
+END

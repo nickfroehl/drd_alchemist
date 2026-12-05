@@ -1,0 +1,9 @@
+ScriptName SE03ExitDoorScript
+
+Begin OnActivate
+	If GetLocked > 0
+		MessageBox "The mysterious crystals have sealed the door."
+	Else
+		Activate
+	EndIf
+End

@@ -1,0 +1,44 @@
+scn MQ13BrumaCitizenCheerMartinSpell
+
+short doOnce
+float timer
+float distance
+float rand
+
+begin ScriptEffectStart
+	if getself == player || getinfaction MQ13BattleAllies == 1 || getinfaction Blades == 1 || getself == BurdRef
+		dispel MQ13BrumaCheeringSpell
+		return
+	endif
+
+	Look MartinRef
+end
+
+begin ScriptEffectUpdate
+	if timer > 0
+		set timer to timer - ScriptEffectElapsedSeconds
+;		message "Timer %.2f", timer
+	else
+;		message "Speaking..."
+		set distance to getdistance martinRef
+		if distance < 800
+			set timer to Sayto MartinRef MQ13BrumaCheering
+			; random extra time between cheers
+			set rand to 1 + (getrandompercent/25)
+			set timer to timer + rand
+		
+;			messageBox "Timer = %.2f", timer
+		elseif distance > 5000
+			; if Martin leaves area, stop cheering
+			dispel MQ13BrumaCheeringSpell
+		endif
+	endif
+end
+
+begin ScriptEffectFinish
+	pickidle
+	StopLook
+end
+
+
+

@@ -1,0 +1,62 @@
+scn SE38OdditySCRIPT
+
+; script on oddities in world
+; used to set stage (if quest is started) when player picks them up
+
+begin OnAdd player
+	if getIsID SE38Item1 == 1
+		if getstagedone SE38 50 == 0 && getstage SE38 > 0 && SE38.item1 == 0
+			setstage SE38 50
+		endif
+	elseif getIsID SE38Item2 == 1
+		if getstagedone SE38 51 == 0 && getstage SE38 > 0 && SE38.item2 == 0
+			setstage SE38 51
+		endif
+	elseif getIsID SE38Item3 == 1
+		if getstagedone SE38 52 == 0 && getstage SE38 > 0 && SE38.item3 == 0
+			setstage SE38 52
+		endif
+	elseif getIsID SE38Item4 == 1
+		if getstagedone SE38 53 == 0 && getstage SE38 > 0 && SE38.item4 == 0
+			setstage SE38 53
+		endif
+	elseif getIsID SE38Item5 == 1
+		if getstagedone SE38 54 == 0 && getstage SE38 > 0 && SE38.item5 == 0
+			setstage SE38 54
+		endif
+	elseif getIsID SE38Item6 == 1
+		if getstagedone SE38 55 == 0 && getstage SE38 > 0 && SE38.item6 == 0
+			setstage SE38 55
+		endif
+	elseif getIsID SE38Item7 == 1
+		if getstagedone SE38 56 == 0 && getstage SE38 > 0 && SE38.item7 == 0
+			setstage SE38 56
+		endif
+	elseif getIsID SE38Item8 == 1
+		if getstagedone SE38 57 == 0 && getstage SE38 > 0 && SE38.item8 == 0
+			setstage SE38 57
+		endif
+	elseif getIsID SE38Item9 == 1
+		if getstagedone SE38 58 == 0 && getstage SE38 > 0 && SE38.item9 == 0
+			setstage SE38 58
+		endif
+	elseif getIsID SE38Item10 == 1
+		if getstagedone SE38 59 == 0 && getstage SE38 > 0 && SE38.item10 == 0
+			setstage SE38 59
+		endif
+	elseif getIsID SE38Item11 == 1
+		if getstagedone SE38 60 == 0 && getstage SE38 > 0 && SE38.item11 == 0
+			setstage SE38 60
+		endif
+	elseif getIsID SE38Item12 == 1
+		if getstagedone SE38 61 == 0 && getstage SE38 > 0 && SE38.item12 == 0
+			setstage SE38 61
+		endif
+	endif
+end
+
+; count how many oddities the player has given Una Armina
+begin OnAdd SEUnaArminaREF
+	set SE38.contributions to SE38.contributions + 1
+end
+

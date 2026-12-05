@@ -1,0 +1,64 @@
+scn ARTrapEvilStoneFAST01SCRIPT
+
+; when activated will shoot fireball at player after 3 sec
+
+float timer
+short ready
+ref mySelf
+ref myParent
+short next
+short SpellRank
+
+begin onActivate
+		
+	if isActionRef player == 0 && timer <= 0 && ready == 0
+		playgroup forward 1
+		set timer to 8
+		set ready to 1
+		set next to 1
+	endif
+
+end
+
+begin gameMode
+
+	; daisy-chain
+	if next == 1 && timer <= 8
+		set mySelf to getSelf
+		set myParent to getParentRef
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+	;This section will choose the trap spell based on the PC's level (hopefully)
+	if player.GetLevel <= 7
+		set SpellRank to 1
+	elseif ( player.GetLevel >= 8 ) && ( player.GetLevel <= 13 )
+		set SpellRank to 2
+	elseif ( player.GetLevel >= 14 ) && ( player.GetLevel <= 20 )
+		set SpellRank to 3
+	elseif ( player.GetLevel >= 21 )
+		set SpellRank to 4
+	endif
+
+	if timer <= 4 && ready == 1 
+		;Debug message
+		;message "Rank %.0f Fireball", SpellRank, 10
+		if SpellRank == 1
+			cast StandardFrostDamageTarget1Novice player
+		elseif SpellRank == 2
+			cast StandardFrostDamageTarget2Apprentice player
+		elseif SpellRank == 3
+			cast StandardFrostDamageTarget3Journeyman player
+		elseif SpellRank == 4
+			cast StandardFrostDamageTarget4Expert player
+		endif
+		set ready to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+

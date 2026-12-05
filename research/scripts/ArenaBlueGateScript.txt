@@ -1,0 +1,66 @@
+Scriptname ArenaBlueGateScript
+
+;Short GateOpen
+Short GateDown
+Short Announce
+Float Timer
+
+ 
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+;this unlocks the Blue Team gate when the player is authorized to fight a match
+if GateDown == 0
+		If Arena.FightOver == 0
+			If Announce == 0
+				;Playsound "ArenaChorrolAnnouncePitDog"
+				Message "The Blue Pit Dog is Announced"
+				Unlock
+				Activate
+				set GateDown to 1
+				Set Announce to 1
+			endif
+		endif
+	endif
+endif
+
+endif
+
+End
+
+
+
+;Begin GameMode
+
+
+
+;this unlocks the Blue Team gate when the player is authorized to fight a match
+;if GateDown == 0
+	;If GetDistance Player <= 128
+		;If Arena.FightOver == 0
+			;If Announce == 0
+				;Playsound "ArenaChorrolAnnouncePitDog"
+				;Message "The Blue Pit Dog is Announced"
+				;Unlock
+				;Activate Player
+				;set GateDown to 1
+				;Set Announce to 1
+			;endif
+		;endif
+	;endif
+;endif
+
+;if GateDown == 1
+	;if timer > 30
+		;Activate Player  
+		;set GateDown to 0
+		;set Timer to 0
+	;else 
+	;set timer to ( timer + GetSecondsPassed )
+	;endif
+;endif
+
+ 
+;End

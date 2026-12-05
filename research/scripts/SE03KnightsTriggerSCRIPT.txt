@@ -1,0 +1,26 @@
+scn SE03KnightsTriggerSCRIPT
+
+; When the player exits the reception chamber, and they break this trigger zone, the 3 Knights of Order will enable at the door to Xedilian to ambush the player.
+
+short triggered
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0 && GetStage SE03 >= 8
+		set triggered to 1
+		set mySelf to getSelf
+		SE03Knight01ListRef.Enable
+		SE03Knight02ListRef.Enable
+		SE03Knight03ListRef.Enable
+		SE03NewCrystal01REF.playgroup forward 1			; Added to animate the Order crystal when the Knights spawn
+
+		SE03NewCrystal02REF.Enable							; Turns on the Crystals & triggers that the player or
+		SE03NewCrystal03REF.Enable							; the Knights can trigger
+		SE03NewCrystal04REF.Enable
+		SE03NewCrystal05REF.Enable
+		SE03ExitCrystalsREF.playgroup forward 1				;Activates the crystals that block the door to Xedilian
+
+	endif
+
+end

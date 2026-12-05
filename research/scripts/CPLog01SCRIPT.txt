@@ -1,0 +1,18 @@
+scn CPLog01SCRIPT
+
+short activated
+
+begin onActivate
+	if isActionRef player == 1
+
+	if activated == 0
+		playgroup unequip 0
+		set activated to 1
+		set MQ15AnaxesRef.leverCount to MQ15AnaxesRef.leverCount + 1
+		MQ15XivCatcherRef.evp
+		MQ15XivCatcherRef.Sayto player MQ15Voice
+	endif
+
+	endif
+
+end

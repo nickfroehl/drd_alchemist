@@ -1,0 +1,14 @@
+scn RatPenGateScript
+
+short gateOpen
+
+begin OnActivate
+	if IsActionRef player == 1 || isActionRef CGRatPenRopeREF == 1
+		unlock
+		set gateOpen to 1
+	endif
+
+	Activate
+end
+
+

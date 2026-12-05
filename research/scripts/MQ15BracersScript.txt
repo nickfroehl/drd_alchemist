@@ -1,0 +1,20 @@
+scn MQ15BracersScript
+
+ref tempRef
+
+begin OnAdd player
+	setstage mq15 45
+end
+
+begin OnEquip
+	set tempRef to GetContainer
+	tempRef.equipitem MQ15Bracers 1
+end
+
+begin OnEquip player
+	MessageBox "The Bands glow red briefly as they lock around your wrists."
+end
+
+begin OnUnequip player
+	MessageBox "The Bands are locked around your wrists, and will not come off."
+end

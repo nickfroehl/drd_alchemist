@@ -1,0 +1,5 @@
+scn MQ15DremoraGuardSCRIPT
+
+begin OnHit player
+	setstage MQ15 64
+end

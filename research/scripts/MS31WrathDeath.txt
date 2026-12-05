@@ -1,0 +1,28 @@
+Scriptname MS31WrathDeath
+
+short WrathGreet
+short Doonce
+
+begin gamemode
+
+;for initial forcegreet
+
+if WrathGreet == 0 
+	if ( WrathRef.GetDistance Player <= 1000 )
+		WrathRef.StartConversation player, Greeting
+		set WrathGreet to 1
+		endif
+endif
+
+if ( MS31.WrathFight == 1 ) && ( Doonce == 0 )
+	WrathRef.StartCombat Player
+	set Doonce to 1
+endif
+
+end
+
+;this is to count how many Blackwater Brigands are slain
+
+begin onDeath
+	setstage MS31 50
+end

@@ -1,0 +1,16 @@
+ScriptName Dark04ValenDrethGate
+
+Short GateOpen
+
+Begin OnActivate
+
+;this causes Valen Dreth to attack the player after he/she opens his cell door
+if IsActionRef player == 1
+if GateOpen == 0 			
+	Activate
+	ValenDrethDark04Ref.StartCombat Player
+	set GateOpen to 1	 
+endif
+endif
+
+End

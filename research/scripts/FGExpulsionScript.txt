@@ -1,0 +1,49 @@
+scn FGExpulsionScript
+
+
+short booted
+short killer
+short thief
+short probation
+short BWbooted
+float fQuestDelayTime
+short doonce
+
+Begin GameMode
+
+if ( doonce == 0 )
+	set fquestdelaytime to 0.5
+	set doonce to 1
+endif
+
+if ( GetPCFactionMurder FightersGuild == 1 ) && ( player.GetFactionRank FightersGuild < 9 )
+	if ( GetPCExpelled FightersGuild == 0 )
+		set booted to ( booted + 1 )
+		set killer to ( killer + 1 )
+		SetPCExpelled FightersGuild 1
+	endif
+endif
+
+if ( GetPCFactionSteal FightersGuild == 1 ) && ( player.GetFactionRank FightersGuild < 9 )
+	if ( GetPCExpelled FightersGuild == 0 )
+		set booted to ( booted + 1 )
+		set thief to ( thief + 1 )
+		SetPCExpelled FightersGuild 1
+	endif
+endif
+
+if ( player.GetFactionRank BlackwoodCompanyFaction >= 0 )
+	if ( GetPCFactionMurder BlackwoodCompanyFaction == 1 )
+		set BWbooted to 1
+		SetPCExpelled BlackwoodCompanyFaction 1
+		Player.SetFactionRank BlackwoodHated 0
+	elseif ( GetStage FGD08Infiltration >= 70 ) && ( GetPCFactionAttack BlackwoodCompanyFaction == 1 )
+		set BWbooted to 1
+		SetPCExpelled BlackwoodCompanyFaction 1
+		Player.SetFactionRank BlackwoodHated 0
+	endif
+endif
+		
+	
+
+End

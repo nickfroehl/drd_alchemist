@@ -1,0 +1,45 @@
+ScriptName SE32Defender3Script
+
+Short SwingWeapon					; flag for weapon swing idle being played
+
+Begin OnLoad
+	SetGhost 1							; No combat allowed
+	EquipItem WeapIronMace 1
+End
+
+Begin GameMode
+	If IsWeaponOut == 0
+		If GetDead == 0
+			SetAlert 1
+		EndIf
+	EndIf
+End
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		If GetDead == 0 && Player.IsSneaking == 0
+			Activate
+		EndIf
+	EndIf
+End
+
+Begin GameMode
+	If SE32.Defender3Dead == 1							; if this flag is set, time for the defender to die
+		Kill														; flag is set by one of the invading Fanatics when his package ends
+	EndIf
+
+	If SwingWeapon == 0
+		If GetDistance SE32Defender3Start < 128		; When Fanatic is in position, play idle
+			If GetDistance SE32Fanatic7Ref < 256
+				SayTo SE32Fanatic7Ref SE32CombatYell
+				Set SwingWeapon to 1
+				PickIdle
+			EndIf
+		EndIf
+	EndIf
+End
+
+Begin OnDeath
+	SE32Fanatic7Ref.AddScriptPackage SE32TravelExit				; When defender dies, fanatic leaves bailey
+End
+

@@ -1,0 +1,101 @@
+scn SE09TrophyScript
+
+short nextPower		;0 = head, 1 = heart, 2 = leftarm, 3 = legs, 4 = right arm, 5 = torso  (cycles through the various powers to give the player)
+
+
+Begin OnActivate
+	;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! ANY CHANGES MADE HERE NEED TO BE REFLECTED IN THE SE09GATEKEEPERSCRIPT AS WELL !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	if getActionRef == player
+		playMagicShaderVisuals effectDrain 5
+		player.playMagicShaderVisuals effectDrain 5
+		playSound3D SPLConjurationCast
+		
+		;remove any of the Gatekeeper powers the player already has (so he can only ever have one of these powers at a time)
+		player.removeSpell SE09PwGKHead1
+		player.removeSpell SE09PwGKHead2
+		player.removeSpell SE09PwGKHeart1
+		player.removeSpell SE09PwGKHeart2
+		player.removeSpell SE09PwGKLeftArm1
+		player.removeSpell SE09PwGKLeftArm2
+		player.removeSpell SE09PwGKLeftArm3
+		player.removeSpell SE09PwGKLegs1
+		player.removeSpell SE09PwGKLegs2
+		player.removeSpell SE09PwGKRightArm1
+		player.removeSpell SE09PwGKRightArm2
+		player.removeSpell SE09PwGKRightArm3
+		player.removeSpell SE09PwGKTorso1
+		player.removeSpell SE09PwGKTorso2
+
+		;dispel any active gatekeeper gift effects to prevent abuse by getting new power casting, and getting a new power and casting, and so on
+		player.dispel SE09PwGKHead1
+		player.dispel SE09PwGKHead2
+		player.dispel SE09PwGKHeart1
+		player.dispel SE09PwGKHeart2
+		player.dispel SE09PwGKLeftArm1
+		player.dispel SE09PwGKLeftArm2
+		player.dispel SE09PwGKLeftArm3
+		player.dispel SE09PwGKLegs1
+		player.dispel SE09PwGKLegs2
+		player.dispel SE09PwGKRightArm1
+		player.dispel SE09PwGKRightArm2
+		player.dispel SE09PwGKRightArm3
+		player.dispel SE09PwGKTorso1
+		player.dispel SE09PwGKTorso2
+
+		;add the appropriate power to the player
+		if nextPower == 0
+			if SE09.whichHead == 1
+				player.addSpell SE09PwGKHead1
+			elseif SE09.whichHead == 2
+				player.addSpell SE09PwGKHead2
+			endif
+			set nextPower to nextPower + 1
+
+		elseif nextPower == 1
+			if SE09.whichHeart == 1
+				player.addSpell SE09PwGKHeart1
+			elseif SE09.whichHeart == 2				
+				player.addSpell SE09PwGKHeart2
+			endif
+			set nextPower to nextPower + 1
+
+		elseif nextPower == 2
+			if SE09.whichLeftArm == 1
+				player.addSpell SE09PwGKLeftArm1
+			elseif SE09.whichLeftArm == 2		
+				player.addSpell SE09PwGKLeftArm2
+			elseif SE09.whichLeftArm == 3
+				player.addSpell SE09PwGKLeftArm3
+			endif
+			set nextPower to nextPower + 1
+
+		elseif nextPower == 3
+			if SE09.whichLegs == 1
+				player.addSpell SE09PwGKLegs1
+			elseif SE09.whichLegs == 2				
+				player.addSpell SE09PwGKLegs2
+			endif
+			set nextPower to nextPower + 1
+
+		elseif nextPower == 4
+			if SE09.whichRightArm == 1
+				player.addSpell SE09PwGKRightArm1
+			elseif SE09.whichRightArm == 2		
+				player.addSpell SE09PwGKRightArm2
+			elseif SE09.whichRightArm == 3
+				player.addSpell SE09PwGKRightArm3
+			endif
+			set nextPower to nextPower + 1
+
+		elseif nextPower == 5
+			if SE09.whichTorso == 1
+				player.addSpell SE09PwGKTorso1
+			elseif SE09.whichTorso == 2				
+				player.addSpell SE09PwGKTorso2
+			endif
+			set nextPower to 0
+
+		endif
+
+	endif
+End

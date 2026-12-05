@@ -1,0 +1,24 @@
+scn BarthelGernandScript
+
+; QUESTS:
+; MS46
+
+short lastStage
+
+; this package ends when the player leaves Crestbridge camp after finishing MS46
+begin OnPackageStart MS46WalkToCropsford
+	setstage ms46fin, 1
+end
+
+; this package ends when he first reaches Cropsford
+begin OnPackageChange MS46WalkToCropsford
+	; set up new camp at Cropsford
+	setstage ms46fin, 2
+end
+
+; this package runs once per week until Cropsford is complete built
+begin OnPackageChange MS46CropsfordCountdown
+	set lastStage to getstage ms46FIN
+	set lastStage to lastStage + 1
+	setstage ms46FIN, lastStage
+end

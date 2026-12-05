@@ -1,0 +1,22 @@
+Scriptname Dark16UngolimScript
+
+short Dead
+
+Begin GameMode
+
+;Update Quest Stage When Ungolim is killed
+
+if Dead == 0
+	if GetStage Dark16Kiss == 10  
+		if ( getdead == 1 )
+			SetStage Dark16Kiss 20
+			Set Dead to 1
+		endif
+	endif
+endif
+
+
+
+
+
+End

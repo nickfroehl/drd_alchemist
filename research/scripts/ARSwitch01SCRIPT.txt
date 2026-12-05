@@ -1,0 +1,36 @@
+scn ARSwitch01SCRIPT
+
+short busy
+ref target
+ref mySelf
+
+begin onActivate
+	
+	if busy == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		playgroup forward 0
+		set busy to 1
+	endif
+
+	If Player.GetInCell SkingradCastleDungeon == 1
+		AnvilPrisonDoorRef.Lock
+		BravilPrisonDoorRef.Lock
+		BrumaPrisonDoorRef.Lock
+		CheydinhalPrisonDoorRef.Lock
+		ChorrolPrisonDoorRef.Lock
+		ICPrisonDoorRef.Lock
+		LeyawiinPrisonDoorRef.Lock
+		SkingradPrisonDoorRef.Lock
+	EndIf
+
+end
+
+begin gameMode
+
+	if isAnimPlaying == 0 && busy == 1
+		set busy to 0
+	endif
+
+end

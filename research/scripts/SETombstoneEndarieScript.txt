@@ -1,0 +1,5 @@
+ScriptName SETombstoneEndarieScript
+
+Begin OnActivate
+	MessageBox "Remember Endarie. One day she will rise and take her vengeance."
+End

@@ -1,0 +1,15 @@
+ScriptName MS40RewardSpellEffect
+
+ref self
+
+Begin ScriptEffectStart
+
+	set self to GetSelf
+
+	if ( Self.GetIsReference Player == 1 )
+		player.addspell vampdisease
+	endif
+
+	player.addspell vampdisease
+
+end

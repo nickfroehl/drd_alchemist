@@ -1,0 +1,26 @@
+ScriptName Vampire100TestScript
+
+
+short doonce
+
+Begin OnActivate
+
+	if isActionRef player == 1
+
+if ( doonce == 0 )
+	player.addspell Vampirism100
+	player.addspell Vampirism100Att
+	player.addspell Vampirism100skills
+	player.addspell VampireEmbraceofShadows
+	player.addspell VampireSeduction
+	player.addspell VampireReignofTerror
+	player.addspell VampireHuntersSight
+	set PCVampire to 4
+	MessageBox "Full vampirism added"
+	set doonce to 1
+endif
+
+
+endif
+
+End

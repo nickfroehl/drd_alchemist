@@ -1,0 +1,16 @@
+ScriptName SE11TrigZoneHowlingHallsEnterSCRIPT
+
+short	BeginConversation
+short	ConversationDone
+
+BEGIN OnTrigger Player
+
+	;Sets off a conversation between two apostles for the player to overhear
+	if ( BeginConversation == 0 ) && ( GetStage SE11 >= 25 )
+		SE11Apostle06Ref.moveTo SE11Apostle06ConversationMarker
+		SE11Apostle07Ref.moveTo SE11Apostle07ConversationMarker
+		SE11Apostle06Ref.StartConversation SE11Apostle07Ref SE11RobeConv01
+		set BeginConversation to 1
+	endif
+
+END

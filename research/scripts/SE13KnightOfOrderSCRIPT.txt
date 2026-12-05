@@ -1,0 +1,96 @@
+scn SE13KnightOfOrderSCRIPT
+
+ref myParent		; my parent ref, if any. Set OnLoad
+ref mySelf			; myself, used to "activate" parent (which is actually to "register" myself as one of the parent's spawns)
+ref actionRef		; who is activating me?
+
+float timer			; respawn timer
+
+begin OnLoad
+	set mySelf to getSelf
+	if myParent == 0
+		set myParent to GetParentRef
+	endif
+end
+
+
+; knights are "activated" when created so they can get their "parent" obelisk (so they can tell it when they are respawning)
+begin OnActivate
+	set actionRef to GetActionRef
+	; if activated by obelisk, this is my "parent"
+	if actionRef.getisID SEObeliskNEW == 1
+		set myParent to actionRef
+		; play summon effect on Knight
+		pme ZCLA
+	else
+		Activate
+	endif
+end
+
+begin OnDeath
+	; clear ownership
+	clearOwnership
+
+	; "activate" parent to let it know I died (add to count)
+	myParent.activate mySelf 1
+end
+
+; **********************************************************************************************************************************
+; Everything above here is identical to the SEKnightOfOrderTemplateSCRIPT
+; **********************************************************************************************************************************
+
+; SE13 specific code
+short dying		; 1 = killing myself (after J dies), 2 = I'm dead
+
+begin OnLoad
+	; disable me if battle is over and player isn't around
+	if getstage SE13 >= 100
+		disable
+	endif
+end
+
+begin gamemode
+	if GetDisabled == 1
+		return
+	endif
+
+	if getStageDone SE13 35 == 1 && dying == 0
+		; run a timer (randomized) to blow myself up
+		set dying to 1
+		; unfreeze me in case I was hit by Staff
+		setactorsai 1
+		; use distance from boss marker to determine timer
+		set timer to GetDistance SE13BossMarker		; 3300 is about the max
+		set timer to timer/3300
+		; try adding effect
+		pms SE13FlyingKnightEffect
+		; if I'm one of the original knights, just kill me
+		if GetIsReference SE13KnightMaster == 1 || myParent.GetIsReference SE13KnightMaster == 1
+;			message "TEMP: Killing master knight"
+			set dying to 4
+			kill
+		endif
+	endif
+
+	if dying == 1 || dying == 2 || dying == 3
+		if timer > 0
+			set timer to timer - getSecondsPassed
+		elseif dying == 1
+			set dying to 2
+			set timer to 3
+			SE13BlackHole.PushActorAway mySelf -1000
+			if GetIsReference SE13KnightMaster == 1
+;				messageBox "TEMP: pulling master knight - this should not happen"
+			endif
+		elseif dying == 2
+			set dying to 3
+			kill
+			disable
+		elseif dying == 3
+			kill
+			set dying to 4
+		endif
+	endif		
+
+end
+

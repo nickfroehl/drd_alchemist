@@ -1,0 +1,46 @@
+scn MQ09OneTimeLeverSCRIPT
+
+short next
+short busy
+short opened
+float timer
+ref myParent
+ref mySelf
+
+begin onActivate
+
+	if busy == 0
+		set next to 1
+		if ( opened == 0 )
+			playgroup forward 0
+			set opened to 1
+		else
+			if isActionRef player == 1
+				message "The lever is stuck and will not budge." , 5
+			endif
+			set next to 0
+		endif
+		set timer to 0.5
+		set busy to 1
+	endif
+
+end
+
+begin gameMode
+
+	if ( timer <= 0 ) && next == 1
+		set myParent to getParentRef
+		set mySelf to getSelf
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+	if busy == 1 && isAnimPlaying == 0
+		set busy to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

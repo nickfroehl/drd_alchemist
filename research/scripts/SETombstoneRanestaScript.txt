@@ -1,0 +1,5 @@
+Scriptname SETombstoneRanestaScript
+
+begin onactivate
+	MessageBox "Ranesta lies here, covered in glory and dirt."
+end

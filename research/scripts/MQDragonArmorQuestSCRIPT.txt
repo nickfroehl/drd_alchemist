@@ -1,0 +1,20 @@
+scn MQDragonArmorQuestSCRIPT
+
+short armorFinishDay
+float fQuestDelayTime
+
+begin gamemode
+	if getstage MQDragonArmor > 10
+		return
+	endif
+
+	if gamedayspassed >= armorFinishDay
+		setstage MQDragonArmor 20
+		; create the armor for the player's best armor skill
+		if player.getav lightarmor > player.getav heavyarmor
+			MQDragonArmorLightParent.enable
+		else
+			MQDragonArmorHeavyParent.enable
+		endif
+	endif
+end

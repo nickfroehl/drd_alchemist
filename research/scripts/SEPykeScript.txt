@@ -1,0 +1,4 @@
+scn SEPykeScript
+
+short Hometalk					;For use with SEConversations linkage
+short Lovetalk					;For use with SEConversations linkage

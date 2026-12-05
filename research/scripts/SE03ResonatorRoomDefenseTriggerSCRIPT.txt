@@ -1,0 +1,22 @@
+scn SE03ResonatorRoomDefenseTriggerSCRIPT
+
+; Toggles a variable that should trigger the Resonator Grummites to move toward the player & defend the Resonator
+; (Basically an anti-sniper system, if it works)
+
+short triggered										; Do once variable
+short GrummitesSmash							; Controlling variable for Grummites' travel PKG
+
+begin onTriggerMob
+
+	if triggered == 0								; When the player shoots an arrow or fires a spell through this trigger
+		set triggered to 1							; the GrummitesSmash variable flips to kick off a Travel PKG on the 
+		set GrummitesSmash to 1				; Grummites, moving them towards the trigger & hopefully the player
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

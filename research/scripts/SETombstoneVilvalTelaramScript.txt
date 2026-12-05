@@ -1,0 +1,5 @@
+ScriptName SETombstoneVilvalTelaramScript
+
+Begin OnActivate
+	MessageBox "Vilval Telaram was thrown in this hole."
+End

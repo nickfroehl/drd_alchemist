@@ -1,0 +1,33 @@
+ScriptName MG17SilornDoorScript
+
+
+short activated
+
+ref myself
+
+
+
+Begin OnActivate
+
+if ( GetStage MG17Ambush < 30 )
+
+	if ( activated == 0 )
+		set myself to GetSelf
+		set activated to 1
+	endif
+	
+	if ( isActionRef player == 0 && isActionRef myself == 0 )
+		Activate
+		set activated to 0
+	else
+		if isActionRef player == 1
+			MessageBox "The door is held shut by a powerful magical force, and will not open."
+			return
+		endif
+	endif
+
+elseif ( GetStage MG17Ambush >= 30 )
+	Activate
+endif
+
+End

@@ -1,0 +1,23 @@
+scriptName ARCelingSpikesTrap01SCRIPT
+
+short init
+
+float fTrapDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin gameMode
+
+	if init == 0
+		set fTrapDamage to 100
+     	set fTrapPushBack to 1000
+     	set fTrapMinVelocity to 20
+     	set bTrapContinuous to 0
+
+		set init to 1
+	else
+		TrapUpdate
+	endif
+
+end

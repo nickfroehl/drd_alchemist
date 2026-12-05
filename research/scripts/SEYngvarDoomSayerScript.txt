@@ -1,0 +1,13 @@
+ScriptName SEYngvarDoomSayerScript
+
+Begin OnActivate
+
+	if SEHerdirRef.TargetRef == SEYngvarRef
+		if IsActionRef Player == 1 
+			return
+		endif
+	else
+		Activate
+	endif
+
+End

@@ -1,0 +1,17 @@
+scriptname EronorScript
+
+short doOnce
+
+begin OnPackageChange MQ04EronorFindPlayer
+	; failsafe: set journal in case player avoids Eronor
+	setstage MQ04 10
+end
+
+begin gamemode
+	if getstage MQ04 == 5 && getdistance player < 5000
+		setstage mq04 7
+		evp
+	endif
+end
+
+

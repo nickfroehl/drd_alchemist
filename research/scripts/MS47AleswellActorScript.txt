@@ -1,0 +1,19 @@
+scn MS47AleswellActorScript
+
+short spellGone
+
+begin onLoad
+	if getstagedone MS47 50 == 1
+		removespell MS47Invisibility
+		set spellgone to 1
+	endif
+end
+
+begin gamemode
+	if spellGone == 0
+		if getstagedone ms47 50 == 1
+			removespell MS47Invisibility
+			set spellgone to 1
+		endif
+	endif	
+end

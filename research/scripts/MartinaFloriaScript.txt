@@ -1,0 +1,9 @@
+ScriptName MartinaFloriaScript
+
+Begin OnDeath
+
+if ( GetStage TrainingIllusion >= 10 ) && ( GetStage TrainingIllusion < 100 )
+	SetStage TrainingIllusion 200
+endif
+
+End

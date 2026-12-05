@@ -1,0 +1,159 @@
+ScriptName DAHircineStatueScript
+
+short HircineSpeech
+short button
+short messageOn
+short offering
+float timer
+
+;This section will control what happens when the player activates the statue
+
+Begin OnActivate
+
+if isActionRef player == 1
+if ( GetStage DAHircine < 20 ) && ( Player.GetLevel >= 17 )
+
+        	if ( player.getitemcount WolfPelt01 == 0 ) && ( player.getitemcount BearPelt01 == 0 )
+        		MessageBox "You do not have the proper offering Hircine requires."
+        	elseif ( player.getitemcount BearPelt01 > 0 ) && (player.getitemcount WolfPelt01 > 0 )
+        		MessageBox "Do you wish to make an offering to the altar of Hircine?" "Offer Bear Pelt" "Offer Wolf Pelt" "Do Nothing"
+        		set offering to 1
+        		set messageOn to 1
+        	elseif ( player.getitemcount WolfPelt01 > 0 ) && (player.getitemcount BearPelt01 == 0 )
+        		MessageBox "Do you wish to make an offering to the altar of Hircine?" "Offer Wolf Pelt" "Do Nothing"
+        		set offering to 2 
+        		set messageOn to 1
+        	elseif ( player.getitemcount BearPelt01 > 0 ) && (player.getitemcount WolfPelt01 == 0 )
+        		MessageBox "Do you wish to make an offering to the altar of Hircine?" "Offer Bear Pelt" "Do Nothing"
+        		set offering to 3
+        		set messageOn to 1
+        	endif
+
+	;endif
+
+
+elseif ( GetStage DAHircine == 30 )
+
+		set HircineSpeech to 6
+
+elseif ( GetStage DAHircine == 100 )
+
+	MessageBox "Go, my champion. May you be the last head on the Huntsman's wall."
+
+elseif ( Player.GetLevel < 17 )
+
+	MessageBox "Hircine demands a more powerful champion to begin this quest."
+
+endif
+
+endif
+
+End
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+if ( messageOn == 1 )
+	
+	set button to GetButtonPressed
+
+	if ( offering == 1 )
+		if ( button >= 0 ) 
+			set messageOn to 0
+		endif
+	
+		if ( button == 0 ) && ( HircineSpeech == 0 )
+			Player.RemoveItem BearPelt01 1
+			;MessageBox "TOOK YOUR Bear Pelt"
+			set button to 0
+			set HircineSpeech to 1
+		elseif ( button == 1 ) && ( HircineSpeech == 0 )
+			Player.RemoveItem WolfPelt01 1
+			;MessageBox "TOOK YOUR Wolf Pelt "
+			set button to 0
+			set HircineSpeech to 1
+		else
+			set button to 0
+		endif
+	elseif ( offering == 2 )
+		if ( button >= 0 ) 
+			set messageOn to 0
+		endif
+		if ( button == 0 ) && ( HircineSpeech == 0 )
+			Player.RemoveItem WolfPelt01 1
+			;MessageBox "TOOK YOUR Wolf Pelt "
+			set button to 0
+			set HircineSpeech to 1
+		else
+			set button to 0
+		endif
+	elseif ( offering == 3 )
+		if ( button >= 0 ) 
+			set messageOn to 0
+		endif
+		if ( button == 0 ) && ( HircineSpeech == 0 )
+			Player.RemoveItem BearPelt01 1
+			;MessageBox "TOOK YOUR Bear Pelt"
+			set button to 0
+			set HircineSpeech to 1
+		else
+			set button to 0
+		endif
+	endif	
+endif
+
+set timer to ( timer - GetSecondsPassed )
+
+if ( timer <= 0 )
+	if ( GetStage DAHircine <= 10 )
+		if ( HircineSpeech == 1 )
+			;PLAY AUDIO
+			DisablePlayerControls
+			set timer to DAHircineShrineRef.say DAHircineSpeech 1 DAHircineVoice 1
+			set HircineSpeech to 2
+		elseif ( HircineSpeech == 2 )
+			;PLAY AUDIO2
+			set timer to DAHircineShrineRef.say DAHircineSpeech 1 DAHircineVoice 1
+			set HircineSpeech to 3
+		elseif ( HircineSpeech == 3 )
+			;PLAY AUDIO3
+			set timer to DAHircineShrineRef.say DAHircineSpeech 1 DAHircineVoice 1
+			set HircineSpeech to 4
+		elseif ( HircineSpeech == 4 )
+			;PLAY AUDIO4
+			set timer to DAHircineShrineRef.say DAHircineSpeech 1 DAHircineVoice 1
+			set HircineSpeech to 5
+		elseif ( HircineSpeech == 5 )
+			EnablePlayerControls
+			SetStage DAHircine 20
+		endif
+	elseif ( GetStage DAHircine == 30 ) && ( player.GetItemCount UnicornHorn > 0 )
+		if ( HircineSpeech == 6 )			
+			;PLAY END AUDIO1
+			DisablePlayerControls
+			set timer to DAHircineShrineRef.say DAHircineSpeech 1 DAHircineVoice 1
+			set HircineSpeech to 7
+		elseif ( HircineSpeech == 7 )
+			;PLAY END AUDIO2
+			set timer to DAHircineShrineRef.say DAHircineSpeech 1 DAHircineVoice 1
+			set HircineSpeech to 8
+		elseif ( HircineSpeech == 8 )
+			EnablePlayerControls
+			Player.RemoveItem UnicornHorn 1
+			SetStage DAHircine 100
+			Player.AddItem DASaviorsHide 1
+			ModPCFame 1
+		endif
+	elseif ( GetStage DAHircine == 30 ) && ( player.GetItemCount UnicornHorn == 0 )
+		MessageBox "You do not have the item requested by Hircine."
+	endif
+endif
+
+End
+
+
+
+
+
+

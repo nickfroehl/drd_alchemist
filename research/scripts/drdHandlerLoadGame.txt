@@ -1,0 +1,9 @@
+scn drdHandlerLoadGame
+
+short success
+
+begin Function { success }
+	if success
+		Call drdInitPostLoad
+	endif
+end

@@ -1,0 +1,8 @@
+Scriptname GreyThroatScript
+
+begin OnDeath
+	if ( GetStage MS23 >= 5 ) && ( GetStage MS23 < 200 )
+		setstage MS23 250
+	endif
+end
+

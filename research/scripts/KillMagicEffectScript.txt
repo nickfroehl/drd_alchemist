@@ -1,0 +1,16 @@
+scn KillMagicEffectScript
+
+short Eat
+float EatTimer
+short Die
+
+begin ScriptEffectFinish
+
+if IsEssential == 0
+	addspell AbApplePoison
+endif
+
+end
+
+
+ 

@@ -1,0 +1,6 @@
+Scriptname SETombstoneRendilDrararaSCRIPT
+
+Begin OnActivate
+	MessageBox "He's cooked his last meal."
+End
+

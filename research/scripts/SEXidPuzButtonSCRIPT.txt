@@ -1,0 +1,58 @@
+scn SEXidPuzButtonSCRIPT
+
+; attempting a generic script to handle all buttons
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+short busy
+short init
+
+float degCurr
+float degGoal
+
+ref myParent
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onLoad
+
+	set myParent to getParentRef
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onActivate player
+
+	if busy == 0
+		set busy to 1
+		playgroup forward 1
+	endif
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin gameMode
+
+	if busy == 1
+		if init == 0
+			set degCurr to (myParent.getAngle z)
+			set degGoal to (degCurr + 45)
+			if degGoal > 360
+				set degGoal to (360 - (360 + degGoal))
+			endif
+			set init to 1
+		endif
+		
+		if (myParent.getAngle z) >= (degGoal - 5) && (myParent.getAngle z) <= (degGoal + 5)
+			set init to 0
+			set busy to 0
+			playgroup backward 0
+			myParent.setAngle z degGoal
+		else
+			myParent.rotate z 15
+		endif
+	endif
+
+end

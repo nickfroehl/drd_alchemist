@@ -1,0 +1,26 @@
+ScriptName MG16MageScript
+
+;This script is placed on all mages in dungeon Fort Ontus
+;Covers faction/disposition change that takes place after player has killed Caranya and
+;forces NPCs to attack the player
+
+
+short doonce
+
+begin gamemode
+
+if ( GetDeadCount Caranya > 0 )
+	if ( GetStage MG16Amulet >= 30 ) && ( doonce == 0 )
+		setfactionrank MG16FortOntusMageFaction -1
+		setfactionrank NecromancerFaction 0
+		removeitem magerobe 1
+		additem necromancerrobe 1
+		EquipItem Necromancerrobe
+		moddisposition player -50
+		modav aggression 50
+		set doonce to 1
+	endif
+endif
+
+
+End

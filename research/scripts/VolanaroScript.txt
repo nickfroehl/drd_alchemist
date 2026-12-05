@@ -1,0 +1,31 @@
+Scriptname VolanaroScript
+
+;This script handles Volanaro's spellcasting on Jskar every night in the Bruma Mages Guild basement before the player completes quest MG06Bruma
+
+short doonce
+short day
+
+
+begin gamemode
+
+
+if ( GetStage MG06Bruma < 40 )
+	if ( VolanaroRef.GetDistance MG06VolanaroMark < 200 ) && ( VolanaroRef.GetDistance JskarRef1 < 500 )
+		if ( doonce == 0 )
+			if ( GameHour > 20 )
+				set day to GameDay
+				VolanaroRef.cast MG06ChameleonJskar JskarRef1
+				set doonce to 1
+			endif
+		endif
+	endif
+endif
+
+
+if ( day != GameDay )
+	if ( MG06Bruma.JskarVisible == 0 )
+		set doonce to 0
+	endif
+endif
+
+End

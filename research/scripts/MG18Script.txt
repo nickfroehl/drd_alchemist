@@ -1,0 +1,139 @@
+Scriptname MG18Script
+
+;This handles all scripting and variables for quest MG18KingofWorms
+
+short doonce
+short talkedtoTraven
+short gemgiven
+short talkedtoSavel
+short talkedtoMannimarco
+short SavelEnabled
+short convreset
+
+short test
+
+float fQuestDelayTime
+float timer
+
+
+
+
+Begin Gamemode
+
+if ( GetStage MG18KingofWorms < 10 )
+	return
+endif
+
+if ( SavelEnabled == 0 )
+	if ( GetStage MG18KingofWorms >= 10 )
+		MannimarcoRef.SetGhost 1
+		BolorSavelRef.Enable
+		set SavelEnabled to 1
+		set fQuestDelayTime to 0.5
+	endif
+endif
+
+
+;When approaching Echo Cave, player is force-greeted by Bolor Savel, the doorman
+
+if ( GetStage MG18KingofWorms == 10  )
+	if ( talkedtoSavel == 0 )
+		if ( Player.GetDistance EchoCaveExRef < 1000 )
+			set talkedtoSavel to 1
+			BolorSavelRef.EvaluatePackage
+		endif
+	endif
+endif
+
+;Once inside Echo Cave, journal updates to 20
+
+if ( GetStage MG18kingofworms == 10 )
+	if ( Player.GetDistance EchoCaveMainEntrance < 500 )
+		SetStage MG18KingofWorms 20
+	endif
+endif
+
+
+;Mannimarco force-greets player when he approaches
+
+
+;Claw wall goes up first to lock the player in
+
+if ( GetStage MG18KingofWorms == 20 )
+	if ( doonce == 0 )
+		if ( MannimarcoRef.GetDistance Player < 500 && talkedtoMannimarco == 0 )
+			MannimarcoRef.SetGhost 0
+			MannimarcoClawWallRef.Activate MannimarcoRef 1
+			ClawTrapHoleFixRef.Enable
+			set doonce to 1
+		endif
+	elseif ( doonce == 1 )
+		MannimarcoRef.Cast MG18MannimarcoImmobilize Player
+		set doonce to 2
+	endif
+endif
+
+	if ( GetPlayerControlsDisabled == 1 )	
+		if ( talkedtoMannimarco == 0 )
+			MannimarcoRef.StartConversation Player
+			set talkedtoMannimarco to 1
+			set doonce to 3
+		endif
+	endif
+
+;UPDATE: If Mannimarco is interrupted during initial attempt to force-greet, wait 3 seconds then try again
+
+	if ( GetPlayerControlsDisabled == 1 )
+		if ( talkedtoMannimarco == 1 )
+			if ( doonce == 3 )
+				if ( convreset == 0 )
+					set convreset to 1
+					set timer to 3
+				else
+					if ( timer > 0 )
+						set timer to ( timer - GetSecondsPassed )
+					else
+						set convreset to 0
+						set timer to 3
+						MannimarcoRef.Startconversation Player
+					endif
+				endif
+			endif
+		endif
+	endif
+
+
+	if ( doonce == 4 )
+		MannimarcoRef.Cast MG18MannimarcoEnthrall Player
+		set doonce to 5
+	endif
+
+	if ( doonce == 6 )
+		set test to 1
+		if ( GetPlayerControlsDisabled == 0 )
+			set test to 2
+			MannimarcoRef.StartCombat Player
+			MannimarcoRef.modAV Aggression 50
+			set doonce to 7
+		endif
+	endif
+
+endif
+	
+
+
+
+
+
+
+
+;Raminus Polus Force-greets the player when he returns to the Arcane University
+
+if ( GetStage MG18KingofWorms >= 30 && GetStage MG18KingofWorms < 100 )
+	if ( Player.GetInCell ICArcaneUniversityArchMagesTowerLobby == 1 )
+		RaminusPolusRef.StartConversation Player
+	endif
+endif
+
+
+End	

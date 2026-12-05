@@ -1,0 +1,54 @@
+scn OBTrapGasCloud01SCRIPT
+
+; spurt gas on activation
+
+short initialized
+float timer
+short next
+ref mySelf
+ref myParent
+
+float fTrapDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin onActivate
+
+	if initialized == 0
+		set mySelf to getSelf
+		set myParent to getParentRef
+		set initialized to 1
+	endif
+
+	if isActionRef player == 0 && isActionRef mySelf == 0
+
+		; set up the damage values
+		set fTrapDamage to 2
+		set fTrapPushBack to 0
+		set fTrapMinVelocity to 0
+		set bTrapContinuous to 1
+		
+		set timer to 2
+
+		playgroup forward 1
+		
+	endif
+
+end
+
+begin gameMode
+
+	;daisy-chain
+	if next == 0 && timer <= 0
+		set next to 1
+		myParent.activate mySelf 1
+	endif
+
+	if timer > 0
+		trapUpdate
+	endif
+
+	set timer to timer - getSecondsPassed
+
+end

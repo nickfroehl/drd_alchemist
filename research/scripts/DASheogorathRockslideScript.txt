@@ -1,0 +1,12 @@
+ScriptName DASheogorathRockslideScript
+
+short rockslideVAR
+
+Begin OnActivate
+
+if ( GetStage DASheogorath >= 40 ) && ( GetStage DASheogorath < 60 )
+	MessageBox "You have caused a rockslide and dammed the stream."
+	SetStage DASheogorath 60
+endif
+
+End

@@ -1,0 +1,11 @@
+Scriptname MS02LorgrenDiaryScrapScript
+
+
+begin OnActivate
+
+if ( GetStage MS02 >=40 ) && ( IsActionRef Player == 1 )
+	Activate
+	setstage MS02 45
+endif
+
+end

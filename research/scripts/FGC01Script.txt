@@ -1,0 +1,27 @@
+Scriptname FGC01Script
+
+short deadrats
+short deadbats
+short doOnce
+
+Begin GameMode
+
+;if ( GetStage FGC01Rats == 20 )
+;	if ( GetDeadCount FGC01MountainLion > 0 )
+;		SetStage FGC01Rats 30
+;	endif
+;endif
+
+if ( GetStage FGC01Rats == 50 ) && ( doOnce == 0 )
+	if ( GetDeadCount FGC01MountainLion2 == 4 )
+		PinarusInventiusREF.StartConversation Player
+		set doOnce to 1
+	endif
+endif
+
+;if ( GetStage FGC01Rats == 60 ) && ( GetDeadCount FGC01MountainLion3 == 1 )
+;	SetStage FGC01Rats 65
+;endif
+
+
+End

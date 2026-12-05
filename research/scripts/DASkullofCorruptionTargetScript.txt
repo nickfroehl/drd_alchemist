@@ -1,0 +1,11 @@
+scn DASkullofCorruptionTargetScript
+
+Begin OnActivate
+
+End
+
+;Begin OnDeath
+
+;set DASkullofCorruption.goAway to 1
+
+;end

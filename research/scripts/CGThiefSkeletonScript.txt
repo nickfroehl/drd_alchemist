@@ -1,0 +1,10 @@
+scn CGThiefSkeletonScript
+
+short looted
+
+begin onActivate
+	if IsActionRef player == 1
+		set looted to 1
+	endif
+	Activate
+end

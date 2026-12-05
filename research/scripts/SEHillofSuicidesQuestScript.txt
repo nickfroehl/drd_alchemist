@@ -1,0 +1,15 @@
+scn SEHillofSuicidesQuestScript
+
+
+
+short GadeneriVAR	;tracks Gadeneri's state for dialogue purposes
+short SHillCount		;tracks how many of the five souls have been saved
+
+Begin GameMode
+
+;used to track when Gadeneri is disabled for dialogue for Erver
+if ( SEGadeneriRalvelREF.GetDestroyed == 1 ) && ( GadeneriVAR == 0 )
+	set GadeneriVAR to 1
+endif
+
+End

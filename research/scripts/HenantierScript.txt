@@ -1,0 +1,54 @@
+scn HenantierScript
+
+short Talk
+short rand
+short HenantierDies
+
+begin onActivate
+
+if getstage ms05 < 75
+	if IsActionRef player == 1 && GetDead == 0
+		set rand to getrandompercent
+		if rand < 33		
+			messagebox "Henantier stirs and moans in his sleep, but does not wake."
+		elseif rand < 67
+			messagebox "Henantier sinks into an even deeper sleep."
+		else
+			messagebox "Henantier mutters what sounds like an incantation of some kind, then subsides into sleep."
+		endif
+	endif
+	else
+		Activate
+	endif
+
+end
+
+begin OnHit Player
+
+if ( GetStage MS05 >= 10 ) && ( GetStage MS05 < 90 )
+	Kill Player
+endif
+
+end
+
+begin OnDeath Player
+
+if ( GetStage MS05 >= 10 ) && ( GetStage MS05 < 90 ) && ( HenantierDies == 0 )
+	setstage MS05 90
+	set HenantierDies to 1
+endif
+
+if ( GetStage MS05 < 10 ) && ( HenantierDies == 0 )
+	setstage MS05 200
+	set HenantierDies to 1
+endif
+
+end
+
+begin gamemode
+
+if ( Getstage MS05 >= 80 ) && ( MS05.Talk == 0 )
+	StartConversation Player, Greeting
+endif
+
+end

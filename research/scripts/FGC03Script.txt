@@ -1,0 +1,19 @@
+ScriptName FGC03Script
+
+short ThievesDead
+
+Begin GameMode
+
+if ( ThievesDead >= 8 )
+	if ( GetStage FGC03Thieves >= 10 ) && ( GetStage FGC03Thieves < 30 )
+		SetStage FGC03Thieves 30
+	endif
+endif
+
+;if ( GetStage FGC03Flagon > 0 ) && ( GetStage FGC03Flagon < 33 )
+;	if ( player.GetItemCount FGC03Tankard > 0 )
+;		SetStage FGC03Flagon 33
+;	endif
+;endif
+
+End

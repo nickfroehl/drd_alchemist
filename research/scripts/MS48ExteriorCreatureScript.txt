@@ -1,0 +1,17 @@
+ScriptName MS48ExteriorCreatureScript
+
+short dead 		;increments when creature dies, so quest var is updated only once per creature
+
+
+;Updates variables in MS48Script and controls AI packages for creatures spawned by leveled list KvatchCreatureExterior
+Begin GameMode
+
+if ( dead == 0 )
+	if ( GetDead == 1 )
+
+		set MS48KvatchGate.deadCount to MS48KvatchGate.deadCount + 1
+		set dead to 1
+	endif
+endif
+
+end

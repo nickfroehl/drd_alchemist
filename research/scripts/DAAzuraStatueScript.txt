@@ -1,0 +1,139 @@
+ScriptName DAAzuraStatueScript
+
+short AzuraSpeech
+short button
+short messageOn
+short dawndusk
+float timer
+
+;This section will control what happens when the player activates the statue
+Begin GameMode
+
+if Gamehour >= 5 && Gamehour < 7 && dawndusk == 0
+	set dawndusk to 1
+elseif Gamehour >= 17 && Gamehour < 19 && dawndusk == 0
+	set dawndusk to 1
+elseif ( GameHour >= 7 ) && ( GameHour < 17 ) && dawndusk == 1
+	set dawndusk to 0
+elseif ( GameHour >= 19 ) && dawndusk == 1
+	set dawndusk to 0
+elseif ( GameHour < 5 ) && dawndusk == 1 
+	set dawndusk to 0
+endif
+
+End
+
+
+Begin OnActivate
+;MessageBox "HELLO!"
+if isActionRef player == 1
+;MessageBox "ACTIONREF"
+
+
+if ( GetStage DAAzura < 20 )
+
+	if dawndusk == 1
+	
+		if ( player.getitemcount GlowDust == 0 ) && ( Player.GetLevel >= 2 )
+			MessageBox "You do not have the proper offering Azura requires."
+		elseif ( player.getitemcount GlowDust > 0 ) && ( Player.GetLevel >= 2 )
+			MessageBox "Do you wish to offer Glow Dust to the altar of Azura?" "Yes" "No"
+			set messageOn to 1
+		endif
+	
+	elseif ( Player.GetLevel < 2 )
+
+			MessageBox "Azura demands a more powerful champion to begin this quest."
+	
+	else
+
+			MessageBox "Nothing happens."
+
+	endif
+
+elseif ( GetStage DAAzura == 30 )
+	set AzuraSpeech to 6
+
+elseif ( GetStage DAAzura == 100 )
+
+		MessageBox "Go! Follow my Star, do great deeds, and seek out your fate!"
+
+endif
+
+endif
+
+End
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+if ( messageOn == 1 )
+	
+	set button to GetButtonPressed
+
+	if ( button >= 0 ) 
+		set messageOn to 0
+	endif
+	
+	if ( button == 0 ) && ( AzuraSpeech == 0 )
+		Player.RemoveItem GlowDust 1
+		;MessageBox "Your offering is accepted."
+		set button to 0
+		set AzuraSpeech to 1
+	else
+		set button to 0
+	endif
+endif
+
+set timer to ( timer - GetSecondsPassed )
+
+if ( timer <= 0 )
+	if ( GetStage DAAzura <= 10 )
+		if ( AzuraSpeech == 1 )
+			;PLAY AUDIO
+			DisablePlayerControls
+			set timer to DAAzuraShrineREF.say DAAzuraSpeech 1 DAAzuraVoice 1
+			set AzuraSpeech to 2
+		elseif ( AzuraSpeech == 2 )
+			;PLAY AUDIO2
+			set timer to DAAzuraShrineREF.say DAAzuraSpeech 1 DAAzuraVoice 1
+			set AzuraSpeech to 3
+		elseif ( AzuraSpeech == 3 )
+			;PLAY AUDIO2
+			set timer to DAAzuraShrineREF.say DAAzuraSpeech 1 DAAzuraVoice 1
+			set AzuraSpeech to 4
+		elseif ( AzuraSpeech == 4 )
+			;PLAY AUDIO3
+			set timer to DAAzuraShrineREF.say DAAzuraSpeech 1 DAAzuraVoice 1
+			set AzuraSpeech to 5
+		elseif ( AzuraSpeech == 5 )
+			EnablePlayerControls
+			SetStage DAAzura 20
+			GuttedMineExRef.unlock
+			ShowMap GuttedMineMapMarker
+		endif
+	elseif ( GetStage DAAzura == 30 )
+		if ( AzuraSpeech == 6 )
+			;PLAY AUDIO2
+			DisablePlayerControls
+			set timer to DAAzuraShrineREF.say DAAzuraSpeech 1 DAAzuraVoice 1
+			set AzuraSpeech to 7
+		elseif ( AzuraSpeech == 7 )
+			;PLAY END AUDIO
+			set timer to DAAzuraShrineREF.say DAAzuraSpeech 1 DAAzuraVoice 1
+			set AzuraSpeech to 8
+		elseif ( AzuraSpeech == 8 )
+			EnablePlayerControls
+			SetStage DAAzura 100
+			Player.AddItem AzurasStar 1
+			ModPCFame 1
+		endif
+	endif
+endif
+
+End
+
+
+
+

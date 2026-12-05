@@ -1,0 +1,12 @@
+scn HenantierDreamScript
+
+; QUESTS:
+; MS05
+
+begin onDeath
+	; if he dies while player is in the dreamworld, player dies also
+	if player.getincell DreamHub == 1
+		MessageBox "As Henantier dies, you feel your own mind sucked into the black vortex of death along with him."
+		player.Kill
+	endif
+end

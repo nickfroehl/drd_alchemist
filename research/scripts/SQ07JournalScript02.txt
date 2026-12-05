@@ -1,0 +1,12 @@
+Scriptname SQ07JournalScript02
+
+begin OnActivate
+
+if ( IsActionRef Player == 1 ) && ( GetStage SQ07 >= 10 ) && ( GetStage SQ07 < 40 )
+	Activate
+	SetStage SQ07 30
+	else
+		Activate
+endif
+
+end

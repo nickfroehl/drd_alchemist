@@ -1,0 +1,10 @@
+scn GoblinTribeBSCRIPT
+
+begin OnDeath player
+	setfactionreaction goblintribeb playerfaction 0
+end
+
+
+
+
+

@@ -1,0 +1,16 @@
+scn KurtTestMagicEffect
+
+short damage
+
+begin ScriptEffectStart
+	messageBox "Bang! You're dead."
+end
+
+begin ScriptEffectUpdate
+	set damage to -50 * ScriptEffectElapsedSeconds	
+	modav health, damage
+end
+
+begin ScriptEffectFinish
+	messageBox "Hurt's, don't it?"
+end

@@ -1,0 +1,11 @@
+scn TestErikMagicSpawnOneMaurader
+
+begin OnActivate
+
+	if isActionRef player == 1
+
+	TestErikMagicMarker.PlaceAtMe MarauderBossMale1, 1
+
+	endIf
+
+end

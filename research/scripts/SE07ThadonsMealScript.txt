@@ -1,0 +1,20 @@
+scn SE07ThadonsMealScript
+
+begin OnActivate
+
+	if ( Player.GetItemCount SE07Greenmote >= 1 )
+		if ( GetStage SE07B >= 25 )
+			if ( IsActionRef Player == 1 )
+				if ( SE07B.FoodBeenDrugged == 0 )
+					Player.Removeitem SE07Greenmote 1
+					Set SE07B.FoodBeenDrugged to 1
+				elseif ( SE07B.FoodBeenDrugged >= 1 )
+					Messagebox "The food has already been drugged."
+				endif
+			endif
+		endif
+	else
+		Messagebox "You have no Greenmote in your inventory."
+	endif
+
+end

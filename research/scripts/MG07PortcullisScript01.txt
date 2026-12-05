@@ -1,0 +1,21 @@
+scriptName MG07PortcullisScript01
+
+short opened
+float timeStamp
+
+begin onActivate
+	if ( opened == 0 )
+		playgroup forward 1
+		set timeStamp to getCurrentTime
+		set opened to 1
+	endif
+end
+
+begin gameMode
+	if ( opened == 1 && timeStamp > 0 )
+		if ( getCurrentTime - timeStamp > 0.02 )
+			MG07Portcullis01REF.playgroup forward 1
+			set timeStamp to 0
+		endif
+	endif
+end

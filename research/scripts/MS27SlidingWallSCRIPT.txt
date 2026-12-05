@@ -1,0 +1,63 @@
+scn MS27SlidingWallSCRIPT
+
+; activated by linked child
+; activates optionally linked parent after 1 sec delay
+
+short open
+short next
+short busy
+float timer
+
+ref mySelf
+ref myParent
+
+begin onLoad
+
+	; set up parent ref vars
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+	; prepare linked path nodes
+	disableLinkedPathPoints
+
+end
+
+begin onActivate
+
+	if isActionRef player == 0 && isActionRef mySelf == 0 && busy == 0
+
+		if open == 0
+			playgroup forward 0
+			set open to 1
+			enableLinkedPathPoints
+			playsound DRSStoneOpen
+
+		endif
+
+		set next to 1
+		set timer to 1
+		set busy to 1
+
+	endif
+
+end
+
+begin gameMode
+
+	; daisy-chain activation
+	if next == 1 && timer <=0
+		set next to 0
+		myParent.activate mySelf 1
+		UmbacanoRef.sayTo player MS27Voice
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+	
+	if isAnimPlaying == 0 && busy == 1
+		set busy to 0
+	endif
+
+end
+

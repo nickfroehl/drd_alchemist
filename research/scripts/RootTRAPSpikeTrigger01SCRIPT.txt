@@ -1,0 +1,73 @@
+scn RootTRAPSpikeTrigger01SCRIPT
+
+float timer
+short triggered
+short busy
+ref mySelf
+ref myParent
+
+begin onActivate
+
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+	if triggered == 0 && busy == 0
+		playgroup forward 0
+		set triggered to 1
+		set busy to 1
+		set timer to 6
+		myParent.activate mySelf 1
+	endif
+
+end
+
+begin onHitWith										; Can be activated by an arrow hit
+
+	if triggered == 0 && busy == 0
+		set mySelf to getSelf
+		activate mySelf 1
+	endif
+
+end
+
+begin onMagicEffectHit								; Can be activated by a spell
+
+	if triggered == 0 && busy == 0
+		set mySelf to getSelf
+		activate mySelf 1
+	endif
+
+end
+
+begin gameMode
+
+	if triggered == 0 && busy == 0
+		if getDistance player <= 80
+			set mySelf to getSelf
+			activate myself 1
+		endif
+	endif
+
+	if triggered == 1 && timer <= 0 && isAnimPlaying == 0
+		playgroup backward 0
+		set triggered to 2
+	endif
+
+	if triggered == 2 && timer <= 0 && isAnimPlaying == 0
+		set triggered to 0
+		set busy to 0
+	endif
+		 
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+
+	Reset3DState
+	set triggered to 0
+	set busy to 0
+
+end

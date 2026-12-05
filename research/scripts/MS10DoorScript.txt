@@ -1,0 +1,7 @@
+Scriptname MS10DoorScript
+
+begin OnActivate
+	if IsActionRef player == 1
+		MessageBox "By order of his lordship, Count Andel Indarys, this property has been seized and is now under the jurisdiction of the Cheydinhal City Guard."
+	endif
+end

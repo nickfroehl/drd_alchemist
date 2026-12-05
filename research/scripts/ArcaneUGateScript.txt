@@ -1,0 +1,33 @@
+ScriptName ArcaneUGateScript
+
+float timer
+
+
+Begin OnActivate
+
+if ( isActionref player == 1 )
+	if ( Player.GetFactionRank MagesGuild < 1 ) || ( GetPCExpelled MagesGuild == 1 )
+		Messagebox "No matter how hard you try, the gate will not move."
+	else
+		Activate
+	endif
+else
+	return
+endif
+
+
+End
+
+
+Begin Gamemode
+
+if ( GetOpenState == 1 )
+	if ( timer < 5 )
+		set timer to ( timer + GetSecondsPassed )
+	else
+		SetOpenState 0
+		set timer to 0
+	endif
+endif
+
+End 

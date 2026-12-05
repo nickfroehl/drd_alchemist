@@ -1,0 +1,24 @@
+scn ARTrapGasCloud01SCRIPT
+
+; Self-activated, no trigger required
+
+short init
+float fTrapDamage
+float fLevelledDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin gameMode
+
+	if init == 0
+		; set up the damage values
+		set fTrapDamage to 2
+		set fTrapPushBack to 0
+		set fLevelledDamage to 0.125
+		set fTrapMinVelocity to 0
+		set bTrapContinuous to 1
+		set init to 1
+	endif
+
+end

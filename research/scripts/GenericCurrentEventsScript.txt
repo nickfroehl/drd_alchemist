@@ -1,0 +1,11 @@
+Scriptname GenericCurrentEventsScript
+
+short MorrowindVAR
+short HighRockVAR
+short HammerfellVAR
+short ElsweyrVAR
+short BlackMarshVAR
+short ValenwoodVAR
+short SummersetVAR
+short SkyrimVAR
+short OrsiniumVAR

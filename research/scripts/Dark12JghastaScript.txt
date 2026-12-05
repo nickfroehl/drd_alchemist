@@ -1,0 +1,30 @@
+Scriptname Dark12JGhastaScript
+
+short JghastaGreet
+short JGhastaFirst
+float AttackTimer
+short JghastaAttack
+
+Begin OnDeath
+	if getstage dark12harem >= 10
+		setstage Dark12Harem 20
+	endif
+end
+
+
+begin gamemode
+
+;Make J'Ghasta forcegreet the player after he/she enters the house
+if Dark12Harem.JGhastaGreet == 0 
+	if JGhastaRef.GetDistance Player <= 1000
+		if JGhastaRef.GetDetectionLevel Player >= 2
+			JGhastaRef.StartConversation player, Greeting
+			set Dark12Harem.JGhastaGreet to 1
+		endif
+	endif
+endif
+
+
+end
+
+ 

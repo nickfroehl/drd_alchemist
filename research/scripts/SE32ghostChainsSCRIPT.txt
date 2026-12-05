@@ -1,0 +1,6 @@
+scn SE32ghostChainsSCRIPT
+
+begin onLoad
+	pms GhostEffect
+	SetDestroyed 1
+end

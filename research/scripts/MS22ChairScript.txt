@@ -1,0 +1,13 @@
+scn MS22ChairScript
+
+; this is just to trigger Maric to greet player during MS22
+short doOnce
+
+begin gamemode
+	if doOnce == 0
+		if getstage MS22 == 30 && ClaudeMaricRef.getdistance player < 500
+			set doOnce to 1
+			ClaudeMaricRef.sayto player HELLO
+		endif
+	endif
+end

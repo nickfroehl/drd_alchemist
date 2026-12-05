@@ -1,0 +1,41 @@
+ScriptName AltarofMara
+
+short doonce
+short DayofLastUse
+ref target
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+	If Player.GetCrimeGold > 0 || GetPCInfamy > GetPCFame
+		MessageBox "Offend not against the peace of Mara!"
+	elseif FameMara == 0
+		MessageBox "Make a pilgrimage to a Wayshrine of Mara, and henceforth receive a blessing at Mara's holy altars."
+	elseif FameMara > 0
+		if GetDayofWeek == DayofLastUse
+			MessageBox "You've already been blessed this day."
+		else
+			MessageBox "Mara smiles upon you!"
+			Cast AltarMara Player
+			Set DayofLastUse to GetDayofWeek
+		endif
+	endif
+
+else
+	
+	set target to GetActionRef
+	Cast AltarMara target
+
+endif
+
+end
+
+begin gamemode
+
+if doonce == 0											;days are numbered 0-6 - prevents first visit on 0 day and being told you've used it today
+	set DayofLastUse to 10
+	set doonce to 1
+endif
+
+end

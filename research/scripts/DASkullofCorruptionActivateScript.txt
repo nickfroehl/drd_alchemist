@@ -1,0 +1,6 @@
+scn DASkullofCorruptionActivateScript
+
+Begin OnActivate
+
+
+End

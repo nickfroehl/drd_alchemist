@@ -1,0 +1,47 @@
+scn SE07BGoldenSaintQuartersPatrolScript
+
+;This script is used for the Guard Patrol inside of Thadon's Private Bedchambers/Living Area
+;At the beginning of each package, a variable is set and the guard is EVP'd, so they may pass into the next package smoothly
+;At the end of the last package, the variable is reset so the process may repeat
+
+begin OnPackageEnd SE07BGSGuard01Patrol01
+
+	Set SE07B.Guard01Go to 1
+	Evp
+
+end
+
+begin OnPackageEnd SE07BGSGuard01Patrol02
+
+	Set SE07B.Guard01Go to 2
+	Evp
+
+end
+
+begin OnPackageEnd SE07BGSGuard01Patrol03
+
+	Set SE07B.Guard01Go to 3
+	Evp
+
+end
+
+begin OnPackageEnd SE07BGSGuard01Patrol04
+
+	Set SE07B.Guard01Go to 4
+	Evp
+
+end
+
+begin OnPackageEnd SE07BGSGuard01Patrol05
+
+	Set SE07B.Guard01Go to 5
+	Evp
+
+end
+
+begin OnPackageEnd SE07BGSGuard01PatrolEnd
+
+	Set SE07B.Guard01Go to 0
+	Evp
+
+end

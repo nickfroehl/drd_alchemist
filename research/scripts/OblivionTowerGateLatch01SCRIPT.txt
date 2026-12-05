@@ -1,0 +1,47 @@
+scn OblivionTowerGateLatch01SCRIPT
+
+ref mySelf
+ref myParent
+short busy
+short next
+short activated
+float Timer
+
+begin onActivate
+		
+	if isActionRef player == 0 
+		if activated == 0
+			set myself to getSelf
+			set myParent to getParentRef
+			set activated to 1
+			set Timer to 1
+			set next to 1
+		endif
+
+		if busy == 0 
+			playgroup forward 0
+			set busy to 1
+		endif
+	;else
+		;message "Gears are activated by a switch."
+	endif
+
+end
+
+begin gameMode
+
+	;Timer for linked parent
+		if Timer > 0
+			set Timer to Timer - getSecondsPassed
+		endif
+
+		; daisy-chain activation
+		if next == 1 && Timer <=0
+			set next to 0
+			myParent.activate mySelf 1
+		endif
+	
+		if IsAnimPlaying == 0
+			set Busy to 0	
+		endif
+end

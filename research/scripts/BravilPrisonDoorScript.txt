@@ -1,0 +1,8 @@
+ScriptName BravilPrisonDoorScript
+
+Begin GameMode
+	Set NQDGuard.BravilDoorOpen to 0
+	If GetLocked == 0
+		Set NQDGuard.BravilDoorOpen to 1	
+	EndIf
+End

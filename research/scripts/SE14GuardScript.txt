@@ -1,0 +1,17 @@
+scn SE14GuardScript
+
+;this script handles the GS or DS the player can send to deal with threats to the settlements
+
+Begin GameMode
+
+	if ( SE14.deadcount >= 5 )
+		if ( GetDisabled == 0 ) && ( GetInSameCell Player == 0 )
+			Disable
+		endif
+	elseif ( SE14.attacking == -1 )
+		if ( GetDisabled == 0 )  && ( GetInSameCell Player == 0 )
+			Disable
+		endif
+	endif
+
+End

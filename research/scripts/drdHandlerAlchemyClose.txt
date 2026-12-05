@@ -1,0 +1,19 @@
+scn drdHandlerAlchemyClose
+
+short menu
+
+array_var iter
+array_var aSingleMGEF
+int code
+float cost
+
+begin Function { menu }
+	ForEach iter <- drd.aMGEFCosts
+		Let aSingleMGEF := iter["value"]
+		Let code := aSingleMGEF["code"]
+		Let cost := aSingleMGEF["cost"]
+		SetMEBaseCostC cost code
+		PrintD "DRD: Reverted " + GetMENameC code + " base cost to " + $cost
+	Loop
+	ar_Erase drd.aMGEFCosts
+end

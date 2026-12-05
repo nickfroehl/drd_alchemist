@@ -1,0 +1,33 @@
+Scriptname MS49LeadSoliderScript
+
+
+short doonce
+
+Begin Gamemode
+
+if ( GetStage MS49 == 30 )
+	if ( Player.GetinCell KvatchChapelofAkatosh == 1 )
+		if ( doonce == 0 )
+			StartConversation Player
+			set doonce to 1
+		endif
+	endif
+endif
+
+
+if ( GetIsAlerted == 0 )
+	if ( GetInCell KvatchChapelUndercroft == 1 )
+		setalert 1
+	endif
+endif
+
+End
+
+Begin OnLoad
+	setignorefriendlyhits 1
+
+	if getinworldspace KvatchEast == 0 && getinworldspace KvatchEntrance == 0 && getinworldspace KvatchPlaza == 0 && getincell Kvatch == 0
+		evp
+		moveto MS48SavlianChapelMark
+	endif
+End

@@ -1,0 +1,102 @@
+ScriptName MGMageConversationFollowScript
+
+short ArchFollower
+short student1var
+short student2var
+short student3var
+short student4var
+short student5var
+short student6var
+short student7var
+short student8var
+short student9var
+short student10var
+
+short scholarvar
+short lecturevar
+short previouslecture
+short currentday
+short conv
+
+short clear
+
+float fQuestDelayTime
+float percent
+
+Begin Gamemode
+
+
+if ( currentday != GameDay )
+
+;start by setting scholarvar based on random percent
+
+	set percent to GetRandomPercent
+		if ( percent >= 84 )
+			set scholarvar to 6
+		elseif ( percent >= 68 )
+			set scholarvar to 5
+		elseif ( percent >= 52 )
+			set scholarvar to 4
+		elseif ( percent >= 36 )
+			set scholarvar to 3
+		elseif ( percent >= 20 )
+			set scholarvar to 2
+		else
+			set scholarvar to 1
+		endif
+
+;now set lecturevar, and make sure it's not the same as the previous day's
+;if it is, this will loop through until it's not
+
+	if ( lecturevar == previouslecture )
+		set percent to GetRandomPercent
+		if ( percent >= 80 )
+		 	set lecturevar to 5
+		elseif ( percent >= 60 )
+			set lecturevar to 4
+		elseif ( percent >= 40 )
+			set lecturevar to 3
+		elseif ( percent >= 20 )
+			set lecturevar to 2
+		else
+			set lecturevar to 1
+		endif
+	else
+
+		set currentday to GameDay
+		set previouslecture to lecturevar
+		set conv to 0
+	endif
+endif
+
+
+endif
+
+
+
+
+if ( Player.GetFactionRank MagesGuild < 9 )
+	return
+endif
+
+if ( clear == 1 )
+	set student1var to 0
+	set student2var to 0
+	set student3var to 0
+	set student4var to 0
+	set student5var to 0
+	set student6var to 0
+	set student7var to 0
+	set student8var to 0
+	set student9var to 0
+	set student10var to 0
+	set ArchFollower to 0
+	set fQuestDelayTime to 0
+	set clear to 0
+endif
+
+
+
+
+
+End

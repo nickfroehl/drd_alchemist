@@ -1,0 +1,12 @@
+ScriptName KvatchChapelExteriorDoorScript
+
+ref actionRef
+
+Begin OnActivate
+	; prevent creatures from following anybody inside
+	set actionRef to getActionRef
+	if actionRef.getiscreature == 0 && actionRef.getisplayablerace == 1
+		actionRef.scaOnActor	
+		Activate
+	endif
+End 

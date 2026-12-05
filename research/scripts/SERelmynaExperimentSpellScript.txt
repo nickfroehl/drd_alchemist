@@ -1,0 +1,60 @@
+scn SERelmynaExperimentSpellScript
+
+;used for the spell SERelmynaExperimentSpell
+;this spell is used by one of SERelmynaVerenim's packages... its to simulate magical torturing
+
+ref self
+
+short doOnce
+
+begin ScriptEffectStart 
+
+	set self to getSelf
+
+	if self != player
+
+		if getRandomPercent < 34
+			playMagicShaderVisuals effectAtronachFlame 10
+
+		elseif getRandomPercent < 66
+			playMagicShaderVisuals effectAtronachFrost 10
+
+		elseif getRandomPercent < 100
+			playMagicShaderVisuals effectAtronachStorm 10
+
+		endif
+	endif
+
+	if self == player
+		self.dispel SERelmynaExperimentSpell
+	endif
+
+endif
+
+	
+
+end
+
+begin ScriptEffectUpdate
+
+	if self != player
+		if doOnce == 0
+			self.pickidle
+				set doOnce to 1
+		endif
+	endif
+
+	if self == player
+			self.dispel SERelmynaExperimentSpell
+	endif
+
+end
+
+begin ScriptEffectFinish 
+	StopMagicShaderVisuals effectAtronachFlame 
+	StopMagicShaderVisuals effectAtronachFrost 
+	StopMagicShaderVisuals effectAtronachStorm
+
+	;THE NPC IS KILLED BY A "Begin OnMagicEffectHit SEFF" BLOCK (see SE09VictimScript)
+
+end

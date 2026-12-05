@@ -1,0 +1,13 @@
+Scriptname MS08ImperialHunterScript
+
+short NordGo
+
+begin OnDeath
+
+if ( Player.GetDistance MS08NordHunterMarker >= 300 ) && ( NordGo == 0 )
+	MS08NordHunterRef.Enable
+	set NordGo to 1
+endif
+
+end
+	

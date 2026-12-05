@@ -1,0 +1,75 @@
+scn DAHermaeusSoulsSpell
+
+short neardead
+ref newtarget
+short badtarget
+short sametarget
+
+begin ScriptEffectStart
+
+if ( IsActor == 1 ) && ( GetDead == 0 ) && ( GetIsCreature == 0 )
+	set newtarget to GetSelf
+	if ( DAHermaeusMora.spellworking == 0 )
+		set DAHermaeusMora.target to GetSelf
+		;messageBox "DAHermaeusMora.target: %.0f", DAHermaeusMora.target
+		set DAHermaeusMora.spellworking to 1
+	else
+		if ( newtarget == DAHermaeusMora.target ) && ( DAHermaeusMora.spellworking == 1 )
+			MessageBox "That person is already affected by Hermaeus Mora's Soul Trap."
+			set DAHermaeusMora.sametarget to 1
+		else
+			MessageBox "You may only trap one soul at a time for Hermaeus Mora."
+		endif
+	endif
+else
+	Message "That is not a valid target for Hermaeus Mora's Soul Trap"
+	set badtarget to 1
+end
+
+begin ScriptEffectFinish
+	if ( badtarget == 0 )
+		set newtarget to 0
+		set DAHermaeusMora.doneVAR to 1
+	endif
+endif
+
+end
+
+
+;begin ScriptEffectUpdate
+
+;this checks the race of the killed NPC and updates the DAHermaeusMoraScript
+
+
+;	if ( GetAV Health <= 5 ) && ( neardead == 0 )
+;		Messagebox "I'm DEAD!!!"
+;		if ( GetIsRace Argonian == 1 )
+;			Set DAHermaeusMora.killedargonian to 1
+;		elseif ( GetIsRace Breton == 1 )
+;			Set DAHermaeusMora.killedbreton to 1
+;		elseif ( GetIsRace darkelf == 1 )
+;			Set DAHermaeusMora.killeddunmer to 1
+;		elseif ( GetIsRace highelf == 1 )
+;			Set DAHermaeusMora.killedaltmer to 1
+;		elseif ( GetIsRace imperial == 1 )
+;			Set DAHermaeusMora.killedimperial to 1
+;		elseif ( GetIsRace khajiit == 1 )
+;			Set DAHermaeusMora.killedkhajiit to 1
+;		elseif ( GetIsRace nord == 1 )
+;			Set DAHermaeusMora.killednord to 1
+;		elseif ( GetIsRace orc == 1 )
+;			Set DAHErmaeusMora.killedorc to 1
+;		elseif ( GetIsRace redguard == 1 )
+;			Set DAHermaeusMora.killedredguard to 1
+;		elseif ( GetIsRace woodelf == 1 )
+;			Set DAHermaeusMora.killedbosmer to 1
+;		endif
+;		Kill Player
+;		set neardead to 1
+;	endif
+;
+;end
+
+;begin ScriptEffectFinish
+;	MessageBox "THE SPELL IS DONE"
+;end

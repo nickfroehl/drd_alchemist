@@ -1,0 +1,17 @@
+Scriptname ReynaldJemaneScript
+
+short Conv
+
+Begin gamemode
+
+;This triggers the conversation when the brothers are near the player
+
+if ( GetStage MS16 >= 20 )
+	if ( Player.GetDistance ReynaldJemaneRef <= 400 ) && ( Player.GetDistance GuilbertJemaneRef <= 400 ) && ( GetDistance GuilbertJemaneRef <= 500 ) && ( Conv == 0 )
+		setstage MS16 25
+		StartConversation GuilbertJemaneRef, MS16Brothers
+		set Conv to 1
+	endif
+endif
+
+end

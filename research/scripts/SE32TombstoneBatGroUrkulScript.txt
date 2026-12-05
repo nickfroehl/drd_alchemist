@@ -1,0 +1,5 @@
+Scriptname SE32TombstoneBatGroUrkulScript
+
+Begin OnActivate
+	MessageBox "Bat gro-Urkul was a miser. Upon his head lies a measure of the blame for Vitharn's fall."
+End

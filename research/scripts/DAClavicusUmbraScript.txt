@@ -1,0 +1,14 @@
+scn DAClavicusUmbraScript
+
+short umbratalk
+short attack
+
+
+Begin GameMode
+
+if ( attack == 1 )
+	StartCombat Player
+	set attack to 0
+endif
+
+End

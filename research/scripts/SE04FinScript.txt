@@ -1,0 +1,34 @@
+ScriptName SE04FinScript
+
+
+;This script runs for quest SE04Fin, which starts as soon as the player has picked up the Chalice of Reversal.
+;Purpose of script is to provide timer for SE04Felldew Effects for any time after SE04 has been completed
+
+
+
+short state		;flag set when Felldew is eaten; triggers removal of effects
+
+float timer		;var used to track passage of time
+
+
+
+Begin GameMode
+
+	;When state is set to 1 by SE04FelldewScript, start the timer
+	if ( state == 1 )
+		set timer to 4
+		set state to 2
+		
+	;once initialized, timer counts down from 4 (20 seconds, taking into account questdelaytime) and then removes spell and resets state var
+	elseif ( state == 2 )
+		if ( timer <= 0 )
+			set state to 0
+			player.removespell SE04FelldewEuphoria3
+		else
+			set timer to ( timer - GetSecondsPassed )
+		endif
+	endif
+
+
+End
+	

@@ -1,0 +1,105 @@
+ScriptName MG08Script
+
+short talkedtoRaminus
+short doonce
+short staffchoice
+short choicemade
+short staffdone
+
+short staffturnedin
+short combat
+short hourspassed
+short timerstart
+
+float fquestdelaytime
+float timerhour
+float hour
+float day
+
+Begin gamemode
+
+
+if ( GetStage MG08MagesStaff < 10 )
+	return
+endif
+
+
+;update Quest Stage when player arrives at Wellspring Cave
+
+if ( GetStage MG08MagesStaff == 10 )
+	if ( Player.GetDistance MG08Stage20Marker < 700 )
+		SetStage MG08MagesStaff 20
+		;set fquestdelaytime to 0.5
+	endif
+endif
+
+
+;When Quest Stage updates to 20, kill the mages and enable the necromancer
+
+if ( GetStage MG08MagesStaff == 20 )
+	if ( doonce == 0 )
+		NoveniOthranRef.Enable
+		MG08ChestRef.additem MG08Staff 1
+		ElettaRef.kill
+		ZahrashaRef.disable
+		ZahrashaDeadRef.Enable
+		WellSpringExRef.unlock
+		set doonce to 1
+	endif
+endif
+
+
+;When player gets within 500 units of Necromancer, she forces greeting
+if ( doonce == 1 )
+	if ( GetStage MG08MagesStaff >= 20 )
+		if ( NoveniOthranRef.GetDisabled == 0 )
+			if ( NoveniOthranRef.GetDistance Player < 800 )
+				set doonce to 2
+				NoveniOthranRef.EvaluatePackage
+				MG08KeepOutREF.Disable
+
+
+			endif
+		endif
+	endif
+endif
+
+;Noveni starts combat after exiting her greeting
+
+if ( combat == 1 )
+	NoveniOthranRef.StartCombat Player
+	NoveniOthranRef.SetAV Aggression 40
+	set combat to 2
+endif
+
+
+;Update Quest Stage when Necromancer is dead
+
+if ( GetStage MG08MagesStaff >= 20 )
+	if ( NoveniOthranRef.GetDead > 0 )
+		if ( MG08Necro01.GetDead > 0 )
+			if ( MG08Necro02.GetDead > 0 )
+				SetStage MG08MagesStaff 30 
+				set fQuestDelayTime to 0
+			endif
+		endif
+	endif
+endif
+
+;When the player selects a reward staff, a day passes before it's ready.
+;Once a day has gone by, place the correct staff (based on player choice) in a chest to be retrieved.
+
+;if ( GetStage MG08MagesStaff == 50 )
+;	if ( staffchoice >= 1 && choicemade == 0 )
+;		set timerhour to GameHour
+;		set day to GameDay
+;		set hour to GameHour
+;		set choicemade to 1
+;	endif
+;endif
+	
+
+
+End
+
+

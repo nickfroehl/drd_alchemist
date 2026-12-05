@@ -1,0 +1,4 @@
+scn NQDAnvilNPCScript
+
+short ArenaPush
+;short DumaniaInsulted		feature deleted when voice files were reduced

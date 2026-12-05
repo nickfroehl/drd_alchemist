@@ -1,0 +1,16 @@
+Scriptname MS08HuntersRunInnerDoorScript
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if ( Player.GetItemCount MS08HuntersRunKey01 == 1 ) && ( Player.GetItemCount MS08HuntersRunKey02 == 1 )
+	Messagebox "Hunter's Run keys used to open door."
+	Activate
+else
+	 Messagebox "You must have the Hunter's Run keys to open this door."
+endif
+
+endif
+
+end

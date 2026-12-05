@@ -1,0 +1,11 @@
+ScriptName DAHircineScript
+
+Begin GameMode
+
+if ( Player.GetItemCount UnicornHorn > 0 )
+	if ( GetStage DAHircine == 20 )
+		SetStage DAHircine 30
+	endif
+endif
+	
+End

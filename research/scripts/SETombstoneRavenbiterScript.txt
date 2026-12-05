@@ -1,0 +1,5 @@
+ScriptName SETombstoneRavenbiterScript
+
+Begin OnActivate
+	MessageBox "In memory of Raven Biter. He was one crazy son of a bitch."
+End

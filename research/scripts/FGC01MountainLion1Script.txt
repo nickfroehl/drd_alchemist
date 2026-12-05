@@ -1,0 +1,9 @@
+scn FGC01MountainLion1Script
+
+Begin OnDeath
+
+if ( GetStage FGC01Rats == 20 )
+	SetStage FGC01Rats 30
+endif
+
+End

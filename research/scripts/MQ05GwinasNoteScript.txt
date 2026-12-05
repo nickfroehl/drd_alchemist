@@ -1,0 +1,5 @@
+scn MQ05GwinasNoteScript
+
+begin onAdd player
+	setstage MQ05 71
+end

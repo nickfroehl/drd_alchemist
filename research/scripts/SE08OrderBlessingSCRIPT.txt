@@ -1,0 +1,26 @@
+scn SE08OrderBlessingSCRIPT
+
+begin scriptEffectFinish
+
+;Message "ScriptEffectFinish"  ; wtf?  where did this come from?
+;Kill
+
+; For first wave of guys
+if getIsReference SE08c1Knight01REF == 1 || getIsReference SE08c1Knight02REF == 1 || getIsReference SE08c1Knight03REF == 1
+	AddScriptPackage SE08RunToExterior
+	evp
+endif
+
+; For second wave of guys
+if getIsReference SE08c1Wave2Knight01 == 1 || getIsReference SE08c1Wave2Knight02 == 1 || getIsReference SE08c1Wave2Knight03 == 1
+	AddScriptPackage SE08RunToExterior
+	evp
+endif
+
+; For THIRD wave of guys
+if getIsReference SE08c1Wave3Knight01 == 1 || getIsReference SE08c1Wave3Knight02 == 1 || getIsReference SE08c1Wave3Knight03 == 1
+	AddScriptPackage SE08RunToExterior
+	evp
+endif
+
+end

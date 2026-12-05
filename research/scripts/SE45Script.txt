@@ -1,0 +1,33 @@
+scn SE45Script
+
+;SE45ForkHorripilation has script to add/remove spell when used, cleverly named SE45ForkScript
+
+short DoOnce
+short postQuest
+short BolwingDead
+short forkStatus		; 0 = none control
+							; 1 = Dementia controls
+							; 2 = Mania controls
+
+Begin GameMode
+
+	if postQuest == 0
+		if ( player.GetItemCount SE45ForkHorripilation > 0 ) && ( GetStage SE45 >= 10 )
+			if ( GetStageDone SE45 50 == 0 )
+				SetStage SE45 50
+				set postQuest to 1
+			endif
+		endif
+		
+		if SE45mChestREF.GetItemCount SE45ForkHorripilation < 1				; mania hasn't got
+			if SE45zChestREF.GetItemCount SE45ForkHorripilation < 1				; and dementia hasn't got
+				set forkStatus to 0
+			elseif SE45zChestREF.GetItemCount SE45ForkHorripilation >= 1		; dementia has it
+				set forkStatus to 1
+			endif
+		elseif SE45mChestREF.GetItemCount SE45ForkHorripilation >= 1			; mania has it
+			set forkStatus to 2
+		endif
+	endif
+
+End

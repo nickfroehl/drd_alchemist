@@ -1,0 +1,40 @@
+scn SEMarkTestSpell
+
+short doOnce
+
+Begin ScriptEffectStart
+
+MarkSpellTestMarker.MoveTo Player 0 0 200
+MarkSpellTestMarker2.MoveTo Player 0 100 0
+MarkSpellTestMarker3.MoveTo Player 0 -100 0
+MarkSpellTestMarker4.MoveTo Player 100 0 0
+MarkSpellTestMarker5.MoveTo Player -100 0 0
+;MarkTestCollision1.MoveTo Player 0 0 200
+;Player.AddSpell SEMarkTest3
+
+End
+
+Begin ScriptEffectUpdate
+
+if doOnce == 0
+	;MarkSpellTestMarker.Cast SEMarkTest2 Player
+	set doOnce to 1
+endif
+
+if ( doOnce == 1 )
+	MarkSpellTestMarker.Cast SEMarkTest2 Player
+	;MarkSpellTestMarker.Cast SEMarkTest2 MarkSpellTestMarker2
+	;MarkSpellTestMarker.Cast SEMarkTest2 MarkSpellTestMarker3
+	;MarkSpellTestMarker.Cast SEMarkTest2 MarkSpellTestMarker4
+	;MarkSpellTestMarker.Cast SEMarkTest2 MarkSpellTestMarker5
+	set doOnce to 2
+endif
+
+End
+
+Begin ScriptEffectFinish
+
+;Message "HITTING BLOCK"
+;Player.Cast SEMarkTest2 ChorrolFGPorterREF
+
+End

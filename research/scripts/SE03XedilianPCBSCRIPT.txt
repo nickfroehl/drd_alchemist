@@ -1,0 +1,9 @@
+scn SE03XedilianPCBSCRIPT
+
+; Uses PCB (purge cell buffer) on load to free up more memory for this beast of a dungeon.
+
+begin onLoad
+
+	pcb
+
+end

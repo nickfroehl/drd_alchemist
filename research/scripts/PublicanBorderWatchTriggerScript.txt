@@ -1,0 +1,20 @@
+ScriptName PublicanBorderWatchTriggerScript
+
+
+short doonce 
+
+
+Begin Gamemode
+
+if ( SthasaRef.rent == 1 )
+	if ( SthasaRef.Cleanup == 1 )
+		if ( doonce == 0 )
+			if ( GetDistance Player < 600 )
+				SthasaRef.EvaluatePackage
+				set doonce to 1
+			endif
+		endif
+	endif
+endif
+
+End

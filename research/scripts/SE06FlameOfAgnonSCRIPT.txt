@@ -1,0 +1,31 @@
+scn SE06FlameOfAgnonSCRIPT
+
+float fireTimer		;  timer for journal popup
+short activated		; 1 = activated (no triggering), reset to 0 when fireTimer runs out
+
+begin onTrigger Player
+	if activated == 0
+		; give player the Flame spell
+		player.addspell SE06FlameOfAgnonSpell
+		set activated to 1
+		set fireTimer to 4		; timer to delay retriggering
+	endif
+end
+
+begin gameMode
+	; trigger journal when player approaches
+	if getstage SE06 == 8
+		if SE06CylarnJournalMarkerREF.getdistance player < 500
+			setstage SE06 9
+		endif
+	endif
+
+	if activated == 1
+		if fireTimer > 0
+			set fireTimer to fireTimer - getSecondsPassed
+		else
+			setstage se06 190
+			set activated to 2
+		endif
+	endif
+end

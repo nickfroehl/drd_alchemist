@@ -1,0 +1,9 @@
+ScriptName SEHereticRobeScript
+
+Begin OnEquip Player
+	Set SECrime.HereticRobe to 1
+End
+
+Begin OnUnEquip Player
+	Set SECrime.HereticRobe to 0
+End

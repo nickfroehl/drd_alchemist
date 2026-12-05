@@ -1,0 +1,16 @@
+scn IlendVoniusSCRIPT
+
+short ilendvar					;used to track Ilend's movements inside the gate
+
+begin OnLoad
+	setignorefriendlyhits 1
+	if getstage MS48 <= 10
+		evp
+	endif
+end
+
+begin OnStartCombat
+	if getiscurrentpackage MS48IlendFollowPlayer == 1 && 	getcombattarget != player
+		SayTo player MS48StartCombatShouts
+	endif
+end

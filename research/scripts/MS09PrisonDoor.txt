@@ -1,0 +1,9 @@
+Scriptname MS09PrisonDoor
+
+begin OnActivate
+
+if ( IsActionRef TyrelliusLogellusRef == 0 )
+	Activate
+endif
+
+end

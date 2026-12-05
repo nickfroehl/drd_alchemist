@@ -1,0 +1,39 @@
+scn drdFnCheckInstallation
+
+string_var msg
+short show
+
+begin Function { }
+
+	Let msg := "De Rerum Dirennis error(s):%r"
+
+	if GetOBSEVersion < 22
+		Let msg += "%r- xOBSE v22.6 or later is required. Currently installed version of OBSE is v" + $GetOBSEVersion + "." + $GetOBSERevision
+		Let show := 1
+	elseif GetOBSEVersion == 22
+		if GetOBSERevision < 6
+			Let msg += "%r- xOBSE v22.6 or later is required. Currently installed version of OBSE is v" + $GetOBSEVersion + "." + $GetOBSERevision
+			Let show := 1
+		endif
+	endif
+
+	if IsPluginInstalled "OBSE_Kyoma_MenuQue" == 0 || GetPluginVersion "OBSE_Kyoma_MenuQue" < 16
+		Let msg += "%r- MenuQue OBSE plugin is not installed or not the latest version."
+		Let show := 1
+	endif
+
+	if IsModLoaded "RshAlchemy.esp"
+		Let msg += "%r- Mod is not compatible with Alchemy Advanced."
+		Let show := 1
+	endif
+	
+	Let msg += "%r%rPlease exit the game now and correct this. Mod will not work until all errors are resolved."
+
+	if show
+		MessageBoxEX $msg
+	else
+		SetFunctionValue 1
+	endif
+
+	sv_Destruct msg
+end

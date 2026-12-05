@@ -1,0 +1,145 @@
+scn drdQS
+
+float fQuestDelayTime
+short bDebug
+short FOSKMode
+short NoBatchCrafting
+short NoSkyrimAlchemy
+
+array_var aIngredientIgnoreList
+array_var aPoisonsStored
+float AlchemySkill
+array_var aIngEffect1Known
+array_var aIngEffect2Known
+array_var aIngEffect3Known
+array_var aIngEffect4Known
+string_var sMagicPopupPath
+string_var sUnknownEffect
+short RemoveIng
+short CalculatePotion
+short NUI
+
+array_var iter
+array_var SinglePoison
+int index
+ref rActor
+ref rPoisonHolder
+ref rWeapon
+
+short PotionMax
+short PotionCur
+
+ref rCreatedPotion
+short iBatchCurrent
+short iBatchMax
+
+ref rSelectedIng
+short selectNew
+short selectKnown1
+short selectKnown2
+short selectKnown3
+short selectKnown4
+
+array_var aMGEFCosts
+array_var aTemp
+
+array_var aIndexesRemoved
+short iMaxRemovedEffects
+
+begin MenuMode 1044
+	set fQuestDelayTime to 0.1
+	if GetGameRestarted
+		if eval (Call drdFnCheckInstallation)
+			SetEventHandler "OnNewGame" drdInitPostLoad
+			SetEventHandler "PostLoadGame" drdHandlerLoadGame
+		endif
+	endif
+end
+
+begin MenuMode 1040
+	if GetMenuHasTrait "base\content\width" 1040
+		ClickMenuButton "bottom_bar\controls\button_close" 1040
+		MessageBox "De Rerum Dirennis is not compatible with Northern UI's 'Enhanced Alchemy Menu'. Disable it in Northern UI settings."
+		return
+	endif
+	if CalculatePotion
+		Let rCreatedPotion := GetActiveMenuObject
+		if IsFormValid rCreatedPotion && GetMIEffectCount rCreatedPotion > 0
+			PrintD "DRD: Creating " + $rCreatedPotion + "(" + $GetFormIDString rCreatedPotion + ")"
+			Let iBatchMax := Call drdFnGetAlchMenuNumPotions
+			ar_Erase aIndexesRemoved
+			Call drdFnCalculatePotionEffectsAll rCreatedPotion
+			Call drdFnUIUpdatePotionEffects rCreatedPotion
+			;Call drdFnRemovePotionEffects rCreatedPotion
+			Let CalculatePotion := 0
+		else
+			;if NoSkyrimAlchemy == 0
+			;	tile_SetFloat "alchemy_background\alchemy_button_create\user1" 1040 2
+			;endif
+			;PrintD "DRD: No Potion being created"
+		endif
+	endif
+	Call drdFnUIUpdateIngCount
+end
+
+begin MenuMode
+	if MenuMode 1002 || MenuMode 1008 || MenuMode 1035
+		if selectNew == 0 || NoSkyrimAlchemy || bDebug == 2
+			return
+		else
+			if selectKnown1 == 0
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_1\user0|%z" sMagicPopupPath sUnknownEffect 1024
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_1\user1|Menus\Icons\small\magic\unknown_icon00.dds" sMagicPopupPath 1024
+			endif
+			if selectKnown2 == 0
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_2\user0|%z" sMagicPopupPath sUnknownEffect 1024
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_2\user1|Menus\Icons\small\magic\unknown_icon00.dds" sMagicPopupPath 1024
+			endif
+			if selectKnown3 == 0
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_3\user0|%z" sMagicPopupPath sUnknownEffect 1024
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_3\user1|Menus\Icons\small\magic\unknown_icon00.dds" sMagicPopupPath 1024
+			endif
+			if selectKnown4 == 0
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_4\user0|%z" sMagicPopupPath sUnknownEffect 1024
+				SetMenuStringValue "%z\magicpop_contents\magicpop_effect_4\user1|Menus\Icons\small\magic\unknown_icon00.dds" sMagicPopupPath 1024
+			endif
+			let selectNew := 0
+			let selectKnown1 := 0
+			let selectKnown2 := 0
+			let selectKnown3 := 0
+			let selectKnown4 := 0
+		endif
+	endif
+end
+
+begin GameMode
+	if eval (ar_Size aPoisonsStored) > 0
+		ForEach iter <- aPoisonsStored
+			Let SinglePoison := iter->value
+			Let index := iter->key
+			Let rActor := SinglePoison["actor"]
+			Let rWeapon := SinglePoison["weapon"]
+			if IsFormValid rActor == 0 || IsFormValid rWeapon == 0
+				ar_Erase aPoisonsStored index
+				continue
+			endif
+			if rActor.GetDead
+				ar_Erase aPoisonsStored index
+				continue
+			endif
+			if eval (rActor.GetEquippedObject 16) == SinglePoison["weapon"]
+				if eval (rActor.GetEquippedWeaponPoison) != SinglePoison["poison"]
+					Let rPoisonHolder := SinglePoison["poison"]
+					rActor.SetEquippedWeaponPoison rPoisonHolder
+					PrintD "DRD: setting poison for " + $SinglePoison["actor"] + "'s weapon " + $SinglePoison["weapon"] + " to " + $SinglePoison["poison"] + ", count is " + $SinglePoison["count"]
+				endif
+			endif
+		loop
+	endif
+
+	if PotionCur == 0
+		return
+	endif
+	Let PotionCur := Call drdFnGetNumActorPotions PlayerRef
+	Call drdFnSetCanDrinkPotion
+end

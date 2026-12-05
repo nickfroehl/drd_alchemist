@@ -1,0 +1,8 @@
+scn DiveRockFrostScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals effectAtronachFrost
+end
+
+
+ 

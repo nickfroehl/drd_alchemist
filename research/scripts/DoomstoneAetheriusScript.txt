@@ -1,0 +1,29 @@
+ScriptName DoomstoneAetheriusScript
+
+short doOnce
+Short Renown
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if Gamehour < 6 || Gamehour >= 18
+	Set Renown to GetPCFame + GetPCInfamy
+	if Renown >= 20
+		if doOnce == 0
+			MessageBox "The stars in their courses mark the Hero's doom upon Aetherius."
+			Player.AddSpell DoomstoneAetherius
+			set doOnce to 1
+		else
+			MessageBox "You've been shown fate's fortunes."
+		endif
+	else
+		MessageBox "The Hero's fate is known when the Hero's fame has grown."
+	endif
+else
+	MessageBox "No stars shine upon the doomstone."
+endif
+
+endif
+
+end

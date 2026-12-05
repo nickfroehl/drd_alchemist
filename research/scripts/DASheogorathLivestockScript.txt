@@ -1,0 +1,73 @@
+Scriptname DASheogorathLivestockScript
+
+float timer
+short feedVAR
+short prekill
+
+Begin OnDeath
+
+;if ( GetStage DASheogorath >= 40 ) && ( GetStage DASheogorath < 60 )
+	set DASheogorath.livestockdead to ( DASheogorath.livestockdead + 1 )
+;else
+;	set prekill to 1
+;endif
+
+End
+
+Begin GameMode
+
+if ( prekill == 1 )
+	;if ( player.GetInCell BorderWatch == 0 )
+		if ( GetDistance Player >= 2500 )
+			PlaceAtMe DASheogorathSheep 1 1 1
+			set prekill to 2
+			Disable
+		endif
+	;endif
+endif
+
+if ( DASheogorath.poisonVAR == 2 )
+	set timer to (timer + GetSecondsPassed )
+	if ( timer >= 50 )
+		Kill
+		set timer to 0
+	endif
+endif
+
+End
+
+Begin OnPackageDone DASheogorathSheepEat1
+
+PlayMagicEffectVisuals PARA
+
+End
+
+Begin OnPackageDone DASheogorathSheepEat2
+
+PlayMagicEffectVisuals PARA
+
+End
+
+Begin OnPackageDone DASheogorathSheepEat3
+
+PlayMagicEffectVisuals PARA
+
+End
+
+Begin OnPackageDone DASheogorathSheepEat4
+
+PlayMagicEffectVisuals PARA
+
+End
+
+Begin OnPackageDone DASheogorathSheepEat5
+
+PlayMagicEffectVisuals PARA
+
+End
+
+Begin OnPackageDone DASheogorathSheepEat6
+
+PlayMagicEffectVisuals PARA
+
+End

@@ -1,0 +1,25 @@
+scn TrigZoneNotPLAYER01SCRIPT
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+begin onTriggerActor
+
+	if triggered == 0 && getActionRef != player
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+
+		set triggered to 1
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

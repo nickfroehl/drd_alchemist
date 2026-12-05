@@ -1,0 +1,65 @@
+scn TrigZonePlayerDoonce01_DABoethiaSCRIPT05
+
+;DABoethia
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0 && DABoethia.warriorVAR == 5
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+
+
+		if ( DABoethia.RaceVAR == 7 )
+			DABoethiaChosen02Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Breton..."
+			DABoethiaEntranceMarker.say ChallengeBreton 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 8 )
+			DABoethiaChosen03Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Dark Elf..."
+			DABoethiaEntranceMarker.say ChallengeDarkElf 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 9 )
+			DABoethiaChosen04Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the High Elf..."
+			DABoethiaEntranceMarker.say ChallengeHighElf 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 10 )
+			DABoethiaChosen05Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Imperial..."
+			DABoethiaEntranceMarker.say ChallengeImperial 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 1 )
+			DABoethiaChosen06Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Khajiit..."
+			DABoethiaEntranceMarker.say ChallengeKhajiit 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 2 )
+			DABoethiaChosen07Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Nord..."
+			DABoethiaEntranceMarker.say ChallengeNord 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 3 )
+			DABoethiaChosen08Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Orc..."
+			DABoethiaEntranceMarker.say ChallengeOrc 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 4 )
+			DABoethiaChosen09Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Redguard..."
+			DABoethiaEntranceMarker.say ChallengeRedguard 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 5 )
+			DABoethiaChosen10Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Wood Elf..."
+			DABoethiaEntranceMarker.say ChallengeWoodElf 1 DABoethiaVoice 1
+		elseif ( DABoethia.RaceVAR == 6 )
+			DABoethiaChosen01Ref.AddScriptPackage DABoethiaFindPlayer
+			;messagebox "This way to the Argonian..."
+			DABoethiaEntranceMarker.say ChallengeArgonian 1 DABoethiaVoice 1
+		endif
+
+
+		set triggered to 1
+	endif
+
+end

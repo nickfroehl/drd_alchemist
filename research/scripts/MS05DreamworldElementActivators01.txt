@@ -1,0 +1,12 @@
+Scriptname MS05DreamworldElementActivators01
+
+short Doonce
+
+begin OnActivate
+
+if ( IsActionRef Player == 1 ) && ( Doonce == 0 )
+	Player.Additem MS05DreamElementA 1
+	set Doonce to 1
+endif
+
+end

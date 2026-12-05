@@ -1,0 +1,15 @@
+ScriptName SE32MagicDaggerScript
+
+Begin OnLoad
+	pms GhostEffect
+End
+
+Begin OnAdd Player
+	SetStage SE32 110
+	Player.UnEquipItem SE32SilverDaggerAbsMagicka 1
+End
+
+Begin OnEquip Player
+	MessageBox "You are unable to wield the ghostly dagger."
+	Player.UnequipItem SE32SilverDaggerAbsMagicka
+End

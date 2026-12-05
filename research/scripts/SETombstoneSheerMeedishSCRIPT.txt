@@ -1,0 +1,5 @@
+Scriptname SETombstoneSheerMeedishSCRIPT
+
+Begin OnActivate
+	MessageBox "Beloved wife and loyal drinking companion."
+End

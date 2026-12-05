@@ -1,0 +1,12 @@
+scn SE01MetronomeScript
+
+short weatherVAR
+float weathertimer
+
+Begin OnLoad
+
+if ( GetStage SE01Door < 200 )
+	fw SEWaitingRoomWeather
+endif
+
+End

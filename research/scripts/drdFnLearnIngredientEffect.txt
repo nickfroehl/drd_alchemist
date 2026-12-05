@@ -1,0 +1,43 @@
+scn drdFnLearnIngredientEffect
+
+ref ingredient
+short index
+string_var sTemp
+int code
+
+begin Function { ingredient, index }
+	if index == 0
+		if eval (ar_Find ingredient drd.aIngEffect1Known) < 0
+			ar_Append drd.aIngEffect1Known ingredient
+		else
+			return
+		endif
+	elseif index == 1
+		if eval (ar_Find ingredient drd.aIngEffect2Known) < 0
+			ar_Append drd.aIngEffect2Known ingredient
+		else
+			return
+		endif
+	elseif index == 2
+		if eval (ar_Find ingredient drd.aIngEffect3Known) < 0
+			ar_Append drd.aIngEffect3Known ingredient
+		else
+			return
+		endif
+	elseif index == 3
+		if eval (ar_Find ingredient drd.aIngEffect4Known) < 0
+			ar_Append drd.aIngEffect4Known ingredient
+		else
+			return
+		endif
+	endif
+	if drd.NoSkyrimAlchemy
+		PrintD "DRD: Learned " + GetNthEIName ingredient index + " from " + $ingredient
+	else
+		Let code := GetNthEICode ingredient index
+		Let sTemp := "data\textures\menus\icons\" + GetMEIconC code
+		SetMessageIcon $sTemp
+		MessageEX "Learned %c from %n" ingredient index ingredient
+		sv_Destruct sTemp
+	endif
+end

@@ -1,0 +1,9 @@
+scn MS47CreatureScript
+
+begin onLoad
+	if MS47.AncotarVisible == 1
+		removespell MS47Invisibility
+	else
+		addspell MS47Invisibility
+	endif
+end

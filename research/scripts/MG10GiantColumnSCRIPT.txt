@@ -1,0 +1,108 @@
+scriptName MG10GiantColumnSCRIPT
+
+short trigger
+short opened
+ref switch
+ref myself
+
+;Section for each spell effect
+;Proper spell updates the Opened var and plays the appropriate animation
+;improper spell updates trigger var - handled below in gamemode section
+
+begin onMagicEffectHit FIDG
+
+	if ( GetStage MG10Vahtacen >= 40 )
+		return
+	endif
+
+
+	if ( opened == 0 )
+		switch.playgroup forward 1
+		set opened to 1
+		return
+	else
+		switch.playgroup fastforward 20
+		set trigger to 1
+	endif
+End
+
+begin OnMagicEffectHit FRDG
+
+	if ( GetStage MG10Vahtacen >= 40 )
+		return
+	endif
+
+	if ( opened == 1 )
+		switch.playgroup backward 1
+		set opened to 2
+		return
+	else
+		switch.playgroup fastforward 20
+		set trigger to 1
+	endif
+End
+
+
+Begin OnMagicEffectHit DGSP
+	
+	if ( GetStage MG10Vahtacen >= 40 )
+		return
+	endif
+
+	if ( opened == 2 )
+		switch.playgroup left 1
+		set opened to 3
+		return	
+	else
+		switch.playgroup fastforward 20
+		set trigger to 1
+	endif
+End
+
+Begin OnMagicEffectHit FOSP
+	
+	if ( GetStage MG10Vahtacen >= 40 )
+		return
+	endif
+
+	if ( opened == 3 )
+		switch.playgroup right 1
+		set opened to 4
+		SetStage MG10Vahtacen 40
+		MG10PillarJumpProofingRef.Disable
+		return
+	else
+		switch.playgroup fastforward 20
+		set trigger to 1
+	endif
+end
+
+Begin OnMagicEffectHit
+
+	if ( GetStage MG10Vahtacen >= 40 )
+		return
+	endif
+
+	if ( opened < 4 )
+	switch.playgroup fastforward 20
+	set trigger to 1
+endif
+
+End
+
+;If improper spell is casted above, trigger var is set to 1
+;this section activates the four "Evil Stones" every time trigger == 1
+
+Begin Gamemode
+
+if ( trigger == 1 )
+	set myself to GetSelf
+	MG10EvilStone01Ref.Activate myself 1
+	MG10EvilStone02Ref.Activate myself 1
+	MG10EvilStone03Ref.Activate myself 1
+	MG10EvilStone04Ref.Activate myself 1
+	set opened to 0
+	set trigger to 0
+endif
+
+End

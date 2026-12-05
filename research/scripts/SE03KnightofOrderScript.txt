@@ -1,0 +1,11 @@
+scn SE03KnightofOrderScript
+
+; This is used to count the number of Knights that die
+
+begin OnDeath
+
+	if ( GetStage SE03A >= 35 )
+		Set SE03A.KnightCount to ( SE03A.KnightCount + 1 )
+	endif
+
+end

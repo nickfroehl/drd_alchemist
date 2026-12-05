@@ -1,0 +1,9 @@
+Scriptname FGD08GoblinScript
+
+
+
+Begin OnDeath
+
+set FGD08Infiltration.goblinsdead to ( FGD08Infiltration.goblinsdead + 1 )
+
+End

@@ -1,0 +1,16 @@
+ScriptName UurasSheepScript
+
+
+Begin Gamemode
+
+if ( GetDisabled == 0 )
+	if ( GetStage MG09Motives == 30 )
+		Disable
+	endif
+elseif ( GetDisabled == 1 )
+	if ( GetStage MG09Motives == 100 )
+		Enable
+	endif
+endif
+
+End

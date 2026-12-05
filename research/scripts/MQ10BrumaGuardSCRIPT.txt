@@ -1,0 +1,14 @@
+scn MQ10BrumaGuardSCRIPT
+
+begin OnLoad
+	setignorefriendlyhits 1
+end
+
+begin OnDeath
+	set MQ10.deadGuard to MQ10.deadGuard + 1
+end
+
+begin OnPackageDone MQ10SoldiersLeaveBattlefield
+	disable
+end
+

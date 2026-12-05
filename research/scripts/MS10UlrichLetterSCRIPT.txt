@@ -1,0 +1,10 @@
+scn MS10UlrichLetterSCRIPT
+
+begin onActivate
+
+	if IsActionRef player == 1 && GetStage MS10 >= 70
+		activate
+		setstage MS10 90
+	endif
+
+end

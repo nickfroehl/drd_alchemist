@@ -1,0 +1,7 @@
+ScriptName DAAzuraVampScript
+
+Begin OnDeath
+
+set DAAzura.vampsdead to ( DAAzura.vampsdead + 1 )
+
+End

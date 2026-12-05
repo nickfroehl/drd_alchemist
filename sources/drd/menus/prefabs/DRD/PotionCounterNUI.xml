@@ -1,0 +1,15 @@
+<rect name="potions_counter">
+            <x> <!-- to right of previous; spacing 8px -->
+               <copy   src="armor" trait="x" />
+               <sub    src="me()" trait="width" />
+               <sub>
+                  <copy   src="bottom_bar" trait="_entrySpacing" />
+                  <onlyif src="sibling()" trait="visible" />
+               </sub>
+            </x>
+            <y>0</y>
+            <include src="NorthernUI\bottom_bar_field.xml" />
+            <_label> Potions </_label>
+            <_value> 0 </_value>
+            <_maximum> 0 </_maximum>
+</rect>

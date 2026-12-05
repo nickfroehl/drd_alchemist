@@ -1,0 +1,36 @@
+scn FGMaglirScript
+
+short waiting
+short doOnce
+short Maglirtalk
+
+Begin GameMode
+
+if ( doOnce == 0 )
+	if ( GetStage FGC03Thieves == 100 )
+		EVP
+		set doOnce to 1
+	endif
+endif
+
+if ( GetStage FGD09Hist == 40 )
+	if ( MaglirTalk == 0 )
+		if ( GetDistance Player <= 512 )
+			StartConversation Player Greeting
+			set MaglirTalk to 1
+		endif
+	endif
+endif
+
+if ( MaglirTalk == 2 )
+	StartCombat Player
+	set MaglirTalk to 3
+endif
+
+End
+
+Begin Ondeath
+
+BWCFrontDoor.Unlock
+
+End

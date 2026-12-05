@@ -1,0 +1,13 @@
+scn drdFnGetMaxActorPotions
+
+ref actor
+short result
+
+begin Function { actor }
+	Let result := (actor.GetAV Endurance + actor.GetBaseAV Alchemy)/25
+	Let result := Floor result
+	if result < 1
+		Let result := 1
+	endif
+	SetFunctionValue result
+end

@@ -1,0 +1,17 @@
+ScriptName TGQuestTalkScript
+
+Short AmantiusTrack
+Short ArrowTrack
+Short AtonementTrack
+Short CaroRingTrack
+Short ElvenBustTrack
+Short GrayFoxTrack
+Short JakTrack
+Short LexTrack
+Short RohssanTrack
+Short TaxesTrack
+Short WaterfrontRaidTrack
+
+Short CourierCount
+
+; All variables are used to track conversation status

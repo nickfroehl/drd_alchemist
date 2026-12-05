@@ -1,0 +1,24 @@
+Scriptname DarkWrathofSithis2Script
+
+short KillWrath
+short killed
+ 
+
+Begin GameMode
+
+
+if KillWrath == 0 
+	if GetDead == 1
+		setPCFactionSteal DarkBrotherhood 0
+		setPCFactionMurder DarkBrotherhood 0
+		SetPCExpelled DarkBrotherhood 0
+		set DarkExileControl.PCExiled to 0
+		setstage DarkExile2 100
+		set KillWrath to 1
+	endif 
+endif
+
+
+
+End
+

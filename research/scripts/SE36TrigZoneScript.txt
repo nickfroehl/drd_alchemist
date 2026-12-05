@@ -1,0 +1,16 @@
+scn SE36TrigZoneScript
+
+;used to kill Hirrus Clutumnus if you havoc him off the ledge instead of pushing him in dialog
+ref actionRef
+
+begin onTriggerActor
+
+	set actionRef to getActionRef
+
+	if actionRef == SEHirrusClutumnusRef && getStage SE36 == 20
+		set SEHirrusClutumnusRef.killedByFalling to 1
+		actionRef.kill
+	endif
+
+end
+

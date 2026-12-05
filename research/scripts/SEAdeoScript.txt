@@ -1,0 +1,74 @@
+ScriptName SEAdeoScript
+
+;handles scripting for NPC SEAdeo, used in SE10
+
+
+
+short follow						;flag set in dialogue; used for updating follow packages
+short StartConv				;flag set for forcegreet when player arrives at dungeon
+short dylorainfo				;flag set in dialogue; used for updating topics
+short oppositioninfo			;flag set in dialogue, used for updating topics
+short NotReady				;flag set in dialogue; used for updating dialogue if player refuses to start quest right away
+
+short InDungeon
+
+Begin OnActivate
+
+	;keep player from activating when "dead"
+
+	if ( SE10.killtime >= 1 )
+		if ( GetStage SE10 < 50 )
+			if ( IsActionRef Player == 1 )
+				return
+			else
+				Activate
+			endif
+		else
+			Activate
+		endif
+	else
+		Activate
+	endif
+
+End
+
+Begin GameMode
+
+	;Start conversation when player arrives at PR
+
+	if ( GetStage SE10 == 10 )
+		if ( StartConv == 0 )
+			if ( GetDistance Player < 400 )
+				StartConversation Player
+				set StartConv to 1
+			endif
+		endif
+	endif	
+
+
+if ( GetInCell XPPinnacle == 1 )
+	if ( InDungeon == 0 )
+		if ( Player.GetInCell XPPinnacle == 1 )
+			set InDungeon to 1
+			set follow to 1
+		endif
+	elseif ( InDungeon == 1 )
+		if ( Player.GetInCell XPPinnacle == 0 )
+				set InDungeon to 0
+				set follow to 0
+			endif
+		endif
+	endif
+endif
+
+End
+
+Begin OnDeath
+	;conditioned on not being in Cell 4 when scripted death occurs
+	if ( GetInCell XPPinnacleRock04 == 0 )
+		if ( SE10.ReinforceDone == 0 )
+			set SE10.Reinforce to SE10.Reinforce + 1
+		endif
+	endif
+
+End

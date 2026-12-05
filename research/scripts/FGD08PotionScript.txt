@@ -1,0 +1,48 @@
+scn FGD08PotionScript
+
+short DoOnce
+float timer
+
+;Begin GameMode
+
+Begin ScriptEffectStart
+
+if ( FG00Expulsion.BWbooted == 1 )
+	set doOnce to -1
+endif
+
+if ( doOnce == -1 )
+	Player.AddSpell FGHistHaze
+	set doOnce to -2
+endif
+
+
+;FADE THE PLAYER TO BLACK
+SetStage FGD08Infiltration 40
+
+
+
+set FGD08Infiltration.tookpotion to 1
+
+		
+
+	
+
+if ( doOnce == 1 )
+	BieneAmelionREF.Disable
+	FGD08GoblinSheepREF1.Enable
+	FGD08SheepREF1.Disable
+	FGD08GoblinREF1.Enable
+	FGD08GoblinREF2.Enable
+	JolieRetieneREF.Disable
+	EduardRetieneREF.Disable
+	FGD08GoblinREF4.Enable
+	MarieAlouetteREF.Disable
+	FGD08BWCREF1.MovetoMarker FGD08BWCMoveMarker1
+	FGD08BWCREF2.MovetoMarker FGD08BWCMoveMarker2
+	FGD08BWCREF3.MovetoMarker FGD08BWCMoveMarker3
+	set doOnce to 1
+	Player.MovetoMarker FGD08PlayerMoveMarker
+endif
+
+End

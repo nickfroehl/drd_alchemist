@@ -1,0 +1,41 @@
+scn SE06FlameDementiaScript
+
+short FlameOn
+float timer
+
+; animating flame at Altar of Despair
+
+begin gameMode
+	; triggered by SEUlfri/SEKanah script when they reach suicide location	
+	if  ( FlameOn == 1 )
+		playgroup equip 0		
+		set FlameOn to 2	
+	elseif ( FlameOn == 2 ) && ( IsAnimPlaying == 0 )
+		playgroup forward 0
+		set FlameOn to 3
+		set timer to 2
+	endif
+
+	if FlameOn >= 3 && FlameOn < 5
+		if timer > 0
+			set timer to timer - GetSecondsPassed
+		else
+			if FlameOn == 3
+				; turn on ambient sound
+				SE06DespairFireSound.enable
+				set FlameOn to 4
+				set timer to 3
+			elseif FlameOn == 4
+				set FlameOn to 5
+				if getStageDone SE06 130 == 1
+					; DS victory
+					setstage SE06 175
+				else
+					; GS victory
+					setstage SE06 170
+				endif
+			endif
+		endif
+	endif
+
+end

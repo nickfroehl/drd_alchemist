@@ -1,0 +1,15 @@
+scn drdHandlerEffectCUPO
+
+ref target
+int effectCode
+
+ref rTemp
+
+begin Function { target, effectCode }
+	target.RemoveSpellNS AbApplePoison
+
+	if IsModLoaded "DLCVileLair.esp"
+		Let rTemp := GetFormFromMod "DLCVileLair.esp" 009BFF
+		target.RemoveSpellNS rTemp
+	endif
+end

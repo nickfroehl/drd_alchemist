@@ -1,0 +1,14 @@
+ScriptName NunTadeenScript
+
+short doonce
+
+begin gamemode
+
+if ( doonce == 0 )
+	if ( GetSleeping == 3 )
+		Setunconscious 1
+		set doonce to 1
+	endif
+endif
+
+End

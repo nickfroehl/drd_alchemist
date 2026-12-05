@@ -1,0 +1,12 @@
+ScriptName MG08StaffScript
+
+;This script updates the quest stage to 100 when the item is added to the player's inventory
+;
+
+Begin OnAdd Player
+
+if ( GetStage MG08MagesStaff < 100 )
+	SetStage MG08MagesStaff 100
+endif
+
+End

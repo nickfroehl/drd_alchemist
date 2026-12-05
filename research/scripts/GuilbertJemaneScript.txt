@@ -1,0 +1,13 @@
+scn GuilbertJemaneScript
+
+; QUESTS:
+; MS16
+
+short gotTreasure
+
+begin gamemode
+	if getstage ms16A < 100 && getincell weatherleah == 1
+		setstage ms16A, 100
+	endif
+end
+

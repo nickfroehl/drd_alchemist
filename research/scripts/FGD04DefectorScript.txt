@@ -1,0 +1,17 @@
+Scriptname FGD04DefectorScript
+
+Begin Gamemode
+
+short ratMaglir
+short journalVAR
+short topicVAR
+
+if ( GetStage FGD04Defector == 40 )
+	if ( Player.GetItemCount ImpGall >= 10 )
+		SetStage FGD04Defector 50
+	endif
+endif
+
+
+
+End

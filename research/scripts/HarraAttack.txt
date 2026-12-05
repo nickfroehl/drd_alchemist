@@ -1,0 +1,18 @@
+scriptName HarraAttack
+
+ref self
+float timer
+
+begin gameMode
+		
+	if getDistance player < 350 && timer <= 0
+		set self to getSelf
+		self.playgroup forward 1
+		set timer to 10
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

@@ -1,0 +1,33 @@
+scn SE07BGreenmotePileScript
+
+short MoteCount		;This counts how many doses the player has picked up and pops journal at right time
+
+;When the player activates the pile object, increase the MoteCount by 1 each time and give the player the ingrediant object
+;Otherwise, upon activation, simply give the ingrediant object
+
+begin OnActivate
+
+	if ( IsActionRef Player == 1 )
+		if ( GetStage SE07B >= 15 )
+				if ( SE07B.MoteCount < 2 )
+					set SE07B.MoteCount to ( SE07B.MoteCount + 1 )
+					Player.additem SE07Greenmote 1
+				else
+					Player.additem SE07Greenmote 1
+				endif
+		endif
+	endif
+
+end
+
+;Taking the variable from above, if it hits 2, set the stage in SE07B
+
+begin gamemode
+
+	if ( GetStage SE07B >= 15 )
+		if ( SE07B.MoteCount >= 2 )
+			SetStage SE07B 25
+		endif
+	endif
+
+end

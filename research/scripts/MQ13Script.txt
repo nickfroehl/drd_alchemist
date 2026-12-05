@@ -1,0 +1,227 @@
+scn MQ13Script
+
+short convStage		; tracks conversation
+short setupBattle		; set to 1 to trigger soldiers placed on battlefield
+float gateTimer			; timer for opening Oblivion gates in sequence
+short gateOpening		; set to 1 when in the process of opening
+
+short stage				; temp variable
+short convDone		; set to 1 when conversation has happened
+short burdConvDone	; set to 1 when countess orders burd to deploy troops
+
+float speechTimer		; timer for Martin's battle speech
+float deathTimer		; timer for Martin to die automatically when player leaves battlefield
+short playerAbsent	; set to 1 when player leaves battlefield
+
+short gate1Boss		; counts number of dead bosses from gate 1
+short gate2Boss		; counts number of dead bosses from gate 2
+short gate3Boss		; counts number of dead bosses from gate 3
+short gate4Boss		; counts number of dead bosses from gate 4
+
+short gate1Grunt		; counts number of dead grunts from gate 1
+short gate2Grunt		; counts number of dead grunts from gate 2
+short gate3Grunt		; counts number of dead grunts from gate 3
+
+float fQuestDelayTime
+
+begin gamemode
+
+set stage to getstage MQ13
+
+; Countess orders Burd to deploy for battle
+if burdConvDone == 0 && getstage MQ13 == 30
+	set burdConvDone to 1
+	NarinaCarvainRef.startconversation BurdRef MQ13Speech	
+endif
+
+; Martin gives speech to troops
+if speechTimer > 0
+	; decrement timer
+	set speechTimer to speechTimer - getSecondsPassed
+else
+	if stage >= 41 && stage < 44
+		if MartinRef.getiscurrentpackage MQ13MartinBattleSpeechTravel3
+			MartinRef.look MQ13MartinBattleMarkerLeft
+		elseif MartinRef.getiscurrentpackage MQ13MartinBattleSpeechTravel2
+			MartinRef.look MQ13MartinBattleMarkerRight
+		endif
+		set speechTimer to MartinRef.Say MQ13MartinBattleSpeech
+		set speechTimer to speechTimer + .5
+	endif
+endif
+
+; Martin's death timer
+if playerAbsent == 1
+	if deathTimer > 0
+		; decrement timer
+		set deathTimer to deathTimer - getSecondsPassed
+	else
+		EssentialDeathReload "Martin has been slain. All hope is now lost."
+		set MartinRef.scriptKill to 1
+	endif
+endif
+
+
+; open gates in sequence
+if gateTimer > 0
+	; decrement timer
+	set gateTimer to gateTimer - getSecondsPassed
+else
+	if stage == 47
+		if gateOpening == 0
+			MQ13Gate4.playgroup equip 1
+			set gateOpening to 1
+			set gateTimer to 5
+		elseif gateOpening == 1
+			set gateOpening to 0
+			; open great gate
+			setstage MQ13, 100
+		endif
+	elseif stage == 46
+		if gateOpening == 0
+			MQ13Gate3.playgroup equip 1
+			set gateOpening to 1
+			set gateTimer to 5
+		elseif gateOpening == 1
+			set gateOpening to 0
+			; open third gate
+			setstage MQ13 47
+		endif
+	elseif stage == 45
+		if gateOpening == 0
+			set gateOpening to 1
+			MQ13Gate2.playgroup equip 1
+			set gateTimer to 5
+		elseif gateOpening == 1
+			set gateOpening to 0
+			; open second gate
+			setstage MQ13 46
+		endif
+	elseif stage >= 30 && stage < 40
+		; wait for player & Martin to get near the battlefield, then start timer
+		if MQ13GreatGateBossMarker.getdistance player < 2800 && MQ13MartinBattleMarker.getdistance MartinRef < 300
+			setstage MQ13, 40
+		elseif MQ13GreatGateBossMarker.getdistance player < 2800 && stage < 39
+			setstage MQ13, 39
+		endif
+	endif
+endif
+
+; if player leaves the battlefield during the battle, Martin dies
+if getstage MQ13 >= 45 && getstage MQ14 < 50
+	if player.getdistance MartinRef > 5000 && MQ14.inGreatGate == 0
+		if playerAbsent == 0
+			; set timer for Martin to die
+			set deathTimer to 15
+			set playerAbsent to 1
+		endif
+	else
+		; if player comes back, stop timer
+		set playerAbsent to 0
+	endif
+endif
+
+if setupBattle == 1
+	; enable Bruma troops
+	MQ13CountessBattleMarker.enable
+	MQ13BrumaSoldier01.enable
+	MQ13BrumaSoldier02.enable
+
+	; disable surrounding actors
+	MQ13ExtraActorsMarker.disable
+
+	; for each ally, check if part of battle: if so, move to battlefield, if not, enable militia
+	if getstagedone MQ11 21 == 1
+		MQ11AnvilAlly01.moveto MQ13AnvilBattleMarker
+		MQ11AnvilAlly02.moveto MQ13AnvilBattleMarker2
+	else
+		MQ13AnvilBattleMarker.enable
+	endif
+
+	if getstagedone MQ11 23 == 1
+		MQ11SkingradAlly01.moveto MQ13SkingradBattleMarker
+	else
+		MQ13SkingradBattleMarker.enable
+	endif
+
+	if getstagedone MQ11 25 == 1
+		MQ11ChorrolAlly01.moveto MQ13ChorrolBattleMarker
+		MQ11ChorrolAlly02.moveto MQ13ChorrolBattleMarker2
+	else
+		MQ13ChorrolBattleMarker.enable
+	endif
+
+	if getstagedone MQ11 27 == 1
+		VieraLerusRef.moveto MQ13BravilBattleMarker
+		VieraLerusRef.setignorefriendlyhits 1
+	else
+		MQ13BravilBattleMarker.enable
+	endif
+
+	if getstagedone MQ11 29 == 1
+		MQ11LeyawiinAlly01.moveto MQ13LeyawiinBattleMarker
+	else
+		MQ13LeyawiinBattleMarker.enable
+	endif
+
+	if getstagedone MQ11 31 == 1
+		MQ11CheydinhalAlly01.moveto MQ13CheydinhalBattleMarker
+		if UlrichLelandRef.getdead == 0
+			UlrichLelandRef.moveto MQ13CheydinhalBattleMarker2
+			UlrichLelandRef.setignorefriendlyhits 1
+		endif
+	else
+		MQ13CheydinhalBattleMarker.enable
+	endif
+
+	if getstagedone MQ11 33 == 1
+		MQ11KvatchAlly01.moveto MQ13KvatchBattleMarker
+	else
+		MQ13KvatchBattleMarker.enable
+	endif
+
+	; set animating gates to "waiting" idle
+	MQ13Gate2.playgroup left 1
+	MQ13Gate3.playgroup left 1
+	MQ13Gate4.playgroup left 1
+
+	; add people to factions as necessary
+	MartinRef.setfactionrank MQ13BattleAllies 1
+	BurdRef.setfactionrank MQ13BattleAllies 1
+
+	; Burd is no longer essential
+	setessential Burd 0
+	; Jauffre is no longer essential
+	setessential Jauffre 0
+	Jauffreref.setav aggression 10
+
+	; give Martin his helmet
+	MartinRef.additem EmperorHelmet 1
+
+	; move Bruma citizens outside cathedral
+;	OlavRef.moveto MQ13BrumaCitizenMarker1
+	IstirusBrolusRef.moveto MQ13BrumaCitizenMarker2
+	HafidHollowlegRef.moveto MQ13BrumaCitizenMarker3
+	LogvaarRef.moveto MQ13BrumaCitizenMarker4
+	SnartheCookRef.moveto MQ13BrumaCitizenMarker5
+	HonmundRef.moveto MQ13BrumaCitizenMarker6
+	AlgaRef.moveto MQ13BrumaCitizenMarker7
+	LyraRosentiaRef.moveto MQ13BrumaCitizenMarker8
+	FetidJofnhildRef.moveto MQ13BrumaCitizenMarker9
+	JantusBrolusRef.moveto MQ13BrumaCitizenMarker10
+
+	JantusBrolusRef.evp
+	IstirusBrolusRef.evp
+	FetidJofnhildRef.evp
+	LyraRosentiaRef.evp
+	AlgaRef.evp
+	HonmundRef.evp
+	SnartheCookRef.evp
+	LogvaarRef.evp
+	HafidHollowlegRef.evp
+;	OlavRef.evp
+
+	set setupBattle to 0
+endif
+
+end

@@ -1,0 +1,30 @@
+Scriptname DarkScalesScript
+
+short GotScales
+
+Begin OnAdd Player
+
+if GotScales == 0
+	player.ModActorValue strength 2
+	player.ModActorValue agility 2
+	player.ModActorValue intelligence 2
+	player.ModActorValue personality -2
+	player.addspell DarkScalesAbility
+	set GotScales to 1
+endif
+
+End
+
+
+Begin OnDrop Player
+
+if GotScales == 1
+	player.ModActorValue strength -2
+	player.ModActorValue agility -2
+	player.ModActorValue intelligence -2
+	player.ModActorValue personality 2
+	player.removespell DarkScalesAbility
+	set GotScales to 0
+endif
+
+End

@@ -1,0 +1,34 @@
+scn SE03Room03ZombieRisingSCRIPT
+
+; Zombies die again after Grommok is defeated. Neat!
+
+short DoOnce				; Exactly what it says it is, used for Quest script update in onDeath block
+short DoOnceB				; Second doOnce used locally, for killing the zombies after Grommok dies
+float timer					; Delay between Grommok's death & the zombies falling down
+
+begin gameMode
+
+	if ( GetStage SE03a >= 50 ) && ( DoOnceB == 0 )					; Grommok dies, variable flips & timer set
+		set DoOnceB to 1
+		set timer to 2
+	endif
+
+	if DoOnceB == 1 && timer <= 0											; After timer expires, the zombies collapse
+		set DoOnceB to 2
+		kill
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+Begin OnDeath
+
+	if ( DoOnce == 0 )
+		Set SE03A.ZombieKills to ( SE03A.ZombieKills + 1 )
+		Set DoOnce to 1
+	endif
+
+end

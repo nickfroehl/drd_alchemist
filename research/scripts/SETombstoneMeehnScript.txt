@@ -1,0 +1,5 @@
+ScriptName SETombstoneMeehnScript
+
+Begin OnActivate
+	MessageBox "May your spirit swim forever, Meehn Half-Tail."
+End

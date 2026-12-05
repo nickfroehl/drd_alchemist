@@ -1,0 +1,11 @@
+ScriptName SE32FanaticGhostScript
+
+Begin OnDeath
+	Disable
+End
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		; no activating
+	EndIf
+End

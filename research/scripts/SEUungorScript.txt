@@ -1,0 +1,12 @@
+ScriptName SEUungorScript
+
+begin OnDeath
+	SETombstoneUungorREF.enable
+
+	if getStage SE40 >= 10 
+		if getStage SE40 < 50
+			setStage SE40 50
+		endif
+	endif
+
+end

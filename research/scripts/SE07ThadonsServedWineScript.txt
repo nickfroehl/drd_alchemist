@@ -1,0 +1,8 @@
+scn SE07ThadonsServedWineScript
+
+begin OnActivate
+
+	Messagebox "It would be unwise to touch the Duke's wine in a public place."
+
+end
+

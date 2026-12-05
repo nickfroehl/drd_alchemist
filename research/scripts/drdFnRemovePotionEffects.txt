@@ -1,0 +1,35 @@
+scn drdFnRemovePotionEffects
+
+ref rCreatedPotion
+
+int index
+int code
+
+begin Function { rCreatedPotion }
+	if IsFormValid rCreatedPotion
+		Let index := (GetMagicItemEffectCount rCreatedPotion) - 1
+		while index >= 0
+			Let code := GetNthEffectItemCode rCreatedPotion index
+
+			if Player.GetAVSkillMasteryLevel Alchemy >= 3
+				if eval IsMagicEffectHostileC code && (Call drdFnIsPoisonCustom rCreatedPotion) == 0
+					PrintD "DRD: Removed " + $GetNthEIName rCreatedPotion index + " negative effect from " + $rCreatedPotion
+					RemoveNthEffectItem rCreatedPotion index
+					AddEffectItemC code drdDummyPotion
+				endif
+			endif
+
+			if GetNthEICode rCreatedPotion index == GetMECode SEFF
+				PrintD "DRD: Removed " + $GetNthEIName rCreatedPotion index + " scripted effect from " + $rCreatedPotion
+				RemoveNthEffectItem rCreatedPotion index
+			endif
+
+			if eval (ar_Find index drd.aIndexesRemoved) != -99999
+				PrintD "DRD: Manually removed " + $GetNthEIName rCreatedPotion index + " effect from " + $rCreatedPotion
+				RemoveNthEffectItem rCreatedPotion index
+			endif
+
+			Let index -= 1
+		loop
+	endif
+end

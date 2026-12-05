@@ -1,0 +1,91 @@
+scn DAOghmaInfiniumScript
+
+short readOnce
+short button1
+short button2
+short basestrength
+short newstrength
+short basespeed
+short newspeed
+short baseagility
+short newagility
+short baseintelligence
+short newintelligence
+
+;Begin OnActivate
+
+;if ( readOnce == 0 ) && ( IsActionREF player == 1 )
+;	MessageBox "Do you wish to read the Oghma Infinium?" "Yes" "No"
+;	set readOnce to 1
+;endif
+
+;End
+
+Begin OnEquip
+
+if ( readOnce == 0 )
+	MessageBox "Do you wish to read the Oghma Infinium?" "Read the Path of Steel" "Read the Path of Shadow" "Read the Path of Spirit" "Do Not Read Anything"
+	;set button1 to GetButtonPressed
+	set readOnce to 1
+endif
+
+End
+	
+
+Begin MenuMode
+
+if ( readOnce == 1 )
+	
+	set button1 to getbuttonpressed
+	
+	if ( button1 == 0 )
+		;MessageBox "INCREASING FIGHTER STUFF"
+		Set basestrength to ( player.GetBaseAV Strength )
+		set newstrength to ( basestrength + 10 )
+		set basespeed to ( player.GetBaseAV Speed )
+		set newspeed to ( basespeed + 10 )
+		Player.SetAV Strength newstrength
+		Player.SetAV Speed newspeed
+		ModPCSkill Blade 10
+		ModPCSkill HeavyArmor 10
+		ModPCSkill Blunt 10
+		set readOnce to 4
+	elseif ( button1 == 1 )
+		;MessageBox "INCREASING THIEF STUFF"
+		set basespeed to ( player.GetBaseAV Speed )
+		set newspeed to ( basespeed + 10 )
+		Player.SetAV Speed newspeed
+		set baseagility to ( player.GetBaseAV Agility )
+		set newagility to ( baseagility + 10 )
+		Player.SetAV Agility newagility
+		ModPCSkill Sneak 10
+		ModPCSkill Security 10
+		ModPCSkill LightArmor 10
+		set readOnce to 4
+	elseif ( button1 == 2 )
+		;MessageBox "INCREASING MAGE STUFF"
+		set baseintelligence to ( player.GetBaseAV Intelligence )
+		set newintelligence to ( baseintelligence + 10 )
+		Player.SetAV intelligence newintelligence
+		ModPCSkill Destruction 10
+		ModPCSkill Willpower 10
+		ModPCSkill Conjuration 10
+		ModPCSkill Restoration 10
+		set readOnce to 4
+	elseif ( button1 == 3 )
+		set button1 to 0
+		set readOnce to 0
+	endif
+
+endif
+
+
+
+
+if ( readOnce == 4 )
+	set readOnce to 5
+	Player.RemoveItem DAOghmaInfinium 1	
+endif
+
+End
+

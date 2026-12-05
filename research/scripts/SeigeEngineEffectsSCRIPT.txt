@@ -1,0 +1,151 @@
+scn SeigeEngineEffectsSCRIPT
+
+
+short initialized
+float frate
+float fy
+float fstarty
+short Go 
+float enddistance
+float magicTimer
+;float stepTimer
+short activated
+short Ready
+short IntroBlast
+float IntroBlastTimer
+
+float   fTrapDamage
+float   fTrapPushBack
+float   fTrapMinVelocity
+short    bTrapContinuous
+
+begin OnLoad
+	if initialized == 1 && go == 0
+		pms effectSiegeCrawler
+	endif
+end
+
+begin onTrigger player
+
+		;Round per frame for 1 second.
+	if magicTimer <= 0.5
+		cast TRAPSiegeMachineFireDamage player
+	endif
+	if magicTimer <= 0
+		set magicTimer to 4
+	endif
+
+		;3 Round Bursts of fire
+	;if Ready == 1
+		;cast TRAPSiegeMachineFireDamage player
+	;elseif Ready == 2
+		;cast TRAPSiegeMachineFireDamage player
+	;elseif Ready == 3
+		;cast TRAPSiegeMachineFireDamage player
+	;else
+		;set magicTimer to 6
+		;set Ready to 0
+	;endif
+
+	
+End
+
+Begin gameMode
+
+	if initialized == 0
+		set IntroBlastTimer to 5.25
+		set frate to -15
+		set initialized to 1
+		set go to 1
+		set enddistance to GetPos Y - 10000
+		;set stepTimer to 1.6
+	endif
+
+	if IntroBlastTimer <= 5 && IntroBlast <= 9
+		If IntroBlast == 0
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget01
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget01b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 1 && IntroBlastTimer <= 4.5
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget02
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget02b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 2 && IntroBlastTimer <= 4
+			;cast TRAPSiegeMachineFireDamage OblivionSiegeTarget03
+			;cast TRAPSiegeMachineFireDamage OblivionSiegeTarget03b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 3 && IntroBlastTimer <= 3.5
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget04
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget04b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 4 && IntroBlastTimer <= 3
+			;cast TRAPSiegeMachineFireDamage OblivionSiegeTarget05
+			;cast TRAPSiegeMachineFireDamage OblivionSiegeTarget05b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 5 && IntroBlastTimer <= 2.5
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget06
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget06b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 6 && IntroBlastTimer <= 2
+			;cast TRAPSiegeMachineFireDamage OblivionSiegeTarget07
+			;cast TRAPSiegeMachineFireDamage OblivionSiegeTarget07b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 7 && IntroBlastTimer <= 1.5
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget08
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget08b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 8 && IntroBlastTimer <= 1
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget09
+			cast TRAPSiegeMachineFireDamage OblivionSiegeTarget09b
+			set IntroBlast to IntroBlast + 1
+		elseif IntroBlast == 9 && IntroBlastTimer <= 0.5
+			;cast TRAPSiegeMachineFireDamage player
+			set IntroBlast to IntroBlast + 1
+		endif
+	endif
+
+	;Camera Shake on initial foot step of animation
+	;if player <= 1200 && stepTimer <=0
+		;ths
+		;set stepTimer to 6.63
+	;endif
+
+	if activated == 0
+		; set up the damage values
+		set fTrapDamage to 15
+		set fTrapPushBack to 1000
+		set fTrapMinVelocity to 0
+		set bTrapContinuous to 0
+		set activated to 1
+	else
+    		trapUpdate
+	endif
+
+	if Go == 1
+		set fstarty to GetPos Y
+		set fy to frate * GetSecondsPassed
+		set fy to fstarty + fy
+		SetPos Y fy
+
+		if fy <= enddistance
+			message "The Siege Crawler has reached the Great Gate."
+			set Go to 0
+			playgroup Forward 1
+			pms effectSiegeCrawler
+		endif
+	endif	
+
+	if IntroBlastTimer > 0
+		set IntroBlastTimer to IntroBlastTimer - getSecondsPassed
+	endif	
+
+	if magicTimer > 0
+		set magicTimer to magicTimer - getSecondsPassed
+	endif	
+
+	;if stepTimer > 0
+		;set stepTimer to stepTimer - getSecondsPassed
+	;endif	
+
+
+end

@@ -1,0 +1,31 @@
+ScriptName SEWardogGauntletsScript
+
+BEGIN OnEquip
+
+	if ( TestSkeletalHoundRef.HoundDead == 0 )
+;		Set TestSkeletalHoundRef.HoundAlpha to 0
+		Set TestSkeletalHoundRef.Follow to 1
+		Set TestSkeletalHoundRef.Attack to 0
+		Set TestSkeletalHoundRef.Stay to 0
+		TestSkeletalHoundRef.enable
+		TestSkeletalHoundRef.moveto player
+		Set TestSkeletalHoundRef.HoundAppear to 1
+		Player.AddSpell TestPetAttack
+		Player.AddSpell TestPetCallHound
+		Player.AddSpell TestPetStay
+	endif
+
+	if ( TestSkeletalHoundRef.HoundDead == 1 )
+		Message "The skeletal hound cannot be summoned yet."
+	endif
+
+END
+
+BEGIN OnUnequip
+
+	Set TestSkeletalHoundRef.HoundVanish to 1
+	Player.RemoveSpell TestPetAttack
+	Player.RemoveSpell TestPetCallHound
+	Player.RemoveSpell TestPetStay
+
+END

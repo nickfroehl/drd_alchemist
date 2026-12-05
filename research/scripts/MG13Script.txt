@@ -1,0 +1,170 @@
+Scriptname MG13Script
+
+;This handles all scripting and variables needed for quest MG13Information
+
+short enabled
+short tipoff
+short halliurztravel
+short huntertravel
+short eridorlie			;set when player responds to Eridor's question about being townsperson - 1 for yes, 2 for no
+short hunterskilled	;number of vampire hunters that have been killed. Script MG13HunterScript increments this on death
+short vampskilled 	;number of vampires killed. Increments each time one is killed (based on MG13VampScript)
+short huntertargets	;set when player talks to Eridor, enables quest targets for all vampire hunters
+short currentday
+short playerincastle
+
+float fQuestDelayTime
+
+Begin MenuMode
+
+;Send Vampire Hunters off to the Cavern if player tips them off
+
+if ( tipoff == 1 )
+	if ( huntertravel == 0 )
+
+		if ( GameHour < 6 )
+			set huntertravel to 1
+		endif
+
+
+	endif
+endif
+
+End
+
+
+begin gamemode
+
+;Enable the Vampire Hunters once the quest has started
+
+if ( GetStage MG13Information >= 20 )
+	if ( enabled == 0 )
+		ShamarRef.Enable
+		EridorRef.Enable
+		CarstenRef.Enable
+		VontusIdolusRef.Enable
+		set fQuestDelayTime to 0.5
+		set enabled to 1
+	endif
+endif
+
+;Update package for Count Hassildor when Hal-Liurz goes to fetch him
+;(so he comes out to greet player)
+
+
+if ( HalLiurzTravel == 1 )
+	if ( HalLiurzRef.GetDistance JanusHassildorRef < 300 )
+		set HalLiurzTravel to 2
+		JanusHassildorRef.EvaluatePackage
+		HalLiurzRef.EvaluatePackage
+	endif
+endif
+
+;Update Count's package if he's en route to meet the player, and the player leaves the castle for any reason
+;(so the count doesn't walk outside and catch on fire)
+
+if ( MG13Information.HalliurzTravel == 2 )
+	if ( playerincastle == 0 )
+		if ( Player.GetInCell SkingradCastle == 0 )
+			set playerincastle to 1
+			JanusHassildorRef.EvaluatePackage
+		endif
+	elseif ( playerincastle == 1 )
+		if ( Player.GetinCell SkingradCastle == 1 )
+			set playerincastle to 0
+			JanusHassildorRef.EvaluatePackage
+		endif
+	endif
+endif
+
+
+
+;Enable Vampires in cave once stage hits 20
+
+if ( GetStage MG13Information == 20 )
+	if ( MG13VampiresStartYourEnginesRef.GetDisabled == 1 )
+		MG13VampiresStartYourEnginesRef.Enable
+	endif
+endif
+
+
+;Send Vampire Hunters off to the Cavern if player tips them off
+
+if ( tipoff == 1 )
+	if ( huntertravel == 0 )
+
+		if ( GameHour < 6 )
+			set huntertravel to 1
+		endif
+
+
+	endif
+endif
+
+
+
+;Update Quest Stage to 30 if all Vampires are dead.
+
+if ( GetStage MG13Information >= 20 )
+	if ( GetStageDone MG13Information, 30 == 0 )
+		if ( tipoff == 0 )
+			if ( vampskilled >= 10 )
+				SetStage MG13Information 30
+				eridorref.evaluatepackage
+				shamarref.evaluatepackage
+				Carstenref.evaluatepackage
+				VontusIdolusref.evaluatepackage
+			endif
+		elseif ( tipoff == 1 )
+			if ( vampskilled >= 10 )
+				set tipoff to 2	
+			endif
+		endif
+	endif
+endif
+
+;Alternate method of updating to Quest Stage 30 (if player is not in Bloodcrust Cavern at the time)
+
+if ( GetStageDone MG13Information, 30 == 0 ) && ( GetDeadCount MG13Vampire01Warrior >= 1 )
+	if ( GetDeadCount MG13Vampire02Spellsword >= 1)
+		if ( GetDeadCount MG13Vampire03Mage >= 1)
+			if ( GetDeadCount MG13Vampire04Warrior >= 1 )
+				if ( GetDeadCount MG13Vampire05Battlemage >= 1 )
+					if ( GetDeadCount MG13Vampire06Assassin >= 1 )
+						if ( GetDeadCount MG13Vampire07Rogue >= 1 )
+							if ( GetDeadCount MG13Vampire08Sorcerer >= 1 )
+								if ( GetDeadCount MG13Vampire09Spellsword >= 1 )
+									if ( GetDeadCount MG13Vampire10Mage >= 1 )
+										SetStage MG13Information 30
+										set vampskilled to 10
+									endif
+								endif
+							endif
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+
+
+
+
+;Update Quest Stage to 40 if all Vampire Hunters are killed
+
+if ( GetStage MG13Information >= 20 )
+	if ( ShamarRef.GetDead == 1 )
+		if ( EridorRef.GetDead == 1 )
+			if ( CarstenRef.GetDead == 1 )
+				if ( VontusIdolusRef.GetDead == 1 )
+					SetStage MG13Information 40
+				endif
+			endif
+		endif
+	endif
+endif
+
+
+
+End

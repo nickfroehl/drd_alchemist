@@ -1,0 +1,65 @@
+<text name="ingredient_three_req_text">
+	<depth> 1 </depth>
+	<string> Requires Alchemy skill of 25 </string>
+	<red> 220 </red>
+	<green> 59 </green>
+	<blue> 33 </blue>
+	<alpha> 255 </alpha>
+	<visible> &false; </visible>
+	<wrapwidth>
+		<copy src="ingredient_one" trait="width"/>
+		<sub> 10 </sub>
+	</wrapwidth>
+	<x>
+		<copy src="ingredient_one" trait="x"/>
+		<add src="ingredient_one_text" trait="x"/>
+		<add  src="AlchemyMenu" trait="_ingredientIconMargin" />
+		<add  src="AlchemyMenu" trait="_ingredientIconX" />
+		<add  src="AlchemyMenu" trait="_ingredientHeight" />
+	</x>
+	<y>
+		<copy src="ingredient_three" trait="y" />
+		<add>
+			<copy src="ingredient_three" trait="height" />
+			<div> 2 </div>
+		</add>
+		<sub>
+			<copy src="me()" trait="height" />
+			<div> 2 </div>
+		</sub>
+	</y>
+	<include src="NorthernUI\fonts\normal.xml" />
+</text>
+
+<text name="ingredient_four_req_text">
+	<depth> 1 </depth>
+	<string> Requires Alchemy skill of 50 </string>
+	<red> <copy src="ingredient_three_req_text" trait="red" /> </red>
+	<green> <copy src="ingredient_three_req_text" trait="green" /> </green>
+	<blue> <copy src="ingredient_three_req_text" trait="blue" /> </blue>
+	<alpha> 255 </alpha>
+	<visible> &false; </visible>
+	<wrapwidth>
+		<copy src="ingredient_one" trait="width"/>
+		<sub> 10 </sub>
+	</wrapwidth>
+	<x>
+		<copy src="ingredient_one" trait="x"/>
+		<add src="ingredient_one_text" trait="x"/>
+		<add  src="AlchemyMenu" trait="_ingredientIconMargin" />
+		<add  src="AlchemyMenu" trait="_ingredientIconX" />
+		<add  src="AlchemyMenu" trait="_ingredientHeight" />
+	</x>
+	<y>
+		<copy src="ingredient_four" trait="y" />
+		<add>
+			<copy src="ingredient_four" trait="height" />
+			<div> 2 </div>
+		</add>
+		<sub>
+			<copy src="me()" trait="height" />
+			<div> 2 </div>
+		</sub>
+	</y>
+	<include src="NorthernUI\fonts\normal.xml" />
+</text>

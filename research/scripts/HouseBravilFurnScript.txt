@@ -1,0 +1,77 @@
+Scriptname HouseBravilFurnScript
+
+short TotalCount
+short MerchSetup
+short Doonce
+short Doonce1
+short Doonce2
+short Doonce3
+short Doonce4
+short Doonce5
+short Doonce6
+float fQuestDelayTime
+
+begin gamemode
+
+;Kill script if conditions aren't met
+
+if ( GetStage HouseBravil < 10 )
+	Return
+endif
+
+;Merch Container Stuff
+
+if ( GetStage HouseBravil == 10 ) && ( MerchSetup == 0 )
+	HouseBravilAddonsRef.Enable
+	HouseBravilAddonsRef.SetOwnership Nilawen
+	set MerchSetup to 1
+endif
+
+;These are the variable triggers that are set when a voucher is acquired
+
+if ( Player.GetItemCount HouseBravilReadingAreaReceipt == 1 ) && ( Doonce == 0 )
+	ParentReadingAreaBravil.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce to 1
+endif
+
+if ( Player.GetItemCount HouseBravilKitchenAreaReceipt == 1 ) && ( Doonce2 == 0 )
+	ParentKitchenAreaBravil.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce2 to 1
+endif
+
+if ( Player.GetItemCount HouseBravilDiningAreaReceipt == 1 ) && ( Doonce3 == 0 )
+	ParentDiningAreaBravil.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce3 to 1
+endif
+
+if ( Player.GetItemCount HouseBravilStorageAreaReceipt == 1 ) && ( Doonce4 == 0 )
+	ParentStorageAreaBravil.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce4 to 1
+endif
+
+if ( Player.GetItemCount HouseBravilRacksReceipt == 1 ) && ( Doonce5 == 0 )
+	ParentRacksBravil.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce5 to 1
+endif
+
+if ( Player.GetItemCount HouseBravilPaintingsReceipt == 1 ) && ( Doonce6 == 0 )
+	ParentPaintingsTapsBravil.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce6 to 1
+endif
+
+;Ends Quest if All Bought
+
+if ( TotalCount < 7 )
+	if ( TotalCount == 6 )
+		setstage HouseBravil 30
+		set fQuestDelayTime to 0
+	endif
+endif
+
+end

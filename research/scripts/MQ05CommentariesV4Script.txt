@@ -1,0 +1,5 @@
+scn MQ05CommentariesV4Script
+
+begin OnAdd player
+	setstage MQ05 90
+end

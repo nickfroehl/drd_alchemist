@@ -1,0 +1,22 @@
+Scriptname MS18TemplateScriptWave03
+
+short dead
+
+;begin OnDeath
+;	set MS18.MonstersKilled to ( MS18.MonstersKilled + 1 )
+;end
+
+begin Gamemode
+
+if dead == 0
+	if getdead == 1
+		set dead to 1
+		set MS18.MonstersKilled to ( MS18.MonstersKilled + 1 )
+	endif
+endif
+
+if ( MS18.MonstersKilled == 10 )
+	setstage MS18 50
+endif
+
+end

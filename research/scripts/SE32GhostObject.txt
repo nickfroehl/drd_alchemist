@@ -1,0 +1,7 @@
+ScriptName SE32GhostObject
+
+Begin OnLoad
+	pms SE32GhostEffect
+	saa .01
+End
+

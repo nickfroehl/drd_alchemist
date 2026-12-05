@@ -1,0 +1,74 @@
+scn SE07AltarScript
+
+;This handles bringing back either Syl's Heart or Thadon's Blood, and triggering appropriate effects including Ambush packages for Priests
+
+float DayofLastUse
+
+short HeartPlaying
+short BloodPlaying
+short FXplay
+
+
+;This states that when the heart is removed, to command Arctus or Dervenin to ambush the player
+;It also EVP's the priests so that they will move at the same time
+
+begin OnActivate
+
+	if ( IsActionRef Player == 1 )
+		if ( GetStage SE07A >= 35 ) && ( GetStage SE07A < 200 ) && ( SE07A.ArctusMove < 1 ) && ( FXplay == 0)
+			set HeartPlaying to 1
+			set FXplay to 1
+			;pms effectOpen 
+			;Player.RemoveItem SE07SylHeart 1												
+			;Set SE07A.ArctusMove to 1															
+			;SEArctusRef.Evp
+		elseif ( GetStage SE07B >= 45 ) && ( GetStage SE07B < 200 ) && ( SE07B.DerveninMove < 1 ) && (FXplay == 0)
+			set BloodPlaying to 1
+			set FXplay to 1
+			;pms effectOpen
+			;Player.RemoveItem SE07ThadonBlood 1
+			;Set SE07B.DerveninMove to 1
+			;SEDerveninRef.Evp
+		else
+			if FXplay != 1																				; Don't bless while running SE07 effects
+				if GameDaysPassed == DayofLastUse											; No blessing if you got one today
+					MessageBox "You've already received your blessing this day."
+				else
+					Cast SE07SacellumAltarBlessing Player									; cast the blessing spell on the player
+					MessageBox "You receive the blessing of Arden-Sul"	
+					Set DayofLastUse to GameDaysPassed										; record the day so it can be tested the next time the altar is activated.
+				endif
+			endif
+		endif
+	endif
+
+end
+
+begin GameMode
+
+	if FXplay == 1
+		if HeartPlaying == 1
+			Player.RemoveItem SE07SylHeart 1	
+			playgroup backward 1
+			set Heartplaying to 2
+		elseif BloodPlaying == 1
+			Player.RemoveItem SE07ThadonBlood 1
+			playgroup forward 1
+			set BloodPlaying to 2
+		endif
+
+		if HeartPlaying == 2 && IsAnimPlaying == 0											
+			Set SE07A.ArctusMove to 1															
+			SEArctusRef.Evp
+			set HeartPlaying to 3
+			set FXplay to 2
+		elseif BloodPlaying == 2 && IsAnimPlaying == 0	
+			Set SE07B.DerveninMove to 1
+			SEDerveninRef.Evp
+			set BloodPlaying to 3
+			set FXplay to 2
+		endif
+	endif
+
+end
+

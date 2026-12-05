@@ -1,0 +1,65 @@
+Scriptname Dark09RetirementScript
+
+short CeremonyStand
+short Enable
+short PhillidaDie
+short Arrow
+short Dead
+short Normal
+short CeremonyWait
+float Timer
+short PlayerCeremony
+short finger
+short suicide
+short AngryGuard
+Float fQuestDelayTime
+short gotfinger
+short DeskFinger
+
+Begin GameMode
+
+if PhillidaDie == 1
+	;AdamusPhillidaRef.Kill
+	set PhillidaDie to 2
+endif
+
+;if finger == 0
+	;if player.getitemcount Dark09Finger == 1
+		;SetStage Dark09Retirement 30
+		;set Finger to 1
+	;endif
+;endif
+
+if GotFinger == 1
+	;if GetStage Dark09Retirement < 40
+		SetStage Dark09Retirement 30
+		set GotFinger to 2
+	;endif
+endif
+	
+if AngryGuard == 0
+	if Dark09PhillidaBodyguardRef.GetDistance Player <= 1000
+		if Dark09PhillidaBodyguardRef.GetDetectionLevel Player == 3
+			if AdamusPhillidaRef.GetDead == 1
+				Dark09PhillidaBodyguardRef.StartCombat Player
+				set AngryGuard to 1
+			endif
+		endif
+	endif
+endif
+
+
+End
+
+Begin MenuMode
+
+if finger == 0
+	if player.getitemcount Dark09Finger == 1
+		set GotFinger to 1
+		set Finger to 1
+	endif
+endif
+
+End
+
+

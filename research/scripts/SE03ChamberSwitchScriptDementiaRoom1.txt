@@ -1,0 +1,53 @@
+scn SE03ChamberSwitchScriptDementiaRoom1
+
+short Busy			;Standard variable that notes when switch is busy
+ref target				;Used in switch movement
+ref mySelf			;Used in switch movement
+short DoOnce		;DoOnce variable
+
+;These blocks tell the game what to do when the switch is activated
+
+begin onActivate
+
+	if ( GetStage SE03A >= 12 )
+		if ( SE03A.SwitchOne < 1 )
+			if ( Busy == 0 )
+				set target to getParentRef
+				set mySelf to getSelf
+				target.activate mySelf 1
+				playgroup forward 0
+				Set SE03A.ChamberOne to 1
+				SE03CollisionBox01.Enable
+				SE03CollisionBox02.Enable
+				SE03GnarlGoalieREF.Activate MySelf 1
+				SELewinRef.SetAv Health 100
+				SEGrommokRef.SetAv Health 10000
+				SESyndelRef.SetAv Health 10000
+				Set SEGrommokRef.RoomOneTalk to 1
+				set busy to 1
+			endif
+		else
+			Message "Chamber One has already been activated."
+		endif
+	else
+		Message "You must wait until the victims are in position."
+	endif
+
+end
+
+begin gameMode
+
+	if ( IsAnimPlaying == 0 ) && ( Busy == 1 )
+		Set SE03A.SwitchOne to 1
+		Set SE03A.DimentiaTrigger to 1
+		set Busy to 0
+	endif
+
+	if ( DoOnce == 0 )
+		if ( GetDisabled == 0 )	
+			pms effectRestore
+			set DoOnce to 1
+		endif
+	endif
+
+end

@@ -1,0 +1,24 @@
+ScriptName SEShambles2
+
+Ref MyRef
+Ref BoneRef
+Short DoOnce
+Float Timer
+
+Begin GameMode
+	If GetDead == 1 && DoOnce == 0
+		If Timer == 0
+			Set Timer to 0.25									; Wait a bit before blowing up the body
+		ElseIf Timer > 0
+			Set Timer to Timer - GetSecondsPassed
+			If Timer == 0
+				Set Timer to -0.01
+			EndIf
+		Else														; Blow up the body
+			Set BoneRef to PlaceAtMe SkelBoneThin01
+			Set MyRef to GetSelf
+			BoneRef.Cast SEShamblesBomb2 MyRef
+			Set DoOnce to 1
+		EndIf
+	EndIf
+End

@@ -1,0 +1,6 @@
+Scriptname FGC06GoblinScript
+
+Begin OnDeath
+	set FGC06Courier.goblinsdead to ( FGC06Courier.goblinsdead + 1)
+End
+

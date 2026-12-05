@@ -1,0 +1,13 @@
+ScriptName SkeletonHeroScript
+
+begin ScriptEffectStart
+;	PlayMagicShaderVisuals creatureEffectSkeletonHero
+end
+
+
+begin ScriptEffectFinish
+;	StopMagicShaderVisuals creatureEffectSkeletonHero
+end
+
+
+

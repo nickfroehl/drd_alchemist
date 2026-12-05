@@ -1,0 +1,21 @@
+Scriptname ArenaBasinScript1
+
+Begin OnActivate
+
+	if isActionRef player == 1
+
+		if Arena.FightOver == 1
+			if Arena.UseBasin == 0
+				Cast ArenaBasinSpell Player
+				Playsound AMBArenaWashBasin
+				MessageBox "You wash the grime of battle from your body, and feel completely rejuvenated."
+				Set Arena.UseBasin to 1
+			else
+				MessageBox "You have already washed the taint of battle from your body. Return and refresh yourself again after another match." 
+			endif
+		elseif Arena.FightOver == 0
+			MessageBox "You have not yet bloodied yourself in the Arena. Return and refresh yourself after tasting battle."
+		endif
+	endif
+
+End

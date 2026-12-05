@@ -1,0 +1,50 @@
+Scriptname MS31SeleneScript
+
+short Doonce
+short Doonce1
+short Doonce2
+short SeleneGreet
+
+;set journal if Selene is killed
+
+begin onDeath
+	setstage MS31 80
+end
+
+;set journal and deals with escorting Selene to brig
+
+begin gamemode
+
+if ( Doonce == 0 )
+	if ( GetStage MS31 >= 75 ) && ( SeleneRef.GetDistance MS31SeleneJailMarker <= 200 )
+		Set Doonce to 1
+	endif
+endif
+
+if ( Doonce == 1 )
+	SeleneRef.Evp
+	set Doonce to 2
+endif
+
+;Selene's Combat Stuff
+
+if ( MS31.SeleneFight == 1 ) && ( Doonce1 == 0 )
+	SeleneRef.StartCombat Player
+	set Doonce1 to 1
+endif
+
+if ( GetStage MS31 == 95 ) && ( SeleneRef.GetDead == 1 ) && ( Doonce2 == 0 )
+	Disable
+	set Doonce2 to 1
+endif
+
+;for initial forcegreet
+
+if SeleneGreet == 0 
+	if ( SeleneRef.GetDistance Player <= 300 )
+		SeleneRef.StartConversation player, Greeting
+		set SeleneGreet to 1
+	endif
+endif
+
+end

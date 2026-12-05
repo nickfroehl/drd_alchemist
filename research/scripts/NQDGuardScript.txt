@@ -1,0 +1,12 @@
+ScriptName NQDGuardScript
+
+Short AnvilDoorOpen
+Short BravilDoorOpen
+Short BrumaDoorOpen
+Short CheydinhalDoorOpen
+Short ChorrolDoorOpen
+Short ICDoorOpen
+Short LeyawiinDoorOpen
+Short SkingradDoorOpen
+
+Short SayWarnings

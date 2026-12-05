@@ -1,0 +1,60 @@
+scn drdHandlerIngSelectMouseover
+
+short menu
+short id
+string_var tile
+string_var ingName
+array_var iter
+ref rIng
+
+begin Function { menu, tile, id }
+	if menu == 1008 || menu == 1002
+		if sv_Count "list_contents" tile
+			Let rIng := GetActiveMenuSelection
+			if IsIngredient rIng
+				Let drd.selectKnown1 := Call drdFnIsNthIngredientEffectKnown rIng 0
+				Let drd.selectKnown2 := Call drdFnIsNthIngredientEffectKnown rIng 1
+				Let drd.selectKnown3 := Call drdFnIsNthIngredientEffectKnown rIng 2
+				Let drd.selectKnown4 := Call drdFnIsNthIngredientEffectKnown rIng 3
+				Let drd.selectNew := 1
+			endif
+		endif
+		sv_Destruct tile
+		return
+	endif
+	if menu == 1035 && GetMenuFloatValue "user0" 1035 == 3
+		if sv_Count "rep_list_pane" tile
+			Let ingName := tile_GetString "%z\user1" tile 1035
+			ForEach iter <- drd.aIngEffect1Known
+				Let rIng := iter->value
+				if eval (GetName rIng) == ingName
+					Let drd.selectKnown1 := 1
+					break
+				endif
+			loop
+			ForEach iter <- drd.aIngEffect2Known
+				Let rIng := iter->value
+				if eval (GetName rIng) == ingName
+					Let drd.selectKnown2 := 1
+					break
+				endif
+			loop
+			ForEach iter <- drd.aIngEffect3Known
+				Let rIng := iter->value
+				if eval (GetName rIng) == ingName
+					Let drd.selectKnown3 := 1
+					break
+				endif
+			loop
+			ForEach iter <- drd.aIngEffect4Known
+				Let rIng := iter->value
+				if eval (GetName rIng) == ingName
+					Let drd.selectKnown4 := 1
+					break
+				endif
+			loop
+			Let drd.selectNew := 1
+		endif
+	endif
+	sv_Destruct tile ingName
+end

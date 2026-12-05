@@ -1,0 +1,53 @@
+ScriptName SE10PR04ChimeScript
+;
+;this covers scripting for chime and barrier blocking cell 4 in Brellach for SE10
+
+short init
+short Active
+short SoundPlaying
+
+float timer
+
+Begin OnActivate
+
+	if ( SEDyloraRef.DyloraDeath == -1 )
+		set Active to 1
+		set SoundPlaying to 1
+		set timer to 7
+	else
+		return
+	endif
+
+End
+
+Begin GameMode
+
+	if init == 0
+		disableLinkedPathPoints
+		set init to 1
+	endif
+
+	if ( active == 1 )
+		if ( SoundPlaying == 1 )
+			set SoundPlaying to 2
+			TriggerHitShader 1
+			PMS SE10PRChimeEffect
+			PlaySound3d AMBChimesHit01
+		endif
+	endif
+
+	if ( Active == 1 )
+		set SE10.Cell4Chime to 1
+		enableLinkedPathPoints
+		set active to 2
+	endif
+	
+	if ( Active >= 1 )
+		if ( timer <= 0 )
+			SMS SE10PRChimeEffect
+			set Active to 0
+		else
+			set timer to ( timer - GetSecondsPassed )
+		endif
+	endif
+End

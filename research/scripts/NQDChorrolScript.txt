@@ -1,0 +1,7 @@
+Scriptname NQDChorrolScript
+begin gamemode
+
+short HasGeldallNotice
+short PCSpokeToJauffre
+
+end

@@ -1,0 +1,15 @@
+scn Dark09PhillidaBodyguardScript
+
+begin gamemode
+
+if Dark09Retirement.suicide == 1 
+	if GetDead == 0 
+		if GetInCell LeyawiinCityWatchBarracks
+			AddItem Dark09SuicideNote 1
+			Kill
+			set Dark09Retirement.suicide to 2
+		endif
+	endif
+endif
+
+end

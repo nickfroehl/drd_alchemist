@@ -1,0 +1,98 @@
+scn SE12ContainerSCRIPT
+
+short ordered			; 1 = player can't open
+ref myActionRef
+ref	myParent			; linked animating crystals
+
+short button				; for message box
+
+begin OnLoad
+	set myParent to GetParentRef
+
+	; after quest is done, all containers become unordered onLoad
+	if ordered == 1 && getstage SE12 < 180
+		pms SEOrderShader
+		if myParent != 0
+			myParent.Activate SEObeliskTurnOn 1
+		endif
+	else
+		set ordered to 0
+		sms SEOrderShader
+		if myParent != 0
+			myParent.Activate SEObeliskTurnOff 1
+		endif
+	endif
+end
+
+
+begin OnActivate
+	if isactionRef player == 1
+		; player is activating
+		if ordered == 1 
+			if player.getitemcount SE12OrderKey == 0
+				message "The crystals prevent you from opening this container."
+			else
+				messagebox "Do you want to use a Shard of Order to open the container?", "Yes", "No"
+			endif
+		else	
+			Activate
+		endif
+	else
+		; anything else is activating
+		set myActionRef to getActionRef
+		if myActionRef.getinfaction SE12GnarlFaction == 1
+			; Gnarl is activating me:
+			if myActionRef.isOwner SE12OrderedGnarlFaction  == 1
+				; ordered Gnarl makes the pod ordered
+				if ordered == 0
+					if SE12.debug == 1
+						message "DEBUG: Container ordered."
+					endif
+					set ordered to 1
+					set SE12.OrderedPodsCount to SE12.OrderedPodsCount + 1
+					pme OPEN
+					pms SEOrderShader
+					if myParent != 0
+						myParent.Activate SEObeliskTurnOn 1
+					endif
+				endif
+			else
+				; unordered Gnarl
+				if ordered == 1
+					if SE12.debug == 1
+						message "DEBUG: Container unordered."
+					endif
+					set ordered to 0
+					set SE12.OrderedPodsCount to SE12.OrderedPodsCount - 1
+					pme OPEN
+					sms SEOrderShader
+					if myParent != 0
+						myParent.Activate SEObeliskTurnOff 1
+					endif
+				endif
+			endif
+			; gnarls may head back to pool after opening door
+			if getrandompercent <= 33
+				myActionRef.additem SE12GnarlWidget 1
+			endif
+		endif
+		Activate
+	endif
+end
+
+begin gamemode
+	set button to getButtonPressed
+	if button > -1
+		if button == 0
+			player.removeitem SE12OrderKey 1
+			set ordered to 0
+			set SE12.OrderedPodsCount to SE12.OrderedPodsCount - 1
+			pme OPEN
+			sms SEOrderShader
+			if myParent != 0
+				myParent.Activate SEObeliskTurnOff 1
+			endif
+			Activate
+		endif
+	endif
+end

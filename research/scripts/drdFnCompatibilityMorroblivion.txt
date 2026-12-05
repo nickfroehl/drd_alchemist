@@ -1,0 +1,42 @@
+scn drdFnCompatibilityMorroblivion
+
+ref rTemp
+
+begin Function { }
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A0006	;Diamond
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A0008	;Pearl
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A0002	;Kwama Egg
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A0068	;Raw Adamantium
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A0009	;Raw Ebony
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A002D	;Raw Glass
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 04E70D	;Raw Stalhrim
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A004C	;Roland's Tears
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+	Let rTemp := GetFormFromMod "Morrowind_ob.esm" 0A0071	;Wolfsbane
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+end

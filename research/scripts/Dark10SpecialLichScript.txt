@@ -1,0 +1,5 @@
+Scriptname Dark10SpecialLichScript
+
+begin OnDeath
+	setstage Dark10SpecialWizard 30
+end

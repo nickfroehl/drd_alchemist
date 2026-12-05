@@ -1,0 +1,8 @@
+scn MS29AgarmirsShovelSCRIPT
+
+begin OnAdd player
+	;sets stage on sword pickup
+	if ( GetStage MS29 >= 90 )
+		setstage MS29 100
+	endif
+end

@@ -1,0 +1,51 @@
+Scriptname MG16Script
+
+
+;This handles all variables and scripting for quest MG16Amulet
+
+
+short doonce
+
+
+Begin gamemode
+
+;At start of quest, move Caranya Ref to Fort, and add Amulet to her inventory
+
+if ( doonce == 0 )
+	if ( GetQuestRunning MG16Amulet == 1 )
+		CaranyaRef.moveto MG16CaranyaFortMark
+		CaranyaRef.setfactionrank MG16FortOntusMageFaction 0
+		set doonce to 1
+	endif
+endif
+
+;Update Quest Stage when player reaches Fort Ontus Exterior
+
+if ( GetStage MG16Amulet == 10 )
+	if ( Player.GetDistance FortOntusExRef < 1000 )
+		SetStage MG16Amulet 20
+	endif
+endif
+
+
+
+;Update Quest Stage when player has the Amulet in his inventory
+
+if ( GetStage MG16Amulet >= 10 )
+	if ( Player.GetItemCount MGNecromancersAmulet01 > 0 )
+		SetStage MG16Amulet 30
+	elseif ( Player.GetItemCount MGNecromancersAmulet05 > 0 )
+		SetStage MG16Amulet 30
+	elseif ( Player.GetItemCount MGNecromancersAmulet10 > 0 )
+		SetStage MG16Amulet 30
+	elseif ( Player.GetItemCount MGNecromancersAmulet15 > 0 )
+		SetStage MG16Amulet 30
+	elseif ( Player.GetItemCount MGNecromancersAmulet20 > 0 )
+		SetStage MG16Amulet 30
+	elseif ( Player.GetItemCount MGNecromancersAmulet25 > 0 )
+		SetStage MG16Amulet 30
+	endif
+endif
+
+
+End

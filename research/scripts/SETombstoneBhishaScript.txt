@@ -1,0 +1,9 @@
+ScriptName SETombstoneBhishaScript
+
+Begin OnActivate
+	If GetStageDone SE43 110 == 1
+		MessageBox "In memory of Bhisha. Killed because he loved dogs. "
+	Else
+		MessageBox "In memory of sweet, harmless Bhisha."
+	EndIf
+End

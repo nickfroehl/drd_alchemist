@@ -1,0 +1,12 @@
+Scriptname MS29ThoronirScript
+
+short Doonce
+
+begin OnPackageEnd MS29ThoronirMeetAgarmir
+
+if ( Doonce == 0 )
+	set MS29.TalkOnce to ( MS29.TalkOnce + 1 )
+	set Doonce to 1
+endif
+
+end

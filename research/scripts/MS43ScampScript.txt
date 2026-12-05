@@ -1,0 +1,38 @@
+Scriptname MS43ScampScript
+
+;This script replaces a new Scamp if one is killed
+
+Ref NewScamp
+Float Timer
+Short Dead
+
+;begin OnDeath
+;	if (NewScamp == 0 )
+;		Disable
+;		Set NewScamp to PlaceAtMe MS43StaffScamp 1 50 1
+;		NewScamp.stopcombat
+;	endif
+;end
+
+begin OnDeath
+	set Timer to 10
+	set Dead to 1
+	moddisposition player 100
+	stopcombat
+end
+
+begin gamemode
+	if Dead == 1
+		if ( GetStage MS43 >= 40 ) && ( GetInSameCell Player == 0 )
+			Set Timer to 0
+		endif
+		if Timer > 0
+			set Timer to Timer - GetSecondsPassed
+		else
+			set Dead to 0
+			resurrect
+			evp
+			pme BABO
+		endif
+	endif
+end

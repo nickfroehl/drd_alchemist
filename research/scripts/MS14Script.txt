@@ -1,0 +1,40 @@
+Scriptname MS14Script
+
+short NoHelp
+short QuestDone
+short Talking
+short DoneTalking
+short NearBody
+short TivellaDies
+short ComeHome
+short GoHomeRythe
+short RytheGo
+short PlayerHome
+float fQuestDelayTime
+
+begin gamemode
+
+;Quest Killer
+
+if ( GetStage MS14 < 10 )
+	Return
+endif
+
+;This triggers journal on arrival in MS14World
+
+if ( GetStage MS14 == 30 )
+	if ( Player.GetDistance MS14PortalMarker <= 200 )
+		SetStage MS14 40
+	endif
+endif
+
+;This triggers journal when near the corpse
+
+if ( GetStage MS14 >= 55 ) && ( GetStage MS14 < 60 )
+	if ( Player.GetDistance SenannalaRef <= 600 ) && ( NearBody == 0 )
+		setstage MS14 60
+		set NearBody to 1
+	endif
+endif
+
+end

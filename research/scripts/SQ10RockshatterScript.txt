@@ -1,0 +1,15 @@
+Scriptname SQ10RockshatterScript
+
+short HouseSet
+
+begin OnAdd Player
+
+if ( GetStage SQ10 < 10 )
+	setstage SQ10 10
+endif
+
+if ( GetStage SQ10 >= 20 ) && ( GetStage SQ10 < 30 )
+	setstage SQ10 30
+endif
+
+end

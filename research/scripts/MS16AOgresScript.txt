@@ -1,0 +1,25 @@
+Scriptname MS16AOgresScript
+
+short dead
+
+;begin OnDeath
+
+;if ( Getstage MS16A >= 10 ) && ( MS16A.OgresDead < 3 )
+;	set MS16A.OgresDead to ( MS16A.OgresDead + 1 )
+;endif
+
+;end
+
+begin Gamemode
+
+if dead == 0
+	if getdead == 1
+		set dead to 1
+			if ( Getstage MS16A >= 10 ) && ( MS16A.OgresDead < 3 )
+				set MS16A.OgresDead to ( MS16A.OgresDead + 1 )
+			endif
+	endif
+endif
+
+end
+

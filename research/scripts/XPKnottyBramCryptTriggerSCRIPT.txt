@@ -1,0 +1,28 @@
+scn XPKnottyBramCryptTriggerSCRIPT
+
+; Enables a SpellTarget, which is linked to two leveled lists in the crypt. Also disables the bodies of the
+; Preserved Zealots.
+
+short triggered
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		SEKnottyBramZealot01REF.disable
+		SEKnottyBramZealot02REF.disable
+		SEKnotBramZealSpot01REF.placeatme SEKnottyBramZealot02Live 1
+		SEKnotBramZealSpot02REF.placeatme SEKnottyBramZealot01Live 1
+	endif
+
+end
+
+
+begin onReset
+
+	set triggered to 0
+	SEKnottyBramZealot01REF.enable
+	SEKnottyBramZealot02REF.enable
+
+end
+

@@ -1,0 +1,14 @@
+scn MS47ReverseInvisibilityScript
+
+; NOTE: not sure if this scroll will actually need a script, but for now, use it to trigger the "spell"
+short stage
+
+begin ondrop player
+	if MS47.ringEquipped == 1
+		MessageBox "You cast the Reverse Invisibility spell (ring equipped, no side effect)."
+	else
+		MessageBox "You cast the Reverse Invisibility spell (side effect!)."
+	endif
+
+	disable		; TEMP -- to make scroll disappear
+end

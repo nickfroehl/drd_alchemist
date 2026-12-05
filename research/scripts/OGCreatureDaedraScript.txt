@@ -1,0 +1,24 @@
+scn OGCreatureDaedraScript
+
+begin OnLoad
+	if MS94OblivionGateRef.getdestroyed == 1
+		disable
+	endif
+end
+
+begin OnDeath
+	set MS94GuardCaptain.deadDaedraCount to MS94GuardCaptain.deadDaedraCount + 1
+end
+
+begin OnHitWith arrow2steel
+	if getstage ms94 > 50 && getdead == 1
+		set MQConversations.OGDeadDaedra to 1	; tell archer
+	endif
+end
+
+begin OnHitWith WeapSteelLongsword
+	if getstage ms94 > 50 && getdead == 1
+		set MQConversations.OGDeadDaedra to 2 ; tell soldier to cheer
+	endif
+end
+

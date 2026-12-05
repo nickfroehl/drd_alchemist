@@ -1,0 +1,5 @@
+ScriptName SE32TombstoneSoldierScript
+
+Begin OnActivate
+	MessageBox "An unknown soldier lies here. He died attempting to save his keep."
+End

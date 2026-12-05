@@ -1,0 +1,37 @@
+ScriptName SETimeStopScript
+
+ref Target
+
+BEGIN ScriptEffectStart
+
+	set Target to GetSelf
+	PlayMagicShaderVisuals SETimeStopStone
+
+	if ( Target != player )
+		Target.setrigidbodymass 0
+		Target.addspell SETimeStopEffect
+	endif
+
+END
+
+BEGIN OnHit Player
+
+	message "YOU HIT!"
+	Target.SetRigidBodyMass 80
+	Target.removespell SETimeStopEffect
+
+END
+
+BEGIN OnActivate
+
+END
+
+BEGIN ScriptEffectFinish
+
+	if ( Target != player )
+		Target.SetRigidBodyMass 80
+		Target.removespell SETimeStopEffect
+		StopMagicShaderVisuals SETimeStopStone
+	endif
+
+END

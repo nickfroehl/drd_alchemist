@@ -1,0 +1,27 @@
+Scriptname MG10Script
+
+;Handles all the variables and scripting for quest MG10Vahtacen
+;Pillar Control is handled by script MG10ColumnScript
+
+short talkedtoSkaleel
+short firevar
+short frostvar
+short darknessvar
+short lightvar
+short restorevar
+short damagevar
+short bookgiven
+
+
+begin gamemode
+
+if ( GetStage MG10Vahtacen >= 30 )
+	if ( GetStageDone MG10Vahtacen 50 == 0 )
+		if ( Player.GetItemCount MG10ElvenHelmet >= 1 )
+			SetStage MG10Vahtacen 50
+			MG10EndRoomExitWallREF.playgroup forward 1
+		endif
+	endif
+endif
+
+End

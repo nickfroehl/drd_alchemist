@@ -1,0 +1,23 @@
+scriptname DionneScript
+
+; QUESTS:
+; MS38
+
+short done
+Short SayEscape
+
+begin gamemode
+	If GetStage TG06Atonement == 50 && TG06Atonement.PCSpotted == 0
+		If GetDetected Player ==1 || GetDetected AmuseiRef == 1
+			Player.ModCrimeGold TG06Atonement.EscapeCrimeGold
+			Set TG06Atonement.PCSpotted to 1
+		EndIf
+	EndIf
+	If GetStage TG06Atonement == 50 && SayEscape == 0
+		If GetDetected Player ==1 || GetDetected AmuseiRef == 1
+			SayTo Player TG06EscapedPrisoners
+			Set SayEscape to 1
+		EndIf
+	EndIf
+End
+

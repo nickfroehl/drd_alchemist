@@ -1,0 +1,92 @@
+Scriptname Publican_AllSaintsWillet
+
+;CellName: ICTempleDistrictTheAllSaintsInn
+;Publican: Willet
+;Room: downstairs, straight across from entrance
+;Door Ref: AllSaintsInnRentDoor
+
+
+
+short rent
+short cleanup
+short setup
+short hourspassed
+short rentday
+
+float renthour
+float hourcheck
+
+
+begin gamemode
+
+
+if ( rent == 1 )
+	
+	if ( setup == 0 )
+
+		set renthour to GameHour
+		set rentday to GameDay
+		set setup to 1
+		set hourspassed to 0
+		set hourcheck to GameHour
+		AllSaintsInnRentDoor.unlock	
+		AllSaintsInnRentBed.SetOwnership
+
+	else
+
+		if ( rentday < GameDay )
+			if ( renthour >= 23 )
+				if ( ( rentday + 1 ) < GameDay )
+					set cleanup to 1
+				endif
+			else
+				if ( ( renthour + 1 ) < GameHour )
+					set cleanup to 1
+				endif
+			endif
+		endif
+	endif
+
+	if ( Player.GetInCell ICTempleDistrictTheAllSaintsInn == 0 )
+		if ( Cleanup == 1 )
+			set Cleanup to 2
+		endif
+	endif
+
+	if ( Cleanup == 2 )
+		
+		set rent to 0 
+		set renthour to 0
+		set hourspassed to 0
+		set setup to 0
+		set cleanup to 0
+		set AllSaintsTriggerRef.doonce to 0
+		AllSaintsInnRentDoor.SetOpenState 0
+		AllSaintsInnRentDoor.lock 30
+		AllSaintsInnRentBed.SetOwnership Willet
+	endif
+endif
+
+
+End
+
+Begin MenuMode
+
+if ( rent == 1 )
+	if ( setup == 1 )
+		if ( rentday < GameDay )
+			if ( renthour >= 23 )
+				if ( ( rentday + 1 ) < GameDay )
+					set cleanup to 1
+				endif
+			else
+				if ( ( renthour + 1 ) < GameHour )
+					set cleanup to 1
+				endif
+			endif
+		endif
+	endif
+endif
+
+End		
+

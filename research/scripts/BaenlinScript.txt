@@ -1,0 +1,18 @@
+Scriptname BaenlinScript
+
+short Greet
+
+
+Begin GameMode
+
+if Greet == 0
+	if player.GetInCell BrumaBaenlinsHouse == 1
+		if BaenlinRef.GetDetectionLevel Player == 3
+			BaenlinRef.StartConversation player, Greeting
+			set Greet to 1
+		endif
+	endif
+endif
+
+End
+				

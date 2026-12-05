@@ -1,0 +1,26 @@
+scn drdFnUIShowIngredientEffect
+
+;Show or hide ingredient effect in UI
+;0 - Unknown, 1 - Known
+
+ref ingredient
+short index
+short visible ;0 - Unknown, 1 - Known
+
+int code
+string_var sTemp
+short row
+
+begin Function { ingredient, index, visible }
+	Let row := index + 1
+	if visible == 1
+		SetMenuStringValue "%z\magicpop_contents\magicpop_effect_%.0f\user0|%c" drd.sMagicPopupPath row ingredient index 1024
+		Let code := GetNthEICode ingredient index
+		Let sTemp := GetMEIconC code
+		SetMenuStringValue "%z\magicpop_contents\magicpop_effect_%.0f\user1|menus\icons\%z" drd.sMagicPopupPath row sTemp 1024
+	else
+		SetMenuStringValue "%z\magicpop_contents\magicpop_effect_%.0f\user0|%z" drd.sMagicPopupPath row drd.sUnknownEffect 1024
+		SetMenuStringValue "%z\magicpop_contents\magicpop_effect_%.0f\user1|Menus\Icons\small\magic\unknown_icon00.dds" drd.sMagicPopupPath row 1024
+	endif
+	sv_Destruct sTemp
+end

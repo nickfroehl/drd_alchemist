@@ -1,0 +1,22 @@
+scriptname BagduGroMolobscript
+
+short doonce
+
+Begin Gamemode
+
+;GetAttacked doesn't work; when it does, this will warn player that Weynon Priory is under attack, and
+;will simulate the magical summoning of armor and weapons of a Mythic Dawn agent
+;If ( GetAttacked == 1 ) && ( GetStageDone MQ04Weynon 20 == 0 )
+	;SetStage MQ04Weynon 20
+;endif
+
+;If ( GetAttacked == 1 ) &&  ( doonce == 0 )
+
+;	additem steelhelmet 1
+;	additem steelcuirass 1
+;	additem steelmace 1
+;	set doonce to 1
+
+;endif
+
+end

@@ -1,0 +1,25 @@
+Scriptname Dark02DoorScript
+
+short enter
+
+
+
+Begin OnActivate
+
+
+if IsActionRef player == 1
+	if GetStage Dark02Watery == 10
+		SetStage Dark02Watery 20
+		Activate Player
+	endif
+endif
+
+else
+	; NPCs activate the door normally
+	Activate
+endif
+
+
+
+
+End

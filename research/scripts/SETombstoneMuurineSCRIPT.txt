@@ -1,0 +1,11 @@
+Scriptname SETombstoneMuurineSCRIPT
+
+Begin OnActivate
+	MessageBox "Muurine rests with the knowledge that her death provides much gossip."
+End
+
+
+
+
+
+

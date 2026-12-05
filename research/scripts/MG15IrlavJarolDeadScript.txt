@@ -1,0 +1,25 @@
+Scriptname MG15IrlavJarolDeadScript
+
+
+short doonce
+
+
+begin OnActivate
+
+;Add Bloodworm Helm to Irlav Jarol's corpse when activated (so he doesn't appear to be wearing it the whole time...)
+	if isActionRef player == 1
+
+		if ( GetStage MG15Helm < 30 )
+
+			if ( doonce == 0 )
+				Additem MG15BloodwormHelmList 1
+				set doonce to 1
+			endif
+			Activate
+
+		else
+			Activate
+		endif
+	endif
+
+End

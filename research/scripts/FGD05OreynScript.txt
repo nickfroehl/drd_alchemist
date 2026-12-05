@@ -1,0 +1,47 @@
+Scriptname FGD05OreynScript
+
+Begin GameMode
+
+short arpeniaVAR
+short doOnce
+short athome
+short markerVAR
+
+if ( GetStage FGD05Oreyn == 35 )
+	if ( Player.GetInCell Chorrol == 0 )
+		if ( doOnce == 0 )
+			ModrynOreynREF.MovetoMarker FGD05OreynFGMarker
+			set doOnce to 1
+		endif
+	elseif ( Player.GetDistance ArpeniaInteriorMarkerREF < 100 )
+		if ( markerVAR == 0 )
+			set markerVAR to 1
+		endif
+	endif
+endif
+
+if ( Player.GetDistance ArpeniaMarkerREF <= 512 )
+	;if ( Player.GetDistance ModrynOreynREF <= 512 )
+	if ( ModrynOreynREF.GetIsCurrentPackage FGD05ModrynFollow == 1 )
+		if ( arpeniaVAR == 0 )
+			set arpeniaVAR to 1
+			ModrynOreynREF.StartConversation Player Greeting
+		endif
+	endif
+endif
+
+;if ( Player.GetItemCount FGD05AzaniRing > 0 )
+	;SetStage FGD05Oreyn
+;endif
+
+if ( GetDeadCount AzaniBlackheart > 0 )
+	if ( GetStage FGD05Oreyn != 50 )
+		SetStage FGD05Oreyn 50
+	endif
+endif
+
+
+
+
+
+End

@@ -1,0 +1,27 @@
+ScriptName TsravaScript
+
+short doonce
+
+
+Begin MenuMode 
+
+if ( Player.GetAV Acrobatics == 70 )
+	if ( doonce == 0 )
+		RefreshTopicList
+		set doonce to 1
+	endif
+endif
+
+End
+
+
+Begin Gamemode
+
+if ( Player.GetAV Acrobatics == 70 )
+	if ( doonce == 0 )
+		RefreshTopicList
+		set doonce to 1
+	endif
+endif
+
+End

@@ -1,0 +1,8 @@
+ScriptName ChorrolPrisonDoorScript
+
+Begin GameMode
+	Set NQDGuard.ChorrolDoorOpen to 0
+	If GetLocked == 0
+		Set NQDGuard.ChorrolDoorOpen to 1	
+	EndIf
+End

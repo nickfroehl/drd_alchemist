@@ -1,0 +1,32 @@
+scriptname MS45DarMaDiary
+
+short once
+
+begin OnActivate
+if IsActionRef player == 1
+	if ms45.foundDiary == 0
+		AddTopic MS45DarMaDiaryTopic
+		AddTopic DarMaTopic
+		set ms45.foundDiary to 1
+		if (getstage ms45 >= 10)
+;			MessageBox "This is Dar Ma's diary."
+			setstage MS45, 30
+		endif
+	endif
+endif
+
+Activate
+end
+
+begin OnAdd player
+	if ms45.foundDiary == 0
+		AddTopic MS45DarMaDiaryTopic
+		AddTopic DarMaTopic
+		set ms45.foundDiary to 1
+		if (getstage ms45 >= 10)
+;			MessageBox "This is Dar Ma's diary."
+			setstage MS45, 30
+		endif
+	endif
+
+end

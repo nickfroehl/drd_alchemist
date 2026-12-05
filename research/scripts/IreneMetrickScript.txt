@@ -1,0 +1,10 @@
+ScriptName IreneMetrickScript
+
+Begin OnDeath 
+
+if ( GetStage TrainingBlunt >= 10 ) && ( GetStage TrainingBlunt < 100 )
+	SetStage TrainingBlunt 200
+endif
+
+
+End

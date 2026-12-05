@@ -1,0 +1,14 @@
+scn MS10ParalyzeEffect
+
+begin ScriptEffectStart
+	UlrichLelandRef.addSpell MS10ParalyzeAbility
+end
+
+begin ScriptEffectUpdate
+end
+
+begin ScriptEffectFinish
+	UlrichLelandRef.removeSpell MS10ParalyzeAbility
+end
+
+

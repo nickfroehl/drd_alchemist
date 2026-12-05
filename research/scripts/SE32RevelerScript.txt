@@ -1,0 +1,5 @@
+ScriptName SE32RevelerScript
+
+Begin OnLoad
+	SetGhost 1
+End

@@ -1,0 +1,34 @@
+scn SE07Script
+
+;Actors
+;SESheogorath - The Big Kahuna himself
+;SEArctus - The High Priest of Dementia
+;SEDervenin - The High Priest of Mania
+
+;SE07 is very short intro to SE07A and SE07B, so no real objects are involved.
+
+short DoOnce					;DoOnce variable
+short DoOnce1					;DoOnce variable
+short RitualTalk				;Assists with the journal selection when speaking in no particular order
+short DementiaTold			;Assists with the journal selection when speaking in no particular order
+short ManiaTold				;Assists with the journal selection when speaking in no particular order
+short DementiaPick			;Dementia path chosen to kickstart SE07A
+short ManiaPick				;Mania path chosen to kickstart SE07B
+
+float fQuestDelayTime		; Makes the script run more frequently than every 5 seconds
+
+begin gamemode
+
+;This covers no particular order in which you speak to the Priests in the Sacellum
+
+	if ( RitualTalk == 1 ) && ( DoOnce == 0 )
+		SetStage SE07 10
+		Set DoOnce to 1
+	endif
+
+	if ( RitualTalk == 2 ) && ( DoOnce1 == 0 )
+		SetStage SE07 15
+		Set DoOnce1 to 1
+	endif
+
+end

@@ -1,0 +1,14 @@
+scn GhostEffectScript
+
+begin ScriptEffectStart
+	saa 0.01
+	pms ghosteffect
+end
+
+begin ScriptEffectUpdate
+
+end
+
+begin ScriptEffectFinish
+
+end

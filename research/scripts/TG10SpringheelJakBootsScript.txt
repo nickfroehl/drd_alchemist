@@ -1,0 +1,5 @@
+ScriptName TG10SpringheelJakBootsScript
+
+Begin OnAdd Player
+	SetStage TG10Boots 45
+End

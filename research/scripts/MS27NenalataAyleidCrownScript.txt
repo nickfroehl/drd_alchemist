@@ -1,0 +1,8 @@
+scn MS27NenalataAyleidCrownScript
+
+begin OnAdd player
+	set MS27.stoleCrown to 1
+	if getstage ms27 > 0 && getstage ms27 < 50
+		setstage ms27 30
+	endif
+end

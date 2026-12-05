@@ -1,0 +1,33 @@
+scn CariusRunelliusSCRIPT
+
+short Stop
+short CariusMoved
+
+begin gamemode
+
+if ( Player.GetInCell BrumaBradonLirriansHouse == 1 )
+	if ( GetStage MS11 < 20 ) && ( Stop == 0 )
+		StartConversation Player, Greeting
+		set Stop to 1
+	endif
+endif
+
+if ( MS11.CariusOlav == 1 )
+	if ( Player.GetInCell BrumaOlavsTapandTack == 1 )
+		StartConversation Player, Greeting
+	endif
+endif
+
+end
+
+begin OnPackageEnd MS11CariusLeavesBradons
+
+;This moves Carius to Olav's at Stage 85
+
+if ( GetStage MS11>= 85 ) && ( CariusMoved == 0 ) && ( MS11.CariusDone == 1 )
+	CariusRef.Disable
+	CariusRef.MoveTo MS11Stage50Marker
+	set CariusMoved to 1
+endif
+
+end

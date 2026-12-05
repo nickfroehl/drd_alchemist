@@ -1,0 +1,7 @@
+scn WelkyndStoneSCRIPT
+
+begin onAdd player
+
+	playSound ITMWelkyndStoneUse
+
+end

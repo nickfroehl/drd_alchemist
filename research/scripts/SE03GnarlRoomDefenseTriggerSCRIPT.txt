@@ -1,0 +1,22 @@
+scn SE03GnarlRoomDefenseTriggerSCRIPT
+
+; Toggles a variable that should trigger the Gnarl Room Grummites to move toward the player & defend their dance floor
+; (Basically an anti-sniper system, if it works)
+
+short triggered
+short GrummitesSmash
+
+begin onTriggerMob										; Trigger box is activate whenever an arrow or spell passes through
+
+	if triggered == 0
+		set triggered to 1
+		set GrummitesSmash to 1						; Variable that kicks off a Travel AI PKG on the Grummites
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

@@ -1,0 +1,53 @@
+scn SE12ObeliskCrystalSCRIPT
+
+; when activated will animate forward
+; can daisy-chain to another activator (just parent-link the statue to any activator OTHER THAN whatever
+; triggered it
+
+ref mySelf
+ref myParent
+short next
+short triggered
+short init
+
+begin onActivate
+
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+	if isActionRef player == 0 && triggered == 0
+		set next to 1
+		set triggered to 1
+		playgroup backward 1
+		enablelinkedpathpoints
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	if next == 1
+		set mySelf to getSelf
+		set myParent to getParentRef
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+end
+
+begin onLoad
+
+	if init == 0
+		playgroup forward 1
+		disablelinkedpathpoints
+		set init to 1
+	endif
+
+	; post quest, turn crystals off (all pools are cleansed)
+	if init == 1 && getstage SE12 >= 180
+		playgroup backward 1
+		enablelinkedpathpoints
+		set init to 2
+	endif
+end

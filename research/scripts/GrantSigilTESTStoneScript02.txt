@@ -1,0 +1,43 @@
+scn GrantSigilTESTStoneScript02
+
+short opened
+short onfire
+ref myParent
+ref mySelf
+
+begin onActivate
+
+	if onfire == 0	
+		if ( opened == 0 ) 
+			playgroup unequip 0		
+			set opened to 1
+		else
+			playgroup specialIdle 0
+			set opened to 0
+		endif
+		set onfire to 1
+	endif
+
+end
+
+begin gameMode
+
+	if onfire == 1
+		set myParent to getParentRef
+		set mySelf to getSelf
+
+		if opened == 1
+			if isAnimPlaying == 0
+				myParent.activate mySelf 1
+				set onfire to 0
+			endif
+		endif
+
+		if opened == 0
+			myParent.activate mySelf 1
+			set onfire to 0
+		endif
+	endif
+
+end
+

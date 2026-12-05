@@ -1,0 +1,84 @@
+ScriptName SE32Fanatic2Script
+
+Short SwingWeapon				; Flag to tell the idle manager which idle to play
+Short DeathCount					; set to one to prevent Fanatic from being double counted
+
+; One of the four Fanatics will be killing Althel and pulling the lever. 
+; If all are alive, Fanatic 3 does it.
+; If Fanatic 3 is dead (Hloval solution), Fanatic 1 does it.
+; If Fanatic 1 is dead (Desideratus solution), Fanatic 3 does it.
+; If Fanatic 2 is dead (Althel solution), Fanatic 4 Boss does it.
+; All package blocks are conditionalized for the player being in the cell. If he is not the scene resets
+
+Begin OnLoad
+	SetGhost 1						; No combat allowed
+	EquipItem WeapIronClaymore 1
+End
+
+Begin GameMode
+	If IsWeaponOut == 0
+		If GetDead == 0
+			SetAlert 1
+		EndIf
+	EndIf
+End
+
+Begin OnActivate								; If the PC has the doll, "place" it on the Fanatic
+	If IsActionRef Player == 1 && GetDead == 0 && GetStageDone SE32 55 == 0
+		If GetStageDone SE32 40 == 1
+			If Player.GetItemCount SE32Doll >= 1
+				SetStage SE32 55									; If the PC has the doll, "place" it on the Fanatic
+			Else
+				MessageBox "It feels as though I might be able to connect with the ghost. Maybe the time isn't right yet."
+			EndIf
+		Else
+			MessageBox "It feels as though I might be able to connect with the ghost. Maybe the time isn't right yet."
+		EndIf
+	EndIf
+End
+
+Begin OnPackageChange SE32TravelHloval02
+	If SE32.InBailey == 1
+		If SE32AlthelRef.AlthelShoot == 0									; If this fanatic isn't going to die...
+			Set SE32.Shout to 4
+			SayTo SE32HlovalDrethRef SE32FanaticYell					; specific dialogue line
+			Set SwingWeapon to 1
+			PickIdle
+			Set SwingWeapon to 0													; Disallows swinging weapon idle
+		Else
+			Kill
+			Set SE32.Fanatic2Dead to 1
+		EndIf
+		Set SE32.HlovalDead to SE32.HlovalDead +1						; 2 = both Fanatics have swung
+	EndIf
+End
+
+Begin OnPackageChange SE32TravelDesideratus02
+	If SE32.InBailey == 1
+		Set SE32.Shout to 5
+		SayTo SE32DesideratusAnniusRef SE32FanaticYell			; specific dialogue line
+		Set SwingWeapon to 1
+		PickIdle
+		Set SwingWeapon to 0													; Disallows swinging weapon idle
+		Set SE32.DesideratusDead to SE32.DesideratusDead +1		; 2 = both Fanatics have swung
+	EndIf
+End
+
+Begin OnPackageChange SE32TravelExit
+	If SE32.InBailey == 1 && SE32.StartScene > 1
+		Set SE32.Fanatic2Dead to 1												; Fanatic has exited the room or died
+		MoveTo SE32Fanatic2Away
+	EndIf
+End
+
+Begin OnDeath
+	If DeathCount == 0
+		If GetStageDone SE32 1 == 0
+    			SetStage SE32 1					; tell the player he's killed one of the Fanatics
+			Set DeathCount to 1				; insures this Fanatic isn't counted twice
+		ElseIf GetStageDone SE32 2 == 0
+    			SetStage SE32 2					; tell the player he's now killed two of the Fanatics
+			Set DeathCount to 1				; insures this Fanatic isn't counted twice
+		EndIf
+	EndIf
+End

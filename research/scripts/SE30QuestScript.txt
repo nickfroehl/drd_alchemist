@@ -1,0 +1,7 @@
+scn SE30QuestScript
+
+;related scripts:
+;SE30MatrixScript  -- sets stages when you pick up matrices for the first time
+
+short LastVisited			;0 = not set, 1 = Cutter's store; 2 = Dumag gra-Bonk's store  -- This is condition in dialog to say things like "Why are you visiting my competition?"
+

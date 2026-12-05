@@ -1,0 +1,8 @@
+scn CGAmbushAGateScript
+
+begin onActivate
+	; make sure NPCs don't open the gate until after Renote is dead.
+	if IsActionRef player == 1 || getstage charactergen > 26
+		Activate
+	endif
+end

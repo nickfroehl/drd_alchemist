@@ -1,0 +1,23 @@
+scn SEObelisk13Activator
+
+; my job is to turn on Obelisk 13 at the right time
+
+short done		; set to 1 when Ob 13 turned on, set to 2 when finished
+float timer		; used to delay turn on slightly
+
+begin gamemode
+	if done == 0
+		if getstagedone SEObelisks 35 == 1
+			set done to 1
+			set timer to 3
+		endif
+	elseif done == 1
+		if timer > 0
+			set timer to timer - getSecondsPassed
+		else
+			SEObelisk13.setdestroyed 0
+			SEObelisk13.activate SEObeliskTurnOn 1
+			set done to 2		
+		endif
+	endif
+end

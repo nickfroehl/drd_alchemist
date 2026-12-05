@@ -1,0 +1,20 @@
+Scriptname Dark17BlackHandScript
+
+short Enabled
+
+
+
+Begin GameMode
+
+if Enabled == 0
+	if GetStage Dark17Following == 30
+		Enable
+		Set Enabled to 1
+	endif
+endif
+
+
+
+
+
+End

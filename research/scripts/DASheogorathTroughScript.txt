@@ -1,0 +1,43 @@
+ScriptName DASheogorathTroughScript
+
+short button
+short MessageOn
+float timer
+
+Begin OnActivate
+
+if ( player.GetItemCount DASheogorathRatPoison > 0 ) && ( GetStage DASheogorath >= 40 ) && ( GetStage DASheogorath <= 60 )
+	MessageBox "Place the Rat Poison in the Feeding Trough?" "Yes" "No"
+	set MessageOn to 1
+endif
+
+
+End
+
+Begin GameMode
+
+if ( MessageOn == 2 )
+	set timer to ( timer + GetSecondsPassed )
+	if ( timer > 5 )
+		PlayMagicEffectVisuals PARA
+		set MessageOn to 4
+	endif
+endif
+
+if ( MessageOn == 1 )
+	set button to GetButtonPressed
+	if ( button >= 0 ) 
+		set MessageOn to 0
+	endif
+	if ( button == 0 )
+		player.RemoveItem DASheogorathRatPoison 1
+		set DASheogorath.poisonVAR to 1
+		DASheogorathRatREF.Disable
+		MessageBox "You have poisoned the Feeding Trough."
+		Set MessageOn to 2
+	else
+		set button to 0
+	endif
+endif
+
+End 

@@ -1,0 +1,20 @@
+scn drdFnLearnPotionIngEffects
+
+ref potion
+ref ingredient
+
+short index
+int code
+short indexIng
+
+begin Function { potion, ingredient }
+
+	while index < GetMIEffectCount potion
+		Let code := GetNthEICode potion index
+		if IsFormValid ingredient && MagicItemHasEffectCode code ingredient
+			Let indexIng := Call drdFnGetMIEffectCodeIndex ingredient code (GetNthEIAV potion index)
+			Call drdFnLearnIngredientEffect ingredient indexIng
+		endif
+		Let index += 1
+	loop
+end

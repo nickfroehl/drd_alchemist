@@ -1,0 +1,13 @@
+scn AloysBincalScript
+
+; QUESTS
+; MS46
+
+short talked
+
+begin gamemode
+	if talked == 0 && getdistance player < 1000
+		startconversation calliabincalref MS46AloysStart
+		set talked to 1
+	endif
+end

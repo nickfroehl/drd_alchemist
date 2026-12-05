@@ -1,0 +1,9 @@
+scn drdObjDistillatorScript
+
+ref rTemp
+begin OnActivate
+	if IsModLoaded "OCRAFT.esp"
+		Let rTemp := GetFormFromMod "OCRAFT.esp" 00080F
+		Call rTemp drdDistillatorREF
+	endif
+end

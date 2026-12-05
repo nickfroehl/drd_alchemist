@@ -1,0 +1,18 @@
+scn TrigZonePlayerDoonce01_BrumaSCRIPT
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+
+		set triggered to 1
+	endif
+end

@@ -1,0 +1,54 @@
+ScriptName FGC04ElanteScript
+
+Begin Ondeath
+	
+	if ( GetStage FGC04Scholar >= 10 ) && ( GetStage FGC04Scholar < 90 )
+		SetStage FGC04Scholar 90
+	endif
+
+End
+
+Begin OnLoad
+
+setignorefriendlyhits 1
+
+End
+
+Begin OnPackageEnd FGC04Travel1
+	set FGC04Scholar.elantewalk to 2
+	ElanteREF.evaluatepackage
+End
+
+Begin OnPackageEnd FGC04Travel2
+	set FGC04Scholar.elantewalk to 3
+	ElanteREF.evaluatepackage
+End
+
+Begin OnPackageEnd FGC04Travel3
+	set FGC04Scholar.elantewalk to 4
+	ElanteREF.evaluatepackage
+End
+
+Begin OnPackageEnd FGC04Travel4
+	set FGC04Scholar.elantewalk to 5
+	ElanteREF.evaluatepackage
+	;SetStage FGC04Scholar 30
+	ElanteREF.StartConversation Player
+End
+
+;Begin OnPackageEnd FGC04Travel5
+;	set FGC04Scholar.elantewalk to 7
+;	ElanteREF.evaluatepackage
+;End
+
+;Begin OnPackageEnd FGC04Travel6
+;	set FGC04Scholar.elantewalk to 8
+;	ElanteREF.evaluatepackage
+;End
+
+Begin OnPackageEnd FGC04Travel7
+	set FGC04Scholar.elantewalk to 9
+	ElanteREF.evaluatepackage
+	;SetStage FGC04Scholar 40
+	ElanteREF.StartConversation Player
+End

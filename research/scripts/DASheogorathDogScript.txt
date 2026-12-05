@@ -1,0 +1,32 @@
+scn DASheogorathDogScript
+
+short doOnce
+short soundVAR
+
+Begin GameMode
+
+if ( doOnce == 0 ) && ( GetDisabled == 0 )
+	PlayMagicShaderVisuals effectFireDamage
+	set doOnce to 1
+endif
+
+if ( doOnce == 1 ) && ( GetStage DASheogorath == 70 )
+	StopMagicShaderVisuals effectFireDamage
+	set doOnce to 2
+endif
+
+if ( soundVAR == 0 ) && ( GetDisabled == 0 )
+	;PlaySound NPCDogInjured
+endif
+
+End
+
+
+
+Begin OnDeath
+
+	set DASheogorath.dogsdead to ( DASheogorath.dogsdead + 1 )
+	;PlaySound 
+	set soundvar to 1	
+
+End

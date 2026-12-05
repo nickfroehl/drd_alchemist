@@ -1,0 +1,26 @@
+scn SE03ManiaPuzzleTempSCRIPT
+
+short busy
+ref target
+ref mySelf
+
+begin onActivate
+	
+	if busy == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		playgroup forward 0
+		message "You have just solved a very complex puzzle. Huzzah!"
+		set busy to 1
+	endif
+
+end
+
+begin gameMode
+
+	if isAnimPlaying == 0 && busy == 1
+		set busy to 0
+	endif
+
+end

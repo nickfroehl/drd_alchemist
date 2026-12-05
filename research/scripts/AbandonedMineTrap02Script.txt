@@ -1,0 +1,13 @@
+scriptName AbandonedMineTrap02Script
+
+short triggered
+
+begin gameMode
+
+	if ( getDistance player < 160 ) && ( triggered == 0 )
+		playgroup forward 1
+		AbandonedMineTrap03REF.playgroup unequip 1
+		set triggered to 1
+	endif
+
+end

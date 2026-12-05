@@ -1,0 +1,10 @@
+scn DANamiraSpell
+
+Begin ScriptEffectStart
+
+Set DANamira.target to GetSelf
+;MessageBox "SPELL CAST"
+
+End
+
+

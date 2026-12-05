@@ -1,0 +1,32 @@
+scn CRopeRock01SCRIPT
+
+; activates parent
+
+short init
+short busy
+ref target
+ref mySelf
+
+begin onActivate
+
+	if init == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		set init to 1
+	endif
+
+	if isActionRef mySelf == 0 && busy == 0
+		set busy to 1
+		target.activate mySelf 1
+		playgroup forward 0
+	endif
+
+end
+
+begin gameMode
+
+	if isAnimPlaying == 0 && busy == 1
+		set busy to 0
+	endif
+
+end

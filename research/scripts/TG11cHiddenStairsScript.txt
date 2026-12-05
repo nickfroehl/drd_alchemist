@@ -1,0 +1,19 @@
+ScriptName TG11cHiddenStairsScript
+
+short activated
+
+Begin OnHitWith TG11ArrowExtrication
+	If Activated == 0
+		TG11TargetRef.PlaySound AMBArrowKeySuccess
+		TG11cHiddenStairsREF.PlayGroup Backward 1 
+		TG11TargetRef.Disable
+		SetStage TG11Heist 73
+		Set Activated to 1
+	Endif
+End
+
+Begin OnHitWith
+	If Activated == 0
+		TG11TargetRef.PlaySound WPNHitArrow
+	EndIf
+End

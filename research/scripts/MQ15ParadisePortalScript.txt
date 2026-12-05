@@ -1,0 +1,16 @@
+scn MQ15ParadisePortalScript
+
+float timer
+
+begin gamemode
+	if getdisabled == 1
+		return
+	endif
+
+	if timer < 5
+		set timer to timer + getsecondspassed
+	else
+		activate player
+		disable
+	endif
+end

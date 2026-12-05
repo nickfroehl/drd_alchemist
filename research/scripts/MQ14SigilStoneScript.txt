@@ -1,0 +1,42 @@
+scn MQ14SigilStoneScript
+
+short onfire
+ref myParent
+ref mySelf
+short gotSigil
+
+
+begin onActivate
+
+	if onfire == 0	
+		playgroup unequip 0		
+		set onfire to 1
+		setstage MQ14 45
+	endif
+
+end
+
+begin gameMode
+
+	if onfire == 1
+		set myParent to getParentRef
+		set mySelf to getSelf
+			if isAnimPlaying == 0
+				player.additem MQ14GreatSigilStoneItem 1
+				set gotSigil to 1
+				player.pms effectFireShield 
+				myParent.activate mySelf 1
+				set onfire to 0
+				mySelf.disable
+			endif
+	endif
+
+end
+
+begin onReset
+
+set onFire to 0
+set gotSigil to 0
+
+end
+

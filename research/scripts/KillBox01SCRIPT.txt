@@ -1,0 +1,11 @@
+scn KillBox01SCRIPT
+
+ref target
+
+begin onTriggerActor
+
+	set target to getActionRef
+
+	target.kill
+
+end

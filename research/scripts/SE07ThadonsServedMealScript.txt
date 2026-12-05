@@ -1,0 +1,7 @@
+scn SE07ThadonsServedMealScript
+
+begin OnActivate
+
+	Messagebox "It would be unwise to touch the Duke's meal in a public place."
+
+end

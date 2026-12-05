@@ -1,0 +1,17 @@
+Scriptname SQ01PotatoScript
+
+begin OnAdd Player
+
+if ( SQ01.PotatoCount < 6 )
+	set SQ01.PotatoCount to ( SQ01.PotatoCount + 1 )
+endif
+
+if ( GetStage SQ01 < 10 ) && ( SQ01.PotatoCount >= 1 )
+	setstage SQ01 10
+endif
+
+if ( GetStage SQ01 >= 20 ) && ( GetStage SQ01 < 30 ) && ( SQ01.PotatoCount == 6 )
+	setstage SQ01 30
+endif
+
+end

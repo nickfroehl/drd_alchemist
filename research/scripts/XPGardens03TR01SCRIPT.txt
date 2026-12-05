@@ -1,0 +1,19 @@
+scn XPGardens03TR01SCRIPT
+
+short triggered
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		XPGarden03TrapRoom01DoorREF.SetOpenState 0
+	     XPGarden03TrapRoom01DoorREF.Lock 90
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

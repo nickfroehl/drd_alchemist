@@ -1,0 +1,27 @@
+scn SE03XedilianGrummiteTriggerScript
+
+; Disables the Grummite leveled lists & considerable chunks
+; of geometry, lighting, etc. (during the second half of SE03, to 
+; speed up the framerate).
+
+short triggered
+
+begin onTriggerActor
+
+	if triggered == 0
+		SE03GrummiteDisposal01REF.Disable
+		SE03GrummiteDisposal02REF.Disable
+		set triggered to 1
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end
+
+
+
+

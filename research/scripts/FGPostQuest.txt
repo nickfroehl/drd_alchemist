@@ -1,0 +1,76 @@
+scn FGPostQuest
+
+short monthpay
+short payday
+short paymonth
+short payme
+short payamount
+short recruit
+short contract
+short itemVAR
+short balanced
+short doOnce
+short halfpay
+short doublepay
+short orders
+
+
+
+
+Begin GameMode
+
+if ( doOnce == 0 )
+	set payday to GameDay
+	set paymonth to GameMonth
+	set doOnce to 1
+endif
+
+if ( paymonth != GameMonth )
+	set payme to 1
+	set paymonth to GameMonth
+	set payamount to ( 10 * GetRandomPercent )
+	set itemVAR to ( GetRandomPercent )
+	set halfpay to ( payamount / 2 )
+	set doublepay to ( payamount * 2 )
+endif
+
+
+if ( payme == 1 )
+	if ( recruit == 1 )
+		FGMastersChestREF.AddItem Gold001 halfpay
+		if ( itemVAR <= 30 )
+			FGMastersChestREF.AddItem FGMasterChestLoot 1
+		endif
+		if ( itemVAR <= 20 )
+			FGMastersChestREF.AddItem FGMasterChestLoot 1
+		endif
+		if ( itemVAR <= 10 )
+			FGMastersChestREF.AddItem FGMasterChestLoot 1
+		endif
+	elseif ( contract == 1 )
+		FGMastersChestREF.AddItem Gold001 doublepay
+		if ( itemVAR <= 10 )
+			FGMastersChestREF.AddItem FGMasterChestLoot 1
+		endif
+	elseif ( balanced == 1 )
+		FGMastersChestREF.AddItem Gold001 payamount
+		if ( itemVAR <= 20 )
+			FGMastersChestREF.AddItem FGMasterChestLoot 1
+		endif
+	else 
+		FGMastersChestREF.AddItem Gold001 payamount
+		if ( itemVAR <= 20 )
+			FGMastersChestREF.AddItem FGMasterChestLoot 1
+		endif
+	endif
+	;if ( orders == 1 )
+	;	set recruit to 0
+	;	set contract to 0
+	;	set balanced to 0
+	;endif
+	set payme to 0
+	set orders to 0
+endif
+	
+
+End

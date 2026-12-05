@@ -1,0 +1,9 @@
+scn VilverinNewBossScript
+
+;enable new boss on leaving vilverin04
+
+begin onTrigger player
+
+	JalbertReplacementREF.enable
+
+end

@@ -1,0 +1,38 @@
+scn HackdirtCellDoorScript
+
+float timer
+
+begin onLoad
+	set timer to getrandompercent/5
+	set timer to timer + 15
+end
+
+begin onActivate
+	if isactionref player == 1 && getstage ms45 > 0
+		activate
+		if getlocked == 0
+			if getstage ms45 == 60 || getstage MS45 == 61
+				setstage ms45 80
+			endif
+		endif
+	else
+		activate
+	endif
+end
+
+begin gamemode
+	if MS45.unlockCell == 0
+		if getlocked == 0
+			set MS45.unlockCell to 1
+		endif
+	endif
+
+	; timer for ambient "Deep Ones" sound
+	if timer > 0
+		set timer to timer - getsecondspassed
+	else
+		playsound AMBHackDirtSting
+		set timer to getrandompercent/5
+		set timer to timer + 15
+	endif
+end

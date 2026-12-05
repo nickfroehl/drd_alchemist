@@ -1,0 +1,46 @@
+ScriptName LeyawiinJailorScript
+
+Float KeepTime
+
+;used as a condition on package to get him to go eat to let player sneak past
+Short EscapeJailEat
+Short DoOnceEscapePuzzle
+
+
+Begin OnDeath Player
+	If GetStage TG04Mistake >= 10 && GetStage TG04Mistake < 100
+		Set TG04Mistake.TotalDead to TG04Mistake.TotalDead + 1
+		SetStage TG04BloodPrice 40
+	EndIf
+End
+
+Begin GameMode
+	If NQDGuard.SayWarnings == 1 && GetInFaction Jailor == 1
+		If KeepTime <= 0
+			Set KeepTime to 6
+			SayTo Player NQDGuardWarning
+		Else
+			Set KeepTime to KeepTime - GetSecondsPassed
+		EndIf
+	EndIf
+
+	;Escaping from Jail
+	
+	If DoOnceEscapePuzzle == 0
+		if IsPlayerInJail == 1
+			If XLeyawiinCastleDungeonEvidence.getDistance Player < 250
+				Set EscapeJailEat to 1
+				EvaluatePackage
+				Set DoOnceEscapePuzzle to 1
+			Endif
+		Endif
+	Endif
+End
+
+Begin OnPackageEnd LeyawiinJailorDayEscapeJailEat
+	Set EscapeJailEat to 0
+End
+
+Begin OnPackageEnd LeyawiinJailorNightEscapeJailEat
+	Set EscapeJailEat to 0
+End

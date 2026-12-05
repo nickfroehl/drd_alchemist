@@ -1,0 +1,14 @@
+	<image name="remove_button">
+		<id>&generic;</id>
+		<target>&true;</target>
+		<clicksound> 3 </clicksound>
+		<filename> Menus\icons\icon_small_magnitude.dds </filename>
+		<zoom> 50 </zoom>
+		<width> 16 </width>
+		<height> 16 </height>
+		<alpha> 235 </alpha>
+		<depth>1</depth>
+		<x> 3 </x>
+		<y> 3 </y>
+		<visible>&false;</visible>
+	</image>

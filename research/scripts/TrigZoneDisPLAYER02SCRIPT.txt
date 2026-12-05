@@ -1,0 +1,24 @@
+scn TrigZoneDisPLAYER02SCRIPT
+
+; Disables linked Parent object once (for getting rid of crap when the player reaches a specific point)
+
+short triggered
+ref target
+
+begin onTrigger player
+
+	if triggered == 0
+		set target to getParentRef
+		target.disable
+
+		set triggered to 1
+	endif
+
+end
+
+
+begin onReset
+
+	set triggered to 0
+
+end

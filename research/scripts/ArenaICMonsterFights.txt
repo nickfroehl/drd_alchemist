@@ -1,0 +1,12 @@
+Scriptname ArenaICMonsterFights
+
+
+
+
+Begin GameMode
+
+
+
+
+
+End

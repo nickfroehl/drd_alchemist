@@ -1,0 +1,32 @@
+scn SE06GoldenSaintSCRIPT
+
+short hatePlayer		; set to 1 after player hits them during battle (when allied with other side)
+ref combatRef
+
+begin OnHit player
+	; when the player hits me, all golden saints hate the player (if allied to other side)
+	if getstage SE06 >= 100 && getstagedone SE06 90 == 1
+		player.setfactionrank SE06DarkSeducerFaction 0
+		set hatePlayer to 1
+	endif
+end
+
+begin OnDeath
+	; count saints killed
+	set SE06.DeadSaints to SE06.DeadSaints + 1
+	
+	; all dead?
+	if SE06.DeadSaints >= SE06.TotalSaints && getstage SE06 < 150
+		setstage SE06 130
+	endif
+end
+
+begin OnStartCombat
+	; scripted "start combat" voice when fighting seducers
+	set combatRef to GetCombatTarget
+	if combatRef.getInFaction SE06DarkSeducerFaction == 1
+		if getRandomPercent <= 20
+			sayTo combatRef SE06ShoutStartCombat
+		endif
+	endif
+end

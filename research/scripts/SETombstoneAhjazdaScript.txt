@@ -1,0 +1,6 @@
+Scriptname SETombstoneAhjazdaScript
+
+Begin OnActivate
+	MessageBox "In memory of Ahjazda. The world wasn't coming to an end -- only her."
+End
+	

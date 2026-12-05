@@ -1,0 +1,57 @@
+ScriptName SE10BrellachChime1Script
+
+;
+short active
+short SoundPlaying
+
+float timer
+
+Begin OnActivate
+
+	if IsActionRef Player == 1 
+
+
+				set active to 1
+				set SoundPlaying to 1
+				set timer to 30
+
+	endif
+
+End
+
+
+Begin Gamemode
+
+	;play sound when activated
+	if ( active == 1 )
+		if ( SoundPlaying == 1 )
+			set SoundPlaying to 2
+			PlaySound3D AMBChimesHit02
+			PMS SE10BrellachChimeEffect
+			TriggerHitShader 1
+		elseif ( SoundPlaying == 2 )
+			SE10BrellachChime1SoundRef1.Enable
+			set SoundPlaying to 3
+		endif
+
+	;as timer gets to the end, move Sound ref away from the object to simulate sound fading out
+;	if ( timer > 0 )
+;		if ( timer <= 3 )
+;			SE10BrellachChimeSound1Ref.SetPos z -10
+;		endif
+;	endif
+
+	;reset variable when timer runs out
+		if ( timer <= 0 )
+			set active to 0
+			set SoundPlaying to 0	
+			SE10BrellachChime1SoundRef1.Disable
+			SMS SE10BrellachChimeEffect
+			SE10BrellachChime1SoundRef1.moveto SE10BrellachChime1Ref
+		else
+			set timer to  ( timer - GetSecondsPassed )
+		endif	
+	endif
+
+
+End

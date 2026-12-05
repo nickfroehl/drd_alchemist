@@ -1,0 +1,13 @@
+Scriptname FGC08Script
+
+short thievesdead
+
+Begin Gamemode
+
+if ( thievesdead >= 4 )
+	if ( GetStage FGC08Prison < 90 )
+		SetStage FGC08Prison 90
+	endif
+endif
+
+End

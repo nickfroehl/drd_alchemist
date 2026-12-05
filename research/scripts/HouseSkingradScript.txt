@@ -1,0 +1,9 @@
+ScriptName HouseSkingradScript
+
+Begin OnLoad
+	If GetStage HouseSkingrad == 10
+		If Player.GetInCell SkingradHouseForSale == 1
+			SetStage HouseSkingrad 20
+		EndIf
+	EndIf
+End

@@ -1,0 +1,15 @@
+Scriptname OblivionMqKvatchGateClose
+short doonce
+
+Begin gamemode
+
+if ( doonce == 0 )
+
+	if ( GetDistance Player < 1200 ) 
+		playgroup Forward, 0
+		set doonce to 1
+	endif
+
+endif
+
+END

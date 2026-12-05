@@ -1,0 +1,21 @@
+Scriptname MS09Chest
+
+begin OnActivate
+
+	if IsActionRef player == 1
+
+		if ( MS09.TyrelliusAppears == 2 )
+			if ( TyrelliusLogellusODRef.GetDead == 0 )
+				Messagebox "I'll need to deal with Tyrellius before I can open the chest."
+			else
+				Activate	
+				setstage MS09 150
+			endif
+		else
+			Activate
+			setstage MS09 100
+		endif
+	endif
+
+end
+

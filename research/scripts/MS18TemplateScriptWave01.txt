@@ -1,0 +1,24 @@
+Scriptname MS18TemplateScriptWave01
+
+short dead
+
+;begin OnDeath
+;	set MS18.MonstersKilled to ( MS18.MonstersKilled + 1 )
+;end
+
+begin Gamemode
+
+if dead == 0
+	if getdead == 1
+		set dead to 1
+		set MS18.MonstersKilled to ( MS18.MonstersKilled + 1 )
+	endif
+endif
+
+if ( MS18.MonstersKilled == 3 )
+	MS18Goblin04.Enable
+	MS18Goblin05.Enable
+	MS18Goblin06.Enable
+endif
+
+end

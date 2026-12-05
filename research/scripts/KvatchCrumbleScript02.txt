@@ -1,0 +1,15 @@
+Scriptname KvatchCrumbleScript02
+
+short doonce
+
+Begin gamemode
+
+if ( doonce == 0 )
+	if ( GetDistance Player < 900 )
+		playgroup Unequip, 1
+		set doonce to 1
+	endif
+endif
+
+
+End

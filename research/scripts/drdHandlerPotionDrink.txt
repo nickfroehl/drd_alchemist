@@ -1,0 +1,18 @@
+scn drdHandlerPotionDrink
+
+ref drinker
+ref potion
+short index
+
+begin Function { drinker, potion }
+	if IsFood potion == 0
+		Let index := Call drdFnGetMILongestEffectIndex potion
+		if GetNthEIDuration potion index
+			Let drd.PotionCur += 1
+		endif
+		Call drdFnSetCanDrinkPotion
+	endif
+	if MenuMode 1002
+		Call drdFnUIUpdatePotionCount
+	endif
+end

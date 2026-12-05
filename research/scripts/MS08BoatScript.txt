@@ -1,0 +1,15 @@
+Scriptname MS08BoatScript
+
+begin onActivate
+
+if ( IsActionRef Player == 1 ) && ( GetStage MS08 >= 40 ) && ( Player.GetInCell Bravil )
+	MS08KurdansBoatArrivedRef.Enable
+	MS08KurdansBoatRef.Disable
+	Player.MoveTo MS08FortGriefBoatMarker
+elseif ( IsActionRef Player == 1 ) && ( GetStage MS08 >= 40 ) && ( Player.GetDistance MS08FortGriefBoatMarker <= 500 )
+	MS08KurdansBoatRef.Enable
+	MS08KurdansBoatArrivedRef.Disable
+	Player.MoveTo MS08BravilBoatMarker
+endif
+
+end

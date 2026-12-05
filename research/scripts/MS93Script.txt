@@ -1,0 +1,20 @@
+Scriptname MS93Script
+
+short ball
+
+
+Begin GameMode
+
+if ball == 0 && GetStage MS93 == 10 && player.GetItemCount MS93CrystalBall == 1
+	SetStage MS93 20
+	set ball to 1
+endif 
+
+;if ball == 1 && GetStage MS93 == 20 && player.GetItemCount MS93CrystalBall == 0
+	;SetStage MS93 10
+	;set ball to 0
+;endif 
+
+
+
+End

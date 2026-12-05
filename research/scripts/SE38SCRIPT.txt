@@ -1,0 +1,64 @@
+scn SE38SCRIPT
+
+; This is the list of Oddities that Una Armina will accept for the Museum
+; 0 = she doesn't have one
+; 1 = she had one but doesn't have it anymore
+; 2 = she has one and hasn't placed it
+; 3 = she has placed this item
+
+short item1	;	SE38MWatchersEye
+short item2 ; 	SE38DSwampTentacleIngred
+short item3 ;	SE38AmberHunk01
+short item4;		SE38PelagiusPelvis
+short item5;		SE38Item5 -- Din's ashes
+short item6;		SE38Item6 -- Two-headed coin
+short item7;		SE38Item7 -- Soul tomato
+short item8;		SE38Item8 -- Mixing bowl
+short item9;		SE38Item9 -- Hound's Tooth Key
+short item10;		SE38Item10 -- Friendly Dagger
+short item11;		SE38Item11 -- Naked Ring
+short item12;		SE38Item12 -- Mute Maw
+
+; these are exhibits that start in the museum
+; giveTour starting at 30 (A = 30, B = 31, etc.)
+short itemA;			SE38ItemA -- pygmy skull
+short itemB;			SE38ItemB -- gatekeeper arm
+short itemC;			SE44WaterRing (SE38MuseumItemC) -- ring of dessication
+
+
+; how many items has the player contributed to the museum?
+short contributions
+
+; turns on quest target when the player is looking for Una Armina
+short enableQuestTarget
+
+; used to conditionalize donation dialogue
+short donateItem		; 1 = item 1, 2 = item 2, etc.
+
+; used to conditionalize museum tour
+short giveTour		; 1 = give tour
+
+; used for Ring of Nudity
+short equipRing	; 1 = ring is equipped, make player nude
+
+Float fQuestDelayTime
+
+Begin GameMode
+
+if ( item1 == 3 ) && ( item2 == 3 ) && ( item3 == 3 ) && ( item4 == 3 ) && item5 == 3 && item6 == 3 && item7 == 3 && item8 == 3 && item9 == 3 && item10 == 3 && item11 == 3 && item12 == 3
+	if ( GetStageDone SE38 200 == 0 )
+		SetStage SE38 200
+	endif
+endif
+
+; ring of nudity:
+if equipRing == 1 && player.getItemCount SE38Item11 > 0
+	set equipRing to 0
+	player.removeAllItems SE38HoldingChestREF 1
+	SE38HoldingChestREF.removeAllItems player 1
+	player.equipItem SE38Item11
+	set fQuestDelayTime to 0		; reset back to normal quest script processing
+endif
+
+End
+

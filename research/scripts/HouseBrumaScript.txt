@@ -1,0 +1,9 @@
+ScriptName HouseBrumaScript
+
+Begin OnLoad
+	If GetStage HouseBruma == 10
+		If Player.GetInCell BrumaHouseForSale == 1
+			SetStage HouseBruma 20
+		EndIf
+	EndIf
+End

@@ -1,0 +1,18 @@
+scn E3DaedrothAttackSCRIPT
+
+short triggered
+ref myParent
+ref mySelf
+
+begin gameMode
+
+	if getDistance player < 350 && triggered == 0
+		set triggered to 1
+		set myParent to getParentRef
+		set mySelf to getSelf
+		myParent.activate mySelf 1
+		E3KvatchArcherREF.startcombat E3DaedrothREF
+	endif
+
+end
+

@@ -1,0 +1,61 @@
+ScriptName MG06Script
+
+
+;This script contains all the variables and scripting necessary for quest MG06Bruma
+
+short button
+short doonce
+short Jskarvisible
+short playeragreed
+short invis
+short volanarocast
+short infogiven
+
+float fQuestDelayTime
+
+
+
+Begin Gamemode
+
+
+if ( GetStage MG06Bruma < 10 )
+	return
+endif
+
+if ( Player.GetItemCount MG06ManualSpellcraft > 0 )
+	if ( GetStage MG06Bruma == 20 )
+		SetStage MG06Bruma 30
+	endif
+endif
+
+
+
+;Check whether J'skar is being affected by invisibility, set invis to 1 if he is
+
+if ( invis == 0 )
+	if ( GetStage MG06Bruma < 50 )
+		if JskarRef1.HasMagicEffect CHML 
+			set invis to 1
+		endif
+	endif
+endif
+
+
+
+
+
+;Make J'skar visible again if the player has completed Volanaro's task.
+
+if ( GetStage MG06Bruma == 40 )
+	if ( VolanaroCast == 1 )
+		VolanaroRef.Cast MG06VolanaroDispel JskarRef1
+		set VolanaroCast to 2
+		set JskarVisible to 1
+		set invis to 3
+		set fQuestDelayTime to 0
+	endif
+endif	
+
+
+
+End

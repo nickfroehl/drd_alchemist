@@ -1,0 +1,33 @@
+Scriptname ArenaBlueDoorOutsideScript
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+;this unlocks the Blue Team's door after a disqualification
+if Arena.Disqualified >= 1  
+	Unlock
+	Activate
+	player.SetFactionRank Arenaplayer, -1
+endif
+
+
+;this gives a pop-up message on the Blue Team's door when an Arena match is in session and the player can't enter
+if Arena.FightOver == 0  
+	If Arena.Disqualified == 0
+		MessageBox "You may not exit the Arena until you have slain your opponent!"
+		Lock 100
+	endif
+endif
+
+;this unlocks the Blue Team's door after a fight has been won
+if Arena.FightOver == 1  
+	Unlock
+	Activate
+	player.SetFactionRank Arenaplayer, -1
+endif
+
+endif
+
+
+End

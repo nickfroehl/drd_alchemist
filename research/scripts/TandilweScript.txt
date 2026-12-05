@@ -1,0 +1,229 @@
+ScriptName TandilweScript
+
+
+;vars for each town and overall finished state
+
+short alldone
+short anvildone
+short bravildone
+short brumadone
+short cheydinhaldone
+short chorroldone
+short icdone
+short leyawiindone
+short skingraddone
+
+;vars for each beggar; incremented to 1 when player has spoken to them (or they are dead)
+
+short imusref
+short solvusref
+short cosmusref
+short aiaref
+short jofnhildref
+short jorckref
+short brucciusref
+short lucinaref
+short kaslowynref
+short nermusref
+short fralavref
+short simpliciaref
+short draninusref
+short buntararef
+short ancusref
+short deehref
+short radirsharef
+short fagusref
+short nigidiusref
+
+;var incremented by BeggarScript when 
+
+short beggarkilled
+
+Begin OnDeath
+
+if ( GetStage TrainingSpeechcraft >= 10 ) && ( GetStage TrainingSpeechcraft < 100 )
+	SetStage TrainingSpeechcraft 255
+endif
+
+End
+
+
+
+Begin Gamemode
+
+
+if ( GetStage TrainingSpeechcraft < 10 )
+	return
+endif
+
+
+;Check whether the player has spoken to all of the beggars (if they're not dead - if they are and we're at stage 10, consider it a pass)
+;At Stage 20, Script BeggarScript increments beggarkilled var which automatically fails quest next time player talks to Tandilwe about training
+
+if ( GetStage TrainingSpeechcraft >= 10 )
+	if ( alldone == 0 )
+		if ( anvildone == 0 )
+			if ( imusref == 0 )
+				if ( Imusthedullref.GetTalkedtoPC == 1 )
+					set imusref to 1
+				elseif ( ImustheDullRef.GetDead == 1 )
+					set imusref to 1
+				endif
+			endif
+			elseif ( solvusref == 0 )
+				if ( pennilessolvusref.GetTalkedtoPC == 1 )
+					set solvusref to 1
+				elseif ( PennilessOlvusRef.GetDead == 1 )
+					set solvusref to 1
+				endif
+			else 
+				set anvildone to 1
+			endif
+
+		elseif ( bravildone == 0 )
+			if ( cosmusref == 0 )
+				if ( cosmusthecheatref.GetTalkedtoPC == 1 )
+					set cosmusref to 1
+				elseif ( cosmusthecheatref.GetDead == 1 )
+					set cosmusref to 1
+				endif
+			endif
+			elseif ( aiaref == 0 )
+				if ( wretchedaiaref.GetTalkedtoPC == 1 )
+					set aiaref to 1
+				elseif ( wretchedaiaref.GetDead == 1 )
+					set aiaref to 1
+				endif
+			else 
+				set bravildone to 1
+			endif
+
+
+		elseif ( brumadone == 0 )
+			if ( jofnhildref == 0 )
+				if ( fetidjofnhildref.GetTalkedtoPC == 1 )
+					set jofnhildref to 1
+				elseif ( fetidjofnhildref.GetDead == 1 )
+					set jofnhildref to 1
+				endif
+			endif
+			elseif ( jorckref == 0 )
+				if ( Jorcktheoutcastref.GetTalkedtoPC == 1 )
+					set jorckref to 1
+				elseif ( JorcktheOutcastref.GetDead == 1 )
+					set jorckref to 1
+				endif
+			else
+				set brumadone to 1
+			endif		
+
+
+		elseif ( cheydinhaldone == 0 )
+			if ( brucciusref == 0 )
+				if ( brucciustheorphanref.GetTalkedtoPC == 1 )
+					set brucciusref to 1
+				elseif ( brucciustheorphanref.GetDead == 1 )
+					set brucciusref to 1
+				endif
+			elseif ( lucinaref == 0 )
+				if ( lucklesslucinaref.GetTalkedtoPC == 1 )
+					set lucinaref to 1
+			elseif ( lucklesslucinaref.GetDead == 1 )
+					set lucinaref to 1
+				endif
+			else
+				set Cheydinhaldone to 1
+			endif	
+
+		elseif ( chorroldone == 0 )
+			if ( kaslowynref == 0 )
+				if ( lazykaslowynref.GetTalkedtoPC == 1 )
+					set kaslowynref to 1
+				elseif ( lazykaslowynref.GetDead == 1 )
+					set kaslowynref to 1
+				endif
+			elseif ( nermusref == 0 )
+				if ( Nermusthemoochref.GetTalkedtoPC ==1 )
+					set nermusref to 1
+				elseif ( nermusthemoochref.GetDead == 1 )
+					set nermusref to 1
+				endif
+			else
+				set chorroldone to 1
+			endif
+
+		elseif ( icdone == 0 )
+			if ( fralavref == 0 )
+				if ( fralavthefakerref.GetTalkedtoPC == 1 )
+					set fralavref to 1
+				elseif ( fralavthefakerref.GetDead == 1 )
+					set fralavref to 1
+				endif
+			elseif ( simpliciaref == 0 )
+				if ( simpliciatheslowref.GetTalkedtoPC == 1 )
+					set simpliciaref to 1
+				elseif ( simpliciatheslowref.GetDead == 1 )
+					set simpliciaref to 1
+				endif
+			elseif ( draninusref == 0 )
+				if ( nocoinsdraninusref.GetTalkedtoPC == 1 )
+					set draninusref to 1
+				elseif ( nocoinsdraninusref.GetDead == 1 )
+					set draninusref to 1
+				endif
+			elseif ( buntararef == 0 )
+				if ( ragbagBuntararef.GetTalkedtoPC == 1 )
+					set buntararef to 1
+				elseif ( ragbagBuntararef.GetDead == 1 )
+					set buntararef to 1
+				endif
+			elseif ( ancusref == 0 )
+				if ( PunyAncusRef.GetTalkedtoPC == 1 )
+					set ancusref to 1
+				elseif ( PunyAncusRef.GetDead == 1 )
+					set ancusref to 1
+				endif			
+			else
+				set icdone to 1
+			endif
+
+		elseif ( leyawiindone == 0 )
+			if ( deehref == 0 )
+				if ( deehthescalawag.GetTalkedtoPC == 1 )
+					set deehref to 1
+				elseif ( DeehtheScalawag.GetDead == 1 )
+					set deehref to 1
+				endif
+			elseif ( radirsharef == 0 )
+				if ( rancidradirsharef.GetTalkedtoPC == 1 )
+					set radirsharef to 1
+				elseif ( RancidRadirshaRef.GetDead == 1 )
+					set radirsharef to 1
+				endif
+			else
+				set Leyawiindone to 1
+			endif
+
+		elseif ( skingraddone == 0 )
+			if ( fagusref == 0 )
+				if ( foulfagusref.GetTalkedtoPC == 1 )
+					set fagusref to 1
+				elseif ( FoulFagusRef.GetDead == 1 )
+					set fagusref to 1
+				endif
+			elseif ( nigidiusref == 0 )
+				if ( nigidiustheneedyref.GetTalkedtoPC == 1 )
+					set nigidiusref to 1
+				elseif ( NigidiusTheNeedyRef.GetDead == 1 )
+					set nigidiusref to 1
+				endif
+			else
+				set skingraddone to 1
+			endif
+		else
+			set alldone to 1
+		endif
+	endif
+endif
+
+End

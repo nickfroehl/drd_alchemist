@@ -1,0 +1,8 @@
+scn SiegeCrawlerDeathSCRIPT
+
+begin OnActivate
+	if IsActionRef player == 1
+		player.additem LL2SigilStones100 1
+		disable
+	endif
+end

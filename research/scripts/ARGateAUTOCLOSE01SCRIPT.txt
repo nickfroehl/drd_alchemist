@@ -1,0 +1,70 @@
+scn ARGateAUTOCLOSE01SCRIPT
+
+; activated by linked child
+; activates optionally linked parent after 1 sec delay
+; automatically closes after 4 sec delay
+
+short open
+short next
+float timer
+
+ref mySelf
+ref myParent
+
+begin onLoad
+
+	; set up ref vars
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+	; prepare linked pathsgrid points
+	disableLinkedPathPoints
+
+end
+
+begin onActivate
+
+	if isActionRef player == 1
+
+		if open == 0
+			message " This gate is opened elsewhere."
+		endif
+
+	elseif isActionRef mySelf == 0
+
+		if open == 0
+			playgroup forward 0
+			set open to 1
+			enableLinkedPathPoints
+		else
+			playgroup backward 0
+			set open to 0
+			disableLinkedPathPoints
+		endif
+
+		set next to 1
+		set timer to 4
+
+	endif
+
+end
+
+begin gameMode
+
+	; daisy-chain activation
+	if next == 1 && timer <= 3
+		set next to 0
+		myParent.activate mySelf 1
+	endif
+
+	if open == 1 && timer <= 0
+		set open to 0
+		playgroup backward 0
+		disableLinkedPathPoints
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

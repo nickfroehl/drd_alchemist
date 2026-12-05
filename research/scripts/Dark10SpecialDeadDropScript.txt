@@ -1,0 +1,34 @@
+Scriptname Dark10SpecialDeadDropScript
+
+Short Enabled
+Short EmptyRock
+
+
+
+Begin GameMode
+
+
+;disable stuff in rock until it's needed
+if enabled == 0
+	if GetStage Dark10SanctuaryFIN == 10
+		additem DarkLachanceOrdersFirst 1
+		set enabled to 1
+	endif
+endif
+
+ 
+
+if EmptyRock == 0
+	if GetStage Dark10SanctuaryFIN == 10
+		if Dark10SpecialRockHero.GetItemCount DarkLachanceOrdersFirst < 1     
+			SetStage Dark10SanctuaryFIN 100
+			SetStage Dark10SpecialWizard 10
+			set EmptyRock to 1
+		endif
+	endif
+endif
+
+
+
+
+End

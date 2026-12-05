@@ -1,0 +1,52 @@
+scn ARGateDelay01SCRIPT
+
+short init
+short activated
+short open
+float timer
+
+begin onActivate
+
+	if isActionRef player == 1
+		message " This gate is opened elsewhere."
+	else
+		if open == 0
+			set timer to 3
+			set activated to 1
+		else
+			playgroup backward 1
+			set open to 0
+			disableLinkedPathPoints
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	if init == 0
+		; prepare linked pathsgrid points
+		disableLinkedPathPoints
+		set init to 1
+	endif
+
+	if activated == 1 && timer <= 0
+		playgroup forward 1
+		set activated to 0
+		set open to 1
+		enableLinkedPathPoints
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+	
+end
+
+begin onReset
+
+	reset3DState
+	set open to 0
+	disableLinkedPathPoints
+
+end

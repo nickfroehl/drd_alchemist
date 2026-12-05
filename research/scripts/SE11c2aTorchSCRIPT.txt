@@ -1,0 +1,11 @@
+scn SE11c2aTorchSCRIPT
+
+Begin OnLoad
+	pms SE11c2aTorchShader
+End
+
+begin OnActivate 
+
+	messageBox "The ritual torch can be held by any, but owned by none."
+
+end

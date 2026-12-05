@@ -1,0 +1,42 @@
+scn ARTrapSpikePit01SCRIPT
+
+; Self-activated, no trigger required
+
+short init
+float timer
+
+float fTrapDamage
+float fLevelledDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin onActivate
+
+	if isActionRef player == 0 && timer <= 0
+		playgroup forward 0
+		set timer to 10
+	endif
+
+end
+
+begin gameMode
+
+	if init == 0
+
+		; set up the damage values
+		set fTrapDamage to 20
+		set fLevelledDamage to 1.5
+		set fTrapPushBack to 200
+		set fTrapMinVelocity to 20
+		set bTrapContinuous to 0
+
+		set init to 1
+
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

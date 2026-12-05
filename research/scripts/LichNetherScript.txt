@@ -1,0 +1,12 @@
+ScriptName LichNetherScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals creatureEffectLichNether
+	saa 0.5
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals creatureEffectLichNether
+	saa 1.0
+end

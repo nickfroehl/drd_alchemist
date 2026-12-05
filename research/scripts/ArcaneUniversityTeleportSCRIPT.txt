@@ -1,0 +1,16 @@
+scn ArcaneUniversityTeleportSCRIPT
+
+ref mySelf
+ref targetref
+
+
+begin onActivate
+	
+	set targetref to GetActionRef
+
+	set mySelf to getSelf
+	targetref.pms effectshockshield
+	mySelf.pms effectshockshield
+	activate
+
+end

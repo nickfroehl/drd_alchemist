@@ -1,0 +1,11 @@
+scn CGTriggerZoneCellScript
+
+begin onTrigger player
+
+; Glenroy waiting for player to get away from the cell door
+if getstage charactergen == 13
+	setstage charactergen 14
+	disable
+endif
+
+end

@@ -1,0 +1,9 @@
+ScriptName SE32CirionHelmetScript
+
+begin ScriptEffectStart
+	If GetQuestRunning SE32 == 1
+		; saa 0.01							Not currently working on PC, using chameleon as temp effect
+		pms SE32ghosteffectparticle
+	EndIf
+end
+

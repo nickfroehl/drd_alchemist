@@ -1,0 +1,20 @@
+Scriptname FGC10Script
+
+short trollsdead
+short journalVAR
+
+Begin GameMode
+
+;if ( trollsdead == 3 )
+;	Set FGC10ActivateMe.tempvar to 2
+;endif
+
+if ( trollsdead >= 15 )
+	if ( GetStage FGC10Swamp > 10 )
+		if ( GetStage FGC10Swamp < 100 )
+			SetStage FGC10Swamp 35
+		endif
+	endif
+endif
+
+End

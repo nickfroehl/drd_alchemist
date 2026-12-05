@@ -1,0 +1,14 @@
+ScriptName RoliandHanusScript
+
+short ignoreset
+
+Begin GameMode
+
+	if ( GetStage MG04Restore == 40 )
+		if ( ignoreset == 0 )
+			setignorefriendlyhits 1
+			set ignoreset to 1
+		endif
+	endif
+
+End

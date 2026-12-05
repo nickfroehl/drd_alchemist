@@ -1,0 +1,9 @@
+Scriptname SQ01SjirraScript
+
+begin OnDeath
+
+if ( GetStage SQ01 >= 10 ) && ( GetStage SQ01 < 100 )
+	setstage SQ01 200
+endif
+
+end

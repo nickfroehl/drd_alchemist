@@ -1,0 +1,10 @@
+scn SEStartUpScript
+
+
+Begin GameMode
+
+
+
+StopQuest SEStartUp
+
+End

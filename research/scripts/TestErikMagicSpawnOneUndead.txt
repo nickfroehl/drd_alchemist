@@ -1,0 +1,9 @@
+scn TestErikMagicSpawnOneUndead
+
+begin OnActivate
+	if isActionRef player == 1
+
+	TestErikMagicMarker.PlaceAtMe LL1UndeadLvl100, 1 
+
+	endif
+end

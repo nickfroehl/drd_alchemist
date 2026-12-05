@@ -1,0 +1,29 @@
+ScriptName SEAnyaHerrickScript
+
+short Doonce
+
+short PrisonDistance		;flag set when Anya is in the prison cell for SE05
+
+
+begin gamemode
+
+	if ( DoOnce == 0 )
+		if ( SE07A.AnyaTold == 2 )
+			Evp
+			Set DoOnce to 1
+		endif
+	endif
+
+end
+
+Begin OnActivate
+
+	if SEHerdirRef.TargetRef == SEAnyaHerrickRef
+		if IsActionRef Player == 1 
+			return
+		endif
+	else
+		Activate
+	endif
+
+End

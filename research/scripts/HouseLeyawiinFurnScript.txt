@@ -1,0 +1,83 @@
+Scriptname HouseLeyawiinFurnScript
+
+short TotalCount
+short MerchSetup
+short Doonce1
+short Doonce2
+short Doonce3
+short Doonce4
+short Doonce5
+short Doonce6
+short Doonce7
+float fQuestDelayTime
+
+begin gamemode
+
+;Kill script if conditions aren't met
+
+if ( GetStage HouseLeyawiin < 10 )
+	Return
+endif
+
+;Merch Container Stuff
+
+if ( GetStage HouseLeyawiin == 10 ) && ( MerchSetup == 0 )
+	HouseLeyawiinAddonsRef.Enable
+	HouseLeyawiinAddonsRef.SetOwnership Gundalas
+	set MerchSetup to 1
+endif
+
+;These are the variable triggers that are set when a voucher is acquired
+
+if ( Player.GetItemCount HouseLeyawiinBedroomAreaReceipt == 1 ) && ( Doonce1 == 0 )
+	ParentBedroomAreaLeyawiin.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce1 to 1
+endif
+
+if ( Player.GetItemCount HouseLeyawiinKitchenAreaReceipt == 1 ) && ( Doonce2 == 0 )
+	ParentKitchenAreaLeyawiin.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce2 to 1
+endif
+
+if ( Player.GetItemCount HouseLeyawiinDiningAreaReceipt == 1 ) && ( Doonce3 == 0 )
+	ParentDiningAreaLeyawiin.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce3 to 1
+endif
+
+if ( Player.GetItemCount HouseLeyawiinStorageAreaReceipt == 1 ) && ( Doonce4 == 0 )
+	ParentStorageAreaLeyawiin.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce4 to 1
+endif
+
+if ( Player.GetItemCount HouseLeyawiinWallHangReceipt == 1 ) && ( Doonce5 == 0 )
+	ParentWallHangingsLeyawiin.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce5 to 1
+endif
+
+if ( Player.GetItemCount HouseLeyawiinStudyAreaReceipt == 1 ) && ( Doonce6 == 0 )
+	ParentStudyAreaLeyawiin.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce6 to 1
+endif
+
+if ( Player.GetItemCount HouseLeyawiinReadingAreaReceipt == 1 ) && ( Doonce7 == 0 )
+	ParentReadingAreaLeyawiin.Enable
+	set TotalCount to ( TotalCount + 1 )
+	set Doonce7 to 1
+endif
+
+;Ends Quest if All Bought
+
+if ( TotalCount < 8 )
+	if ( TotalCount == 7 )
+		setstage HouseLeyawiin 30
+		set fQuestDelayTime to 0
+	endif
+endif
+
+end

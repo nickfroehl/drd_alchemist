@@ -1,0 +1,26 @@
+scn RFTrigPressurePlate01SCRIPT
+
+ref mySelf
+ref myParent
+short activated
+
+begin gameMode
+
+	if activated == 0
+		if getDistance player < 64
+			set myParent to getParentRef
+			set mySelf to getSelf
+			myParent.activate mySelf 1
+			set activated to 1
+			playgroup forward 0
+		endif
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set activated to 0
+
+end

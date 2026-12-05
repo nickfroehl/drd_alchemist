@@ -1,0 +1,20 @@
+scn drdFnIsPoisonCustom
+
+ref rPotion
+
+int index
+int code
+
+begin Function { rPotion }
+	SetFunctionValue 1
+	while index < GetMagicItemEffectCount rPotion
+		Let code := GetNthEffectItemCode rPotion index
+		if IsMEHostileC code == 0
+			if eval (ar_Find index drd.aIndexesRemoved) == -99999
+				SetFunctionValue 0
+				break
+			endif
+		endif
+		Let index += 1
+	loop
+end

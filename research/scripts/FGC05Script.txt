@@ -1,0 +1,11 @@
+ScriptName FGC05Script
+
+short hasStone
+
+Begin GameMode
+
+if ( player.GetItemCount FGC05StoneAlessiaTEMP > 0 ) && ( GetStage FGC05Stone < 40 )
+	SetStage FGC05Stone 40
+endif
+
+End

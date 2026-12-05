@@ -1,0 +1,10 @@
+ScriptName TG11SwordScript
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		MessageBox "The weapon crumbles to dust in your hands."
+		Disable
+	Else
+		Activate
+	EndIf
+End

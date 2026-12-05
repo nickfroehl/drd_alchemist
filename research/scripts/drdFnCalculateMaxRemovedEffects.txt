@@ -1,0 +1,31 @@
+scn drdFnCalculateMaxRemovedEffects
+
+ref rApparatus
+float qualityPart
+float skillPart
+int result
+
+begin Function { }
+
+	Let rApparatus := GetAlchMenuApparatus 0
+	Let qualityPart := GetQuality rApparatus
+
+	Let rApparatus := GetAlchMenuApparatus 1
+	if IsFormValid rApparatus
+		Let qualityPart += GetQuality rApparatus
+	endif
+	Let rApparatus := GetAlchMenuApparatus 2
+	if IsFormValid rApparatus
+		Let qualityPart += GetQuality rApparatus
+	endif
+	Let rApparatus := GetAlchMenuApparatus 3
+	if IsFormValid rApparatus
+		Let qualityPart += GetQuality rApparatus
+	endif
+
+	Let skillPart := drd.AlchemySkill
+	Let result := (skillPart + (qualityPart/4))/50
+	PrintD "DRD: Max number of removable effects is " + $result
+
+	SetFunctionValue result
+end

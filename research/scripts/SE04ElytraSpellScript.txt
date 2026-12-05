@@ -1,0 +1,6 @@
+Scriptname SE04ElytraSpellScript
+
+Begin ScriptEffectStart
+	PlayMagicShaderVisuals effectEnchantPoison
+End
+

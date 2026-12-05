@@ -1,0 +1,15 @@
+ScriptName BolorSavelScript
+
+
+short combatvar
+
+Begin Gamemode
+
+if ( Combatvar == 1 )
+	setfactionrank NecromancerFaction 0
+	startcombat player
+	set combatvar to 2
+endif
+
+
+End

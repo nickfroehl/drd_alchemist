@@ -1,0 +1,26 @@
+scn SESheogorathPrisonResetSCRIPT
+
+begin gamemode
+	; if player comes here when the master jail marker is disabled, enable it
+	; (means player was sent "exiled" here as Sheogorath)
+	if SEJailMarkerBliss.getdisabled == 1
+		SEJailMarkerCrucible.Enable
+		SEJailMarkerBliss.Enable
+		SEPrisonMarkerAichan.Enable
+		SEPrisonMarkerCorpserot.Enable
+		SESheogorathExileMarkerDementia.Disable
+		SESheogorathExileMarkerMania.Disable
+		SEPrisonMarkerSheogorathMania.Disable
+		SEPrisonMarkerSheogorathDementia.Disable		
+		; reset player's crime gold
+		if SECrimeGold > 0
+			player.modCrimeGold SECrimeGold
+			set SECrimeGold to 0
+		endif
+	endif
+
+end
+
+
+; SEJailMarkerParentTamriel
+

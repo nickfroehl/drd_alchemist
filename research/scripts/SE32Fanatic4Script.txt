@@ -1,0 +1,126 @@
+ScriptName SE32Fanatic4Script
+
+Short SwingWeapon			; Flag to tell the idle manager which idle to play
+
+; One of the four Fanatics will be killing Althel and pulling the lever. 
+; If all are alive, Fanatic 3 does it.
+; If Fanatic 3 is dead (Hloval solution), Fanatic 1 does it.
+; If Fanatic 1 is dead (Desideratus solution), Fanatic 3 does it.
+; If Fanatic 2 is dead (Althel solution), Fanatic 4 Boss does it.
+; All package blocks are conditionalized for the player being in the cell. If he is not, the scene is reset.
+
+Begin OnLoad
+	If GetStage SE32 < 150
+		SetGhost 1					; No combat allowed
+	EndIf
+End
+
+Begin GameMode
+	If GetDead == 0
+		If GetLevel < 3
+			If GetItemCount SEMadnessSwordA == 0
+				AddItem SEMadnessSwordA 1
+			EndIf
+		ElseIf GetLevel < 5
+			If GetItemCount SEMadnessSwordB == 0
+				AddItem SEMadnessSwordB 1
+			EndIf
+		ElseIf GetLevel < 8
+			If GetItemCount SEMadnessSwordC == 0
+				AddItem SEMadnessSwordC 1
+			EndIf
+		ElseIf GetLevel < 10
+			If GetItemCount SEMadnessSword1 == 0
+				AddItem SEMadnessSword1 1
+			EndIf
+		ElseIf GetLevel < 14
+			If GetItemCount SEMadnessSword2 == 0
+				AddItem SEMadnessSword2 1
+			EndIf
+		ElseIf GetLevel < 18
+			If GetItemCount SEMadnessSword3 == 0
+				AddItem SEMadnessSword3 1
+			EndIf
+		ElseIf GetLevel < 23
+			If GetItemCount SEMadnessSword4 == 0
+				AddItem SEMadnessSword4 1
+			EndIf
+		Else
+			If GetItemCount SEMadnessSword5 == 0
+				AddItem SEMadnessSword5 1
+			EndIf
+		EndIf
+		If IsWeaponOut == 0
+			SetAlert 1
+		EndIf
+	EndIf
+End
+
+Begin OnActivate 								; If the PC has the doll, "place" it on the Fanatic
+	If IsActionRef Player == 1 && GetDead == 0 && GetStageDone SE32 55 == 0
+		If GetStageDone SE32 40 == 1
+			If Player.GetItemCount SE32Doll >= 1
+				SetStage SE32 55									; If the PC has the doll, "place" it on the Fanatic
+			Else
+				MessageBox "It feels as though I might be able to connect with the ghost. Maybe the time isn't right yet."
+			EndIf
+		Else
+			MessageBox "It feels as though I might be able to connect with the ghost. Maybe the time isn't right yet."
+		EndIf
+	EndIf
+End
+
+Begin OnPackageChange SE32TravelSoldier02
+	If SE32.InBailey == 1
+		If SE32HlovalDrethRef.HlovalPowered == 1					; only if other Fanatic is dead
+			Set SE32.Shout to 10
+			SayTo SE32VitharnSoldier01Ref SE32FanaticYell		; specific dialogue line
+		EndIf
+		Set SwingWeapon to 1
+		PickIdle																; Attack idle anim if SwingWeapon = 1
+		Set SwingWeapon to 0											; Disallows swinging weapon idle
+		Set SE32.SoldierDead to SE32.SoldierDead +1			; 2 = both Fanatics have swung
+		If SE32AlthelRef.GetDead == 1
+			AddScriptPackage SE32PullLever							; If Althel dies due to Havok error, go pull lever anyway.
+		EndIf
+	EndIf
+End
+
+Begin OnPackageChange SE32TravelAlthel01
+	If SE32.InBailey == 1
+		Set SE32.Shout to 9
+		SayTo SE32AlthelRef SE32FanaticYell						; specific dialogue line
+		Set SwingWeapon to 1
+		PickIdle
+		Set SwingWeapon to 0											; Disallows swinging weapon idle
+		Set SE32.AlthelDead to 1	
+	EndIf
+End
+
+Begin OnPackageDone SE32PullLever
+	If SE32.InBailey == 1
+		AddScriptPackage SE32TravelExit
+		If SE32DesideratusAnniusRef.DesideratusStay == 1
+			If SE32HlovalDrethRef.HlovalPowered == 1
+				If SE32AlthelRef.AlthelShoot == 1
+					SetStage SE32 140
+				EndIf
+			EndIf
+		EndIf
+	EndIf
+End
+
+Begin OnPackageChange SE32TravelExit
+	If SE32.InBailey == 1 && SE32.StartScene > 1
+		Set SE32.Fanatic4Dead to 1							; Fanatic has exited the room or died
+		MoveTo SE32Fanatic4Away
+	EndIf
+End
+
+Begin OnDeath
+	If SE32.MainGateOpen == 0
+		SetStage SE32 160									; PC has defeated Fanatics, quest over
+	Else
+		MessageBox "I killed the last Fanatic raider, but not until after he opened the gate. I'll have to try again."
+	EndIf
+End

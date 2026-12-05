@@ -1,0 +1,6 @@
+ScriptName SE32GhostEffectScript
+
+begin ScriptEffectStart
+	saa 0.01
+	pms SE32GhostEffect
+end

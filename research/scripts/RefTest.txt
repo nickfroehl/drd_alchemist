@@ -1,0 +1,11 @@
+scn RefTest
+short state
+
+Begin OnMagicEffectHit FIDG 
+	messageBox "correct"
+	return
+end
+
+begin OnMagicEffectHit
+	messagebox "ZAP!"
+End

@@ -1,0 +1,36 @@
+scriptName DemoMinotaur
+;no longer used
+
+;float timer
+;short distance
+;short idle
+
+;begin gameMode
+
+;if distance == 0
+;	if DemoMinotaur3.getDistance minotaurmarker1 < 64 || DemoMinotaur3.getDistance minotaurmarker2 < 64
+;		set timer to ( timer + GetSecondsPassed )
+;	endif
+
+;if idle == 0
+;	if (timer > 4)
+;		PickIdle
+;		set idle to 1
+;	endif		
+;endif
+
+;	if (timer > 12 )
+;		DemoMinotaur3.evaluatePackage
+;		set distance to 1
+;		set timer to 0
+;		set idle to 0
+;	endif
+;endif
+
+;if distance == 1
+;if DemoMinotaur3.getDistance minotaurmarker1 > 64 || DemoMinotaur3.getDistance minotaurmarker2 > 64
+;set distance to 0
+;endif
+;endif
+
+;end

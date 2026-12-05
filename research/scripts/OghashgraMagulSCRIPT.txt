@@ -1,0 +1,57 @@
+scn OghashgraMagulSCRIPT
+
+short skoomaCount
+short goldCount
+
+begin OnPackageDone OrumGangMagulDeliverDrugs
+	; how much drugs and cash are we dealing with?
+	set skoomaCount to getitemcount potionSkooma 
+	set goldCount to OrumGangCourier1Ref.getgold
+
+	; deliver drugs to courier
+	removeitem potionSkooma skoomaCount
+	OrumGangCourier1Ref.additem potionSkooma skoomaCount
+
+	; get cash from courier
+	OrumGangCourier1Ref.removeitem gold001 goldCount
+	additem gold001 goldCount
+end
+
+begin OnPackageStart OrumGangMagulGetDrugs
+	if OrumGangDrugDropICWaterfront.getitemcount potionSkooma == 0
+		OrumGangDrugDropICWaterfront.additem potionSkooma 10
+	endif
+	; clean out gold
+	set goldCount to OrumGangDrugDropICWaterfront.getitemcount gold001 
+	OrumGangDrugDropICWaterfront.removeitem gold001 goldCount
+end
+
+begin OnPackageDone OrumGangMagulGetDrugs
+	; deliver cash to drop barrel in waterfront
+	set skoomaCount to getitemcount potionSkooma
+	set goldCount to skoomaCount * 25
+	if goldCount > getgold
+		set goldCount to getGold
+	endif
+	removeitem gold001 goldCount
+	OrumGangDrugDropICWaterfront.additem gold001 goldCount
+end
+
+begin OnPackageStart OrumGangMagulDeliverCash
+	; cull gold from Dulfish so it doesn't accumulate
+	set goldCount to DulfishgroOrumRef.getgold
+	set goldCount to goldCount - 300
+	if goldCount > 0
+		DulfishgroOrumRef.removeitem gold001 goldCount
+	endif
+end
+
+begin OnPackageDone OrumGangMagulDeliverCash
+	; deliver cash to Dolfish
+	set goldCount to getGold
+	set goldCount to goldCount - 100
+	if goldCount > 0
+		removeitem gold001 goldCount
+		DulfishgroOrumRef.additem gold001 goldCount
+	endif
+end

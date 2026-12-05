@@ -1,0 +1,9 @@
+ScriptName TG11DoorToPalaceScript
+
+Begin GameMode
+	If GetStage TG11Heist < 70
+		If Player.GetDistance TG11cHiddenStairsRef < 768
+			SetStage TG11Heist 70
+		EndIf
+	EndIf
+End

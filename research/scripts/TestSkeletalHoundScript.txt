@@ -1,0 +1,77 @@
+ScriptName TestSkeletalHoundScript
+
+short 	Attack
+short 	Follow
+short	Stay
+short	HoundAppear 
+short	HoundVanish
+short 	HoundDead
+short	 FadeTrigger 
+ref 	Target
+float 	Timer
+float 	HoundAlpha 
+
+BEGIN GameMode
+
+	if ( Attack == 1 )
+		StartCombat Target
+;		if ( IsInCombat == 0 )
+;			Set Attack to 0	
+;		endif	
+	endif
+
+	if ( HoundAppear == 1 ) 
+		if ( FadeTrigger == 0 )
+			Set HoundAlpha to 0
+			Set Timer to 2
+			Set FadeTrigger to 1
+			SetActorAlpha HoundAlpha
+		endif
+
+		if ( FadeTrigger == 1 )
+			if ( Timer > 0 )
+				Set Timer to ( Timer - GetSecondsPassed )
+				Set HoundAlpha to ( HoundAlpha + .01 )
+				SetActorAlpha HoundAlpha 
+			endif
+
+			if ( Timer<= 0 )
+				Set HoundAlpha to .2
+				Set FadeTrigger to 0
+				Set HoundAppear to 0 
+			endif
+		endif
+	endif
+
+	if ( HoundVanish == 1 ) 
+		if ( FadeTrigger == 0 )
+			Set HoundAlpha to .2
+			Set Timer to 2
+			Set FadeTrigger to 1
+			SetActorAlpha HoundAlpha
+		endif
+
+		if ( FadeTrigger == 1 )
+			if ( Timer > 0 )
+				Set Timer to ( Timer - GetSecondsPassed )
+				Set HoundAlpha to ( HoundAlpha - .01 )
+				SetActorAlpha HoundAlpha 
+			endif
+
+			if ( Timer<= 0 )
+				Set HoundAlpha to 0
+				Set FadeTrigger to 0
+				Set HoundVanish to 0 
+				MoveTo TestErikMagicMarker
+			endif
+		endif
+	endif
+
+
+END
+
+BEGIN OnDeath
+
+	Set HoundVanish to 1
+
+END

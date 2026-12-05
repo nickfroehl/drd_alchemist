@@ -1,0 +1,8 @@
+ScriptName JulienneFanisSCRIPT
+
+begin OnDeath
+	if ( GetStage MS37 >= 10 ) && ( GetStage MS37 <= 110 )
+		setstage MS37 200
+	endif
+end
+

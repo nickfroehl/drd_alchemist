@@ -1,0 +1,22 @@
+ScriptName MQ10SigilStoneScript
+
+;Controls activation of MQ10 Sigil Stone
+
+short doonce
+
+begin OnActivate
+
+if doonce == 0 
+	if IsActionRef player == 1
+
+		if ( GetStage MQ10 == 40 )
+			SetStage MQ10 50
+		endif
+;		player.additem MQ10SigilStoneItem 1
+		CloseCurrentOblivionGate
+
+		set doonce to 1
+	endif
+endif
+
+end

@@ -1,0 +1,26 @@
+scn SE08c1Wave2triggerSCRIPT
+; part of a strategy to send NPCs in waves through SE08's Xeddefen
+
+begin onTrigger player
+
+SE08c1Wave2Knight01.enable
+SE08c1Wave2Knight01.moveto SE08Wave2Marker01
+SE08c1Wave2Knight01.addScriptPackage SE08c1Knight01RunTo
+SE08c1Wave2Knight01.evp
+
+SE08c1Wave2Knight02.enable
+SE08c1Wave2Knight02.moveto SE08Wave2Marker02
+SE08c1Wave2Knight02.addScriptPackage SE08c1Knight02RunTo
+SE08c1Wave2Knight02.evp
+
+SE08c1Wave2Knight03.enable
+SE08c1Wave2Knight03.moveto SE08Wave2Marker03
+SE08c1Wave2Knight03.addScriptPackage SE08c1Knight03RunTo
+SE08c1Wave2Knight03.evp
+
+SE08c1LockedDoor01.unlock
+SE08c1LockedDoor02.unlock
+
+disable
+
+end

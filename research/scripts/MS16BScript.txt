@@ -1,0 +1,18 @@
+scriptname MS_16BScript
+
+short QuestBegins
+short MoveFathis
+short Ending
+
+begin Gamemode
+
+
+;Trigger Stage 20 when near the cave
+
+if ( GetStage MS16B == 10 )
+	if ( Player.GetDistance MS16BRedguardValleyMarker <= 500 )
+		setstage MS16B 20
+	endif
+endif
+
+end

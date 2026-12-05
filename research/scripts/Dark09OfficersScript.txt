@@ -1,0 +1,40 @@
+Scriptname Dark09OfficersScript
+
+short Enabled
+
+Begin GameMode
+
+;disable retirement ceremony officers until they're needed
+if enabled == 0
+	if GetStage Dark09Retirement < 10 
+		Disable
+		set enabled to 1
+	endif
+endif
+
+if enabled == 1
+	if GetStage Dark09Retirement >= 10 
+		Enable
+		set enabled to 2
+	endif
+endif
+
+if enabled == 2
+	if GetStage Dark09Retirement == 100
+		if getav health >= 1 
+				Disable
+				set Enabled to 3
+			endif
+		endif
+	endif
+endif
+	
+
+
+ 
+
+
+
+
+
+End

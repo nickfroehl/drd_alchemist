@@ -1,0 +1,13 @@
+scn E3KvatchSoldierALERT02SCRIPT
+
+short init
+
+begin gameMode
+
+	if init == 0
+		setalert 1
+		evaluatePackage
+		set init to 1
+	endif
+
+end

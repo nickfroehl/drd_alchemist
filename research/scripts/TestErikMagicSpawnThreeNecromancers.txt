@@ -1,0 +1,13 @@
+scn TestErikMagicSpawnThreeNecromancers
+
+begin OnActivate
+
+	if isActionRef player == 1
+
+	TestErikMagicMarker.PlaceAtMe LL1Necromancer100, 1
+	TestErikMagicMarker.PlaceAtMe LL1Necromancer100, 1, 105, 2
+	TestErikMagicMarker.PlaceAtMe LL1Necromancer100, 1, 105, 3
+
+	endIf
+
+end

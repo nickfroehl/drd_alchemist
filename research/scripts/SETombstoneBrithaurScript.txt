@@ -1,0 +1,5 @@
+Scriptname SETombstoneBrithaurScript
+
+Begin OnActivate
+	MessageBox "In the end, his last breath was stolen from him."
+End

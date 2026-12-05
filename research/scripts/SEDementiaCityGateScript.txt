@@ -1,0 +1,13 @@
+ScriptName SEDementiaCityGateScript
+
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		If GetRandomPercent <33
+			ForceWeather SECloudy			; force weather to be appropriate when moving between parts of the city
+		Else
+			ForceWeather SEClear
+		EndIf
+	EndIf
+	Activate
+End

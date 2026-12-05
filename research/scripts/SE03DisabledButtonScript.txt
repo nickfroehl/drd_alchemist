@@ -1,0 +1,5 @@
+scn SE03DisabledButtonScript
+
+begin onActivate
+	Message "The switch will not move."
+end

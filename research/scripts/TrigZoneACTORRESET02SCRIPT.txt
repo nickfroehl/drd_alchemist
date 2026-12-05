@@ -1,0 +1,34 @@
+scn TrigZoneACTORRESET02SCRIPT
+
+; Activates linked Parent
+; Can be triggered again after a 5 second delay
+
+short triggered
+ref target
+ref mySelf
+float timer
+
+begin onTriggerActor
+
+	if triggered == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+
+		set triggered to 1
+		set timer to 5
+	endif
+
+end
+
+begin gameMode
+
+	if triggered == 1 && timer <= 0
+		set triggered to 0
+	endif
+
+	if timer >= 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

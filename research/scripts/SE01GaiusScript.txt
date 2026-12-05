@@ -1,0 +1,48 @@
+scn SE01GaiusScript
+
+;makes Gaius greet player at beginning of se01
+
+short doOnce
+short sayOnce
+short moveOnce
+
+Begin OnHit SEBelmyneDrelethREF
+
+StopCombat Player
+StartCombat SEBelmyneDrelethREF
+
+End
+
+Begin GameMode
+
+;if guard gets knocked out, start combat again
+if ( SE01Door.BelmyneDead == 0 ) && ( SEBelmyneDrelethREF.doonce == 3 ) && ( IsInCombat == 0 )
+	StartCombat SEBelmyneDrelethREF
+endif
+
+;forcegreet
+
+if ( GetStage SE01Door == 10 ) && ( SEBelmyneDrelethREF.GetDead == 1 )
+	if ( doOnce == 0 )
+		if ( GetDistance Player <= 512 )
+			StartConversation Player SE01GaiusForceGreet
+			set doOnce to 1
+		endif
+	endif
+endif
+
+if ( SEBelmyneDrelethREF.GetDisabled == 0 ) && ( SEBelmyneDrelethREF.GetDead == 0 )
+	Look SEBelmyneDrelethREF
+endif
+
+;say things during scene
+
+if ( SEBelmyneDrelethREF.GetDisabled == 0 ) && ( sayOnce == 0 )
+	set moveOnce to 1
+	evp
+	SayTo SEBelmyneDrelethREF SE01GaiusTalk
+	;SetAlert 1
+	set sayOnce to 1
+endif
+
+End

@@ -1,0 +1,21 @@
+scn MQ02Script
+
+begin gamemode
+	if getstage MQ02 == 20
+		if player.isininterior == 0
+			if player.getincell chorrol == 1
+				setstage MQ02 30
+			endif
+		endif
+	endif
+
+	if getstage MQ02 < 40
+		if player.isininterior == 0
+			if player.getincell weynonpriory == 1
+				setstage MQ02 40
+			endif
+		endif
+	endif
+
+
+end

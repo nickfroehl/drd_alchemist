@@ -1,0 +1,138 @@
+scn SEHaskillScript
+
+short introWho
+short introWhat
+short introDoor
+short introWant
+short introPeople
+short greetVAR
+
+short leaveVAR
+float timer
+short doOnce
+float fadetimer
+float HaskillAlpha
+short fadeOnce
+short resetAlpha
+short summoned
+float summontimer
+short summonblocker
+
+
+short tutorialVAR
+
+
+begin OnLoad
+	; Haskill is immune from combat -- he is one weird dude.
+	setghost 1
+
+end
+
+;this prevents player from interrupting forcegreet after summon
+Begin OnActivate
+	if ( greetVAR == 0 )
+		Activate
+	endif
+End
+
+Begin GameMode
+
+
+
+;this handles him sitting and getting up in SE01
+if ( leaveVAR == 1 ) && ( doOnce == 0 )
+	set doOnce to 1
+	EVP
+endif
+
+;this section makes it appear as if Haskill has activated a door and faded out
+if ( leaveVAR == 2 ) && ( fadeOnce == 0 )
+	;Disable
+	;EnablePlayerControls
+	Set HaskillAlpha to .9
+	Set FadeTimer to 4
+	SetActorAlpha HaskillAlpha
+	set fadeOnce to 1
+endif
+
+if ( FadeOnce == 1 )
+	if ( FadeTimer > 0 )
+		Set FadeTimer to ( FadeTimer - GetSecondsPassed )
+		Set HaskillAlpha to ( HaskillAlpha - .01 )
+		SetActorAlpha HaskillAlpha
+	elseif ( FadeTimer <= 0 )
+		;sw SEClearTrans
+		Set HaskillAlpha to 0
+		Set FadeOnce to 2
+		Set FadeTimer to 0
+		MoveTo SE07AThadonMarker
+	endif
+endif
+
+;this handles him telling the player to sit in SE01
+
+if ( GetStage SE01Door <= 20 ) && ( player.GetSitting != 3 )
+	set timer to ( timer - GetSecondsPassed )
+	if ( timer <= -10 )
+		set timer to SayTo Player SE01HaskillTalk
+	endif
+endif
+
+;this chunk fades him out after summon
+if ( fadeOnce == 4 )
+	;Disable
+	;EnablePlayerControls
+	Set HaskillAlpha to 0.9
+	Set FadeTimer to 4
+	SetActorAlpha HaskillAlpha
+	set fadeOnce to 5
+endif
+
+if ( FadeOnce == 5 )
+	if ( FadeTimer > 0 )
+		Set FadeTimer to ( FadeTimer - GetSecondsPassed )
+		Set HaskillAlpha to ( HaskillAlpha - .01 )
+		SetActorAlpha HaskillAlpha
+	elseif ( FadeTimer <= 0 )
+		Set HaskillAlpha to 0
+		Set FadeOnce to 2
+		Set FadeTimer to 0
+		MoveTo SEHaskillSummonReturnMarker
+		set resetAlpha to 1
+		set summoned to 0
+		set summontimer to 0
+		set summonblocker to 0
+	endif
+endif
+
+if ( resetAlpha == 1 )
+	setActorAlpha 1
+	set resetAlpha to 0
+endif
+
+if ( summoned == 1 )
+	set summontimer to ( summontimer + GetSecondsPassed )
+	if ( summontimer >= 5 )
+		if ( summonblocker == 0 )
+			;set summoned to 0
+			;set summontimer to 0
+			; send Haskill back where he came from
+			SEHaskillRef.pme STRP
+			SEHaskillRef.removescriptpackage
+			SEHaskillRef.stoplook
+			;SEHaskillRef.moveto SEHaskillSummonReturnMarker
+			set SEHaskillREF.FadeOnce to 4
+			set SEHaskillRef.greetVAR to 0
+			set summonblocker to 1
+		endif
+	endif
+endif
+
+End
+
+Begin OnPackageDone SE01HaskillLeavePackage
+
+;MessageBox "ONPACKAGEDONE"
+set leaveVAR to 2
+
+End

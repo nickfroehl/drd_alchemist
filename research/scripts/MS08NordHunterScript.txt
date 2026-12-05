@@ -1,0 +1,12 @@
+Scriptname MS08NordHunterScript
+
+short OrcGo
+
+begin OnDeath
+
+if ( Player.GetDistance MS08OrcHunterMarker >= 300 ) && ( OrcGo == 0 )
+	MS08OrcHunterRef.Enable
+	set OrcGo to 1
+endif
+
+end

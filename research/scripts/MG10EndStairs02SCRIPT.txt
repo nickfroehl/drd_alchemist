@@ -1,0 +1,24 @@
+scriptName MG10EndStairs02SCRIPT
+
+short opened
+float timeStamp
+ref switch
+
+begin onActivate
+	if ( opened == 0 )
+		switch.playgroup forward 1
+		set timeStamp to getCurrentTime
+		set opened to 1
+	endif
+end
+
+begin gameMode
+	if ( opened == 1 && timeStamp > 0 )
+		if ( getCurrentTime - timeStamp > 0.02 )
+			MG10EndStairs02REF.playgroup forward 1
+			MG10EndStairs04REF.playgroup forward 1
+			set timeStamp to 0
+		endif
+	endif
+end
+

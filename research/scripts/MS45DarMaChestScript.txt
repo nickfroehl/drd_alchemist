@@ -1,0 +1,20 @@
+scn MS45DarMaChestScript
+
+; Used to move chest after Dar-Ma is kidnapped, and fill it with her clothes & stuff
+
+short done
+
+begin gamemode
+
+	if done == 0 && getstage MS45 > 0
+		set done to 1
+		; move everything from other chest
+		HackdirtMoslinsInnChest.removeallitems MS45DarMaChestRef
+		; add Dar-Ma's stuff
+		additem MS45DarMasDiary 1
+		additem MiddlePants02 1
+		additem MiddleShirt01 1
+		additem MiddleShoes03 1
+	endif
+
+end

@@ -1,0 +1,15 @@
+ScriptName ViniciaMelissaeiaScript
+
+Short Locked
+
+Begin GameMode
+	If GameHour >= 9 && Locked == 0
+		ICCommerceUpstairsDoor.Lock
+		ICCommerceBasementDoor.Lock
+		Set Locked to 1
+	EndIf
+End
+
+Begin OnPackageChange ViniciaMeissaeiaBehindCounter
+	Set Locked to 0
+End

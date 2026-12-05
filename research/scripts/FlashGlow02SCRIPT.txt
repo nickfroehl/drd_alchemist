@@ -1,0 +1,54 @@
+scn FlashGlow02SCRIPT
+
+short stage
+short next
+float timer
+
+ref mySelf
+ref myParent
+
+begin onLoad
+
+	; set up ref vars
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+end
+
+begin onActivate
+	
+	if stage == 0 && isActionRef player == 0 && isActionRef mySelf == 0
+	
+		playgroup equip 0
+		set stage to 1
+		set next to 1
+		set timer to 1
+
+	elseif stage == 2 && isActionRef player == 0 && isActionRef mySelf == 0
+	
+		playgroup unequip 0
+		set stage to 0
+	
+	endif
+
+end
+
+begin gameMode
+
+	if stage == 1 && isAnimPlaying == 0
+		set stage to 2
+		playgroup forward 0
+	endif
+
+	; daisy-chain
+	if next == 1 && timer <= 0
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+	

@@ -1,0 +1,47 @@
+Scriptname MS02Script
+
+short GhostGen
+short Doonce3
+short Doonce4
+short Doonce5
+short Doonce6
+short Doonce7
+short Doonce8
+short VelwynGo
+short BenirusEscort
+short BenirusFollow
+short GhostJournal
+short MetHim
+short ManorLike
+short Runaway
+short DoorCheck
+float fQuestDelayTime
+
+begin menumode
+
+;This part of the script enables ghost attacks if player sleeps
+
+if ( GetStage MS02 >= 30 ) && ( GhostGen == 0 )
+	if ( IsPCSleeping == 1 && player.getincell AnvilBenirusManorHaunted == 1 )
+		MS02GhostTest1Ref.Enable
+		MS02GhostTest2Ref.Enable
+		MS02GhostTest3Ref.Enable
+		WakeUpPC
+		set GhostGen to 1
+	endif
+endif
+
+end
+
+begin gamemode
+
+;This triggers new journal when first arriving at manor
+
+if ( GetStage MS02 == 30 )
+	if ( Player.GetDistance MS02BenirusManorWaitFollow <= 500 )
+		setstage MS02 35
+	endif
+endif
+
+end
+

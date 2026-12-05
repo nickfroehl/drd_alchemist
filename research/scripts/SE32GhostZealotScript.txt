@@ -1,0 +1,7 @@
+ScriptName SE32GhostZealotScript
+
+begin ScriptEffectStart
+	saa 0.01
+	pms SE32ZealotEffect
+end
+

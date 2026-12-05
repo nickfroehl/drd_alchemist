@@ -1,0 +1,29 @@
+scriptName DemoDaedrothFight
+
+short evaluated
+short combat
+short distance
+
+begin gameMode
+
+if distance == 0
+	if getDistance player < 1200
+		set distance to 1
+	endif
+endif
+
+if distance == 1
+				set evaluated to 1
+				evaluatePackage
+		
+				set distance to 2
+			endif
+endif
+
+if combat == 0
+	if getDistance player < 1024
+		startcombat player
+		set combat to 1
+	endif
+endif
+end

@@ -1,0 +1,23 @@
+Scriptname Dark14Script
+
+short Paralyze
+short drink
+float DrinkTimer
+short Mead
+Float fQuestDelayTime
+short UvaniDead
+
+Begin GameMode
+
+if UvaniDead == 1
+	if GetStage Dark14Honor == 10
+		setstage Dark14Honor 20
+		set UvaniDead to 2
+	endif
+endif
+
+End
+
+ 
+
+ 

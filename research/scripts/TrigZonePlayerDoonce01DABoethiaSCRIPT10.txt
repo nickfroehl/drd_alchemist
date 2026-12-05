@@ -1,0 +1,23 @@
+scn TrigZonePlayerDoonce01_DABoethiaSCRIPT10
+
+;DABoethia
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0 && DABoethia.warriorVAR == 11
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+
+		DABoethiaEntranceMarker.say Farewell 1 DABoethiaVoice 1
+
+		set triggered to 1
+	endif
+
+end

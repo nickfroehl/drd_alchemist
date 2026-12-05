@@ -1,0 +1,8 @@
+ScriptName ICPrisonDoorScript
+
+Begin GameMode
+	Set NQDGuard.IcDoorOpen to 0
+	If GetLocked == 0
+		Set NQDGuard.ICDoorOpen to 1	
+	EndIf
+End

@@ -1,0 +1,27 @@
+scn SEPrisonKickstartTrigger01SCRIPT
+
+; Flips a variable when triggered by player (variable used to initiate a
+; Grummite travel package for first encounter of Corpserot Prison). Also
+; spawns the Dark Seducer Turnkey boss, who defends the StolenGoods chest.
+;
+; Not sure what will happen if the player leaves the cell without killing the boss, then
+; comes BACK to prison... Might have two bosses to fight then?
+
+
+short triggered
+
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		CorpserotBossPatrol01REF.placeatme SEPrisonBossDementia100 1
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

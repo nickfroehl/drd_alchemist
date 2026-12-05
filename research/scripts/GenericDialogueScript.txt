@@ -1,0 +1,5 @@
+Scriptname GenericDialogueScript
+
+short SkeletonVAR
+short MudcrabVAR
+short GoblinVAR

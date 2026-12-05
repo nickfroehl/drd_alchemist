@@ -1,0 +1,14 @@
+Scriptname DiveRockHorrorScript
+
+short camo
+
+Begin GameMode
+
+if camo == 0
+	SetActorRefraction 1
+	PlayMagicShaderVisuals effectAtronachFrost
+	set camo to 1
+endif
+
+
+End

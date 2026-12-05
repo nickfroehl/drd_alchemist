@@ -1,0 +1,14 @@
+Scriptname MS09ArnorasChestScript
+
+;This is to handle a chest in Arnora's house to unlock and give ownership properly
+
+begin OnActivate
+
+if ( IsActionRef Player == 1 ) && ( GetLocked == 1 ) && ( Player. GetItemCount ArnoraChestKey == 1 )
+	MS09ArnorasChestRef.SetOwnership
+	Activate
+else
+	Activate
+endif
+
+end

@@ -1,0 +1,13 @@
+ScriptName CatFaceScript
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		If HorsePCPaintLeyawiinRef.RespawnHorse ==1
+			HorsePCPaintLeyawiinRef.MoveTo PCHorseLeyawiinMarker
+			HorsePCPaintLeyawiinRef.Resurrect
+			HorsePCPaintLeyawiinRef.Disable
+			Set HorsePCPaintLeyawiinRef.RespawnHorse to 0
+		EndIf
+	EndIf
+	Activate
+End

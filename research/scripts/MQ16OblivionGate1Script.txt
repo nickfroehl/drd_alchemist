@@ -1,0 +1,108 @@
+scn MQ16OblivionGate1Script
+
+float timer
+short dieRoll
+ref mySpawnMarker		; ref of where to spawn -- set by master script
+short respawnCount		; used to respawn group of daedra
+
+begin OnActivate
+	if isActionRef player == 1
+		messageBox "I must help Martin reach the Temple of the One before it is too late!"
+	endif
+end
+
+begin gamemode
+	; start churning out creatures when I'm turned on
+	if GetDisabled == 0 && GetDestroyed == 0 && getstage MQ16 > 20 && getstage MQ16 < 50
+		; make sure Martin has entered Temple District
+		if getstagedone MQ16 27 == 1
+			SetSceneIsComplex 1
+		endif
+
+		; make sure weather is eeeevil gate weather
+		if getiscurrentweather OblivionStormTamriel == 0
+			forceweather OblivionStormTamriel 1
+		endif
+
+		if timer > 0
+			set timer to timer - getsecondspassed
+		else
+			if MQ16.deadDaedra >= 3 && respawnCount == 0
+				; respawn in groups 1 to 3
+				set respawnCount to (1 + GetRandomPercent / 34)
+				set MQ16.deadDaedra to MQ16.deadDaedra - respawnCount
+			endif
+
+			if respawnCount > 0
+				set timer to 30
+				set respawnCount to respawnCount - 1
+
+				; what kind of creature to spawn?
+				set dieRoll to GetRandomPercent
+				if dieRoll <= 10
+					; dremora boss
+					mySpawnMarker.placeatme MQ16DremoraBossLvl100
+				elseif dieRoll <= 35
+					; random dremora
+					mySpawnMarker.placeatme MQ16Dremora100
+				elseif dieRoll <= 55
+					; daedra boss
+					mySpawnMarker.placeatme MQ16DaedraBossLvl100
+				else
+					; random daedra
+					mySpawnMarker.placeatme MQ16DaedricBeast100
+				endif
+
+				; spawn all of them at once:
+				if respawnCount == 0
+					return
+				else
+					set respawnCount to respawnCount - 1
+				endif
+
+				; what kind of creature to spawn?
+				set dieRoll to GetRandomPercent
+				if dieRoll <= 10
+					; dremora boss
+					mySpawnMarker.placeatme MQ16DremoraBossLvl100
+				elseif dieRoll <= 35
+					; random dremora
+					mySpawnMarker.placeatme MQ16Dremora100
+				elseif dieRoll <= 55
+					; daedra boss
+					mySpawnMarker.placeatme MQ16DaedraBossLvl100
+				else
+					; random daedra
+					mySpawnMarker.placeatme MQ16DaedricBeast100
+				endif
+
+				; spawn all of them at once:
+				if respawnCount == 0
+					return
+				else
+					set respawnCount to respawnCount - 1
+				endif
+
+				; what kind of creature to spawn?
+				set dieRoll to GetRandomPercent
+				if dieRoll <= 10
+					; dremora boss
+					mySpawnMarker.placeatme MQ16DremoraBossLvl100
+				elseif dieRoll <= 35
+					; random dremora
+					mySpawnMarker.placeatme MQ16Dremora100
+				elseif dieRoll <= 55
+					; daedra boss
+					mySpawnMarker.placeatme MQ16DaedraBossLvl100
+				else
+					; random daedra
+					mySpawnMarker.placeatme MQ16DaedricBeast100
+				endif
+
+			endif
+		endif
+	endif
+end
+
+
+

@@ -1,0 +1,23 @@
+scn KurtTestMagicEffect2
+
+short realenergy
+
+begin ScriptEffectStart
+	message "PantsOnFire start"
+	addscriptpackage KurtTestOnFirePackage
+	; make their energy high so they run around like their pants are on fire!
+	set realenergy to getav energy
+	setav energy, 100
+end
+
+begin ScriptEffectUpdate
+	; don't do anything -- it's just an illusion!
+	; your pants aren't REALLY on fire
+end
+
+begin ScriptEffectFinish
+	message "PantsOnFire finish"
+	removescriptpackage
+	; set energy back to original value
+	setav energy, realenergy
+end

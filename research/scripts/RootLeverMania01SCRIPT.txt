@@ -1,0 +1,33 @@
+scn RootLeverMania01SCRIPT
+
+short busy
+ref target
+ref mySelf
+
+begin onActivate
+
+	set target to getParentRef
+	set mySelf to getSelf
+	
+	if busy == 0
+		target.activate mySelf 1
+		playgroup forward 0
+		set busy to 1
+	endif
+
+end
+
+begin gameMode
+
+	if isAnimPlaying == 0 && busy == 1
+		set busy to 0
+	endif
+
+end
+
+begin onReset
+
+	Reset3DState
+	set busy to 0
+
+end

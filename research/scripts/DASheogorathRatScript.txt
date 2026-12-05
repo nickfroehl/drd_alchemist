@@ -1,0 +1,37 @@
+scn DASheogorathRatScript
+
+short doOnce
+float timer
+short poisoned
+short gotclose
+
+
+Begin OnPackageStart DASheogorathRatWander2
+
+	set poisoned to 1
+
+End
+
+
+Begin GameMode
+
+if ( poisoned == 1 )
+	if ( doOnce == 0 )
+		PlayMagicEffectVisuals PARA
+		set doOnce to 1
+	endif
+
+	set timer to ( timer + GetSecondsPassed )
+
+	if ( timer >= 45 )
+		Kill
+		set poisoned to -1
+	endif
+endif
+
+if ( gotclose == 0 ) && ( GetDistance DASheogorathRatMarker2 <= 300 )
+	set DASheogorath.ratsclose to ( DASheogorath.ratsclose + 1 )
+	set gotclose to 1
+endif
+
+End

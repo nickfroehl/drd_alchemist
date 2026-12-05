@@ -1,0 +1,76 @@
+effect_id,code,actor_value,name,hostile,script_form_id,definition_source,ingredient_count
+BRDN,BRDN,,Burden,1,,Oblivion.esm,27
+CHML,CHML,,Chameleon,0,,Oblivion.esm,12
+CUDI,CUDI,,Cure Disease,0,,Oblivion.esm,8
+CUPA,CUPA,,Cure Paralysis,0,,Oblivion.esm,4
+CUPO,CUPO,,Cure Poison,0,,Oblivion.esm,8
+DGAT:3,DGAT,3,Damage Agility,1,,Oblivion.esm,8
+DGAT:5,DGAT,5,Damage Endurance,1,,Oblivion.esm,9
+DGFA,DGFA,,Damage Fatigue,1,,Oblivion.esm,20
+DGHE,DGHE,,Damage Health,1,,Oblivion.esm,46
+DGAT:1,DGAT,1,Damage Intelligence,1,,Oblivion.esm,6
+DGAT:7,DGAT,7,Damage Luck,1,,Oblivion.esm,14
+DGSP,DGSP,,Damage Magicka,1,,Oblivion.esm,25
+DGAT:6,DGAT,6,Damage Personality,1,,Oblivion.esm,0
+DGAT:4,DGAT,4,Damage Speed,1,,Oblivion.esm,6
+DGAT:0,DGAT,0,Damage Strength,1,,Oblivion.esm,5
+DGAT:2,DGAT,2,Damage Willpower,1,,Oblivion.esm,7
+SEFF:000C4319:Deadly Poison (bypasses poison resistances),SEFF,,Deadly Poison (bypasses poison resistances),0,000C4319,Oblivion.esm,1
+DTCT,DTCT,,Detect Life,0,,Oblivion.esm,12
+DSPL,DSPL,,Dispel,0,,Oblivion.esm,12
+DRAT:3,DRAT,3,Drain Agility,1,,Oblivion.esm,0
+DRFA,DRFA,,Drain Fatigue,1,,Oblivion.esm,0
+DRHE,DRHE,,Drain Health,1,,Oblivion.esm,0
+DRAT:1,DRAT,1,Drain Intelligence,1,,Oblivion.esm,0
+DRSP,DRSP,,Drain Magicka,1,,Oblivion.esm,0
+DRAT:4,DRAT,4,Drain Speed,1,,Oblivion.esm,0
+FTHR,FTHR,,Feather,0,,Oblivion.esm,7
+SEFF:00013185:Felldew Effect,SEFF,,Felldew Effect,0,00013185,Oblivion.esm,1
+FIDG,FIDG,,Fire Damage,1,,Oblivion.esm,9
+FISH,FISH,,Fire Shield,0,,Oblivion.esm,6
+FOAT:3,FOAT,3,Fortify Agility,0,,Oblivion.esm,3
+FOAT:5,FOAT,5,Fortify Endurance,0,,Oblivion.esm,7
+FOFA,FOFA,,Fortify Fatigue,0,,Oblivion.esm,5
+FOHE,FOHE,,Fortify Health,0,,Oblivion.esm,18
+FOAT:1,FOAT,1,Fortify Intelligence,0,,Oblivion.esm,3
+FOAT:7,FOAT,7,Fortify Luck,0,,Oblivion.esm,5
+FOSP,FOSP,,Fortify Magicka,0,,Oblivion.esm,15
+FOAT:6,FOAT,6,Fortify Personality,0,,Oblivion.esm,4
+FOAT:4,FOAT,4,Fortify Speed,0,,Oblivion.esm,2
+FOAT:0,FOAT,0,Fortify Strength,0,,Oblivion.esm,7
+FOAT:2,FOAT,2,Fortify Willpower,0,,Oblivion.esm,6
+FRDG,FRDG,,Frost Damage,1,,Oblivion.esm,8
+FRSH,FRSH,,Frost Shield,0,,Oblivion.esm,11
+SEFF:000558C8:Greenmote Rapture,SEFF,,Greenmote Rapture,1,000558C8,Oblivion.esm,1
+INVI,INVI,,Invisibility,0,,Oblivion.esm,13
+SEFF:0004B082:Jyggalag's Favor,SEFF,,Jyggalag's Favor,0,0004B082,Oblivion.esm,1
+LGHT,LGHT,,Light,0,,Oblivion.esm,11
+NEYE,NEYE,,Night-Eye,0,,Oblivion.esm,12
+PARA,PARA,,Paralyze,1,,Oblivion.esm,10
+SEFF:00000000:Rat Poison,SEFF,,Rat Poison,0,00000000,Oblivion.esm,1
+REDG,REDG,,Reflect Damage,0,,Oblivion.esm,5
+RFLC,RFLC,,Reflect Spell,0,,Oblivion.esm,6
+RSDI,RSDI,,Resist Disease,0,,Oblivion.esm,10
+RSFI,RSFI,,Resist Fire,0,,Oblivion.esm,9
+RSFR,RSFR,,Resist Frost,0,,Oblivion.esm,6
+RSPA,RSPA,,Resist Paralysis,0,,Oblivion.esm,9
+RSPO,RSPO,,Resist Poison,0,,Oblivion.esm,7
+RSSH,RSSH,,Resist Shock,0,,Oblivion.esm,7
+REAT:3,REAT,3,Restore Agility,0,,Oblivion.esm,5
+REAT:5,REAT,5,Restore Endurance,0,,Oblivion.esm,5
+REFA,REFA,,Restore Fatigue,0,,Oblivion.esm,43
+REHE,REHE,,Restore Health,0,,Oblivion.esm,26
+REAT:1,REAT,1,Restore Intelligence,0,,Oblivion.esm,10
+REAT:7,REAT,7,Restore Luck,0,,Oblivion.esm,6
+RESP,RESP,,Restore Magicka,0,,Oblivion.esm,17
+REAT:6,REAT,6,Restore Personality,0,,Oblivion.esm,5
+REAT:4,REAT,4,Restore Speed,0,,Oblivion.esm,4
+REAT:0,REAT,0,Restore Strength,0,,Oblivion.esm,5
+REAT:2,REAT,2,Restore Willpower,0,,Oblivion.esm,8
+SHLD,SHLD,,Shield,0,,Oblivion.esm,13
+SHDG,SHDG,,Shock Damage,1,,Oblivion.esm,8
+LISH,LISH,,Shock Shield,0,,Oblivion.esm,7
+SLNC,SLNC,,Silence,1,,Oblivion.esm,20
+WABR,WABR,,Water Breathing,0,,Oblivion.esm,11
+WAWA,WAWA,,Water Walking,0,,Oblivion.esm,8
+WKFI,WKFI,,Weakness to Fire,1,,Oblivion.esm,0

@@ -1,0 +1,16 @@
+Scriptname MS13AmminusScript
+
+short AmminusGreets
+	
+begin gamemode
+
+;Forcegreet Player if near gate
+
+if ( GetStage MS13 >= 10 )
+	if ( Player.GetDistance AmminusGregoriRef <= 800 ) && ( AmminusGreets == 0 )
+		StartConversation Player, Greeting
+		set AmminusGreets to 1
+	endif
+endif
+
+end

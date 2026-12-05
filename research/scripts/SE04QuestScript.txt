@@ -1,0 +1,128 @@
+ScriptName SE04QuestScript
+
+;This script handles all quest variables and scripting for SE04:Addiction
+
+;Associated Objects and Scripts:
+;SE04FelldewScript
+;SE04BarrierScript
+;SE04ChaliceScript
+;SE04ElytraHatchlingScript
+;SE04ElytraScript
+;SE04ElytraSpellScript
+;SE04SpecialElytraScript
+
+
+short FelldewState	;incremented based on ingestion of Felldew and update of effects
+short AddictionStart	;flag set the first time player ingests Felldew
+short timeractive		;flag set when timer goes active
+short QTState			;flag updated as player progresses through dungeon, to keep quest target properly set up
+
+short WideEyeTarget		;flag set when player gets information to talk to Wide-Eye. Used for quest target.
+short KithlanTarget		;flag set when player gets information to talk to Kithlan. Used for quest target.
+
+short SheoTalk				;flag set when player is given the actual tasks by Sheogorath at the beginning of SE04
+
+Short Stage10Update		;flag set in dialogue, used to update quest to Stage 10
+
+
+
+float fquestdelaytime
+
+float FelldewTimer		;timer used in tracking/updating felldew effects
+
+
+
+Begin Gamemode
+
+
+;FelldewState and TimerActive are updated by SE04FelldewScript
+;after 30 seconds, remove the first positive effect, and reset timer to 30 seconds
+
+if ( FelldewState == 1 )
+	if ( timeractive == 1 )
+		if ( Felldewtimer <= 0 )
+			player.removespell SE04FelldewEuphoria1
+			Message "The effects of Felldew are wearing off."
+			set timeractive to 2
+			set FelldewTimer to 45
+		else
+			set FelldewTimer to ( FelldewTimer - GetSecondsPassed )
+		endif
+
+;After additional 30 seconds, remove the second positive effect and update FelldewState to 2 (withdrawl state)
+
+	elseif ( timeractive == 2 )
+		if ( FelldewTimer <= 0 )
+			player.removespell SE04FelldewEuphoria2
+			Message "Your body begins to weaken from Felldew withdrawl."
+			player.addspell SE04FelldewWithdrawl
+			if ( GetQuestRunning SE04 == 1 )
+				if ( GetStageDone SE04 45 == 0 )
+					SetStage SE04 45
+				endif
+			endif
+			set timeractive to 3
+			set FelldewState to 2
+			set FelldewTimer to 45
+		else
+			set FelldewTimer to ( FelldewTimer - GetSecondsPassed )
+		endif
+	endif
+elseif ( FellDewState == 2 )
+	if ( TimerActive == 3 )
+		if ( FelldewTimer <= 0 )
+			player.removespell SE04FelldewWithdrawl
+			Message "Your Endurance, Willpower and Speed are weakened by Felldew withdrawl."
+			player.addspell SE04FelldewWithdrawl2
+			set timeractive to 5
+			set FelldewTimer to 45
+		else
+			set FellDewTimer to ( FelldewTimer - GetSecondsPassed )
+		endif
+	elseif ( TimerActive == 5 )
+		if ( FelldewTimer <= 0 )
+			player.removespell SE04FelldewWithdrawl2
+			Message "The effects of Felldew withdrawl are worsening."
+			player.addspell SE04FelldewWithdrawl3
+			set timeractive to 6
+			set FelldewTimer to 45
+		else
+			set FellDewTimer to ( FelldewTimer - GetSecondsPassed )
+		endif
+	elseif ( TimerActive == 6 )
+		if ( FelldewTimer <= 0 )
+			player.removespell SE04FelldewWithdrawl3
+			Message "The effects of Felldew withdrawl are worsening."
+			player.addspell SE04FelldewWithdrawl4
+			set timeractive to 7
+			set FelldewTimer to 45
+		else
+			set FellDewTimer to ( FelldewTimer - GetSecondsPassed )
+		endif
+	elseif ( TimerActive == 7 )
+		if ( FelldewTimer <= 0 )
+			Player.removespell SE04FelldewWithdrawl4
+			Message "The Felldew withdrawl grows stronger, affecting your very health."
+			player.addspell SE04FelldewWithdrawl5
+			
+			set timeractive to 8
+			
+		else
+			set FellDewTimer to ( FelldewTimer - GetSecondsPassed )
+		endif
+	endif
+endif
+
+;Update Journal when player has passed through DunRoot Barrow
+
+if ( GetStage SE04 >= 40 ) &&  ( GetStage SE04 < 50 ) 
+	if ( Player.GetInCell XPDunrootBurrow05 == 1 )
+		SetStage SE04 50
+	endif
+endif
+
+
+
+
+
+End

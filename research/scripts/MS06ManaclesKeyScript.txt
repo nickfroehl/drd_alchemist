@@ -1,0 +1,11 @@
+Scriptname MS06ManaclesKeyScript
+
+begin OnAdd player
+
+;this triggers journal on key pickup
+
+if ( GetStage MS06 >= 60 ) && ( GetStage MS06 < 80 )
+	setstage MS06 80
+endif
+
+end

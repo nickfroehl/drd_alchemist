@@ -1,0 +1,7 @@
+ScriptName FGC06ElidorScript
+
+Begin GameMode
+
+short ElidorWeapon
+
+End

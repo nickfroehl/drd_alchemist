@@ -1,0 +1,16 @@
+ScriptName SE10Cell5CrystalScript
+
+short doonce
+
+
+Begin Gamemode
+
+	if ( Doonce == 0 )
+		if ( SE10.Cell5Chime == 1 )
+			playgroup unequip 1
+			set doonce to 1
+		endif
+	endif
+
+End
+

@@ -1,0 +1,26 @@
+scn MG10SummonTrigZoneSCRIPT
+
+; Plays the summon effect and enables the undead in the room
+
+short triggered
+float timer
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		MG10Summon01REF.enable
+		MG10Summon02REF.enable
+		MG10Summon03REF.enable
+		MG10Summon05BossREF.enable
+
+		MG10MonsterSpawnSound01REF.PlaySound3D SPLConjurationCast
+		MG10MonsterSpawnSound02REF.PlaySound3D SPLConjurationCast
+
+		MG10Summon01FXREF.PME COHU
+		MG10Summon02FXREF.PME COHU
+		MG10Summon03FXREF.PME COHU
+		MG10Summon05BossFXREF.PME COHU
+	endif
+
+end

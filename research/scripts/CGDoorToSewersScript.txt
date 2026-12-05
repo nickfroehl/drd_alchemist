@@ -1,0 +1,12 @@
+scn CGDoorToSewersScript
+
+begin OnActivate
+
+Activate
+
+if IsActionRef player == 1
+	player.removeItem CGExitKey 1
+	player.scaonactor
+endif
+
+end

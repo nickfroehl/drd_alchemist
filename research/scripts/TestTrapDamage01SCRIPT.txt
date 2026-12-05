@@ -1,0 +1,16 @@
+scriptname  TestTrapDamage01SCRIPT
+
+short  sActivated
+
+float   fTrapDamage
+float   fTrapPushBack
+float   fTrapMinVelocity
+short    bTrapContinuous
+
+begin GameMode
+
+	if sActivated == 1
+    	 TrapUpdate
+	endif
+
+end

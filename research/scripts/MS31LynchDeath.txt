@@ -1,0 +1,28 @@
+Scriptname MS31LynchDeath
+
+short LynchGreet
+short Doonce
+
+begin gamemode
+
+;for initial forcegreet
+
+if LynchGreet == 0 
+	if ( LynchRef.GetDistance Player <= 200 ) && ( GetStage MS31 >=10 )
+		LynchRef.StartConversation player, Greeting
+		set LynchGreet to 1
+	endif
+endif
+
+if ( MS31.LynchFight == 1 ) && ( Doonce == 0 )
+	LynchRef.StartCombat Player
+	set Doonce to 1
+endif
+
+end
+
+;for NPC death to give journal
+
+begin OnDeath
+	setstage MS31 20
+end

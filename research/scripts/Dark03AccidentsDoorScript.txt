@@ -1,0 +1,13 @@
+Scriptname Dark03AccidentsDoorScript
+
+Begin OnActivate
+
+if IsActionRef player == 1
+if GetStage Dark03Accidents == 10
+	SetStage Dark03Accidents 15
+endif
+endif
+
+Activate
+
+End

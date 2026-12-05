@@ -1,0 +1,52 @@
+scn MQXivBlockRockSCRIPT
+
+short activated
+short open
+short next
+float timer
+ref mySelf
+ref myParent
+
+begin onActivate
+
+	if activated == 0
+		set myParent to getParentRef
+		set mySelf to getSelf
+		set activated to 1
+	endif
+
+	if isActionRef player == 1
+
+		if open == 0
+			message " The wall won't shift."
+		endif
+
+	elseif isActionRef mySelf == 0
+
+		if open == 0
+			playgroup forward 0
+			set open to 1
+		else
+			playgroup backward 1
+			set open to 0
+		endif
+
+		set timer to 0.5
+		set next to 1
+
+	endif
+
+end
+
+begin gameMode
+
+	if next == 1 && timer <= 0
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+	if timer > 0 
+		set timer to timer - getSecondsPassed
+	endif
+
+end

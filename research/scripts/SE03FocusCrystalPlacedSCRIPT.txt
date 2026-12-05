@@ -1,0 +1,11 @@
+scn SE03FocusCrystalPlacedSCRIPT	
+
+;This is used if the focus crystal that is now in place is activated
+
+begin onActivate
+
+	if isActionRef player == 1
+		message "The crystal is fixed in place and cannot be moved."
+	endif
+
+end

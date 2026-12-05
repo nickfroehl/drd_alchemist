@@ -1,0 +1,13 @@
+scn ActRockGreatForest01SCRIPT
+
+short activated
+
+begin onActivate
+
+	if isActionRef player == 0 && activated == 1
+		disableLinkedPathPoints
+		set activated to 1
+	endif
+
+end
+

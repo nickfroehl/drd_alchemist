@@ -1,0 +1,47 @@
+scn drdHandlerAlchemyClick
+
+short menu
+short id
+string_var tile
+short index
+short key
+
+;ref potion
+string_var sTemp
+
+begin Function { menu, tile, id }
+	if sv_Count "remove_button" tile
+		Let index := id - 100
+		let key := ar_Find index drd.aIndexesRemoved
+		if key == -99999
+			if eval (ar_Size drd.aIndexesRemoved) < drd.iMaxRemovedEffects
+				ar_Append drd.aIndexesRemoved index
+			endif
+		else
+			ar_Erase drd.aIndexesRemoved key
+		endif
+		tile_SetFloat "alchemy_background\effect_list\visible" 1040 1 1
+		Call drdFnCalculatePotionEffectsAll drd.rCreatedPotion
+		Call drdFnUIUpdatePotionEffects drd.rCreatedPotion
+	endif
+	if id == 14 ;Create Button
+		Call drdFnRemovePotionEffects drd.rCreatedPotion
+	endif
+	if id == 2
+		if tile_GetFloat "alchemy_background\name_background\name_text\visible" 1040 == 1
+			tile_SetFloat "alchemy_background\name_background\name_text\visible" 1040 2 1
+			ClickMenuButton "alchemy_background\name_background" 1040
+			Let sTemp := GetStringGameSetting sNamePotion
+			tile_SetString "alchemy_background\name_background\name_text\string|%z" sTemp 1040 1
+			SetTextEditString "%z" sTemp
+			ClickMenuButton "alchemy_background\name_background" 1040
+		endif
+	endif
+	if id == 2001
+		Call drdFnUIUpdateBatch 1
+	endif
+	if id == 2002
+		Call drdFnUIUpdateBatch 2
+	endif
+	sv_Destruct tile sTemp
+end

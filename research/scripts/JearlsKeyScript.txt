@@ -1,0 +1,6 @@
+ScriptName JearlsKeyScript
+;MQ07
+
+Begin OnAdd player
+	setstage MQ07 40
+end

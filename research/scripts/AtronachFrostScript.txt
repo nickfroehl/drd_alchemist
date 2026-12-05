@@ -1,0 +1,10 @@
+scn AtronachFrostScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals effectAtronachFrost
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals effectAtronachFrost
+end

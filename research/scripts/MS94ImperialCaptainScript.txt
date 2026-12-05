@@ -1,0 +1,131 @@
+scn MS94ImperialCaptainScript
+
+float timer
+float spawnTimer	; times spawning of new daedra from gate
+ref enemyRef		; parent should be set to daedra to attack
+short daedraCount		; used to figure out how many daedra to spawn
+short spawning		; 1 = animating towards spawn
+						; 0 = gate is idling
+short temp
+short dremoraSpawn	; 1 = start spawning him
+
+short deadDaedraCount		; keep track of how many are dead
+
+begin OnLoad
+	if getdisabled == 0 && ( getstage MQ16 >= 100 || getstage MS94 >= 90 )
+		setstage ms94 100
+		disable
+	endif
+	; when loading after gate is closed, setstage to 90
+	if getstage MS94 >= 80
+		setstage ms94 90
+	endif
+end
+
+begin gamemode
+	; DO NOTHING IF DISABLED
+	if getdisabled == 1
+		return
+	endif
+
+	if timer > 0
+		set timer to timer - getsecondspassed
+	endif
+	if spawnTimer > 0
+		set spawnTimer to spawnTimer - getsecondspassed
+	endif
+
+
+	if spawnTimer <= 0 && getstage ms94 >= 46 && spawning == 0
+		MS94OblivionGateRef.playgroup equip 1
+		set spawnTimer to .83
+		set spawning to 1
+	endif
+
+	if spawning == 1 && spawnTimer <= 0
+		if dremoraSpawn == 1
+			set spawning to 0	; done
+			set dremoraSpawn to 0;
+			MS94GateSpawnMarker.placeatme MS94LL1DremoraBossLvl100 1
+			setstage ms94 62
+		else
+			if daedraCount < 7
+				set spawning to 0	; ready to spawn again
+				if getrandompercent < 33
+					MS94GateSpawnMarker.placeatme MS94LL1DaedricBeastLvl100 1
+				else
+					MS94GateSpawnMarker.placeatme MS94LL1DaedricBeast100 1
+				endif
+			elseif daedraCount == 7
+				MS94GateSpawnMarker.placeatme MS94LL1DaedricBeastLvl100 1
+				set spawning to 2	; done
+				setstage ms94 55
+			endif
+			if daedraCount == 0 || daedraCount == 3 || daedraCount == 6 || daedraCount == 9
+				set spawnTimer to 5
+			else
+				set spawnTimer to 10
+			endif
+		endif
+		set daedraCount to daedraCount + 1
+	endif
+
+	if getquestrunning MS94 == 1 && getstage ms94 < 40 && getdistance player < 5000
+		setstage ms94 40
+	endif
+
+	; soldier reports
+	if getstage ms94 == 40 && getdistance MS94GuardSoldier < 200
+		setstage ms94 42
+		set timer to MS94GuardSoldier.sayTo MS94GuardCaptain OblivionGateConv
+	endif
+
+	; captain replies
+	if getstage ms94 == 42 && timer <= 0
+		setstage ms94 43
+		set timer to sayTo MS94GuardSoldier OblivionGateConv
+		set timer to timer + 5
+	endif
+
+	; Gate just opened, come on!
+	if getstage ms94 == 43 && timer <= 0
+		if getdistance player < 800
+			setstage ms94 44
+			set timer to sayTo player OblivionGateConv
+		else
+			setstage ms94 46
+		endif
+		setalert 1
+	endif
+
+	; captain done, move out
+	if getstage ms94 == 44 && timer <= 0
+		setstage ms94 46
+	endif
+
+	; trigger combat as player comes around corner
+	if getstage ms94 < 50 && E3CaptainTriggerMarker.getdistance player < 200
+		setstage ms94 50
+	endif
+
+	; Charge!
+	if getstage ms94 < 54 && getdistance E3DemoCaptainStartMarker < 200
+		set timer to Say OblivionGateConv
+		setstage ms94 54
+	endif
+
+	if getstage ms94 == 55 && deadDaedraCount >= 13
+		setstage ms94 56
+	endif
+
+	if getstage ms94 == 56 && getdistance player < 500 && getdistance E3DemoCaptainGateMarker < 150
+		setstage ms94 58
+		set timer to sayTo player OblivionGateConv
+		set timer to timer - .5
+	endif
+
+	if getstage ms94 == 58 && timer <= 0
+		setstage ms94 60
+	endif
+
+end

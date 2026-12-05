@@ -1,0 +1,9 @@
+ScriptName BrielusGaweyScript
+
+Begin GameMode
+	If Player.GetDistance ChestnutHandyBarnMarker < 1024
+		Set Horses.ICFollowPC to 1
+	Else
+		Set Horses.ICFollowPC to 0
+	EndIf
+End

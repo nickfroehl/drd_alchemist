@@ -1,0 +1,8 @@
+Scriptname FGC08EnrionScript
+
+Begin OnDeath
+
+set FGC08Prison.thievesdead to ( FGC08Prison.thievesdead + 1 )
+SetStage FGC08Prison 50
+
+End

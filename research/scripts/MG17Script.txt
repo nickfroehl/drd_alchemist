@@ -1,0 +1,229 @@
+Scriptname MG17Script
+
+;This handles all scripting and variables for quest MG17Ambush
+
+short talkedtoThalfin
+short Thalfinset
+short Iverset
+short Mereteset
+short doonce
+short Necrostage
+short FalcarFlee
+short FalcarCombat
+short FalcarConv
+short FalcarEval
+
+float timer
+float fQuestDelayTime
+
+
+begin gamemode
+
+
+if ( GetStage MG17Ambush < 10 )
+	return
+endif
+
+
+
+;Enable Battlemages at start of quest
+
+if ( doonce == 0 )
+	if ( GetStage MG17Ambush >= 10 )
+		ThalfinRef.Enable
+		IverRef.Enable
+		MereteRef.Enable
+		FalcarRef.moveto MG17NecroStartMark
+		FalcarRef.additem MG17BlackSoulGem 1
+		FalcarRef.additem LL0NPCWeapon0MagicDaggerLvl100 1
+		FalcarRef.enable
+		SetEssential Falcar 0
+		FalcarRef.SetFactionRank NecromancerFaction 1
+		FalcarRef.SetFactionRank MagesGuild -1
+		MG17Necro1.Enable
+		MG17Necro1.EvaluatePackage
+		MG17Necro1b.Enable
+		MG17Necro1b.EvaluatePackage
+		set fQuestDelayTime to 0.5
+		set doonce to 1
+	endif
+endif
+
+;Once player has spoken to Thalfin for the first time, move her to starting mark
+
+if ( GetStage MG17Ambush == 10 )
+	if ( talkedtoThalfin == 1 )
+		set talkedtoThalfin to 2
+		ThalfinRef.EvaluatePackage
+	elseif ( talkedtoThalfin == 2 )
+		if ( ThalfinRef.GetDistance MG17ThalfinMark < 200 )
+			set talkedtoThalfin to 3
+		endif
+	elseif ( talkedtoThalfin == 3 )
+		if ( ThalfinRef.GetDistance Player < 200 )
+			set talkedtoThalfin to 4
+			ThalfinRef.StartConversation player
+		endif
+	endif
+endif
+
+
+;Update the Battlemages with wander packages when they reach their positions
+
+if ( ThalfinRef.GetDistance MG17NorthMark < 100 )
+	if ( Thalfinset == 1 )
+		set Thalfinset to 3
+		ThalfinRef.EvaluatePackage
+	endif
+endif
+
+if ( ThalfinRef.Getdistance MG17SouthMark < 100 )
+	if ( Thalfinset == 2 )
+		set Thalfinset to 3
+		ThalfinRef.EvaluatePackage
+	endif
+endif
+
+if ( MereteRef.GetDistance MG17NorthMark < 100 )
+	if ( MereteSet == 1 )
+		set MereteSet to 3
+		MereteRef.EvaluatePackage
+	endif
+endif
+
+if ( MereteRef.GetDistance MG17SouthMark < 100 )
+	if ( MereteSet == 2 )
+		set MereteSet to 3
+		MereteRef.EvaluatePackage
+	endif
+endif
+
+if ( IverRef.GetDistance MG17NorthMark < 100 )
+	if ( Iverset == 1 )
+		set Iverset to 3
+		IverRef.EvaluatePackage
+	endif
+endif
+
+if ( IverRef.GetDistance MG17SouthMark < 100 )
+	if ( Iverset == 2 )
+		set Iverset to 3
+		IverRef.EvaluatePackage
+	endif
+endif
+
+;enable Falcar and other Necromancers when ambush is set
+if ( Necrostage == 0 )
+	if ( Thalfinset == 3 )
+		if ( Iverset == 3 )
+			if ( Mereteset == 3 )
+
+;run a timer to give the player a few seconds to get ready
+
+				if ( timer >= 5 )
+					set Necrostage to 1
+					set timer to 0
+					FalcarRef.EvaluatePackage
+					MG17FalcarEscortRef.Enable
+					MG17FalcarEscortRef.EvaluatePackage	
+				else
+					set timer to ( timer + GetSecondsPassed )
+				endif
+			endif
+		endif
+	endif
+endif		
+
+;Once Combat has started, update Falcar's package so he runs back into the ruins
+
+if ( FalcarFlee == 0 )
+	if ( MG17Necro1.GetCurrentAIPackage == 5 )
+		set FalcarFlee to 1
+		SetEssential Thalfin 0
+		SetEssential Iver 0
+		SetEssential Merete 0
+	elseif ( MG17Necro1b.GetCurrentAIPackage == 5 )
+		set FalcarFlee to 1
+		SetEssential Thalfin 0
+		SetEssential Iver 0
+		SetEssential Merete 0
+	elseif ( FalcarRef.GetCurrentAIPackage == 5 )
+		set FalcarFlee to 1
+		SetEssential Thalfin 0
+		SetEssential Iver 0
+		SetEssential Merete 0
+
+	endif
+endif
+
+if ( FalcarFlee == 1 )
+
+		set FalcarFlee to 2
+		FalcarRef.setav Aggression 0
+
+endif
+
+if ( FalcarFlee == 2 )
+		set FalcarFlee to 3
+		FalcarRef.EvaluatePackage
+		MG17FalcarEscortRef.EvaluatePackage
+
+endif
+
+;if Falcar is doing anything other than combat, stop and force flee package back on to him
+;this behavior stops when he reaches his spot in the ruins and stage updates to 30
+
+if ( GetStage MG17Ambush >= 10 ) && ( GetStage MG17Ambush < 30 )
+	if ( FalcarFlee == 3 )
+		if ( FalcarRef.GetCurrentAiProcedure != 0 )
+			FalcarRef.StopCombatAlarmonActor
+			FalcarRef.EvaluatePackage
+		endif
+		if ( FalcarRef.IsInCombat == 1 )	
+			FalcarRef.StopCombatAlarmonActor
+			FalcarRef.EvaluatePackage
+		endif
+	
+
+		if ( FalcarRef.GetDistance MG17NecroStartMark < 600 )
+			FalcarRef.Moveto MG17FalcarMark
+			FalcarRef.SetAV Confidence 100
+			SetStage MG17Ambush 30
+			FalcarRef.SetAV Aggression 10
+			FalcarRef.StopCombatAlarmonActor
+		endif
+	endif
+endif
+
+
+;Have Falcar start combat after speaking to the player
+
+if ( GetStage MG17Ambush == 30 )
+	if ( FalcarRef.GetinCell Silorn03 == 1 )
+		if ( FalcarConv == 0 )
+			if ( FalcarRef.GetDistance Player < 500 )
+				FalcarRef.Startconversation Player
+				set FalcarConv to 1
+			endif
+		endif
+	endif
+endif
+
+if ( FalcarCombat == 1 )
+	FalcarRef.StartCombat Player
+	set FalcarCombat to 2
+endif
+
+
+;Update Quest Stage to 90 when player has the soul gem
+
+if ( GetStage MG17Ambush >= 20 )
+	if ( Player.GetItemCount Mg17BlackSoulGem > 0 )
+		SetStage MG17Ambush 90
+		Silorn01to03C.unlock
+	endif
+endif
+
+
+
+End

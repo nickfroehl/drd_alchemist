@@ -1,0 +1,40 @@
+scn TrigZoneOblivionMQ14GateRight
+; Activates linked Parent object once
+; Any object will activate this (arrows, havok objects)
+
+short triggered
+ref target
+ref mySelf
+short Aopen
+short Bopen
+
+begin onTrigger
+	if triggered == 0
+		if OblivionSwithMQ14Right.GatesOpen == 1 && Aopen == 0
+			set target to getParentRef
+			set mySelf to getSelf
+			target.activate mySelf 1
+			set Aopen to 1
+		endif
+
+		if OblivionSwithMQ14Left.GatesOpen == 1 && Bopen == 0
+			set target to getParentRef
+			set mySelf to getSelf
+			target.activate mySelf 1
+			set Bopen to 1
+		endif
+	endif
+
+	if Aopen == 1 && Bopen == 1
+		set triggered to 1
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+	set Aopen to 0
+	set Bopen to 0
+
+end

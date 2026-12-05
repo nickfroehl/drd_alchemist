@@ -1,0 +1,105 @@
+scriptname MG05AScript
+
+
+short doonce
+short teekeeushasbook
+short Earanahasbook
+short packagerunning
+short startday
+short currentday
+short Earanaready
+short teekeeussayonce
+
+begin gamemode
+
+;Teekeeus places book in chest in his room for safe-keeping (placed here since at this point, quest MG05Fingers has ended)
+
+if ( GetStage MG05Fingers == 100 )
+
+	if ( teekeeushasbook == 0 )
+		if ( Teekeeus01.getitemcount "MG05FingersMiscBook" == 1 )
+			set teekeeushasbook to 1
+		endif
+	elseif ( teekeeushasbook == 1 )
+		if ( packagerunning == 0 )
+			Teekeeus01.EvaluatePackage
+			if ( Teekeeus01.GetIsCurrentPackage MG05ATeekeeusSecuresBook == 1 )
+				set packagerunning to 1
+			endif
+		endif
+		if ( Teekeeus01.GetDistance MS19TeekeeusChest01 < 200 )
+			if ( Teekeeus01.getitemcount MG05FingersMiscBook == 1 )
+				set teekeeushasbook to 3
+				Teekeeus01.removeitem MG05FingersMiscBook 1
+				MS19TeekeeusChest01.additem MG05FingersMiscBook 1
+			endif
+		endif
+	endif
+endif
+
+
+;Earana places book in HER chest in Grey Mare (alternate ending to quest MG05Fingers)
+
+if ( GetStage MG05Fingers == 200 )
+
+
+	if ( Earanahasbook == 1 )
+		if ( packagerunning == 0 )
+			Earana01.EvaluatePackage
+			if ( Earana01.GetIsCurrentPackage MG05AEaranaSecuresBook == 1 )
+				set packagerunning to 1
+			endif
+		endif
+		if ( Earana01.GetDistance GreyMareChest2 < 200 )
+			if ( Earana01.getitemcount MG05FingersMiscBook == 1 )
+				set Earanahasbook to 3
+				Earana01.removeitem MG05FingersMiscBook 1
+				GreyMareChest2.additem MG05FingersMiscBook 1
+			endif
+		endif
+	endif
+endif
+
+;Update Quest Stage when player has stolen the book from either Teekeeus or Earana
+
+if ( GetStage MG05A == 15 )
+	if ( Player.Getitemcount MG05FingersMiscBook == 1 )
+		SetStage MG05A 25
+	endif
+elseif ( GetStage MG05A == 10 )
+	if ( Player.GetItemCount MG05FingersMiscBook == 1 )
+		SetStage MG05A 20
+	endif
+endif
+
+
+
+;Run a timer after delivering the book to Earana
+if ( doonce == 0 )
+	if ( GetStage MG05Fingers == 200 && GetStage MG05A < 10 )
+		set startday to GameDaysPassed
+		set doonce to 1
+	endif
+elseif doonce == 1
+	set currentday to GameDaysPassed
+	if ( currentday > startday )
+		set Earanaready to 1
+		set doonce to 2
+	endif
+endif
+
+
+if ( GetStage MG05A == 30 )
+		set startday to GameDaysPassed
+	set doonce to 1
+	if doonce == 1
+		set currentday to GameDaysPassed
+		if ( currentday > startday )
+			set Earanaready to 1
+			set doonce to 2
+		endif
+	endif
+endif
+
+
+End

@@ -1,0 +1,23 @@
+Scriptname MS31LoadDoorScript
+
+short Doonce
+
+begin OnActivate
+
+if ( IsActionRef Player == 1 )
+	Messagebox "This door is sealed and cannot be opened."
+elseif ( GetStage MS31 >= 75 ) && ( GetStage MS31 < 80 ) && ( IsActionRef SeleneRef == 1 )
+	Activate
+endif
+
+end
+
+begin gamemode
+
+if  ( GetStage MS31 >= 75 ) && ( SeleneRef.GetInCell ICWaterfrontTheBloatedFloatLoadRoom == 1 ) && ( Doonce == 0 )
+	setstage MS31 78
+	SeleneRef.Disable
+	set Doonce to 1
+endif
+
+end

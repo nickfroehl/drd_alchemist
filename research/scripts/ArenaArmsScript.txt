@@ -1,0 +1,14 @@
+Scriptname ArenaArmsScript
+
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+if ( getdead == 1 )
+	MessageBox "Arena combatants may not loot the weapons or shields from their fallen opponents!"
+endif
+
+endif
+
+End

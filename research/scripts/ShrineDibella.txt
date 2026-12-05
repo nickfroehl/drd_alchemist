@@ -1,0 +1,42 @@
+ScriptName ShrineDibella
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+	if FameDibella < GetPCFame
+		MessageBox "Love beauty and honor its mysteries. Pray at my chapel altars to receive my blessings."
+		Cast ShrineDibellaPersonality Player
+		set FameDibella to GetPCFame
+	else
+		MessageBox "Seek greater fame to be judged worthy."
+	endif
+
+endif
+
+if FameAkatosh > 0 && HasGrace == 0
+	if FameArkay > 0 
+		if FameDibella > 0 
+			if FameJulianos > 0 
+				if FameKynareth > 0 
+					if FameMara > 0 
+						if FameStendarr > 0 
+							if FameTiberSeptim > 0 
+								if FameZenithar > 0 
+
+									MessageBox "Rejoice! You've completed the Pilgrimage of the Nine Wayshrines, and gained the new Power of Pilgrim's Grace."
+									player.addspell AbPilgrimsGrace
+									set HasGrace to 1
+
+								endif
+							endif
+						endif
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+
+
+end

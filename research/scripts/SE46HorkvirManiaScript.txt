@@ -1,0 +1,21 @@
+scn SE46HorkvirManiaScript
+
+Begin OnDeath
+;sets variable to check whether Mania or Dementia version of NPC is killed for SE46
+if ( SE46.HorkvirVAR == 0 )
+	set SE46.HorkvirVAR to 1
+endif
+
+if ( SE46.sidechosen == 2 ) && ( GetStage SE46 < 200 )
+	SetStage SE46 210
+endif
+
+if ( SE46.sidechosen == 0 )
+	if ( GetStage SE46 < 10 ) 
+		StopQuest SE46
+	else
+		;SetStage SE46 210
+	endif
+endif
+
+End

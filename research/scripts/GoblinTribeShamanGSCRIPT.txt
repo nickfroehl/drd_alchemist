@@ -1,0 +1,9 @@
+scn GoblinTribeShamanGSCRIPT
+
+begin OnDeath player
+	setfactionreaction goblintribeg playerfaction 100
+	player.scaonactor
+end
+
+
+

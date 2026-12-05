@@ -1,0 +1,89 @@
+ScriptName DANocturnalStatueScript
+
+short NocturnalSpeech
+short button
+short messageOn
+float timer
+
+;This section will control what happens when the player activates the statue
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if ( GetStage DANocturnal < 20 ) && ( Player.GetLevel >= 10 )
+	set NocturnalSpeech to 1
+elseif ( GetStage DANocturnal == 60 )
+	set NocturnalSpeech to 7
+elseif ( Player.GetLevel < 10 )
+	MessageBox "Nocturnal demands a more powerful champion to begin this quest."
+endif
+
+endif
+
+End
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+set timer to ( timer - GetSecondsPassed )
+
+if ( timer <= 0 )
+	if ( GetStage DANocturnal <= 10 )
+		if ( NocturnalSpeech == 1 )
+			DisablePlayerControls
+			;PLAY AUDIO
+			set timer to DANocturnalShrineRef.say DANocturnalSpeech 1 DANocturnalVoice 1
+			set NocturnalSpeech to 2
+		elseif ( NocturnalSpeech == 2 )
+			;PLAY AUDIO2
+			set timer to DANocturnalShrineRef.say DANocturnalSpeech 1 DANocturnalVoice 1
+			set NocturnalSpeech to 3
+		elseif ( NocturnalSpeech == 3 )
+			;PLAY AUDIO3
+			set timer to DANocturnalShrineRef.say DANocturnalSpeech 1 DANocturnalVoice 1
+			set NocturnalSpeech to 4
+		elseif ( NocturnalSpeech == 4 )
+			;PLAY AUDIO4
+			set timer to DANocturnalShrineRef.say DANocturnalSpeech 1 DANocturnalVoice 1
+			set NocturnalSpeech to 5
+		elseif ( NocturnalSpeech == 5 )
+			;PLAY AUDIO5
+			set timer to DANocturnalShrineRef.say DANocturnalSpeech 1 DANocturnalVoice 1
+			set NocturnalSpeech to 6
+		elseif ( NocturnalSpeech == 6 )
+			EnablePlayerControls
+			SetStage DANocturnal 20
+			AddTopic LeyawiinTopic
+			AddTopic EyeofNocturnalTOPIC
+		endif
+	elseif ( GetStage DANocturnal == 60 ) && ( player.GetItemCount DANocturnalEye == 0 )
+		messagebox "You have not brought the Eye of Nocturnal."
+	elseif ( GetStage DANocturnal == 60 ) && ( player.GetItemCount DANocturnalEye > 0 )
+		if ( NocturnalSpeech == 7 )
+			DisablePlayerControls
+			;PLAY END AUDIO1
+			set timer to DANocturnalShrineRef.say DANocturnalSpeech 1 DANocturnalVoice 1
+			set NocturnalSpeech to 8
+		elseif ( NocturnalSpeech == 8 )
+			;PLAY END AUDIO2
+			set timer to DANocturnalShrineRef.say DANocturnalSpeech 1 DANocturnalVoice 1
+			set NocturnalSpeech to 9
+		elseif ( NocturnalSpeech == 9 )
+			EnablePlayerControls
+			SetStage DANocturnal 100
+			Player.AddItem DASkeletonKey 1
+			Player.Removeitem DANocturnalEye 1
+			ModPCFame 1
+		endif
+	endif
+endif
+
+End
+
+
+
+
+
+

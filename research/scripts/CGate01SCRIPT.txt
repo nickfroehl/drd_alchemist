@@ -1,0 +1,72 @@
+scn CGate01SCRIPT
+
+; activated by linked child
+; activates optionally linked parent after 1 sec delay
+
+short init
+short open
+short next
+short busy
+float timer
+ref mySelf
+ref myParent
+
+begin onActivate
+
+	if isActionRef player == 1 
+		if open == 0
+			if player.getitemcount MQ15OrthesKey == 0
+				message "This gate requires a key."
+			else
+				player.removeitem MQ15OrthesKey 1
+				playgroup forward 0
+				set open to 1
+				enableLinkedPathPoints
+			endif
+		endif
+	else
+		if open == 0
+			playgroup forward 0
+			set open to 1
+			enableLinkedPathPoints
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	if init == 0
+		; set up ref vars
+		set mySelf to getSelf
+		set myParent to getParentRef
+		; prepare linked pathsgrid points
+		disableLinkedPathPoints
+		set init to 1
+	endif
+
+	; daisy-chain activation
+	if next == 1 && timer <=0
+		set next to 0
+		myParent.activate mySelf 1
+	endif
+
+	if isAnimPlaying == 0 && busy == 1
+		set busy to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set open to 0
+	set next to 0
+	set busy to 0
+	disableLinkedPathPoints
+
+end

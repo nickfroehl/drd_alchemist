@@ -1,0 +1,16 @@
+scn MS46RewardChestSCRIPT
+
+; chest replenishes itself every week
+short lastDay
+short reward
+
+begin OnLoad
+	if gameDaysPassed > lastDay + 7
+		set lastDay to gameDaysPassed
+		removeallitems
+		set reward to 10 * player.getlevel
+		set reward to reward + getrandompercent / 5
+		additem gold001 reward
+	endif
+end
+

@@ -1,0 +1,8 @@
+ScriptName FathisArenScript
+
+Begin OnDeath Player
+	If GetStage TG09Arrow < 26
+		Set TG09Arrow.TotalDead to TG09Arrow.TotalDead + 1
+		SetStage TG09BloodPrice 90
+	EndIf
+End

@@ -1,0 +1,92 @@
+Scriptname ArenaAnnouncerScript
+
+short Boot
+short ChampFight
+short PlayTwo
+float Timer1
+short FirstBreak
+float fQuestDelayTime
+short ChampVictory
+
+
+Begin GameMode
+
+;this plays the announcer sound file for the appropriate city
+if Arena.GateDown == 0
+	if Arena.FightOver == 0
+		if Arena.Announce == 0
+			if Arena.CityAnnounced == 0 
+				if Arena.ReadyMatch == 1 && ArenaMatchPlayerRef.GetDistance Player <= 400
+					ArenaMatchPlayerRef.Say Announcer 1 ArenaMouth 1  
+					set Arena.CityAnnounced to 1
+					;set fQuestDelayTime to .5
+				endif
+			endif
+		endif
+	endif
+endif
+
+
+if Arena.GateDown == 0
+	If Arena.FightOver == 0
+		If Arena.Announce == 0
+			if Arena.CityAnnounced == 1
+				set Arena.CityTimer to ( Arena.CityTimer + GetSecondsPassed )
+				player.SetFactionRank Arenaplayer, 0
+			endif
+		endif
+	endif
+endif
+ 
+
+;this unlocks the Blue Team gate after the announcer has said a few words about the fight -- Chorrol
+if Arena.GateDown == 0
+	If Arena.FightOver == 0
+		If Arena.Announce == 0
+			if Arena.CityTimer > 6.8
+				ArenaMatchPlayerRef.Say Announcer 1 ArenaMouth 1  
+				set Arena.GateDownFight to 1
+				Set Arena.Announce to 1
+				set Arena.CityTimer to 0	
+			endif
+		endif
+	endif
+endif
+
+if Arena.Disqualified == 1 
+	ArenaMatchPlayerRef.Say Announcer 1 ArenaMouth 1
+	Playsound "AMBArenaCrowdBoo"
+	set Arena.Disqualified to 2
+	set Arena.AnnounceWin to 1
+	set PlayTwo to 1
+endif		
+		 
+
+if PlayTwo == 1
+	set Timer1 to ( Timer1 + GetSecondsPassed )
+endif
+
+if FirstBreak == 0
+	if Timer1 > 12		
+		set PlayTwo to 2 
+		set Timer1 to 0
+		set FirstBreak to 1
+	endif
+endif
+
+
+if PlayTwo == 2 
+	ArenaMatchPlayerRef.Say Announcer 1 ArenaMouth 1
+	set PlayTwo to 3	 
+endif
+
+
+If Arena.FightOver == 1 && Arena.AnnounceWin == 0 && player.GetFactionRank ArenaCombatants <= 6  
+			ArenaMatchPlayerRef.Say Announcer 1 ArenaMouth 1
+			Playsound "AMBArenaCrowdCheerWin"
+			Set Arena.AnnounceWin to 1
+			set fQuestDelayTime to 0
+endif
+ 
+
+End

@@ -1,0 +1,65 @@
+scn SEUlfriSCRIPT
+
+short hatePlayer
+float deathTimer	; used to time suicide
+
+
+begin OnDeath
+	set SE06.DeadSeducers to SE06.DeadSeducers + 1
+	setstage SE06 120
+	if SE06.DeadSeducers >= SE06.TotalSeducers && getstage SE06 < 150
+		setstage SE06 140
+	elseif getstage SE06 >= 150
+		;commented out to allow time for Ulfri to die before journal pop. moved to flame script
+		;setstage SE06 175
+	endif
+end
+
+; trigger suicide animation
+begin OnPackageEnd SE06CommanderToSuicide
+	if getStage SE06 < 160
+		setstage SE06 160
+		set deathTimer to 2.8
+		evp
+	endif
+end
+
+begin OnStartCombat
+	if getstage SE06 >= 105 && hatePlayer == 0
+		if SE06.GSDeployment == 0 && SE06.DSDeployment == 1
+			; make her hate player
+			set hatePlayer to 1
+			moddisposition player -100
+			if getdetectionlevel player >= 3
+				sayTo player SE06ShoutBetrayal
+				setfactionreaction SE06DarkSeducerFaction playerFaction -100
+				startcombat player
+			endif
+		endif
+	endif
+end
+
+begin OnStartCombat player
+	if hatePlayer == 1
+		sayTo player SE06ShoutBetrayal
+		setfactionreaction SE06DarkSeducerFaction playerFaction -100
+		set hatePlayer to 2
+	endif
+end
+
+begin gamemode
+	if getdead == 1
+		return
+	endif
+
+	if deathTimer > 0
+		set deathTimer to deathTimer - getSecondsPassed
+	else
+		if getStage SE06 == 160
+			setstage SE06 162
+			set deathTimer to 1
+		elseif getStage SE06 == 162
+			kill
+		endif
+	endif
+end

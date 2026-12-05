@@ -1,0 +1,17 @@
+Scriptname FGC10TrollScript
+
+Begin OnDeath
+
+set FGC10Swamp.trollsdead to ( FGC10Swamp.trollsdead + 1 )
+
+End
+
+Begin GameMode
+
+;if ( GetDisabled == 0 ) && ( FGC10ActivateMe.tempvar == 0 )
+;	Disable
+;elseif ( GetDisabled == 1 ) && ( FGC10ActivateME.tempvar == 1 )
+;	Enable
+;endif
+
+End

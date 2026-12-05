@@ -1,0 +1,15 @@
+ScriptName BookArmorersChallengeScript
+
+
+Begin OnActivate
+
+
+if ( GinWulmRef.bookread == 0 )
+	set GinWulmRef.bookread to 1
+	Activate
+else
+	Activate
+endif
+
+
+End

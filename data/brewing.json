@@ -1,0 +1,913 @@
+{
+  "magic": {
+    "BW08": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "Z019": {
+      "flags": 262418,
+      "base_cost": 195.0
+    },
+    "Z018": {
+      "flags": 262418,
+      "base_cost": 75.5
+    },
+    "Z017": {
+      "flags": 262418,
+      "base_cost": 32.5
+    },
+    "Z016": {
+      "flags": 262418,
+      "base_cost": 22.0
+    },
+    "Z015": {
+      "flags": 272658,
+      "base_cost": 22.0
+    },
+    "BW06": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "BW05": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "BW04": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "BW03": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "BW02": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "BW01": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "BW07": {
+      "flags": 65810,
+      "base_cost": 1.0
+    },
+    "Z011": {
+      "flags": 270610,
+      "base_cost": 0.0
+    },
+    "Z010": {
+      "flags": 270610,
+      "base_cost": 1.0
+    },
+    "Z008": {
+      "flags": 272658,
+      "base_cost": 175.0
+    },
+    "Z007": {
+      "flags": 272658,
+      "base_cost": 123.33000183105469
+    },
+    "Z009": {
+      "flags": 270610,
+      "base_cost": 1.0
+    },
+    "Z006": {
+      "flags": 272658,
+      "base_cost": 61.0
+    },
+    "Z014": {
+      "flags": 272658,
+      "base_cost": 150.0
+    },
+    "Z013": {
+      "flags": 272658,
+      "base_cost": 87.5
+    },
+    "Z012": {
+      "flags": 272658,
+      "base_cost": 45.0
+    },
+    "DARK": {
+      "flags": 16777330,
+      "base_cost": 0.0
+    },
+    "RALY": {
+      "flags": 16784482,
+      "base_cost": 0.029999999329447746
+    },
+    "FRNZ": {
+      "flags": 16784482,
+      "base_cost": 0.03999999910593033
+    },
+    "CHRM": {
+      "flags": 16780386,
+      "base_cost": 0.20000000298023224
+    },
+    "CALM": {
+      "flags": 16780390,
+      "base_cost": 0.4699999988079071
+    },
+    "DEMO": {
+      "flags": 1090526310,
+      "base_cost": 0.49000000953674316
+    },
+    "MYHL": {
+      "flags": 139538,
+      "base_cost": 110.0
+    },
+    "POSN": {
+      "flags": 8388608,
+      "base_cost": 0.0
+    },
+    "Z005": {
+      "flags": 270610,
+      "base_cost": 47.29999923706055
+    },
+    "Z004": {
+      "flags": 270610,
+      "base_cost": 1.0
+    },
+    "Z003": {
+      "flags": 270610,
+      "base_cost": 45.0
+    },
+    "Z002": {
+      "flags": 270610,
+      "base_cost": 33.29999923706055
+    },
+    "Z001": {
+      "flags": 270610,
+      "base_cost": 13.0
+    },
+    "REAN": {
+      "flags": 268568416,
+      "base_cost": 10.0
+    },
+    "ZXIV": {
+      "flags": 272658,
+      "base_cost": 200.0
+    },
+    "ZWRL": {
+      "flags": 272658,
+      "base_cost": 260.0
+    },
+    "ZSPD": {
+      "flags": 272658,
+      "base_cost": 195.0
+    },
+    "ZSKH": {
+      "flags": 272658,
+      "base_cost": 66.0
+    },
+    "ZSKC": {
+      "flags": 272658,
+      "base_cost": 152.0
+    },
+    "ZSKA": {
+      "flags": 272658,
+      "base_cost": 32.5
+    },
+    "ZHDZ": {
+      "flags": 272658,
+      "base_cost": 56.0
+    },
+    "ZDRL": {
+      "flags": 272658,
+      "base_cost": 157.13999938964844
+    },
+    "MYTH": {
+      "flags": 139538,
+      "base_cost": 120.0
+    },
+    "ABHE": {
+      "flags": 16791589,
+      "base_cost": 16.0
+    },
+    "ABSK": {
+      "flags": 538663,
+      "base_cost": 2.0999999046325684
+    },
+    "ABSP": {
+      "flags": 16791589,
+      "base_cost": 7.5
+    },
+    "ABAT": {
+      "flags": 1062951,
+      "base_cost": 0.949999988079071
+    },
+    "BABO": {
+      "flags": 141586,
+      "base_cost": 12.0
+    },
+    "ABFA": {
+      "flags": 16791589,
+      "base_cost": 6.0
+    },
+    "BACU": {
+      "flags": 141586,
+      "base_cost": 12.0
+    },
+    "BAGA": {
+      "flags": 141586,
+      "base_cost": 8.0
+    },
+    "BAGR": {
+      "flags": 141586,
+      "base_cost": 12.0
+    },
+    "BAHE": {
+      "flags": 141586,
+      "base_cost": 12.0
+    },
+    "BASH": {
+      "flags": 141586,
+      "base_cost": 18.0
+    },
+    "BRDN": {
+      "flags": 16784499,
+      "base_cost": 0.20999999344348907
+    },
+    "BWAX": {
+      "flags": 76050,
+      "base_cost": 39.0
+    },
+    "BWBO": {
+      "flags": 76050,
+      "base_cost": 95.0
+    },
+    "BWDA": {
+      "flags": 76050,
+      "base_cost": 14.0
+    },
+    "BWMA": {
+      "flags": 76050,
+      "base_cost": 91.0
+    },
+    "BWSW": {
+      "flags": 76050,
+      "base_cost": 235.0
+    },
+    "CHML": {
+      "flags": 16783482,
+      "base_cost": 0.6299999952316284,
+      "alchemy_cost": 2.55
+    },
+    "COCR": {
+      "flags": 1073749090,
+      "base_cost": 0.6000000238418579
+    },
+    "COHU": {
+      "flags": 1073749090,
+      "base_cost": 0.75
+    },
+    "CUDI": {
+      "flags": 2544,
+      "base_cost": 1400.0
+    },
+    "CUPA": {
+      "flags": 2544,
+      "base_cost": 500.0
+    },
+    "CUPO": {
+      "flags": 2544,
+      "base_cost": 600.0
+    },
+    "DGAT": {
+      "flags": 1055861,
+      "base_cost": 100.0
+    },
+    "DGFA": {
+      "flags": 16784501,
+      "base_cost": 4.400000095367432
+    },
+    "DGHE": {
+      "flags": 553655413,
+      "base_cost": 12.0
+    },
+    "DGSP": {
+      "flags": 16782453,
+      "base_cost": 2.450000047683716
+    },
+    "DIAR": {
+      "flags": 15477,
+      "base_cost": 6.199999809265137
+    },
+    "DIWE": {
+      "flags": 15477,
+      "base_cost": 6.199999809265137
+    },
+    "DRAT": {
+      "flags": 1055863,
+      "base_cost": 0.699999988079071
+    },
+    "DRFA": {
+      "flags": 16784503,
+      "base_cost": 0.18000000715255737
+    },
+    "DRHE": {
+      "flags": 16784503,
+      "base_cost": 0.8999999761581421
+    },
+    "DRSK": {
+      "flags": 531575,
+      "base_cost": 0.6499999761581421
+    },
+    "DRSP": {
+      "flags": 16784503,
+      "base_cost": 0.18000000715255737
+    },
+    "DSPL": {
+      "flags": 6384,
+      "base_cost": 3.5999999046325684
+    },
+    "DTCT": {
+      "flags": 2164267026,
+      "base_cost": 0.07999999821186066
+    },
+    "FIDG": {
+      "flags": 553655413,
+      "base_cost": 7.5
+    },
+    "FISH": {
+      "flags": 16784506,
+      "base_cost": 0.949999988079071,
+      "alchemy_cost": 1.3
+    },
+    "FOAT": {
+      "flags": 1055858,
+      "base_cost": 0.6000000238418579,
+      "alchemy_cost": 0.515
+    },
+    "FOFA": {
+      "flags": 16784498,
+      "base_cost": 0.03999999910593033,
+      "alchemy_cost": 0.0304
+    },
+    "FOHE": {
+      "flags": 16784498,
+      "base_cost": 0.14000000059604645,
+      "alchemy_cost": 0.065
+    },
+    "FOMM": {
+      "flags": 16786450,
+      "base_cost": 0.03999999910593033
+    },
+    "FOSK": {
+      "flags": 531570,
+      "base_cost": 0.6000000238418579
+    },
+    "FOSP": {
+      "flags": 16784498,
+      "base_cost": 0.15000000596046448,
+      "alchemy_cost": 0.043
+    },
+    "FRDG": {
+      "flags": 117447797,
+      "base_cost": 7.400000095367432
+    },
+    "FRSH": {
+      "flags": 16784506,
+      "base_cost": 0.949999988079071,
+      "alchemy_cost": 1.3
+    },
+    "FTHR": {
+      "flags": 16783478,
+      "base_cost": 0.009999999776482582
+    },
+    "INVI": {
+      "flags": 16779634,
+      "base_cost": 40.0,
+      "alchemy_cost": 67.0
+    },
+    "LGHT": {
+      "flags": 2147489906,
+      "base_cost": 0.050999999046325684,
+      "alchemy_cost": 0.21
+    },
+    "LISH": {
+      "flags": 16784506,
+      "base_cost": 0.949999988079071,
+      "alchemy_cost": 1.3
+    },
+    "LOCK": {
+      "flags": 14560,
+      "base_cost": 30.0
+    },
+    "NEYE": {
+      "flags": 16783634,
+      "base_cost": 22.0,
+      "alchemy_cost": 11.18
+    },
+    "OPEN": {
+      "flags": 14528,
+      "base_cost": 4.300000190734863
+    },
+    "PARA": {
+      "flags": 16780659,
+      "base_cost": 475.0,
+      "alchemy_cost": 285.0
+    },
+    "REAT": {
+      "flags": 1050736,
+      "base_cost": 38.0
+    },
+    "REDG": {
+      "flags": 16780314,
+      "base_cost": 2.5,
+      "alchemy_cost": 4.05
+    },
+    "REFA": {
+      "flags": 16779376,
+      "base_cost": 2.0
+    },
+    "REHE": {
+      "flags": 16779376,
+      "base_cost": 10.0,
+      "alchemy_cost": 5.8
+    },
+    "RESP": {
+      "flags": 16779376,
+      "base_cost": 2.5,
+      "alchemy_cost": 4.0
+    },
+    "RFLC": {
+      "flags": 16779386,
+      "base_cost": 3.5,
+      "alchemy_cost": 5.8
+    },
+    "RSDI": {
+      "flags": 16783482,
+      "base_cost": 0.5,
+      "alchemy_cost": 0.109
+    },
+    "RSFI": {
+      "flags": 16783474,
+      "base_cost": 0.5,
+      "alchemy_cost": 0.8
+    },
+    "RSFR": {
+      "flags": 16783474,
+      "base_cost": 0.5,
+      "alchemy_cost": 0.8
+    },
+    "RSMA": {
+      "flags": 16779386,
+      "base_cost": 2.0
+    },
+    "RSNW": {
+      "flags": 16778362,
+      "base_cost": 1.5
+    },
+    "RSPA": {
+      "flags": 16783474,
+      "base_cost": 0.75,
+      "alchemy_cost": 0.21
+    },
+    "RSPO": {
+      "flags": 16783482,
+      "base_cost": 0.5,
+      "alchemy_cost": 0.8
+    },
+    "RSSH": {
+      "flags": 16783474,
+      "base_cost": 0.5,
+      "alchemy_cost": 0.8
+    },
+    "SABS": {
+      "flags": 16779378,
+      "base_cost": 3.0
+    },
+    "SEFF": {
+      "flags": 8560,
+      "base_cost": 0.0
+    },
+    "SHDG": {
+      "flags": 620764277,
+      "base_cost": 7.800000190734863
+    },
+    "SHLD": {
+      "flags": 16784506,
+      "base_cost": 0.44999998807907104,
+      "alchemy_cost": 0.8
+    },
+    "SLNC": {
+      "flags": 16784755,
+      "base_cost": 60.0,
+      "alchemy_cost": 95.0
+    },
+    "STMA": {
+      "flags": 16785682,
+      "base_cost": 0.0
+    },
+    "STRP": {
+      "flags": 15715,
+      "base_cost": 30.0
+    },
+    "SUDG": {
+      "flags": 8212,
+      "base_cost": 9.0
+    },
+    "TELE": {
+      "flags": 2298481218,
+      "base_cost": 0.49000000953674316
+    },
+    "TURN": {
+      "flags": 7267,
+      "base_cost": 0.08299999684095383
+    },
+    "VAMP": {
+      "flags": 8338,
+      "base_cost": 0.0
+    },
+    "WABR": {
+      "flags": 16783730,
+      "base_cost": 14.5,
+      "alchemy_cost": 11.18
+    },
+    "WAWA": {
+      "flags": 16783730,
+      "base_cost": 13.0,
+      "alchemy_cost": 16.77
+    },
+    "WKDI": {
+      "flags": 16784511,
+      "base_cost": 0.11999999731779099
+    },
+    "WKFI": {
+      "flags": 16784511,
+      "base_cost": 0.10000000149011612
+    },
+    "WKFR": {
+      "flags": 16784511,
+      "base_cost": 0.10000000149011612
+    },
+    "WKMA": {
+      "flags": 16784511,
+      "base_cost": 0.25
+    },
+    "WKNW": {
+      "flags": 16784511,
+      "base_cost": 0.25
+    },
+    "WKPO": {
+      "flags": 16784511,
+      "base_cost": 0.10000000149011612
+    },
+    "WKSH": {
+      "flags": 16784511,
+      "base_cost": 0.10000000149011612
+    },
+    "ZCLA": {
+      "flags": 272658,
+      "base_cost": 75.55999755859375
+    },
+    "ZDAE": {
+      "flags": 272658,
+      "base_cost": 123.33000183105469
+    },
+    "ZDRE": {
+      "flags": 272658,
+      "base_cost": 72.5
+    },
+    "ZFIA": {
+      "flags": 272658,
+      "base_cost": 45.0
+    },
+    "ZFRA": {
+      "flags": 272658,
+      "base_cost": 102.86000061035156
+    },
+    "ZGHO": {
+      "flags": 272658,
+      "base_cost": 22.0
+    },
+    "ZLIC": {
+      "flags": 272658,
+      "base_cost": 350.0
+    },
+    "ZSCA": {
+      "flags": 272658,
+      "base_cost": 30.0
+    },
+    "ZSKE": {
+      "flags": 272658,
+      "base_cost": 11.25
+    },
+    "ZSTA": {
+      "flags": 272658,
+      "base_cost": 125.0
+    },
+    "ZWRA": {
+      "flags": 272658,
+      "base_cost": 87.5
+    },
+    "ZZOM": {
+      "flags": 272658,
+      "base_cost": 16.670000076293945
+    }
+  },
+  "settings": {
+    "fMagicDurMagBaseCostMult": 0.1,
+    "fActorLuckSkillMult": 0.4,
+    "iActorLuckSkillBase": -20,
+    "fPotionT2AleDurMult": -0.015,
+    "fPotionT3AleMagMult": -0.02,
+    "fPotionT1RetDurMult": 0.02,
+    "fPotionT1CalDurMult": 0.0,
+    "fPotionT1AleMagMult": 0.0,
+    "fPotionT1AleDurMult": -0.025,
+    "fMagicLightRadiusBase": 0.0,
+    "fMagicLightHeightOffset": -96.0,
+    "fMagicTelekinesisLiftPowerMult": 1.0,
+    "fMagicTelekinesiDistanceMult": 2.0,
+    "fPotionGoldValueMult": 0.44999998807907104,
+    "fMagicCostScale": 1.2799999713897705,
+    "fMagicFogOptimalDistance": 1000.0,
+    "fMagicFogMaximumDistance": 2000.0,
+    "fMagicDiseaseTransferMult": 0.15000000596046448,
+    "fMagicCasterSkillCostMult": 1.2000000476837158,
+    "fMagicCasterSkillCostBase": 0.20000000298023224,
+    "fMagicFatigueDrainBase": 1.0,
+    "fMagicFatigueDrainMult": 0.0,
+    "fMagicExplosionAgilityMult": 0.5,
+    "fMagickaReturnMult": 0.019999999552965164,
+    "fMagickaReturnBase": 0.75,
+    "fMagicSpellLevelMasterMin": 399.5,
+    "fMagicSpellLevelExpertMin": 149.5,
+    "fMagicSpellLevelJourneymanMin": 62.5,
+    "fMagicSpellLevelApprenticeMin": 25.5,
+    "fPotionMortPestleMult": 0.15,
+    "fPotionT1MagMult": 3.0,
+    "fPotionT1CalMagMult": 0.0075,
+    "fPotionT1RetMagMult": 0.0,
+    "fPotionT2CalDurMult": 0.0,
+    "fPotionT2RetDurMult": 0.025,
+    "fPotionT3CalMagMult": 0.01,
+    "fPotionT3RetMagMult": 0.0,
+    "iWortcraftMaxEffectsNovice": 4.0,
+    "iWortcraftMaxEffectsApprentice": 4.0,
+    "iWortcraftMaxEffectsJourneyman": 4.0
+  },
+  "globals": {
+    "fCustomPotionWeight": 0.5,
+    "fCustomPotionValueMult": 0.25,
+    "fCustomPotionMagMult": 1.0,
+    "fCustomPotionDurMult": 1.0
+  },
+  "apparatus": [
+    {
+      "form_id": "00081E6F",
+      "editor_id": "SE38MuseumItem8",
+      "name": "Mixing Bowl",
+      "type": 0,
+      "value": 75,
+      "weight": 1.25,
+      "quality": 25.0,
+      "source": "Oblivion.esm",
+      "data_hex": "004b0000000000a03f0000c841"
+    },
+    {
+      "form_id": "00081E6E",
+      "editor_id": "SE38Item8",
+      "name": "Mixing Bowl",
+      "type": 0,
+      "value": 75,
+      "weight": 1.25,
+      "quality": 25.0,
+      "source": "Oblivion.esm",
+      "data_hex": "004b0000000000a03f0000c841"
+    },
+    {
+      "form_id": "000C7968",
+      "editor_id": "CGMortarPestle",
+      "name": "Novice Mortar & Pestle",
+      "type": 0,
+      "value": 25,
+      "weight": 1.0,
+      "quality": 10.0,
+      "source": "Oblivion.esm",
+      "data_hex": "00190000000000803f00002041"
+    },
+    {
+      "form_id": "0006EE6A",
+      "editor_id": "RetortMaster",
+      "name": "Master Retort",
+      "type": 3,
+      "value": 1000,
+      "weight": 4.0,
+      "quality": 100.0,
+      "source": "Oblivion.esm",
+      "data_hex": "03e8030000000080400000c842"
+    },
+    {
+      "form_id": "0006EE68",
+      "editor_id": "MortarPestleMaster",
+      "name": "Master Mortar & Pestle",
+      "type": 0,
+      "value": 1000,
+      "weight": 2.0,
+      "quality": 100.0,
+      "source": "Oblivion.esm",
+      "data_hex": "00e8030000000000400000c842"
+    },
+    {
+      "form_id": "0006EE66",
+      "editor_id": "CalcinatorMaster",
+      "name": "Master Calcinator",
+      "type": 2,
+      "value": 1000,
+      "weight": 6.0,
+      "quality": 100.0,
+      "source": "Oblivion.esm",
+      "data_hex": "02e80300000000c0400000c842"
+    },
+    {
+      "form_id": "0006EE64",
+      "editor_id": "AlembicMaster",
+      "name": "Master Alembic",
+      "type": 1,
+      "value": 1000,
+      "weight": 8.0,
+      "quality": 100.0,
+      "source": "Oblivion.esm",
+      "data_hex": "01e8030000000000410000c842"
+    },
+    {
+      "form_id": "0006EE62",
+      "editor_id": "RetortExpert",
+      "name": "Expert Retort",
+      "type": 3,
+      "value": 500,
+      "weight": 3.75,
+      "quality": 75.0,
+      "source": "Oblivion.esm",
+      "data_hex": "03f40100000000704000009642"
+    },
+    {
+      "form_id": "0006EE60",
+      "editor_id": "MortarPestleExpert",
+      "name": "Expert Mortar & Pestle",
+      "type": 0,
+      "value": 500,
+      "weight": 1.75,
+      "quality": 75.0,
+      "source": "Oblivion.esm",
+      "data_hex": "00f40100000000e03f00009642"
+    },
+    {
+      "form_id": "0006EE5E",
+      "editor_id": "CalcinatorExpert",
+      "name": "Expert Calcinator",
+      "type": 2,
+      "value": 500,
+      "weight": 5.75,
+      "quality": 75.0,
+      "source": "Oblivion.esm",
+      "data_hex": "02f40100000000b84000009642"
+    },
+    {
+      "form_id": "0006EE5C",
+      "editor_id": "AlembicExpert",
+      "name": "Expert Alembic",
+      "type": 1,
+      "value": 500,
+      "weight": 7.75,
+      "quality": 75.0,
+      "source": "Oblivion.esm",
+      "data_hex": "01f40100000000f84000009642"
+    },
+    {
+      "form_id": "0006EE59",
+      "editor_id": "RetortJourneyman",
+      "name": "Journeyman Retort",
+      "type": 3,
+      "value": 250,
+      "weight": 3.5,
+      "quality": 50.0,
+      "source": "Oblivion.esm",
+      "data_hex": "03fa0000000000604000004842"
+    },
+    {
+      "form_id": "0006EE57",
+      "editor_id": "MortarPestleJourneyman",
+      "name": "Journeyman Mortar & Pestle",
+      "type": 0,
+      "value": 250,
+      "weight": 1.5,
+      "quality": 50.0,
+      "source": "Oblivion.esm",
+      "data_hex": "00fa0000000000c03f00004842"
+    },
+    {
+      "form_id": "0006EE55",
+      "editor_id": "CalcinatorJourneyman",
+      "name": "Journeyman Calcinator",
+      "type": 2,
+      "value": 250,
+      "weight": 5.5,
+      "quality": 50.0,
+      "source": "Oblivion.esm",
+      "data_hex": "02fa0000000000b04000004842"
+    },
+    {
+      "form_id": "0006EE52",
+      "editor_id": "AlembicJourneyMan",
+      "name": "Journeyman Alembic",
+      "type": 1,
+      "value": 250,
+      "weight": 7.5,
+      "quality": 50.0,
+      "source": "Oblivion.esm",
+      "data_hex": "01fa0000000000f04000004842"
+    },
+    {
+      "form_id": "0006E313",
+      "editor_id": "RetortApprentice",
+      "name": "Apprentice Retort",
+      "type": 3,
+      "value": 100,
+      "weight": 3.25,
+      "quality": 25.0,
+      "source": "Oblivion.esm",
+      "data_hex": "0364000000000050400000c841"
+    },
+    {
+      "form_id": "0006E312",
+      "editor_id": "MortarPestleApprentice",
+      "name": "Apprentice Mortar & Pestle",
+      "type": 0,
+      "value": 75,
+      "weight": 1.25,
+      "quality": 25.0,
+      "source": "Oblivion.esm",
+      "data_hex": "004b0000000000a03f0000c841"
+    },
+    {
+      "form_id": "0006E311",
+      "editor_id": "CalcinatorApprentice",
+      "name": "Apprentice Calcinator",
+      "type": 2,
+      "value": 100,
+      "weight": 5.25,
+      "quality": 25.0,
+      "source": "Oblivion.esm",
+      "data_hex": "02640000000000a8400000c841"
+    },
+    {
+      "form_id": "0006E310",
+      "editor_id": "AlembicApprentice",
+      "name": "Apprentice Alembic",
+      "type": 1,
+      "value": 100,
+      "weight": 7.25,
+      "quality": 25.0,
+      "source": "Oblivion.esm",
+      "data_hex": "01640000000000e8400000c841"
+    },
+    {
+      "form_id": "00010604",
+      "editor_id": "Alembic",
+      "name": "Novice Alembic",
+      "type": 1,
+      "value": 50,
+      "weight": 7.0,
+      "quality": 10.0,
+      "source": "Oblivion.esm",
+      "data_hex": "01320000000000e04000002041"
+    },
+    {
+      "form_id": "0001057D",
+      "editor_id": "Calcinator",
+      "name": "Novice Calcinator",
+      "type": 2,
+      "value": 50,
+      "weight": 5.0,
+      "quality": 10.0,
+      "source": "Oblivion.esm",
+      "data_hex": "02320000000000a04000002041"
+    },
+    {
+      "form_id": "00000C4F",
+      "editor_id": "Retort",
+      "name": "Novice Retort",
+      "type": 3,
+      "value": 50,
+      "weight": 3.0,
+      "quality": 10.0,
+      "source": "Oblivion.esm",
+      "data_hex": "03320000000000404000002041"
+    },
+    {
+      "form_id": "000105E3",
+      "editor_id": "MortarPestle",
+      "name": "Novice Mortar & Pestle",
+      "type": 0,
+      "value": 25,
+      "weight": 1.0,
+      "quality": 10.0,
+      "source": "Oblivion.esm",
+      "data_hex": "00190000000000803f00002041"
+    }
+  ]
+}

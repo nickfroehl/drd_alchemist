@@ -1,0 +1,13 @@
+scn TestErikMagicSpawnThreeCreatures
+
+begin OnActivate
+
+	if isActionRef player == 1
+
+	TestErikMagicMarker.PlaceAtMe LL1MythicEnemy100, 1
+	TestErikMagicMarker.PlaceAtMe LL1MythicEnemy100, 1, 105, 2
+	TestErikMagicMarker.PlaceAtMe LL1MythicEnemy100, 1, 105, 3
+
+	endIf
+
+end

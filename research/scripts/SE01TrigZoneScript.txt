@@ -1,0 +1,12 @@
+scn SE01TrigZoneScript
+
+short doOnce
+
+Begin OnTrigger Player
+
+	if ( doOnce == 0 )
+		set SE01Door.BelmyneStart to 1
+		set doOnce to 1
+	endif
+
+End

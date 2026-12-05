@@ -1,0 +1,41 @@
+scn SEKnightOfOrderTemplateSCRIPT
+
+ref myParent		; my parent ref, if any. Set OnLoad
+ref mySelf			; myself, used to "activate" parent (which is actually to "register" myself as one of the parent's spawns)
+ref actionRef		; who is activating me?
+
+float timer			; respawn timer
+
+begin OnLoad
+	if getStageDone SE13 200 == 1
+		disable
+	else
+		set mySelf to getSelf
+		if myParent == 0
+			set myParent to GetParentRef
+		endif
+	endif
+end
+
+
+
+; knights are "activated" when created so they can get their "parent" obelisk (so they can tell it when they are respawning)
+begin OnActivate
+	set actionRef to GetActionRef
+	; if activated by obelisk, this is my "parent"
+	if actionRef.getisID SEObeliskNEW == 1
+		set myParent to actionRef
+		; play summon effect on Knight
+		pme ZCLA
+	else
+		Activate
+	endif
+end
+
+begin OnDeath
+	; clear ownership
+	clearOwnership
+
+	; "activate" parent to let it know I died (add to count)
+	myParent.activate mySelf 1
+end

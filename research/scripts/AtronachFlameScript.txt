@@ -1,0 +1,10 @@
+scn AtronachFlameScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals effectAtronachFlame
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals effectAtronachFlame
+end

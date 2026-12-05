@@ -1,0 +1,13 @@
+ScriptName SEAbShamblesScript
+
+Ref MyRef
+Ref BoneRef
+
+Begin ScriptEffectFinish										; when the shambles dies, this script finishes
+	If GetDead == 1
+		Set BoneRef to PlaceAtMe SkelBoneThin01			; place a bone
+		Set MyRef to GetSelf
+		BoneRef.Cast SEShamblesBomb MyRef			; bone casts an area effect frost spell at the shambles body.
+		BoneRef.Disable											; bone is disabled because otherwise it floats there until bumped by havok.
+	EndIf
+End

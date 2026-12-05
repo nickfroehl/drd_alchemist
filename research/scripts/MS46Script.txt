@@ -1,0 +1,29 @@
+scn MS46Script
+
+short shamanDead
+short headStolen
+
+begin gamemode
+
+	; killing ShamanA is one way to win MS46
+	if shamanDead == 1
+		if getstage MS46 > 10 && getstage MS46 < 100
+			setstage ms46 30
+			set shamanDead to 2
+		endif
+	endif
+
+	; or, you can get the tribal head
+	; have to handle it this way because the Goblin Staff is a generic object
+	if goblinheadCrackedWood.playerhasme == 1 && headStolen == 0
+		set headStolen to 1
+	endif
+
+	if headStolen == 1
+		; once we've talked to Mirisa, we can just set this stage if we already took care of it
+		if getstage MS46 > 10 && getstage MS46 < 100
+			setstage ms46 40
+		endif
+	endif
+
+end

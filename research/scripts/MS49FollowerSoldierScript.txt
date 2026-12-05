@@ -1,0 +1,31 @@
+ScriptName MS49FollowerSoldierScript
+
+short doonce
+
+Begin Gamemode
+
+
+if ( GetIsAlerted == 0 )
+	if ( GetInCell KvatchChapelUndercroft == 1 )
+		setalert 1
+	endif
+endif
+
+if ( doonce == 0 )
+	if ( GetStage MS49 >= 100 )
+		EvaluatePackage
+		set doonce to 1
+	endif
+endif
+
+End
+
+
+Begin OnLoad
+	setignorefriendlyhits 1
+
+	if getinworldspace KvatchEast == 0 && getinworldspace KvatchEntrance == 0 && getinworldspace KvatchPlaza == 0 && getincell Kvatch == 0
+		evp
+		moveto MS48SavlianChapelMark
+	endif
+End

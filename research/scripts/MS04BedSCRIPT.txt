@@ -1,0 +1,12 @@
+scn MS04BedSCRIPT
+
+short done
+
+begin gamemode
+	if done == 0
+		if MS04.undressing == 1 && player.getClothingValue == 0 && ms04 < 55 && player.isweaponout == 0
+			set done to 1
+			setstage ms04 55
+		endif
+	endif	
+end

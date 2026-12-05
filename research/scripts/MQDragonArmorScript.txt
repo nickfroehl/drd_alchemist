@@ -1,0 +1,5 @@
+scn MQDragonArmorScript
+
+begin OnAdd player
+	setstage MQDragonArmor 30
+end

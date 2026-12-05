@@ -1,0 +1,17 @@
+Scriptname Dark18CryptDoorScript
+
+Begin OnActivate
+
+if player.GetInCell BravilCryptoftheNightMother == 1
+	if IsActionRef player == 1
+	
+		MessageBox "Some unknown magical force prevents you from opening the door. "
+		Lock 100
+	endif
+  
+else  
+	Activate
+endif
+ 	 
+
+End

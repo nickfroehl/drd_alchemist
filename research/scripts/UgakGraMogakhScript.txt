@@ -1,0 +1,13 @@
+ScriptName UgakGraMogakhScript
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		If HorsePCBaySkingradRef.RespawnHorse ==1
+			HorsePCBaySkingradRef.MoveTo SkingradHorseMarker
+			HorsePCBaySkingradRef.Resurrect
+			HorsePCBaySkingradRef.Disable
+			Set HorsePCBaySkingradRef.RespawnHorse to 0
+		EndIf
+	EndIf
+	Activate
+End

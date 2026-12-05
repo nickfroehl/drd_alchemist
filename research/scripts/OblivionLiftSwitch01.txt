@@ -1,0 +1,29 @@
+scn OblivionLiftSwitch01
+
+ref myParent
+ref mySelf
+short init
+short Busy
+
+begin OnActivate
+	
+	if Busy == 0
+		playgroup forward 0
+		myparent.activate mySelf 1
+		set Busy to 1
+	endif
+
+end
+
+begin Gamemode
+
+	if init == 0
+		set myParent to GetParentRef
+		set mySelf to getSelf
+		set init to 1
+	endif
+	
+	if IsAnimPlaying == 0
+		set Busy to 0	
+	endif
+end

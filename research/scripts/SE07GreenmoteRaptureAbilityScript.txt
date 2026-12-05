@@ -1,0 +1,56 @@
+scn SE07GreenmoteRaptureAbilityScript
+
+short Rapture
+float timer
+short Init
+
+;SE07GreenmoteFlag
+
+; initialize vars (needed in case of multiple items consumed at once)
+
+begin ScriptEffectStart
+	set Rapture to 0
+	set timer to 0
+	set Init to 0
+	set SE07GreenmoteFlag  to 0
+end
+
+begin ScriptEffectUpdate
+
+;upon ingestion, add the SE07Greenmote Rapture spell to the player...
+
+	if ( Init == 0 )
+		addspell SE07GreenmoteRapture
+		set Init to 1
+	endif
+
+;...add the visual effect for the duration and...
+
+	TriggerHitShader 3 
+	if Rapture == 0 && timer >= 1
+		set Rapture to 1
+	endif
+
+	; run timer for duration
+	set timer to timer + ScriptEffectElapsedSeconds
+
+	if( SE07GreenmoteFlag == 1 )
+		set SE07GreenmoteFlag to 0
+		RemoveSpell SE07GreenmoteRapture
+		set timer to 0
+		set Init to 0
+		set Rapture to 0
+	endif
+
+;...when timer elapses, remove the spell and remove the flag for overdose test
+
+	if timer > 60
+		removespell SE07GreenmoteRapture
+		removespell SE07GreenmoteControl
+	endif
+
+end
+
+begin ScriptEffectFinish
+	Set SE07GreenmoteEffect to 0
+end

@@ -1,0 +1,14 @@
+Scriptname HouseSkingradQuestNoteScript
+
+short Doonce
+
+begin OnActivate
+
+if ( IsActionRef Player == 1 ) && ( Doonce == 0 )
+	Activate
+	SetStage HouseSkingradQuest 10
+	HouseSkingradHourglassRef.Enable
+	set Doonce to 1
+endif
+
+end

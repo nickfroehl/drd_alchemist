@@ -1,0 +1,7 @@
+Scriptname FGC09OgreScript
+
+Begin Ondeath
+
+set FGC09Ogres.ogresdead to ( FGC09Ogres.ogresdead + 1 )
+
+End

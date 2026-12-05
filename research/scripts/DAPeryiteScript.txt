@@ -1,0 +1,71 @@
+ScriptName DAPeryiteScript
+
+short soulsVAR
+short doOnce
+float timer
+short doorVAR
+float fQuestDelayTime
+short doOnce2
+
+Begin GameMode
+
+if ( doOnce2 == 0 )
+	set fQuestDelayTime to 0.5
+	set doOnce2 to 1
+endif
+
+if ( doOnce == 0 )
+	ErTeeusREF.SetUnconscious 1
+	MarenREF.SetUnconscious 1
+	KewanREF.SetUnconscious 1
+	IlvelRomaynREF.SetUnconscious 1
+	MirieREF.SetUnconscious 1
+	set doOnce to 1
+elseif ( doOnce == 2 )
+	ErTeeusREF.SetUnconscious 0
+	MarenREF.SetUnconscious 0
+	KewanREF.SetUnconscious 0
+	IlvelRomaynREF.SetUnconscious 0
+	MirieREF.SetUnconscious 0
+	set doOnce to 3
+endif
+	
+
+if ( GetStageDone DAPeryite 30 == 0 ) && ( KewanSoulREF1.GetDisabled == 1 )
+	SetStage DAPeryite 30
+endif
+
+if ( GetStageDone DAPeryite 40 == 0 ) && ( MarenSoulREF1.GetDisabled == 1 )
+	SetStage DAPeryite 40
+endif
+
+if ( GetStageDone DAPeryite 50 == 0 ) && ( IlvelSoulREF1.GetDisabled == 1 )
+	SetStage DAPeryite 50
+endif
+
+if ( GetStageDone DAPeryite 60 == 0 ) && ( MirieSoulREF1.GetDisabled == 1 )
+	SetStage DAPeryite 60
+endif
+
+if ( GetStageDone DAPeryite 70 == 0 ) && ( ErteeusSoulREF1.GetDisabled == 1 )
+	SetStage DAPeryite 70
+endif
+
+
+if ( soulsVAR == 5 ) && ( GetStage DAPeryite < 80 )
+	if ( doOnce != 2 )
+		set doOnce to 2
+	endif
+endif
+
+if ( doOnce == 2 )
+	set timer to ( timer + GetSecondsPassed )
+	if ( timer >= 5 )
+		if ( GetStage DAPeryite < 80 )
+			SetStage DAPeryite 80
+		endif
+	endif
+endif
+
+
+End

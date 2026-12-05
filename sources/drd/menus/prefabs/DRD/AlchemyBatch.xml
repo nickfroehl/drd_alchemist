@@ -1,0 +1,65 @@
+	<text name="batch_count">
+		<visible> &true; </visible>
+		<depth> 1 </depth>
+		<string> Count </string>
+		<font> 3 </font>
+		<red> 20 </red>
+		<green> 20 </green>
+		<blue> 20 </blue>
+		<x> 
+			<copy src="sibling(alchemy_button_create)" trait="x" />
+			<add> 
+				<copy src="sibling(alchemy_button_create)" trait="width" />
+				<div> 2 </div>
+			</add>
+			<sub>
+				<copy src="me()" trait="width" />
+				<div> 2 </div>
+			</sub>
+		</x>
+		<y> 
+			<copy src="sibling(alchemy_button_create)" trait="y" />
+			<add src="sibling(alchemy_button_create)" trait="height" />
+			<add> 2 </add>
+		</y>
+	</text>
+	
+	<image name="batch_left">
+		<id> 2001 </id>
+		<visible>&true;</visible>
+		<depth> 1 </depth>
+		<target> &true; </target>
+		<filename> Menus\shared\shared_arrow_left.dds </filename>
+		<zoom> 50 </zoom>
+		<width> 64 </width>
+		<height> 32 </height>
+		<clicksound> 3 </clicksound>
+		<x> 
+			<copy src="sibling(batch_count)" trait="x" />
+			<sub src="me()" trait="width" />
+			<sub> 5 </sub>
+		</x>
+		<y> 
+			<copy src="sibling(batch_count)" trait="y" />
+		</y>
+	</image>
+	
+	<image name="batch_right">
+		<id> 2002 </id>
+		<visible>&true;</visible>
+		<depth> 1 </depth>
+		<target> &true; </target>
+		<filename> Menus\shared\shared_arrow_right.dds </filename>
+		<zoom> 50 </zoom>
+		<width> 64 </width>
+		<height> 32 </height>
+		<clicksound> 3 </clicksound>
+		<x> 
+			<copy src="sibling(batch_count)" trait="x" />
+			<add src="sibling(batch_count)" trait="width" />
+			<add> 6 </add>
+		</x>
+		<y> 
+			<copy src="sibling(batch_count)" trait="y" />
+		</y>
+	</image>

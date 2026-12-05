@@ -1,0 +1,123 @@
+ScriptName DAPeryiteStatueScript
+
+short PeryiteSpeech
+short button
+short messageOn
+float timer
+short doorVAR
+
+;This section will control what happens when the player activates the statue
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if ( GetStage DAPeryite < 20 ) && ( Player.GetLevel >= 10 )
+	Set PeryiteSpeech to 1
+elseif ( GetStage DAPeryite == 90 )
+	set PeryiteSpeech to 8
+elseif ( Player.GetLevel < 10 )
+	MessageBox "Peryite demands a more powerful champion to begin this quest."
+endif
+
+if ( PeryiteSpeech == 7 ) && ( GetStage DAPeryite == 20 )
+	MessageBox "Are you prepared to travel to Oblivion?" "Yes" "No"
+	set messageOn to 1
+endif
+
+endif
+
+End
+
+
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+if ( GetStage DAPeryite == 0 ) && ( player.GetDistance DAPeryiteShrineREF <= 750 )
+	SetStage DAPeryite 10
+endif 
+
+
+if ( messageOn == 1 ) && ( GetStage DAPeryite == 20 )
+
+	Set button to GetButtonPressed
+
+	if ( button >= 0 )
+		set messageOn to 0
+	endif
+
+	if ( button == 0 )
+		set DAPeryite.doorVAR to 1
+		player.MoveToMarker DAPeryiteMoveMarkerREF
+	elseif ( button == 1 )
+		set button to 0
+	endif
+
+endif	
+
+	
+Set timer to ( timer - GetSecondsPassed )
+
+
+if ( timer <= 0 )
+	if ( GetStage DAPeryite == 10 )
+		if ( PeryiteSpeech == 1 )
+			DisablePlayerControls
+			;PLAY AUDIO
+			set timer to DAPeryiteShrineREF.say DAPeryiteSpeech 1 DAPeryiteVoice 1
+			set PeryiteSpeech to 2
+		elseif ( PeryiteSpeech == 2 )
+			;PLAY AUDIO2
+			set timer to DAPeryiteShrineREF.say DAPeryiteSpeech 1 DAPeryiteVoice 1
+			set PeryiteSpeech to 3
+		elseif ( PeryiteSpeech == 3 )
+			;PLAY AUDIO3
+			set timer to DAPeryiteShrineREF.say DAPeryiteSpeech 1 DAPeryiteVoice 1
+			set PeryiteSpeech to 4
+		elseif ( PeryiteSpeech == 4 )
+			set timer to DAPeryiteShrineREF.say DAPeryiteSpeech 1 DAPeryiteVoice 1
+			set PeryiteSpeech to 5
+		elseif ( PeryiteSpeech == 5 )
+			set timer to DAPeryiteShrineREF.say DAPeryiteSpeech 1 DAPeryiteVoice 1
+			set PeryiteSpeech to 6
+		elseif ( PeryiteSpeech == 6 )
+			EnablePlayerControls
+			SetStage DAPeryite 20
+			set PeryiteSpeech to 7
+		endif
+	elseif ( GetStage DAPeryite == 90 )
+		if ( PeryiteSpeech == 8 )
+			DisablePlayerControls
+			;PLAY END AUDIO
+			;MessageBox "PLAYING LAST AUDIO AND GIVING JOURNAL"
+			set timer to DAPeryiteShrineREF.say DAPeryiteSpeech 1 DAPeryiteVoice 1
+			set PeryiteSpeech to 9
+		elseif ( PeryiteSpeech == 9 )
+			set timer to DAPeryiteShrineREF.say DAPeryiteSpeech 1 DAPeryiteVoice 1
+			set PeryiteSpeech to 10
+		elseif ( PeryiteSpeech == 10 )
+			EnablePlayerControls
+			SetStage DAPeryite 100
+			Player.AddItem DASpellbreakerShield 1
+			ModPCFame 1
+		endif
+	endif
+endif
+
+End
+
+Begin GameMode
+
+if ( GetStage DAPeryite == 80 )
+	if ( GetDistance Player <= 612 )
+		SetStage DAPeryite 90
+	endif
+endif
+
+End
+
+
+
+

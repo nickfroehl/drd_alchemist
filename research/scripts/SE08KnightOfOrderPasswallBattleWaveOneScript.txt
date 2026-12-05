@@ -1,0 +1,23 @@
+scriptname SE08KnightOfOrderPasswallBattleWaveOneScript
+
+short 	DoOnce		;internal control variable
+
+BEGIN GameMode
+
+	;When the Knight is placed in the world, this plays a magic effect and sends them into Passwall
+	if ( DoOnce == 0 )
+		pme SHLD
+		evp
+		setalert 1
+		set DoOnce to 1
+	endif
+
+END
+
+BEGIN OnDeath
+	
+	;Sets death counters in Quest scripts
+	set SE08.WaveOneRespawnCount to ( SE08.WaveOneRespawnCount +1 )
+	set SE08.WaveOneKnightDeathCount to ( SE08.WaveOneKnightDeathCount+1 )
+
+END

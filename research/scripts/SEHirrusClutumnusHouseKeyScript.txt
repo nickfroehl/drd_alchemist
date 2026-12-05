@@ -1,0 +1,8 @@
+scn SEHirrusClutumnusHouseKeyScript
+
+Begin OnAdd Player
+	if getStage SE36 == 30
+		setStage SE36 40
+	endif
+
+End

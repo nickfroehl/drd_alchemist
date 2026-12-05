@@ -1,0 +1,10 @@
+scn MS37FrostSaltsSCRIPT
+
+begin OnAdd Player
+;Sets stage when Refined Frost Salts acquired
+
+if ( GetStage MS37 >= 50 )
+	setstage MS37 60
+endif
+
+end

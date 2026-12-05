@@ -1,0 +1,13 @@
+ScriptName SEAbShambles3Script
+
+Ref MyRef
+Ref BoneRef
+
+Begin ScriptEffectFinish										; when the shambles dies, the script finishes
+	If GetDead == 1
+		Set BoneRef to PlaceAtMe SkelBoneThin01			; add a bone to the world
+		Set MyRef to GetSelf										
+		BoneRef.Cast SEShamblesBomb3 MyRef			; the bone casts a frost area effect at the shambles.
+		BoneRef.Disable
+	EndIf
+End

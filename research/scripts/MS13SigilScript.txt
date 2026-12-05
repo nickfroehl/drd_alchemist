@@ -1,0 +1,50 @@
+Scriptname MS13SigilScript
+
+short StoneGo
+
+short onfire
+ref myParent
+ref mySelf
+short gotSigil
+
+begin onActivate
+
+	if ( IsActionRef Player == 1 ) && ( StoneGo == 0 )
+		set MS13.GateDone to 1
+		FarwilRef.Moveto MS13GuardPatrolMarker
+		BremmanRef.Moveto MS13GuardPatrolMarker
+		set StoneGo to 1
+		set MS13.StoneGo to 1
+	endif
+
+	if onfire == 0	
+		playgroup unequip 0		
+		set onfire to 1
+	endif
+
+end
+
+begin gameMode
+
+	if onfire == 1
+		set myParent to getParentRef
+		set mySelf to getSelf
+ 		if isAnimPlaying == 0
+			player.additem LL2SigilStones100 1
+			set gotSigil to 1
+			player.pms effectFireShield 
+			myParent.activate mySelf 1
+			set onfire to 0
+			mySelf.disable
+		endif
+	endif
+end
+
+begin onReset
+
+set gotSigil to 0
+
+set onFire to 0
+
+end
+

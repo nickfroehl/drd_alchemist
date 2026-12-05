@@ -1,0 +1,18 @@
+ScriptName SapTreeFire01Script
+
+short activated
+short flameon
+
+begin gameMode
+	
+	if SapPump01.activated == 1 && SapPump02.activated == 1 && flameon == 0		
+		TreeFire.enable
+		branchflame01.enable
+		branchflame02.enable
+		branchflame03.enable
+		set flameon to 1
+		
+	
+	endif	
+
+end

@@ -1,0 +1,6 @@
+scn MQ09GhostBladeTest1
+
+begin OnDeath
+	MQ09GhostBladeCatacombs.MoveTo MQ09GhostBladeSpawn4
+	playsound MagicFailureSoundIllusion
+end

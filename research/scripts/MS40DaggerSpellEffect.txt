@@ -1,0 +1,16 @@
+ScriptName MS40DaggerSpellEffect
+
+ref self
+
+
+Begin ScriptEffectStart
+
+set self to GetSelf
+
+if ( Self.GetIsRace Argonian == 1 )
+	SetStage MS40 60
+endif
+
+
+
+end

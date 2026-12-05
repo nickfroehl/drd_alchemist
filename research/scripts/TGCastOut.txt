@@ -1,0 +1,54 @@
+ScriptName TGCastOut
+
+Short MurderCount
+Float PayFine
+Short PCHasFine
+
+Begin GameMode
+	If Player.GetInFaction ThievesGuild == 1&& Player.GetEquipped TGGrayFoxCowl == 0
+		If GetPCFactionSteal ThievesGuild == 1 || GetPCFactionSteal ICWaterfrontResident == 1
+			SetPCExpelled ThievesGuild 1
+			SetPCExpelled ICWaterfrontResident 1
+			SetStage TGExpelled 10
+			AddTopic TGCastOutTopic
+		EndIf
+
+		If GetPCFactionAttack ThievesGuild == 1 || GetPCFactionAttack ICWaterfrontResident == 1
+			SetPCExpelled ThievesGuild 1
+			SetPCExpelled ICWaterfrontResident 1
+			SetStage TGExpelled 20
+			AddTopic TGCastOutTopic
+		EndIf
+
+		If GetPCFactionMurder ThievesGuild == 1 || GetPCFactionMurder ICWaterfrontResident == 1
+			SetPCExpelled ThievesGuild 1
+			SetPCExpelled ICWaterfrontResident 1
+			SetPCFactionMurder ThievesGuild 0
+			SetPCFactionMurder ICWaterfrontResident 0
+			Set TGExpelled.MurderCount to TGExpelled.MurderCount + 1
+			SetStage TGExpelled 30
+			AddTopic TGCastOutTopic
+		EndIf
+	EndIf
+
+	If Player.GetInFaction ThievesGuild == 1&& Player.GetEquipped TGGrayFoxCowl == 1
+		If GetPCFactionSteal ThievesGuild == 1 
+			SetPCFactionSteal ThievesGuild 0
+		EndIf
+		If GetPCFactionSteal ICWaterfrontResident == 1
+			SetPCFactionSteal ICWaterfrontResident 0
+		EndIf
+		If GetPCFactionAttack ThievesGuild == 1
+			SetPCFactionAttack ThievesGuild 0
+		EndIf
+		If GetPCFactionAttack ICWaterfrontResident== 1
+			SetPCFactionAttack ICWaterfrontResident 0
+		EndIf
+		If GetPCFactionMurder ThievesGuild == 1 
+			SetPCFactionMurder ThievesGuild 0
+		EndIf
+		If GetPCFactionMurder ICWaterfrontResident == 1
+			SetPCFactionMurder ICWaterfrontResident 0
+		EndIf
+	EndIf
+End

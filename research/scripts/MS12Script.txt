@@ -1,0 +1,74 @@
+Scriptname MS12Script
+
+short PassMe
+short Doonce1
+short Doonce2
+short Doonce3
+short Doonce4
+short Doonce5
+short Doonce6
+short TolganEvp
+short FollowTolgan
+short QuestKickoff
+short FindOnce
+short DoorMake
+short MetTolgan
+short Skelekill
+short Entry
+short GhostWalk
+short GoAttack
+float fQuestDelayTime
+
+begin gamemode
+
+;Evp Tolgan
+
+if ( QuestKickoff == 1 ) && ( TolganEvp == 0 )
+	TolganRef.Evp
+	set TolganEvp to 1
+endif
+
+;journal when arriving at Dragonclaw Rock
+
+if ( GetStage MS12 >= 20 ) && ( GetStage MS12 < 30 ) && ( Player.GetDistance MS12DragonclawRef <= 1000 )
+	setstage MS12 30
+endif
+
+;journal when arriving at The Sentinel
+
+if ( GetStage MS12 >= 20 ) && ( GetStage MS12 < 40 ) && ( Player.GetDistance MS12SentinelRef <= 1000 )
+	setstage MS12 40
+endif
+
+;journal when arriving in the Serpent's Trail
+
+if ( GetStage MS12 >= 20 ) && ( GetStage MS12 < 50 ) && ( Player.GetDistance MS12SerpentMarker <= 100 )
+	setstage MS12 50
+endif
+
+;journal when discovering remains of messenger
+
+if ( GetStage MS12 == 50 ) && ( Player.GetDistance MS12RemainsMarker <= 400 )
+	setstage MS12 60
+endif
+
+;journal when arriving at Pale Pass
+
+if ( GetStage MS12 >= 60 ) && ( Player.GetDistance MS12PalePassArrivalMarker <= 200 )
+	setstage MS12 80
+endif
+
+;journal when arriving near the Ruins themselves
+
+if ( GetStage MS12 == 80 ) && ( Player.GetDistance MS12PalePassRuinsMarker <= 800 )
+	setstage MS12 85
+endif
+
+;journal when entering ruins
+
+if ( GetStage MS12 >= 60 ) && ( Player.GetDistance MS12RuinsEntryMarker <= 200 )
+	setstage MS12 90
+	set fQuestDelayTime to 0
+endif
+
+end

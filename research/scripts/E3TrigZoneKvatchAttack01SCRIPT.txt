@@ -1,0 +1,17 @@
+scn E3TrigZoneKvatchAttack01SCRIPT
+
+short triggered
+ref myParent
+ref mySelf
+
+begin onTrigger player
+;	message "Triggered by player"
+	if triggered == 0
+		set triggered to 1
+		set myParent to getParentRef
+		set mySelf to getSelf
+		myParent.enable
+		myParent.activate mySelf 1
+	endif
+
+end

@@ -1,0 +1,265 @@
+scn SE02OrcCaptainScript
+
+short fightStage 				;This is used as conditions on SE02OrcCaptainOrders Topic, and as a means of keeping track of the fight scene
+float sayLength				;Used to control scripted say timing
+
+short startFightDoOnce
+short warnPlayerDoOnce	
+short GatekeeperAggression	;holds the value of the Gatekeeper's aggression so we can mod it back
+short endSceneEarly 				;0 = normal, 1= player got involved so wrap things up now
+
+short killOrc1					;0 = keep alive, 1 = have the Gatekeeper kill
+short killOrc2					;0 = keep alive, 1 = have the Gatekeeper kill
+short killOrc3					;0 = keep alive, 1 = have the Gatekeeper kill
+short killOrc4					;0 = keep alive, 1 = have the Gatekeeper kill
+
+ref GatekeeperRef				;same as SE02.GatekeeperRef
+
+Begin MenuMode
+	if isTimePassing == 1
+		if getStage SE02 < 10
+			if warnPlayerDoOnce > 0
+				if endSceneEarly == 0
+					SE02OrcAdventurer1Ref.kill
+					SE02OrcAdventurer2Ref.kill
+					SE02OrcAdventurer3Ref.kill
+					SE02OrcAdventurer4Ref.kill				
+					set endSceneEarly to 1
+				endif
+			endif
+		endif
+	endif
+End
+
+
+
+
+Begin GameMode
+
+	if GatekeeperRef == 0
+			set GatekeeperRef to SE02.GatekeeperRef
+	endif
+
+	;make the Gatekeeper essential until the end of the battle
+	if fightStage < 5
+		if GatekeeperRef.IsEssential == 0
+			;because setEssential runs on base objects and not on references, I'm simply setting all the base ids to essential
+			setEssential SE02Gatekeeper1 1
+			setEssential SE02Gatekeeper2 1
+			setEssential SE02Gatekeeper3 1
+			setEssential SE02Gatekeeper4 1
+			setEssential SE02Gatekeeper5 1
+			setEssential SE02Gatekeeper6 1
+			setEssential SE02Gatekeeper7 1
+			setEssential SE02Gatekeeper8 1
+		endif 
+	else	
+		if GatekeeperRef.IsEssential == 1
+			;because setEssential runs on base objects and not on references, I'm simply setting all the base ids to essential
+			setEssential SE02Gatekeeper1 0
+			setEssential SE02Gatekeeper2 0
+			setEssential SE02Gatekeeper3 0
+			setEssential SE02Gatekeeper4 0
+			setEssential SE02Gatekeeper5 0
+			setEssential SE02Gatekeeper6 0
+			setEssential SE02Gatekeeper7 0
+			setEssential SE02Gatekeeper8 0
+		endif 
+	endif
+
+
+	if startFightDoOnce == 1
+		
+			if endSceneEarly == 1
+				set warnPlayerDoOnce to 1
+				set fightStage to 5
+				set killOrc1 to 1
+				set killOrc2 to 1
+				set killOrc3 to 1
+				set killOrc4 to 1
+
+				set endSceneEarly to 2
+			endif	
+			
+			if fightStage < 7	;keep combatants alive until they are supposed to die
+			
+				if killOrc1 == 1															;QUESTION to SELF: These execute even after the actor is already dead... is that overly inefficient??
+					SE02OrcAdventurer1Ref.removeSpell SE02AbInvincibility
+					GatekeeperRef.startCombat SE02OrcAdventurer1Ref
+				endif
+
+				if killOrc2 == 1
+					SE02OrcAdventurer2Ref.removeSpell SE02AbInvincibility
+					GatekeeperRef.startCombat SE02OrcAdventurer2Ref
+				endif
+
+				if killOrc3 == 1
+					SE02OrcAdventurer3Ref.removeSpell SE02AbInvincibility
+					GatekeeperRef.startCombat SE02OrcAdventurer3Ref
+				endif
+
+				if killOrc4 == 1
+					SE02OrcAdventurer4Ref.removeSpell SE02AbInvincibility
+					GatekeeperRef.startCombat SE02OrcAdventurer4Ref
+				endif			
+
+			endif
+
+	endif
+
+	;wait until the player is close enough then begin the fight
+	if startFightDoOnce == 0
+		if getDistance Player < 3000
+			set GatekeeperAggression to GatekeeperRef.getAv Aggression
+
+			GatekeeperRef.addSpell SE02AbInvincibility			;a 1000 pt restore health... because forceAv calls modAv which adds an "invisible" script modifier which boosts the maximum health, and since he has a restore health, using forceAv health caused him restore up past his "base" hitpoints to have tons of hit points
+			GatekeeperRef.forceAv Aggression 5
+			GatekeeperRef.setFactionRank SE02SpecialCombatFaction 0			
+
+			forceAv Aggression 5
+
+			SE02OrcAdventurer1Ref.addSpell SE02AbInvincibility
+			SE02OrcAdventurer2Ref.addSpell SE02AbInvincibility
+			SE02OrcAdventurer3Ref.addSpell SE02AbInvincibility
+			SE02OrcAdventurer4Ref.addSpell SE02AbInvincibility
+
+			SE02OrcAdventurer1Ref.forceAv Aggression 5
+			SE02OrcAdventurer2Ref.forceAv Aggression 5
+			SE02OrcAdventurer3Ref.forceAv Aggression 5
+			SE02OrcAdventurer4Ref.forceAv Aggression 5
+
+			setFactionRank SE02SpecialCombatFaction 0	
+			SE02OrcAdventurer1Ref.setFactionRank SE02SpecialCombatFaction 0	
+			SE02OrcAdventurer2Ref.setFactionRank SE02SpecialCombatFaction 0	
+			SE02OrcAdventurer3Ref.setFactionRank SE02SpecialCombatFaction 0	
+			SE02OrcAdventurer4Ref.setFactionRank SE02SpecialCombatFaction 0	
+			SE02OrcCaptainRef.setFactionRank SE02SpecialCombatFaction 0
+
+			GatekeeperRef.startCombat SE02OrcAdventurer1Ref
+			SE02OrcAdventurer1Ref.startCombat GatekeeperRef 
+			SE02OrcAdventurer2Ref.startCombat GatekeeperRef 
+			SE02OrcAdventurer3Ref.startCombat GatekeeperRef 
+			SE02OrcAdventurer4Ref.startCombat GatekeeperRef 
+
+
+			set startFightDoOnce to 1
+		endif
+	endif
+
+	if getDistance player < 1024
+		if warnPlayerDoOnce == 0
+			if sayLength < 0			
+				set sayLength to sayTo Player SE02OrcCaptainToPlayer 
+
+				;bring up the spectators if they aren't there already:
+				set SESheldenRef.orcConversationFinished to 1
+				set SE02.orcSpectate to 1
+				SEFelasSarandasRef.evp
+				SESheldenRef.evp
+
+				set warnPlayerDoOnce to 1
+				startCombat GatekeeperRef
+			endif
+		endif
+	endif
+
+	if sayLength < 0 && warnPlayerDoOnce == 1
+		if fightStage == 0
+			set sayLength to sayTo SE02OrcAdventurer1Ref SE02OrcCaptainOrders
+			set sayLength to sayLength + 4 ;to pad the dialog and give the scene time to develop
+			set fightStage to 1
+			
+		elseif fightStage == 1
+			set sayLength to sayTo SE02OrcAdventurer2Ref SE02OrcCaptainOrders
+			set sayLength to sayLength + 4 ;to pad the dialog and give the scene time to develop
+			set fightStage to 2
+
+		elseif fightStage == 2
+			set sayLength to sayTo SE02OrcAdventurer1Ref SE02OrcCaptainOrders
+			set sayLength to sayLength + 4 ;to pad the dialog and give the scene time to develop
+			set fightStage to 3
+			set killOrc1 to 1
+
+		elseif fightStage == 3
+			if SE02OrcAdventurer1Ref.getDead == 1
+				set sayLength to sayTo SE02OrcAdventurer2Ref SE02OrcCaptainOrders
+ 				set sayLength to sayLength + 4 ;to pad the dialog and give the scene time to develop
+				set fightStage to 4
+				set killOrc2 to 1
+			endif
+
+		elseif fightStage == 4 
+			if SE02OrcAdventurer2Ref.getDead == 1
+				set sayLength to sayTo SE02OrcAdventurer3Ref SE02OrcCaptainOrders
+				set sayLength to sayLength + 4 ;to pad the dialog and give the scene time to develop
+				set fightStage to 5
+				set killOrc3 to 1
+			endif
+
+		elseif fightStage == 5	
+			if SE02OrcAdventurer3Ref.getDead == 1  	
+				set sayLength to sayTo SE02OrcAdventurer4Ref SE02OrcCaptainOrders
+				set fightStage to 6
+				set killOrc4 to 1
+			endif
+
+		elseif fightStage == 6	
+			set fightStage to 7
+			setStage SE02 10
+			setEssential SE02OrcCaptain 0
+
+			set startFightDoOnce to 2
+	
+			setForceRun 1
+			stopCombat
+			EVP 			;so he picks his "run away" to the waiting room package
+
+		
+		endif
+
+	else		;sayLength >= 0
+		Set sayLength to sayLength - GetSecondsPassed		
+	endif
+
+	if startFightDoOnce == 2
+			GatekeeperRef.stopCombat
+			GatekeeperRef.forceAv Aggression GatekeeperAggression 
+			GatekeeperRef.setFactionRank SE02SpecialCombatFaction -1
+			GatekeeperRef.removeSpell SE02AbInvincibility
+
+			SE02OrcAdventurer1Ref.setFactionRank SE02SpecialCombatFaction -1	
+			SE02OrcAdventurer2Ref.setFactionRank SE02SpecialCombatFaction -1	
+			SE02OrcAdventurer3Ref.setFactionRank SE02SpecialCombatFaction -1	
+			SE02OrcAdventurer4Ref.setFactionRank SE02SpecialCombatFaction -1	
+			SE02OrcCaptainRef.setFactionRank SE02SpecialCombatFaction -1	
+
+			;just incase:
+			set killOrc1 to 1
+			set killOrc2 to 1
+			set killOrc3 to 1
+			set killOrc4 to 1
+			
+			set startFightDoOnce to 3
+	endif
+
+End		 ;GameMode
+
+Begin OnHit Player
+	if getStage SE02 < 10
+		if SE02OrcCaptainRef.endSceneEarly == 0
+			set endSceneEarly to 1
+		endif
+	endif
+End
+
+Begin OnDeath
+	GatekeeperRef.stopCombat	
+	;Just incase he dies before the scene completes:
+	setStage SE02 10
+	set startFightDoOnce to 2
+
+End		;OnDeath
+
+Begin OnPackageDone SE02OrcCaptainRunToWaitingRoom
+	disable
+End

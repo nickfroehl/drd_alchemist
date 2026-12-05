@@ -1,0 +1,12 @@
+scn SE03ObeliskStaff03SCRIPT
+
+short doOnce
+
+begin onAdd player
+
+	if doOnce == 0
+		player.addItem SE03FocusCrystal 1
+		set doOnce to 1
+	endif
+
+end

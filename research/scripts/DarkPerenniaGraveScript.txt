@@ -1,0 +1,14 @@
+ScriptName DarkPerenniaGraveScript
+
+begin OnActivate
+
+	if IsActionRef player == 1
+		MessageBox "Here lies Perennia Draconis, kind and gentle matron of the Draconis family. May her spirit forever curse the murderer who stole her precious life. "
+		if Dark17Following.Ghost == 0
+			DarkGhostRef.MoveToMarker DarkGhostFarmMarker	
+			DarkGhostRef.StartCombat Player
+			set Dark17Following.Ghost to 2
+		endif
+	endif
+
+end

@@ -1,0 +1,13 @@
+scn SE11MilcharPuzzleChestSCRIPT
+
+begin onActivate
+
+	if SE11.c2aFlameDoOnce != 1					; check quest variable for puzzle completion
+		messageBox "It's frozen shut."
+		pms effectFrostShield						; a little visual flair to sell the idea
+		sms effectFrostShield
+	else													; if puzzle beaten, behave as normal.
+		activate
+	endif	
+
+end

@@ -1,0 +1,4 @@
+scriptname GraveScript03
+begin OnActivate
+MessageBox "Here lies Tyree, native of Chorrol / E Star 25 428 / 27 yrs"
+end

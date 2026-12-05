@@ -1,0 +1,69 @@
+scn SETestAreaEffectSpellSCRIPT
+
+; this is what is cast on everyone around the player
+
+short myAggression
+short myDisposition
+short mySneak
+
+short temp
+
+begin ScriptEffectStart
+	if getself == player
+		return
+	endif
+
+	look player
+
+	; store aggression and disp
+	set myAggression to getbaseav aggression
+	set myDisposition to getdisposition player
+
+	; store sneak (increase it to make player easy to see)
+	set mySneak to getbaseav sneak
+	setav sneak 100
+	
+	message "Disposition start=%.0f", myDisposition
+	; set new aggression
+	if myAggression < 10
+		setav aggression 10
+	endif
+
+	; mod disposition to player
+	set temp to -1 * myDisposition
+	moddisposition player temp
+
+	; add crime gold to player for assault
+	if getdead == 0
+		set temp to getgs iCrimeGoldAttack
+		player.modcrimegold temp
+	endif
+end
+
+begin ScriptEffectUpdate
+
+end
+
+begin ScriptEffectFinish
+	message "FINISH"
+	if getself == player
+		return
+	endif
+
+	stoplook
+
+	; set aggression, disposition back to normal (hopefully will already be in combat with player because of this)
+	if myAggression < 10
+		setav aggression myAggression
+	endif
+
+	; reset sneak
+	setav sneak mySneak
+
+	; reset disposition
+	moddisposition player myDisposition
+	set myDisposition to getdisposition player
+
+	message "Disposition finish=%.0f", myDisposition
+end
+

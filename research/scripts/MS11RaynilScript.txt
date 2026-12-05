@@ -1,0 +1,25 @@
+Scriptname MS11RaynilScript
+
+short RaynilShout
+short Doonce
+
+begin OnDeath
+	setstage MS11 110
+end
+
+begin gamemode
+	;This makes Raynil forcegreet
+
+	if ( GetStage MS11 >= 100 ) && ( GetDistance Player <= 1000 ) && ( RaynilShout == 0 )
+		StartConversation Player, Greeting
+		set RaynilShout to 1
+	endif
+
+	;Raynil Attacks
+
+	if ( MS11.RaynilAttack == 1 ) && ( Doonce == 0 )
+		StartCombat Player
+		set Doonce to 1
+	endif
+
+end

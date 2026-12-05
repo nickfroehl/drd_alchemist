@@ -1,0 +1,12 @@
+scn MQ06DagonShrineExitDoorSCRIPT
+
+begin OnActivate
+	if isActionRef player == 1
+		if getstagedone MQ06 50 == 0
+			MankarCamoranRef.moveto MQ06ParadiseMarker
+			MankarCamoranRef.evp
+			setstage mq06 50
+		endif
+	endif
+	Activate
+end

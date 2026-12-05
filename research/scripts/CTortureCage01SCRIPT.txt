@@ -1,0 +1,73 @@
+scn CTortureCage01SCRIPT
+
+; on activation, lowers and raises self (anim groups "Forward" & "Backward")
+; to open and close the two doors, use the following animation groups
+; Door01 open = "FastForward"
+; Door01 close = "FastBackward"
+; Door02 open = "Left"
+; Door02 close = "Right"
+
+; automatically activates parents, so if you want an automatic counterweight effect, link this to a CTortureCageLowered01 object
+
+short lowered
+short busy
+short initialized
+ref mySelf
+ref myParent
+float timer
+short door1open		; set to 1 when door01 is open
+short door2open		; set to 1 when door02 is open
+
+begin onActivate
+
+	; run once, sets-up ref vars
+	if initialized == 0
+		set mySelf to getSelf
+		set myParent to getParentRef
+		set initialized to 1
+	endif
+
+	if isActionRef player == 0 && isActionRef mySelf == 0 && busy == 0	
+		if door1open == 1
+			playgroup FastBackward 0
+			set busy to 2
+			set door1open to 0
+			set timer to 1
+		elseif door2open == 1
+			playgroup Right 0
+			set busy to 2
+			set door2open to 0
+			set timer to 1
+		elseif lowered == 0
+			playgroup forward 0
+			set busy to 2
+			set lowered to 1
+			set timer to 1
+		else
+			playgroup backward 0
+			set busy to 2
+			set lowered to 0
+			set timer to 1
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	; daisy-chain activation
+	if busy == 2 && timer <= 0
+		myParent.activate mySelf 1
+		set busy to 1
+	endif
+
+	; check if animation is done playing
+	if busy == 1 && isAnimPlaying == 0
+		set busy to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

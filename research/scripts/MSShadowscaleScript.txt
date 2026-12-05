@@ -1,0 +1,23 @@
+Scriptname MSShadowscaleScript
+
+Short ArgonianHeart
+Short QuestOffered
+
+Begin GameMode
+
+If ArgonianHeart == 0
+	If player.GetItemCount MSShadowScaleHeart >= 1
+		set ArgonianHeart to 1
+		setstage MSShadowscale 20
+	endif
+endif
+
+If ArgonianHeart == 1
+	If player.GetItemCount MSShadowScaleHeart < 1
+		set ArgonianHeart to 0
+	endif
+endif
+
+
+
+End

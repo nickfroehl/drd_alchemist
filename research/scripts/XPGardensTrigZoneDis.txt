@@ -1,0 +1,23 @@
+scn XPGardensTrigZoneDis
+
+; Disables linked Parent object once (for getting rid of crap when the player reaches a specific point)
+
+short triggered
+
+begin onTrigger player
+
+	     if triggered == 0
+		XPGardensSafeGate02Ref.playgroup backward 1
+		XPGardensGateCloserREF.disable
+
+		set triggered to 1
+	endif
+
+end
+
+
+begin onReset
+
+	set triggered to 0
+
+end

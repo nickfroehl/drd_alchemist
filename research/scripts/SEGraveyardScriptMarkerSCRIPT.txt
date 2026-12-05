@@ -1,0 +1,154 @@
+scn SEGraveyardScriptMarkerSCRIPT
+
+short Adeo
+short Ahjazda
+short AmiableFanriene
+short BigHead
+short Brithaur
+short Cutter
+short DumagGraBonk
+short Earil
+short HirrusClutumnus
+short Mazaddha
+short Muurine
+short Orinthal
+short RavenBiter
+short RendilDrarara
+short SheerMeedish
+short SicklyBernice
+short Sontaire
+short Thaedil
+short TilseAreleth
+short ToveTheUnrestful
+short UnaArmina
+short UshnarGraShadborgob
+short WideEye
+
+ref ghostRef
+
+begin OnActivate
+	if IsActionRef player == 1
+		; move bodies in here
+		if Adeo == 0 && SEAdeoRef.getdead == 1
+			SEAdeoRef.moveto SECryptMarkerAdeo
+			set Adeo to 1
+		endif
+
+		if Ahjazda == 0 && SEAhjazdaRef.getdead == 1
+			SEAhjazdaRef.moveto SECryptMarkerAhjazda 
+			set Ahjazda to 1
+		endif
+
+		if AmiableFanriene == 0 && SEAmiableFanrieneRef.getdead == 1
+			SEAmiableFanrieneRef.moveto SECryptMarkerAmiableFanriene
+			set AmiableFanriene to 1
+		endif
+
+		if BigHead == 0 && SEBigHeadRef.getdead == 1
+			SEBigHeadRef.moveto SECryptMarkerBigHead
+			set BigHead to 1
+		endif
+
+		if Brithaur == 0 && SEBrithaurRef.getdead == 1
+			SEBrithaurRef.moveto SECryptMarkerBrithaur
+			set  Brithaur  to 1
+		endif
+
+		if Cutter == 0 && SECutterRef.getdead == 1
+			SECutterRef.moveto SECryptMarkerCutter
+			set Cutter to 1
+		endif
+
+		if DumagGraBonk == 0 && SEDumagGraBonkRef.getdead == 1
+			SEDumagGraBonkRef.moveto SECryptMarkerDumagGraBonk
+			set DumagGraBonk to 1
+		endif
+
+		if Earil == 0 && SEEarilRef.getdead == 1
+			SEEarilRef.moveto SECryptMarkerEaril
+			set Earil to 1
+		endif
+
+		if HirrusClutumnus == 0 && SEHirrusClutumnusRef.getdead == 1
+			SEHirrusClutumnusRef.moveto SECryptMarkerHirrusClutumnus
+			set HirrusClutumnus to 1
+		endif
+
+		if Mazaddha == 0 && SEMazaddhaRef.getdead == 1
+			SEMazaddhaRef.moveto SECryptMarkerMazaddha
+			set Mazaddha to 1
+		endif
+
+		if Muurine == 0 && SEMuurineRef.getdead == 1
+			SEMuurineRef.moveto SECryptMarkerMuurine
+			set Muurine to 1
+		endif
+
+		if Orinthal == 0 && SEOrinthalRef.getdead == 1
+			SEOrinthalRef.moveto SECryptMarkerOrinthal
+			set Orinthal to 1
+		endif
+
+		if RavenBiter == 0 && SERavenBiterRef.getdead == 1
+			SERavenBiterRef.disable
+			SERavenBiterRef.moveto SECryptMarkerRavenBiter
+			SERavenBiterRef.enable
+			set RavenBiter to 1
+		endif
+
+		if RendilDrarara == 0 && SERendilDrararaRef.getdead == 1
+			SERendilDrararaRef.moveto SECryptMarkerRendilDrarara
+			set RendilDrarara to 1
+		endif
+
+		if SheerMeedish == 0 && SESheerMeedishRef.getdead == 1
+			SESheerMeedishRef.moveto SECryptMarkerSheerMeedish
+			set SheerMeedish to 1
+		endif
+
+		if SicklyBernice == 0 && SESicklyBerniceRef.getdead == 1
+			SESicklyBerniceRef.moveto SECryptMarkerSicklyBernice
+			set SicklyBernice to 1
+		endif
+
+		if Sontaire == 0 && SESontaireRef.getdead == 1
+			SESontaireRef.moveto SECryptMarkerSontaire
+			set Sontaire to 1
+		endif
+
+		if Thaedil == 0 && SEThaedilRef.getdead == 1
+			SEThaedilRef.moveto SECryptMarkerThaedil
+			set Thaedil to 1
+		endif
+
+		if TilseAreleth == 0 && SETilseArelethRef.getdead == 1
+			SETilseArelethRef.moveto SECryptMarkerTilseAreleth
+			set TilseAreleth to 1
+		endif
+
+		if ToveTheUnrestful == 0 && SEToveTheUnrestfulRef.getdead == 1
+			SEToveTheUnrestfulRef.moveto SECryptMarkerToveTheUnrestful
+			set ToveTheUnrestful to 1
+		endif
+
+		if UnaArmina == 0 && SEUnaArminaRef.getdead == 1
+			SEUnaArminaRef.moveto SECryptMarkerUnaArmina
+			set UnaArmina to 1
+		endif
+
+		if UshnarGraShadborgob == 0 && SEUshnarGroShadborgobRef.getdead == 1
+			SEUshnarGroShadborgobRef.moveto SECryptMarkerUshnarGraShadborgob
+			set UshnarGraShadborgob to 1
+		endif
+
+		if WideEye == 0 && SEWideEyeRef.getdead == 1
+			SEWideEyeRef.moveto SECryptMarkerWideEye
+			set WideEye to 1
+		endif
+
+
+
+	endif
+
+	Activate
+end

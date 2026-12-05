@@ -1,0 +1,10 @@
+scn drdFnCompatibilityReedstand
+
+ref rTemp
+
+begin Function { }
+	Let rTemp := GetFormFromMod "Reedstand.esp" 00F49C	;Corrupted Corn
+	if eval (ar_Find rTemp drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList rTemp
+	endif
+end

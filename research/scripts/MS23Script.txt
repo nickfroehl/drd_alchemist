@@ -1,0 +1,44 @@
+Scriptname MS23Script
+
+short FollowSeridur
+short FollowDone
+short Asked
+short MoveRoland
+short RolandDead
+short QuestRefusal
+short SeridurAttacks
+short RolandGo
+float fQuestDelayTime
+
+begin gamemode
+
+;Triggers Stage 45 when arriving at Roland's House
+
+if ( GetStage MS23 == 40 ) && ( Player.GetDistance MS23RolandsHouseMarker <= 300 )
+	SetStage MS23 45
+endif
+
+;journal when arriving at cabin marker
+
+if ( GetStage MS23 == 50 ) && ( Player.GetDistance MS23RJOutsideCabinMarker <= 850 )
+	setstage MS23 60
+endif
+
+
+;journal when arriving at Memorial Cave marker
+
+if ( GetStage MS23 == 85 ) && ( Player.GetDistance MS23MemorialCaveMarker <= 100 )
+	setstage MS23 90
+endif
+
+;Return Roland to Seridur's House
+
+if ( GetStage MS23 >= 110 )
+	if ( MoveRoland == 0 ) && ( RolandDead == 0 ) && ( Player.GetInCell RolandJensericsCabin == 0 ) 
+		RolandJensericRef.Moveto MS23SeridurOrderMarker
+		set MoveRoland to 1
+		set fQuestDelayTime to 0
+	endif
+endif
+
+end

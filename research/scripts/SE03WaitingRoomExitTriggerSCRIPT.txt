@@ -1,0 +1,18 @@
+scn SE03WaitingRoomExitTriggerSCRIPT
+
+; Opens the door out of the teleporter area of the waiting room & closes a gate to prevent
+; players from going back into Xedilian. So there.
+
+short triggered
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		set mySelf to getSelf
+		SE03WaitingRoomExitREF.activate mySelf 1
+		SE03NothingToSeeHereREF.activate mySelf 1
+	endif
+
+end

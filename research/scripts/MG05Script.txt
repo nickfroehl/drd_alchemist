@@ -1,0 +1,26 @@
+scriptname MG05Script
+
+
+short Earanaoffer
+short packagerunning
+short teekeeusknows
+
+begin gamemode
+
+
+if ( GetStage MG05Fingers < 10 )
+	return
+endif
+
+if ( Player.GetItemCount MG05FingersMiscBook == 1 )
+	if ( GetStage MG05Fingers == 10 )
+		SetStage MG05Fingers 30
+	elseif ( GetStage MG05Fingers == 20 )
+		SetStage MG05Fingers 30
+	endif
+endif
+
+
+
+End
+				

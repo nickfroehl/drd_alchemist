@@ -1,0 +1,51 @@
+scn drdFnIsNthIngredientEffectKnown
+
+ref rIng
+short slot
+
+begin Function { rIng, slot }
+	PrintD "DRD: Checking " + $rIng + "'s effects."
+	if slot == 0
+		if eval (ar_Find rIng drd.aIngEffect1Known) >= 0 || GetNthEICode rIng slot == GetMECode SEFF
+			PrintD "DRD: " + $rIng + "'s first effect is known."
+			SetFunctionValue 1
+			return
+		endif
+	elseif slot == 1
+		if GetMagicItemEffectCount rIng < 2
+			PrintD "DRD: " + $rIng + " has no second effect."
+			SetFunctionValue -1
+			return
+		else
+			if eval (ar_Find rIng drd.aIngEffect2Known) >= 0 || GetNthEICode rIng slot == GetMECode SEFF
+				PrintD "DRD: " + $rIng + "'s second effect is known."
+				SetFunctionValue 1
+				return
+			endif
+		endif
+	elseif slot == 2
+		if GetMagicItemEffectCount rIng < 3
+			PrintD "DRD: " + $rIng + " has no third effect."
+			SetFunctionValue -1
+			return
+		else
+			if eval (ar_Find rIng drd.aIngEffect3Known) >= 0 || GetNthEICode rIng slot == GetMECode SEFF
+				PrintD "DRD: " + $rIng + "'s third effect is known."
+				SetFunctionValue 1
+				return
+			endif
+		endif
+	elseif slot == 3
+		if GetMagicItemEffectCount rIng < 4
+			PrintD "DRD: " + $rIng + " has no fourth effect."
+			SetFunctionValue -1
+			return
+		else
+			if eval (ar_Find rIng drd.aIngEffect4Known) >= 0 || GetNthEICode rIng slot == GetMECode SEFF
+				PrintD "DRD: " + $rIng + "'s fourth effect is known."
+				SetFunctionValue 1
+				return
+			endif
+		endif
+	endif
+end

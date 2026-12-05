@@ -1,0 +1,10 @@
+Scriptname SETombstoneMazaddhaSCRIPT
+
+Begin OnActivate
+	MessageBox "Mazaddha found that which he did not seek -- the sharp end of a blade."
+End
+
+
+
+
+

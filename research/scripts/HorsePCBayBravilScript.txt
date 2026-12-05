@@ -1,0 +1,37 @@
+ScriptName HorsePCBayBravilScript
+
+Short RespawnHorse
+Short TellPC
+Short Mounted
+
+Begin OnDeath
+	Set RespawnHorse to 1
+	Set Horses.OwnBravilBay to 0
+	Set Mounted to 0
+	HorseSaleBayBravilRef.Enable
+	ModPCMiscStat 14 -1
+End
+
+Begin OnPackageEnd HorsePCBravilGoHome
+	If TellPC == 0 && Mounted == 1
+		If GetInCell Bravil == 1
+			Message "Your Bay horse has returned to Bravil's stables."
+			Set TellPC to 1
+		EndIf
+	EndIf
+End
+
+Begin OnActivate
+	if isActionRef player == 1
+		If Horses.BravilAntionePresent == 1
+			Set Horses.BravilAntionePresent to 0
+			Set Mounted to 1
+		EndIf
+	EndIf
+	Set TellPC to 0
+	Activate
+	EvaluatePackage
+End
+
+
+

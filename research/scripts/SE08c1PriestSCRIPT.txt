@@ -1,0 +1,40 @@
+scn SE08c1PriestSCRIPT
+;	This script was part of a strategy to priest behavior to buff knights.
+
+begin onDeath
+	
+	set SE08Xed.c1PriestStatus to 1		; flip flag to indicate I'm dead.
+
+end
+
+
+	
+begin GameMode
+
+if SE08Xed.c1PriestStatus != 1			; If I'm dead; don't bother with any of it.
+
+	if SE08Xed.DoBlessOnce != 1
+		if getDistance SE08c1Knight01REF < 512 && getDistance SE08c1Knight02REF < 512 && getDistance SE08c1Knight03REF < 512
+			cast SE08OrderBlessing SE08c1Knight02REF 					;cast area blessing on him
+			set SE08Xed.DoBlessOnce to 1
+		endif
+	endif
+
+	if SE08Xed.DoBless2Once != 1
+		if getDistance SE08c1Wave2Knight01 <512 && getDistance SE08c1Wave2Knight02 < 512 && getDistance SE08c1Wave2Knight03 < 512
+			cast SE08OrderBlessing SE08c1Wave2Knight02	
+			set SE08Xed.DoBless2Once to 1
+		endif
+	endif
+
+	if SE08Xed.DoBless3Once != 1
+		if getDistance SE08c1Wave3Knight01 <512 && getDistance SE08c1Wave3Knight02 < 512 && getDistance SE08c1Wave3Knight03 < 512
+			cast SE08OrderBlessing SE08c1Wave3Knight02	
+			set SE08Xed.DoBless3Once to 1
+		endif
+	endif
+
+endif
+
+end
+		

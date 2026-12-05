@@ -1,0 +1,23 @@
+Scriptname Dark11Script
+
+short List
+short Flee
+short DraconisKilled
+short talked
+
+Begin GameMode
+
+if GetStage Dark11Kin == 10
+	if player.GetItemCount Dark11List == 1 
+		SetStage Dark11Kin 20
+		set List to 1
+	endif
+endif
+
+if DraconisKilled == 5
+	setstage Dark11Kin 30
+	set DraconisKilled to 6
+endif
+
+
+End

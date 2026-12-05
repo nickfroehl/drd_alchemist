@@ -1,0 +1,58 @@
+scn MQ13SoldierScript
+
+short doOnce
+float timer
+short looking
+
+begin OnLoad
+	; always ignore friendly hits
+	setignorefriendlyhits 1
+
+	if getstage MQ14 >= 20
+		setalert 0
+		setav aggression 5
+	endif
+
+	if getstage MQ14 == 45
+		evp
+		look player
+	endif
+end
+
+begin gamemode
+	if timer > 0
+		set timer to timer - getsecondspassed
+	elseif doOnce == 1
+		SayTo MartinRef MQ13MartinBattleSpeech
+		set doOnce to 2
+	endif
+
+	if (getstage MQ13 == 44 || getstage MQ13 == 45) && MQ13.speechTimer <= 0 && doOnce == 0
+		set doOnce to 1
+		set timer to getrandompercent * .005
+	endif
+
+	if looking == 0 
+		if getstage MQ13 == 41
+			look MartinRef
+			set looking to 1
+		endif
+	endif
+
+	if looking == 1
+		if getstage MQ13 > 41
+			stoplook
+			set looking to 2
+		endif
+	endif
+
+end
+
+begin OnPackageDone MQ14SoldiersLeaveBattlefield
+	disable
+end
+
+begin OnPackageChange MQ14CheerPlayer
+	stoplook
+	setalert 0
+end

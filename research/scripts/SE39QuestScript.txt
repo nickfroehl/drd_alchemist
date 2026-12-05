@@ -1,0 +1,15 @@
+ScriptName SE39QuestScript
+
+;NPCS
+;	SECindanwe
+;	SERanarrJo
+;	SEKishashi
+;	SERelan
+
+;Scripts
+;SE39ObjectScript
+
+ref lastRefMoved		;set by SE39ObjectScript, for debugging assistance
+ref lastRefAdded		;set by SE39ObjectScript, for debugging assistance
+short	MessCount		;set by SE39ObjectScript
+short CindanweGaveNotebook		;flag used in dialog

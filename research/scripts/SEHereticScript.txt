@@ -1,0 +1,62 @@
+ScriptName SEHereticScript
+
+; Automatically dispel any mind control spell
+Ref	Myself
+
+Begin OnMagicEffectHit Calm
+	Set Myself to GetSelf
+	Cast SELpHereticDispel Myself
+End
+
+Begin OnMagicEffectHit Chrm
+	Set Myself to GetSelf
+	Cast SELpHereticDispel Myself
+End
+
+Begin OnMagicEffectHit Cohu
+	Set Myself to GetSelf
+	Cast SELpHereticDispel Myself
+End
+
+Begin OnMagicEffectHit Demo
+	Set Myself to GetSelf
+	Cast SELpHereticDispel Myself
+End
+
+Begin OnMagicEffectHit Frnz
+	Set Myself to GetSelf
+	Cast SELpHereticDispel Myself
+End
+
+Begin OnMagicEffectHit Raly
+	Set Myself to GetSelf
+	Cast SELpHereticDispel Myself
+End
+
+Begin Gamemode
+	If GetDead == 0
+		If GetInFaction SEHeretic == 1 && Player.GetInFaction SEHeretic == 1
+			If GetFactionRank SEHeretic == 0
+				If Player.GetFactionRank SEHeretic == 0
+					If GetSitting == 0 || GetSitting == 3 || GetSitting == 13
+						If GetDistance Player < 192 && GetDetectionLevel Player >= 3
+							Player.SetFactionRank SEHeretic -1
+							If GetSleeping == 0
+								SayTo Player SEHereticAlarm
+							EndIf
+						EndIf
+					EndIf
+				EndIf
+			Else										; presumes it's a heretic boss, faction rank 1
+				If GetDetectionLevel Player >= 3
+					If GetSitting == 0 || GetSitting == 3 || GetSitting == 13
+						Player.SetFactionRank SEHeretic -1
+						If GetSleeping == 0
+							SayTo Player SEHereticAlarm
+						EndIf
+					EndIf
+				EndIf
+			EndIf
+		EndIf
+	EndIf
+End

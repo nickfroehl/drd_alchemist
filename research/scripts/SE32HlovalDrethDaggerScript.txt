@@ -1,0 +1,5 @@
+ScriptName SE32HlovalDrethDaggerScript
+
+Begin OnActivate
+	MessageBox "You are unable to pick up the dagger."
+End

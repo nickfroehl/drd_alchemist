@@ -1,0 +1,47 @@
+ScriptName MS48PlazaCreatureFinalScript
+
+
+;this script increments a variable in MS48Script each time a creature is killed
+;when all creates are dead, the quest script triggers a journal update
+
+short doonce
+short dead
+
+begin OnLoad
+	if getstage MS48 == 60
+		setstage MS48 70
+	endif
+	if getdead == 0 && getstage MS48 >= 80
+		disable
+	endif
+end
+
+Begin Gamemode
+
+if ( Dead == 0 )
+	if ( GetDead == 1 )
+		set MS48.monsterskilled to ( MS48.monsterskilled + 1 )
+		set dead to 1
+;When all creatures in the plaza are killed, update to Stage 80
+		if ( MS48.monsterskilled >= 6 )
+			SetStage MS48 80 
+		endif
+
+	endif
+endif
+
+End
+
+;Begin OnDeath
+;
+;if ( doonce == 0 )
+;	set MS48.monsterskilled to ( MS48.monsterskilled + 1 )
+;	set doonce to 1
+;	;When all creatures in the plaza are killed, update to Stage 80
+;	if ( MS48.monsterskilled >= 6 )
+;		SetStage MS48 80
+;	endif
+;
+;endif
+
+;End

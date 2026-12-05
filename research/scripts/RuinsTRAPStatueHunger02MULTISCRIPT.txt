@@ -1,0 +1,64 @@
+scn RuinsTRAPStatueHunger02MULTISCRIPT
+
+; when activated will shoot custom Damage Health spell at player
+; Requires a trigger zone that is parent-linked to the statue
+;
+; can daisy-chain to another activator (just parent-link the statue to any activator OTHER THAN the
+; trigger box that sets it off -- The Lipari will hurt you if you do that)
+;
+; The damage output of this version is scaled down so that it can be used in pairs / groups without
+; insta-killing the player... too often.
+
+ref mySelf
+ref myParent
+short next
+short triggered
+float timer
+
+begin onActivate
+
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+	if isActionRef player == 0 && triggered == 0
+		set next to 1
+		set triggered to 1
+		set timer to 4
+		if player.GetLevel <= 10
+			cast TRAPDamageHealthTarget01 player
+		elseif ( player.GetLevel >= 11 ) && ( player.GetLevel <= 20 )
+			cast TRAPDamageHealthTarget02 player
+		elseif ( player.GetLevel >= 21)
+			cast TRAPDamageHealthTarget03 player
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	if next == 1
+		set mySelf to getSelf
+		set myParent to getParentRef
+		myParent.activate mySelf 1
+		set next to 0
+	endif
+
+	if triggered == 1 && timer <= 0
+		set triggered to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+
+begin onReset
+
+	Reset3DState
+	set next to 0
+	set triggered to 0
+
+end

@@ -1,0 +1,6 @@
+Scriptname SETombstoneSicklyBerniceSCRIPT
+
+Begin OnActivate
+	MessageBox "This time, she was right."
+End
+

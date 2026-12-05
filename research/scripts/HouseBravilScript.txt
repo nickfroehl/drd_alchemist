@@ -1,0 +1,9 @@
+ScriptName HouseBravilScript
+
+Begin OnLoad
+	If GetStage HouseBravil == 10
+		If Player.GetInCell BravilHouseForSale == 1
+			SetStage HouseBravil 20
+		EndIf
+	EndIf
+End

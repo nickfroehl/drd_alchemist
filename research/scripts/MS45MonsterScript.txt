@@ -1,0 +1,6 @@
+scriptname MS45MonsterScript
+
+begin OnPackageChange HackdirtBrethrenGetPlayer
+	set MS45.attackPC to 0
+end
+

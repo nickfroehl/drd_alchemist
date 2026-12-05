@@ -1,0 +1,5 @@
+ScriptName TG08InvestigateGrayCowlScript
+
+Begin OnAdd Player
+	AddTopic TG08GrayCowl
+End

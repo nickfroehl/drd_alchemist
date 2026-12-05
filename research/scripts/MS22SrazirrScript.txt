@@ -1,0 +1,21 @@
+scn MS22SrazirrScript
+
+short forceGreet
+
+begin gamemode
+	if getiscurrentpackage MS22SrazirrFollowPC == 1 && player.GetInCell IC == 0 && getinsamecell player == 1
+		removescriptpackage
+		moddisposition player -100
+		startcombat player
+	endif
+
+	if getiscurrentpackage MS22WaitForPayment == 1 && forceGreet == 0 && getincell ICTalosPlazaTheTiberSeptimHotel == 1 && getstage MS22 >= 90 && getdistance player < 800
+		set forceGreet to 1
+		startconversation player
+	endif
+end
+
+begin OnDeath
+	set ms22.thugDeadCount to ms22.thugDeadCount + 1
+end
+

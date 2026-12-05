@@ -1,0 +1,131 @@
+ScriptName DarkExiledScript
+
+Short TenetsBroken
+Short PCExiled
+float fQuestDelayTime
+
+Begin GameMode
+ 
+;Controls getting kicked out once 
+if GetPCFactionSteal DarkBrotherhood == 1 && GetStage Dark10Sanctuary < 10  
+	if PCExiled == 0
+		if TenetsBroken == 0
+			SetPCExpelled DarkBrotherhood 1
+			Set TenetsBroken to TenetsBroken + 1
+			SetStage DarkExile 10
+			Set PCExiled to 1
+		endif
+	endif
+endIf
+
+	 
+if GetPCFactionMurder DarkBrotherhood == 1 && GetStage Dark10Sanctuary < 10  
+	if PCExiled == 0
+		if TenetsBroken == 0
+			SetPCExpelled DarkBrotherhood 1
+			Set TenetsBroken to TenetsBroken + 1
+			SetStage DarkExile 10
+			Set PCExiled to 1
+		endif
+	endif
+endif
+;End block that controls getting kicked out once  
+
+
+
+;Controls getting kicked out twice
+if GetPCFactionSteal DarkBrotherhood == 1 && GetStage Dark10Sanctuary < 10  
+	if PCExiled == 0
+		if TenetsBroken == 1
+			SetPCExpelled DarkBrotherhood 1
+			Set TenetsBroken to TenetsBroken + 1
+			SetStage DarkExile2 10
+			Set PCExiled to 1
+		endif
+	endif
+endIf
+
+	 
+if GetPCFactionMurder DarkBrotherhood == 1 && GetStage Dark10Sanctuary < 10  
+	if PCExiled == 0
+		if TenetsBroken == 1
+			SetPCExpelled DarkBrotherhood 1
+			Set TenetsBroken to TenetsBroken + 1
+			SetStage DarkExile2 10
+			Set PCExiled to 1
+		endif
+	endif
+endif
+;End block that controls getting kicked out twice
+
+
+;Controls getting kicked out three times
+if GetPCFactionSteal DarkBrotherhood == 1 && GetStage Dark10Sanctuary < 10  
+	if PCExiled == 0
+		if TenetsBroken == 2
+			SetPCExpelled DarkBrotherhood 1
+			Set TenetsBroken to TenetsBroken + 1
+			SetStage DarkExile3 10
+			Set PCExiled to 1
+		endif
+	endif
+endIf
+
+	 
+if GetPCFactionMurder DarkBrotherhood == 1 && GetStage Dark10Sanctuary < 10  
+	if PCExiled == 0
+		if TenetsBroken == 2
+			SetPCExpelled DarkBrotherhood 1
+			Set TenetsBroken to TenetsBroken + 1
+			SetStage DarkExile3 10
+			Set PCExiled to 1
+		endif
+	endif
+endif
+;End block that controls getting kicked out three times
+
+End
+
+
+Begin MenuMode
+
+if PCExiled == 1
+	if TenetsBroken == 1
+		if IsPCSleeping > 0
+			WrathofSithisRef1.MoveTo Player 20
+			WrathofSithisRef1.StartCombat Player
+			WrathofSithisRef1.ModDisposition Player -100
+			Message "Your judgment is at hand!"
+			set PCExiled to 2
+		endif
+	endif
+endif
+
+if PCExiled == 1
+	if TenetsBroken == 2
+		if IsPCSleeping > 0
+			WrathofSithisRef2.MoveTo Player 20
+			WrathofSithisRef2.StartCombat Player
+			WrathofSithisRef2.ModDisposition Player -100
+			Message "Your judgment is at hand!"
+			set PCExiled to 2
+		endif
+	endif
+endif
+
+if PCExiled == 1
+	if TenetsBroken == 3
+		if IsPCSleeping > 0
+			WrathofSithisRef3.MoveTo Player 20
+			WrathofSithisRef3.StartCombat Player
+			WrathofSithisRef3.ModDisposition Player -100
+			Message "Your judgment is at hand!"
+			set PCExiled to 2
+		endif
+	endif
+endif
+
+
+
+
+End

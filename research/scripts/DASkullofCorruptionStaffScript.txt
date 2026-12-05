@@ -1,0 +1,195 @@
+scn DASkullofCorruptionStaffScript
+
+ref target
+ref summon
+short changeOnce
+short deadsummon
+float timer
+float timer2
+float spelltimer
+
+Begin GameMode
+
+if ( DASkullofCorruption.spellworking == 2 )
+	set spelltimer to ( spelltimer + GetSecondsPassed )
+	if ( target.GetDead == 1 )
+		set spelltimer to 31
+	endif
+	if ( spelltimer >= 30 )
+		set DASkullofCorruption.GoAway to 1
+	endif
+endif
+
+if ( DASkullofCorruption.spellworking == 1 )
+	;if ( DASkullofCorruption.raceVAR == 1 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullArgonianMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullArgonianFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 2 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullBretonMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullBretonFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 3 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullDarkElfMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullDarkElfFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 4 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullHighElfMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullHighElfFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 5 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullImperialMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullImperialFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 6 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullKhajiitMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullKhajiitFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 7 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullNordMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullNordFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 8 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullOrcMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullOrcFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 9 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullRedguardMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullRedguardFemaleREF
+	;	endif
+	;elseif ( DASkullofCorruption.raceVAR == 10 )
+	;	if ( DASkullofCorruption.sexVAR == 1 )
+	;		set summon to DASkullWoodElfMaleREF
+	;	elseif ( DASkullofCorruption.sexVAR == 2 )
+	;		set summon to DASkullWoodElfFemaleREF
+	;	endif
+	;endif
+	;set DASkullofCorruption.raceVAR to 0
+	;set DASkullofCorruption.sexVAR to 0
+	;if ( DASkullofCorruption.raceVAR != 0 )
+	;INSERT NEW LINE
+	if ( DASkullofCorruption.spellworking == 1 )
+		set target to DASkullofCorruption.target
+		set summon to target.CreateFullActorCopy
+		set DASkullofCorruption.summon to summon
+		;set target to DASkullofCorruption.target
+		set DASkullofCorruption.spellworking to 2
+		set changeOnce to 1
+	endif
+endif
+
+if ( changeOnce == 1 )	
+	;if ( DASkullofCorruption.vampVAR == 1 )
+	;	summon.AddSpell VampireHuntersSight
+	;	summon.AddSpell Vampirism100
+	;	summon.AddSpell Vampirism100Att
+	;	summon.AddSpell Vampirism100Skills
+	;endif
+	set changeOnce to 2
+	;summon.DuplicateNPCStats target
+	;target.DuplicateAllItems summon
+	
+endif
+
+if ( changeOnce == 2 )
+	summon.SetActorFullName "Corrupted Clone"
+	summon.MoveTo Player
+	set changeOnce to 3
+endif
+
+if ( changeOnce == 3 ) 
+	summon.AddSpell DASkullActivate
+	summon.RemoveItem DASkullCorruption 1
+	summon.RemoveItem DAClavicusUmbraSword 1
+	summon.RemoveItem DAWabbajack01 1
+	summon.startcombat target
+	summon.moddisposition target -200
+	set changeOnce to 4
+endif
+
+if ( DASkullofCorruption.goAway == 1 )
+	
+	if ( timer == 0 )	
+		summon.PlayMagicShaderVisuals effectFireDamage
+	endif
+
+	set timer to ( timer + GetSecondsPassed )
+	
+	
+
+	if ( timer >= 1.5 )
+		;summon.movetomarker DASkullMarker
+		;summon.resurrect
+		;summon.removeallitems
+		summon.DeleteFullActorCopy
+	
+
+		set target to 0
+		set changeonce to 0
+		set summon to 0
+		;set deadsummon to 1
+
+		set DASkullofCorruption.spellworking to 0
+		set DASkullofCorruption.raceVAR to 0
+		set DASkullofCorruption.sexVAR to 0
+		set DASkullofCorruption.changeOnce to 0
+		set DASkullofCorruption.raceVAR to 0
+		set DASkullofCorruption.sexVAR to 0
+		set DASkullofCorruption.target to 0
+		set DASkullofCorruption.summon to 0
+		set DASkullofCorruption.vampVAR to 0
+		set DASkullofCorruption.goAway to 0
+		set timer to 0
+		set spelltimer to 0
+	endif
+
+endif
+
+if ( DASkullofCorruption.spellworking > 0 )
+	if ( summon.GetAV Health <= 1 )
+		if ( deadsummon == 0 )
+			set deadsummon to 1
+		endif
+	endif
+endif
+
+if ( deadsummon == 1 )
+		
+	;if ( timer2 == 0 ) 
+	;	summon.PlayMagicShaderVisuals effectFireDamage
+	;endif
+
+	;set timer2 to ( timer2 + GetSecondsPassed )
+
+	;if ( timer2 >= 1.5 )
+	;	summon.movetomarker DASkullMarker
+	;	summon.resurrect
+	;	summon.removeallitems
+	;	set deadsummon to 0
+	;	set timer2 to 0
+	;endif
+
+	Set DASkullofCorruption.GoAway to 1
+	Set deadsummon to 0
+
+endif
+
+End

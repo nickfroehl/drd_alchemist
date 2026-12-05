@@ -1,0 +1,16 @@
+ScriptName SE00Script
+
+; this script will run once at the beginning of SE00
+; any thing that needs to be initialized should be done here
+
+short	DoOnce		;Control variable
+
+BEGIN GameMode
+
+; starting topics
+	if ( DoOnce == 0 )
+		AddTopic SEFellmoorTopic
+		Set DoOnce to 1
+	endif
+
+END

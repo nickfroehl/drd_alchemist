@@ -1,0 +1,11 @@
+ScriptName MS26ItiusHayn
+
+Begin OnPackageEnd MS26ItiusFindAudens
+	SetStage MS26 91
+	AudensAvidiusRef.EvaluatePackage
+End
+
+Begin OnPackageEnd MS26ItiusEscortAudens
+	AudensAvidiusRef.MoveTo AudensInPrison
+	SetStage MS26 95
+End

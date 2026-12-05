@@ -1,0 +1,15 @@
+ScriptName NecroAltarLightScript
+
+begin Gamemode
+
+if ( MGNecroAnchorites.halo == 1 )
+	if ( GetDisabled == 1 )
+		Enable
+	endif
+elseif ( MGNecroAnchorites.halo == 0 )
+	if ( GetDisabled == 0 )
+		Disable
+	endif
+endif
+
+End

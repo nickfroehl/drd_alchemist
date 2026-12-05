@@ -1,0 +1,55 @@
+scn SE03ResonatorScript
+
+short Playing				;A flag that is set to tell the object when the animation is playing
+short SetOff					; A flag that is set when the timer is done
+
+float Timer					;A float variable for timer
+
+;When the Resonator is activated, and the player has the attenuator of judgment, set the proper stage
+;Even though it is impossible to get to it early, we check if the proper stage is in progress as well
+
+begin OnActivate
+
+	if ( IsActionRef Player == 1 )
+		if ( GetStage SE03 >= 45 ) && ( GetStage SE03 < 200 )
+			if ( Player.GetItemCount SE03TuningFork == 1 ) && SetOff == 0
+				Playsound AMBTuningFork
+				Set Timer to 5
+				Set SetOff to 1
+			endif
+		endif
+	endif
+
+end
+
+begin gamemode
+
+	if ( SetOff == 1 )
+		if timer > 0
+			set timer to timer - getSecondsPassed
+		else
+			SetStage SE03 200
+			Set SetOff to 2
+		endif
+	endif
+
+;These gamemode blocks set stage 200 (ending SE03) and control the complex animation for the obelisk
+
+	if ( SetOff == 2 )
+		playgroup forward 1
+		SE03ObeliskEnergyBox.playgroup backward 1
+		Set SetOff to 3
+	endif
+
+	if getStage SE03 >= 200
+		if IsAnimPlaying == 0
+			playgroup fastforward 1
+			if ( Playing == 0 )
+				set SE03Resonator01Ref.Trigger to 1
+				set playing to 1
+			endif
+		endif
+	endif
+
+end
+	

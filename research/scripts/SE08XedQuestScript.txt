@@ -1,0 +1,103 @@
+ScriptName SE08XedQuestScript
+
+;;
+;;	Var Declarations
+;;
+;;	Throwing some of these in for later use - detailed comments pending
+short EventFlag01
+short EventFlag02					; used in xpXeddefen01 to prevent re-triggering wave #1 of knights.
+short EventFlag03					; used in xpXeddefen02 to prevent re-triggering wave #1 of knights.
+
+;;  Vars for the blessings
+short c1PriestStatus				; used to track blessing priest in xpXeddefen01
+short DoBlessOnce				; These flags prevent priest from attempting multiple blessings per wave of knights.
+short DoBless2Once				; doOnce flag for an event
+short DoBless3Once				; doOnce flag for an event
+
+;; Brazier light puzzle vars
+short brazierBool					; flag this to track state of the brazier
+										; obsolete, puzzle sucked and was cut.
+
+;; Shelden Bark Control vars
+short SheldenCutoff
+
+;;Important - This Var tracks if Erik's ready for the destruction show
+short SE08CollapseFlag			; obsolete
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Vars for Ambience Loop ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+float timer																	;;;;
+float timerMin																;;;;
+float timerMax																;;;;
+																				;;;;
+short DoAmbSetupOnce													;;;;
+																				;;;;
+float RumbleStrength														;;;;
+short RumbMin																;;;;
+short RumbMax															;;;;
+																				;;;;
+short RandSFX																;;;;
+short SFXmin																;;;;
+short SFXmax																;;;;
+																				;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;Xiditte Variables (hijacking this script to avoid an extra quest script)
+short XidPuzFlow1
+short XidPuzFlow2
+short XidPuzFlow3
+short XidPuzFlow4
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+BEGIN gameMode
+
+	if getStageDone SE08 70 == 1
+		set SE08CollapseFlag to 1			; obsolete but leaving in for sake of safety
+		SE08c3AFTERmarker.enable		; swap out relevant Geometry & stuff in XPXeddefen03
+		SE08c3BEFOREmarker.disable	; watch out to make sure this works with save/load states
+	endif
+
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;The Ambience Loop;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	;;		This set of blocks exists to periodically play visual and audio FX			;;
+	;;		while the player is in the collapsing ruins of Xeddefen during SE08		;;
+	;;		randomization is used extensively to prevent player fatigue/repetition	;;
+
+	if getStage SE08 >= 70 && getStage SE08 <= 80
+		if player.getInCell XPXeddefen03 || player.getInCell XPXeddefen04 || player.getInCell XPXeddefen05	; play only when player in these cells
+
+			if DoAmbSetupOnce == 0	; this is an init block - do only 1x - TWEAK THESE CONTROL VARS - DON'T MESS WITH FORMULAE BELOW!!!!
+				set RumbMin to 1			; set up range for rumble intensity
+				set RumbMax to 5				
+				set SFXmin to 1			; set up sound effects table
+				set SFXmax to 3
+				set timerMin to 3			; set up range for periodic rumble & sfx
+				set timerMax to 12
+				set DoAmbSetupOnce to 1
+			endif
+
+			if timer <= 0
+				set RumbleStrength to (RumbMin + (GetRandomPercent * (RumbMax - RumbMin)) / 99)			; randomize strength of rumble to avoid repetition
+				triggerHitShader RumbleStrength																				; play screen rumble w/result
+				set RandSFX to (SFXmin + (GetRandomPercent * (SFXmax - SFXmin)) / 99)							; simple randmoizer to choose ambient SFX to accompany our rumble
+				if RandSFX == 1
+					player.playSound AMBStoneShift01
+				elseif RandSFX == 2
+					player.playSound AMBStoneShift02
+				elseif RandSFX == 3
+					player.playSound AMBSToneShift03
+				endif
+								
+				set timer to (timerMin + (getRandomPercent * (timerMax - timerMin)) / 99)							; randomize interval between ambient rumbles
+			endif
+
+			if timer > 0																												; vanilla timer control
+				set timer to (timer - getSecondsPassed)
+			endif
+		endif
+	endif
+
+END

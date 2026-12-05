@@ -1,0 +1,16 @@
+scn SECorpserotArenaMonsterSCRIPT
+
+ref mySelf
+short DanceOver
+short doOnce
+
+begin onDeath
+
+	set mySelf to getSelf
+	if doOnce == 0
+		set doOnce to 1
+		set DanceOver to 1
+		SECorpserotArenaWinnerREF.activate mySelf 1
+	endif
+
+end

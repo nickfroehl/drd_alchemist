@@ -1,0 +1,12 @@
+Scriptname ArenaBannerScript
+
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+	Messagebox "The figures on this Arena poster are the very models of valor and skill. Anyone can gamble on a match, but it takes a true warrior to step into the Arena as a combatant...." 
+
+endif
+
+End

@@ -1,0 +1,21 @@
+scn MQ09UndeadBlade01SCRIPT
+
+begin OnPackageDone MQ09GhostBlade01ToShrine
+	if getincell SancreTorTomb == 1
+		setalert 1
+	endif
+end
+
+begin gamemode
+	if getdisabled == 1
+		return
+	endif
+
+	if getiscurrentpackage MQ09GhostBladeToAetherius == 1
+		if getincell SancreTorHub == 1
+			disable
+		endif
+	endif
+
+end
+

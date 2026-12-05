@@ -1,0 +1,13 @@
+scn CGWeaponScript
+
+; this script is used to detect when player equips weapons for CharGen tutorial
+
+begin OnAdd player
+	set MQ01.weapon to 1
+endif
+
+end
+
+begin OnEquip player
+	set MQ01.weaponEquip to 1
+end

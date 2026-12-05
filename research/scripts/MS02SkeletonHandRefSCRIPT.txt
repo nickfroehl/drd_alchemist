@@ -1,0 +1,10 @@
+scriptName MS02SkeletonHandRefSCRIPT
+
+
+
+begin gameMode
+
+	playgroup forward, 1
+
+
+End

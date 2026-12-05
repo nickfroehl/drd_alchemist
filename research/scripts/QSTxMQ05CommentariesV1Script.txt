@@ -1,0 +1,16 @@
+scn QSTxMQ05CommentariesV1Script
+
+begin OnActivate
+	if IsActionRef player == 1
+		if getstage MQ05 >= 25 && getstage MQ05 < 35
+			setstage MQ05 35
+		endif
+	endif
+
+	Activate
+end
+
+begin OnDrop MQ05AstavWirichRef
+	setstage MQ05 35
+end
+

@@ -1,0 +1,16 @@
+ScriptName MG17NecroScript
+
+short doonce
+
+
+Begin OnDeath
+
+
+;On death, increment variable in MG17Script to trigger enabling of next Necromancer in the series
+
+if ( doonce == 0 )
+	set MG17Ambush.NecroStage to ( MG17Ambush.NecroStage + 1 )
+	set doonce to 1
+endif
+
+End

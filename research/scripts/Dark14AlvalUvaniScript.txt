@@ -1,0 +1,66 @@
+Scriptname Dark14AlvalUvaniScript
+
+short AlvalKill
+short drink
+float DrinkTimer
+short Mead
+ 
+
+Begin GameMode
+
+;if AlvalKill == 0
+	;if GetStage Dark14Honor == 10
+		;if ( getdead == 1 )
+			;setstage Dark14Honor 20	
+			;set AlvalKill to 1
+		;endif
+	;endif
+;endif
+
+if Drink == 1
+	set DrinkTimer to ( DrinkTimer + GetSecondsPassed )
+endif 
+
+if Drink == 1
+	if DrinkTimer > 5
+		;AddSpell DarkParalyze
+		setrestrained 1		
+		set Dark14Honor.paralyze to 1
+		set Drink to 2
+		set DrinkTimer to 0
+	endif
+endif
+	
+if Drink == 2
+	if Dark14Honor.paralyze >= 1
+		Say Hello 
+		set Drink to 3
+	endif
+endif
+
+
+
+
+End
+
+Begin OnActorEquip DrinkMead
+	
+if GetStage Dark14Honor >= 10
+	if Drink == 0	
+		set Drink to 1	
+	endif
+endif
+
+End
+
+Begin OnDeath
+
+if AlvalKill == 0
+	set AlvalKill to 1
+	set Dark14Honor.UvaniDead to 1
+endif
+ 
+
+End
+
+

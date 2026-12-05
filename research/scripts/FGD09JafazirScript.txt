@@ -1,0 +1,15 @@
+scn FGD09JafazirScript
+
+
+short doOnce
+
+Begin GameMode
+
+if ( GetStage FGD09Hist == 10 ) && ( doOnce == 0 ) 
+	if ( player.GetInCell LeyawiinBlackwoodCompanyHall == 1 )
+		StartConversation Player FGD09JafazirGreet
+		set doOnce to 1
+	endif
+endif
+
+End

@@ -1,0 +1,5 @@
+ScriptName MQ07Script
+
+; MQ07 Spies quest
+
+short deadAgentCount

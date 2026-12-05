@@ -1,0 +1,9 @@
+ScriptName TGInfoScript
+
+Short NocturnalFlag
+Short GuildJobsFlag
+Short InformationFlag
+Short DoyenFlag
+Short FencesFlag
+
+Float TGPayFines

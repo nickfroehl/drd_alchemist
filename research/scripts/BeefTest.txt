@@ -1,0 +1,3 @@
+Scriptname BeefTest
+begin gamemode
+end

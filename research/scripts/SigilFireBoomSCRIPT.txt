@@ -1,0 +1,59 @@
+scn SigilFireBoomSCRIPT
+
+short modestate
+;short stage
+
+ref mySelf
+ref myParent
+short next
+float chainTimer
+short init
+
+begin onActivate
+	
+	if ( modestate == 0 )
+		playgroup forward 0		
+		set modestate to 1
+		set next to 1
+		set chainTimer to 1
+		
+	;elseif [modestate == 1 ]
+		;playgroup specialIdle 0	
+		;set modestate to 0
+		;set next to 0
+		;set chainTimer to 0
+	endif
+
+end
+
+begin gameMode
+
+	if init == 0
+		set mySelf to getSelf
+		set myParent to getParentRef
+		set init to 1
+	endif
+
+	;Timer for linked parent - Commented out for testing
+	if chainTimer > 0
+		set chainTimer to chainTimer - getSecondsPassed
+	endif
+
+	; daisy-chain activation
+	if next == 1 && chainTimer <=0
+		set next to 0
+		myParent.activate mySelf 1
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set next to 0
+	set modestate to 0
+	set init to 0
+	set chainTimer to 0
+
+end
+

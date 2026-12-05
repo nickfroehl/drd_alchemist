@@ -1,0 +1,8 @@
+Scriptname SETombstoneWideEyeSCRIPT
+
+Begin OnActivate
+	MessageBox "In memory of Wide-Eye. May all her children prosper."
+End
+
+
+

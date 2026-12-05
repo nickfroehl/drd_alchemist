@@ -1,0 +1,8 @@
+Scriptname DAMeridiaNecroScript
+
+Begin Ondeath
+
+set DAMeridia.necrodead to ( DAMeridia.necrodead + 1 )
+
+
+End

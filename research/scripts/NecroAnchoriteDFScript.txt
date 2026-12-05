@@ -1,0 +1,63 @@
+ScriptName NecroAnchoriteDFScript
+
+short doonce
+short dialogue
+short combatvar
+
+ref target
+float convtimer
+float factiontimer
+
+Begin Gamemode
+
+if ( MGNecroAnchorites.Halo == 1 )
+	if ( GetDistance MGDarkFissureAltar < 300 )
+		if ( Player.GetDistance MGDarkFissureAltar < 1000 )
+			if ( doonce == 0 )
+				set dialogue to 1
+				set doonce to 1
+			endif
+		endif
+	endif
+endif
+
+if ( dialogue == 1 )
+	set convtimer to Say Greeting
+	set dialogue to 2
+elseif ( dialogue == 2 )
+	if ( convtimer > 0 )
+		set convtimer to ( convtimer  - GetSecondsPassed )
+	else
+		set dialogue to 3
+	endif
+elseif ( dialogue == 3 )
+	MGDarkFissureAltar.additem SoulGemEmpty5Grand 1
+	cast standardsoultrap3journeyman MGDarkFissureAltar
+	set dialogue to 4
+endif
+
+if ( dialogue == 4 )
+	if ( factiontimer >= 5 )
+		setfactionrank NecromancerFaction 0
+		modav aggression 30
+		set dialogue to 5
+	else
+		set factiontimer to ( factiontimer + GetSecondsPassed )
+	endif
+endif
+
+if ( combatvar == 0 )
+	if ( isincombat == 1 )
+		set target to GetCombatTarget
+		if ( Target == player )
+			set combatvar to 1
+			setfactionrank NecromancerFaction 0
+			modav aggression 30
+			startcombat player
+		endif
+	endif
+endif
+
+End
+
+		

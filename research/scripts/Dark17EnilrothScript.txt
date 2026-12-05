@@ -1,0 +1,6 @@
+scriptname Dark17EnilrothScript
+
+ 
+begin OnPackageDone EnilrothBarrel
+	set Dark17Following.Move to 2
+end

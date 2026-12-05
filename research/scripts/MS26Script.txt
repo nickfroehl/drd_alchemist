@@ -1,0 +1,22 @@
+ScriptName MS26Script
+
+Float DateInJail
+Short RuslanThanksPC
+Short PlayerReady
+
+Begin GameMode
+	If GetStage MS26 == 95
+		If DateInJail ==0
+			Set DateInJail To GameDaysPassed
+		EndIf
+		If Player.GetLevel >= 5 && PlayerReady == 0
+			Set PlayerReady to 1
+		EndIf
+
+		If PlayerReady == 1	
+			If DateInJail > 0 && DateInJail + 10 <= GameDaysPassed
+				SetStage MS26 100
+			EndIf
+		Endif
+	EndIf
+End

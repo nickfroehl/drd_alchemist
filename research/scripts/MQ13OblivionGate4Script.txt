@@ -1,0 +1,67 @@
+scn MQ13OblivionGate4Script
+
+float timer
+short lastBossCount
+short destroyed
+
+begin OnLoad
+	if getstage MQ13 < 100 && getdisabled == 0
+		playgroup left 1
+	endif
+end
+
+
+begin gamemode
+	if getstage MQ14 >= 10 && getdisabled == 0
+		if getstage MQ14 < 100
+			SetSceneIsComplex 1
+		endif
+
+		if destroyed == 1
+			return
+		endif
+
+		if getdestroyed == 1
+			setstage MQ14 45
+			forceweather OblivionStormTamriel
+			set destroyed to 1
+		endif
+
+
+		; start churning out creatures when I'm turned on
+		if GetDestroyed == 0
+			if IsAnimPlaying == 0
+				playgroup specialidle 1
+			endif
+
+			if timer > 0
+				set timer to timer - getsecondspassed
+			elseif lastBossCount <= MQ13.gate4Boss
+				set lastBossCount to MQ13.gate4Boss
+				set lastBossCount to lastBossCount + 3
+				set timer to 60
+				playgroup forward 1
+				MQ13GreatGateCreature1Marker.placeatme MQ13OblivionGate4Dremora, 1
+				MQ13GreatGateCreature2Marker.placeatme MQ13OblivionGate4Dremora, 1
+				MQ13GreatGateBossMarker.placeatme MQ13OblivionGate4Dremora, 1
+			endif
+		endif
+	endif
+end
+
+begin OnActivate
+	if getstage MQ14 > 0
+		if IsActionRef player == 1
+			; stop combat on Martin when player enters gate so Martin doesn't die in resolved combat
+			MartinRef.SCAOnActor
+			; set variable so we don't kill Martin off-stage
+			set MQ14.inGreatGate to 1
+		endif
+		Activate
+	endif
+end
+
+
+
+
+

@@ -1,0 +1,17 @@
+scn drdFnSetCanDrinkPotion
+
+begin Function { }
+	if drd.PotionCur >= drd.PotionMax
+		SetNGS iMagicMaxPotionsApprentice 0
+		SetNGS iMagicMaxPotionsExpert 0
+		SetNGS iMagicMaxPotionsJourneyman 0
+		SetNGS iMagicMaxPotionsMaster 0
+		SetNGS iMagicMaxPotionsNovice 0
+	else
+		SetNGS iMagicMaxPotionsApprentice 100
+		SetNGS iMagicMaxPotionsExpert 100
+		SetNGS iMagicMaxPotionsJourneyman 100
+		SetNGS iMagicMaxPotionsMaster 100
+		SetNGS iMagicMaxPotionsNovice 100
+	endif
+end

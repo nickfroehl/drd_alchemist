@@ -1,0 +1,56 @@
+scn drdFnCalculateT2EffectDur
+
+int code
+ref rMort
+ref rAle
+ref rCal
+ref rRet
+short bPoison
+
+float result
+float effectCost
+float baseMult
+
+begin Function { code, rMort, rRet, rAle, rCal, bPoison }
+	Let effectCost := GetMEBaseCostC code
+	if effectCost == 0
+		SetFunctionValue 1
+		return
+	endif
+
+	Let result := (drd.AlchemySkill + (GetQuality rMort * GetGS fPotionMortPestleMult))
+	Let result /= (effectCost * GetGS fMagicDurMagBaseCostMult)			;Base Duration
+	Let result *= Call drdFnGetMultiEffectMult code 0
+
+	Let baseMult := 1
+	if IsFormValid rCal
+		Let baseMult += GetQuality rCal * GetGS fPotionT2CalDurMult
+	endif
+	if IsFormValid rRet
+		if IsMEHostileC code == 0
+			Let baseMult += GetQuality rRet * GetGS fPotionT2RetDurMult
+		endif
+	endif
+	if IsFormValid rAle
+		if IsMEHostileC code
+			if bPoison
+				Let baseMult -= GetQuality rAle * GetGS fPotionT2AleDurMult
+			else
+				Let baseMult += GetQuality rAle * GetGS fPotionT2AleDurMult
+			endif
+		endif
+	endif
+
+	Let result *= baseMult
+	Let result *= fCustomPotionDurMult
+	if result < 1
+		Let result := 1
+	endif
+	if result > 30
+		Let result := Call drdFnRoundValue result 5
+	else
+		Let result := Call drdFnRoundValue result 1
+	endif
+
+	SetFunctionValue result
+end

@@ -1,0 +1,4 @@
+scriptname GraveScript01
+begin OnActivate
+MessageBox "Let the Weeping Cease. Lucina Faleria / Died S Dawn 19 421 / Aged 47 yrs."
+end

@@ -1,0 +1,10 @@
+ScriptName TG00MysteriousNoteScript
+
+Begin OnActivate
+	if isActionRef player == 1
+		AddTopic TGGrayFox
+		ArmandChristopheRef.ModDisposition Player 10
+		SetStage TG00FindThievesGuild 30
+		Activate
+	endif
+End

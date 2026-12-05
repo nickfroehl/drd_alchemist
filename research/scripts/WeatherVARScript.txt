@@ -1,0 +1,12 @@
+Scriptname WeatherVARScript
+
+short snowVAR
+short rainVAR
+short sunVAR
+short cloudyVAR
+short fogVAR
+short blizzardVAR
+short coldVAR
+short hotVAR
+
+

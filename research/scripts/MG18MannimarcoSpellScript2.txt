@@ -1,0 +1,16 @@
+ScriptName MG18MannimarcoSpellScript2
+
+
+ref self
+
+Begin ScriptEffectStart
+
+set self to GetSelf
+
+if ( Self.GetisReference Player == 1 )
+	EnablePlayerControls
+	set MG18KingofWorms.doonce to 6
+endif
+
+
+End

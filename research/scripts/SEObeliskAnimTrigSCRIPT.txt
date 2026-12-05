@@ -1,0 +1,28 @@
+scn SEObeliskAnimTrigSCRIPT
+;
+; Parent this trig to an Obelisk (ie ObeliskCrystal02A) does not daisy-chain
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+short doOnce
+
+ref myObelisk
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onLoad
+
+	set myObelisk to getParentRef
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onTrigger player
+
+	if DoOnce == 0
+		myObelisk.playgroup forward 1
+		disablelinkedpathpoints
+		set DoOnce to 1
+	endif
+
+end

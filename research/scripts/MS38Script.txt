@@ -1,0 +1,67 @@
+scriptname MS38Script
+
+short contact
+short contactDay
+short lastContact			; what number was ms38.contact at the last time you talked to him?
+short meetGreet			; if 1, greeting is for midnight meeting
+short askAboutGlarthir	; if 1, player has asked someone about Glarthir
+short guardTriggerDay	; set to gameday guard is triggered to come talk to player
+short guardWarned		; set to 1 after the guard has spoken to the player
+short arrestInProgress	; set to 1 after player shows a guard the death list
+short rampage				; set to 1 if Glarthir is going on a killing spree (killing everyone killXX == 1)
+short gotAxe				; set to 1 when glarthir finishes "get axe" package (even if he doesn't find it)
+
+; which people go on his Death List?
+short killBP
+short killTS
+short killDS
+short killCount
+short deadCount
+short allDead
+
+short murderBP		; these indicate if Glarthir actually kills these people on his rampage
+short murderTS
+short murderDS
+
+ref arrestGuard			; set to be the guard going to arrest Glarthir
+
+short playerKillBP		; used to conditionalize dialogue (if BP is the only target... pronoun trouble)
+
+begin gamemode
+
+	if getstage ms38 >= 5 && getstage ms38 < 100
+		if askAboutGlarthir == 1 && guardTriggerDay == 0
+			; first time you ask about Glarthir, guard is triggered to come talk to you
+			set guardTriggerDay to gameDaysPassed
+		endif
+	endif
+
+	if rampage == 1
+		set rampage to 2
+		glarthirref.moddisposition player, 20		; to keep him from attacking the player
+		glarthirref.modav aggression, 20
+		if killBP == 1
+			bernadettepenelesref.setfactionrank glarthirhatesus, 0
+		endif
+		if killTS == 1
+			toutiussextiusref.setfactionrank glarthirhatesus, 0
+		endif
+		if killDS == 1
+			davidesurilieref.setfactionrank glarthirhatesus, 0
+		endif
+		glarthirref.evaluatepackage
+	endif
+
+	if arrestInProgress == 1
+		if arrestGuard.getdistance GlarthirRef < 300
+			if GlarthirRef.getinsamecell player == 0 && player.getlos GlarthirRef == 0
+				GlarthirRef.kill arrestGuard
+				arrestGuard.removescriptpackage
+			else
+				GlarthirRef.startCombat arrestGuard
+			endif
+			set arrestInProgress to 2
+		endif
+	endif
+
+end

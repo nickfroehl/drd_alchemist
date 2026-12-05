@@ -1,0 +1,8 @@
+scn SE14LoaderHighcrossScript
+
+
+Begin OnLoad
+	if ( SE14.highcrossattack == 1 )
+		set SE14.loadinVAR to 1
+	endif
+End

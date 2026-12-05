@@ -1,0 +1,42 @@
+scn MQ14StatueScript
+
+short statueYear
+ref playerStatue
+short distancecheck
+
+begin OnLoad
+	if playerStatue == 0
+		set playerStatue to MartinRef.playerStatue
+	endif
+	if playerStatue != 0
+		playerStatue.moveto MQ14PlayerStatueMarker
+		playerStatue.addscriptpackage MQStatuePose	; shouldn't be necessary but oh well
+		set statueYear to MQ14.victoryYear
+		playerStatue.pms effectstone
+		playerStatue.pickidle
+	endif
+end
+
+begin OnActivate
+
+	if IsActionRef player == 1
+		MessageBox "The Savior of Bruma. Singlehandedly fought off the hordes of Oblivion, entered their Great Gate and cast down the dread Siege Machine in ruin. Erected by the Grateful Citizens of Bruma, 3E %.0f.", statueYear
+	endif
+
+end
+
+begin gamemode
+; we need to pick idle whenever the player gets close (real problem is switching process levels, but this will have to fake it)
+	if distancecheck == 0
+		if getdistance player <= 2100
+			set distancecheck to 1
+			playerStatue.pickidle
+		endif
+	endif
+
+	if distancecheck == 1
+		if getdistance player > 2100
+			set distancecheck to 0
+		endif
+	endif
+end

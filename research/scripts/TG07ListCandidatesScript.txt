@@ -1,0 +1,5 @@
+ScriptName TG07ListCandidatesScript
+
+Begin OnAdd Player
+	SetStage TG07Lex 20
+End

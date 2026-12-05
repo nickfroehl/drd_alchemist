@@ -1,0 +1,8 @@
+ScriptName BothielScript
+
+Begin OnDeath Player
+	If GetStage TG05Misdirection >= 15 && GetStage TG05Misdirection < 60
+		Set TG05Misdirection.TotalDead to TG05Misdirection.TotalDead + 1
+		SetStage TG05BloodPrice 50
+	EndIf
+End

@@ -1,0 +1,9 @@
+scn MS08FGgateSwitchBeforeSCRIPT
+
+begin OnActivate
+
+if IsActionRef Player == 1
+	Messagebox "The handle seems to be rusted in place and won't turn."
+endif
+
+end

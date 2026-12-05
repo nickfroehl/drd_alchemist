@@ -1,0 +1,76 @@
+ScriptName HieronymusLexScript
+
+Short DremoraAppears
+Short SaidLine
+Float TimeSaid
+Float AfterDrop
+
+Begin OnPackageEnd TG03HieronymusLexToMyvryna
+	AddScriptPackage TG03SearchForBust
+End
+
+Begin OnPackageEnd TG03SearchForBust
+	MyvrynaAranoRef.Say TG03MyvrynaComplains
+	If TG03MyvrynasCupboardRef.GetItemCount TG03LlathasasBust == 1
+		Say TG03FoundBust
+		TG03MyvrynasCupboardRef.RemoveItem TG03LlathasasBust 1
+		AddScriptPackage TG03TalkToMyvryna
+	Else
+		Say TG03NoBust
+	EndIf
+End
+
+Begin OnPackageChange TG03TalkToMyvryna
+	Set TG03Elven.TrackConversation to 1
+	PickIdle
+	MyvrynaAranoRef.PickIdle
+	Set TG03Elven.TrackConversation to 0
+	SetStage TG03Elven 75
+	EvaluatePackage
+End
+
+Begin GameMode
+	If GetStage TG03Elven == 20 
+		If SaidLine ==0 
+			If HieronymusLexRef.GetDistance Player <= 500
+				Set TimeSaid to Say TG03SearchForArmand
+				Say TG03SearchForArmand
+				Set SaidLine to 1
+			EndIf
+		EndIf
+		If SaidLine == 1
+			Set TimeSaid to TimeSaid - GetSecondsPassed
+			If TimeSaid <= 0
+				Set SaidLine to 2
+			EndIf		
+		EndIf
+		If SaidLine == 2
+			SetStage TG03Elven 30
+		Endif
+	EndIf
+
+	If GetStage TG05Misdirection == 25 && DremoraAppears == 0
+		If PlayerRef.GetDistance HieronymusLexRef < 400
+			Set SaidLine to 0
+			TG05DremoraRef.Enable
+			TG05DremoraRef.PlayMagicEffectVisuals BWAX
+			Set DremoraAppears to 1
+			DisablePlayerControls
+		EndIf
+	EndIf
+	
+	If GetStage TG05Misdirection == 29
+		If SaidLine == 0
+			Set SaidLine to 1
+			Set AfterDrop to Say TG05LexToMen
+			Say TG05LexToMen
+		ElseIf SaidLine == 1
+			If AfterDrop >=0
+				Set AfterDrop to AfterDrop - GetSecondsPassed
+			Else
+				Drop TG05MagesNote 1
+				SetStage TG05Misdirection 30
+			EndIf
+		EndIf
+	EndIf
+End

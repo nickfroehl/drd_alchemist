@@ -1,0 +1,12 @@
+scn XPEbroccaBoltTimerSCRIPT
+
+float timer
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onActivate XPEbroccaBossREF
+	
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

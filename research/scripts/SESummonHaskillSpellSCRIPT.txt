@@ -1,0 +1,70 @@
+scn SESummonHaskillSpellSCRIPT
+
+float timer
+short returnEffect		; set to 1 when played
+float x
+float y
+float angle
+
+begin ScriptEffectStart
+if ( sehaskillref.summoned == 0 ) && ( GetPlayerinSEWorld == 1 )
+	set sehaskillref.summoned to 1
+	; move marker to Haskill's current spot
+	SEHaskillSummonReturnMarker.moveto SEHaskillRef
+	; move Haskill to player
+	SEHaskillSummonMarker.moveto player	; get orientation of player
+	; when we have math functions, we can do this:
+	set angle to player.getangle z
+	; set x to 100 * ( cos angle )
+	; set y to 100 * ( sin angle )
+	; SEHaskillRef.moveto SEHaskillSummonMarker x y 0
+
+	; TEMP: for now, just move on axis based on angle
+	if angle <= 45 && angle >= -45
+		set y to 150
+	elseif angle >= 45 && angle <= 135
+		set x to 150
+	elseif angle >= 135 && angle <= 225
+		set y to -150
+	else
+		set x to -150
+	endif
+;	messagebox "TEMP: angle = %.1f, x=%.0f, y=%.0f" angle x y
+		
+	SEHaskillRef.moveto player x y 0
+	SEHaskillRef.look player
+	SEHaskillRef.pme STRP
+	; Haskill force-greet player
+	SEHaskillRef.addscriptpackage SEHaskillSummonForcegreet
+	;set variable on Haskill to prevent player from talking to him before he forcegreets
+	set SEHaskillRef.greetVAR to 1
+	set SEHaskillREF.FadeOnce to 3
+elseif ( GetPlayerinSEWorld == 1 )
+	Message "Haskill has been summoned too recently."
+elseif ( GetPlayerinSEWorld == 0 )
+	Message "This spell may only be used in the Shivering Isles."
+	dispel SELpSummonHaskill
+endif
+
+end
+
+begin ScriptEffectUpdate
+	set timer to timer + ScriptEffectElapsedSeconds
+	if returnEffect == 0 && timer > 4.5
+		SEHaskillRef.pme STRP
+		set returnEffect to 1
+	endif
+end
+
+begin ScriptEffectFinish
+	if ( SEHaskillREF.GetInSameCell Player == 0 ) && ( SEHaskillREF.summoned == 1 )
+		set SEHaskillSummonQuest.resetVAR to 1
+	endif
+	; send Haskill back where he came from
+	;SEHaskillRef.pme STRP
+	;SEHaskillRef.removescriptpackage
+	;SEHaskillRef.stoplook
+	;SEHaskillRef.moveto SEHaskillSummonReturnMarker
+	;set SEHaskillREF.FadeOnce to 4
+	;set SEHaskillRef.greetVAR to 0
+end

@@ -1,0 +1,18 @@
+Scriptname HouseSkingradQuestHGScript
+
+short Doonce
+
+begin OnActivate
+
+if ( IsActionRef Player == 1 ) && ( Doonce == 0 )
+	SetStage HouseSkingradQuest 100
+	Player.Additem Gem5EmeraldFlawless 2
+	Player.Additem Gem4SapphireFlawless 2
+	Player.Additem Gem6DiamondFlawless 2
+	Player.Additem HouseSkingradRing 1
+	Player.Additem Hourglass01 1
+	Disable
+	set Doonce to 1
+endif
+
+end

@@ -1,0 +1,43 @@
+scn SEUshnarGraShadborgobSCRIPT
+
+begin OnDeath
+	SETombstoneUshnarGraShadborgobREF.enable
+	StopQuest SE43
+end
+
+
+Begin OnActivate
+	if SEHerdirRef.TargetRef == SEUshnarGroShadborgobRef
+		if IsActionRef Player == 1 
+			return
+		endif
+	else
+		Activate
+	endif
+End
+
+Begin OnPackageStart SEUshnarFightAfterSE05Mon20x2
+	AddItem WeapClub 1
+	Set SECrime.RooftopFighting to 1
+	If SECutterRef.GetIsCurrentPackage SECutterFightAfterSE05Mon20x2 == 0
+		SECutterRef.AddScriptPackage	SECutterFightAfterSE05Mon20x2									; make sure partner gets up at same time
+	EndIf
+End
+
+Begin OnPackageChange SEUshnarFightAfterSE05Mon20x2
+	RemoveItem WeapClub 1
+	Set SECrime.RooftopFighting to 0
+End
+
+Begin OnPackageStart SEUshnarFightAfterSE05Fri20x2
+	AddItem WeapClub 1
+	Set SECrime.RooftopFighting to 1
+	If SECaldanaMonriusRef.GetIsCurrentPackage SECaldanaFightAfterSE05Fri20x2 == 0
+		SECaldanaMonriusRef.AddScriptPackage	SECaldanaFightAfterSE05Fri20x2						; make sure partner gets up at same time
+	EndIf
+End
+
+Begin OnPackageChange SEUshnarFightAfterSE05Fri20x2
+	RemoveItem WeapClub 1
+	Set SECrime.RooftopFighting to 0
+End

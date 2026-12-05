@@ -1,0 +1,16 @@
+Scriptname JesanRilianScript
+
+begin OnPackageStart MS49JesanFireArrows
+	setcombatstyle KvatchCastleMissile
+	KvatchCastleDremoraArcher1.startcombat JesanRilianRef
+	KvatchCastleDremoraMage1.startcombat JesanRilianRef
+end
+
+begin OnPackageChange MS49JesanFireArrows
+	setcombatstyle DefaultArcher
+end
+
+begin OnLoad
+	setignorefriendlyhits 1
+end
+

@@ -1,0 +1,48 @@
+scn SigilTopRoomOnFireSCRIPT
+
+ref mySelf
+ref myParent
+short next
+float chainTimer
+short init
+short onFire
+
+begin onActivate
+
+	if isActionRef player == 0 
+		if onFire == 0
+			mySelf.pms effectFireDragon ;Catching Walls on Fire - not Sure if I like this or not
+			fw SigilWhiteOut ;Sets Weather to white out screan with fog
+			set onFire to 1
+		endif
+	endif
+end
+
+begin gameMode
+
+	if init == 1
+		set mySelf to getSelf
+		set myParent to getParentRef
+		set init to 1
+	endif
+
+	;Timer for linked parent
+	if chainTimer > 0
+		set chainTimer to chainTimer - getSecondsPassed
+	endif
+
+	; daisy-chain activation
+	if next == 1 && chainTimer <=0
+		set next to 0
+		myParent.activate mySelf 1
+	endif
+end
+
+begin onReset
+	
+	set mySelf to getSelf
+	mySelf.sms effectFireDragon
+	set next to 0
+	set chainTimer to 0
+	set init to 0
+end

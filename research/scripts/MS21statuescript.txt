@@ -1,0 +1,57 @@
+scn MS21statuescript
+
+short found					; set to 1 when player first picks up the statue
+short playerHasMe		; set to 1 when player has this item in inventory
+short sellDay				; day the statue is sold (to time when it goes to Umbacano)
+short toUmbacano			; set to 1 after Umbacano owns this statue
+
+begin OnSell player
+	set playerHasMe to 0
+	set sellDay to gameDaysPassed
+	return
+
+;	set ms21.sellCount to ms21.sellCount + 1
+;	setstage MS21 5
+	; move to Umbacano's house (so player can't buy it right back)
+;	set umbacanoCount to umbacanoCount + 1
+;	set ms21.placeStatues to 1
+;	set toUmbacano to 1
+;	removeMe
+end
+
+begin OnSell		; generic block, we only get here if player wasn't the one selling (i.e. player was buying it)
+	set sellDay to 0		; reset sellday if player buys it back before exiting barter menu
+end
+
+begin onAdd player
+	; first time player finds this statue, mark it in ms21 script
+	if found == 0
+		if getquestrunning ms21 == 0
+			startquest ms21
+		endif
+		set found to 1
+		set ms21.foundCount to ms21.foundCount + 1
+		if MS21Statue1.getdisabled == 0 && MS21.movestatue1 == 0 && MS21Statue1.stolen == 0 && getstage MS21 >= 20
+			MS21Statue1.disable
+			set MS21.movestatue1 to 1
+			MS21Statue1A.enable
+		endif
+	endif
+	set playerHasMe to 1
+end
+
+begin gamemode
+	; immediately when player sells it, put it in Umbacano's house
+	if playerHasMe == 0
+		if toUmbacano == 0 && sellDay > 0
+			set ms21.sellCount to ms21.sellCount + 1
+			setstage MS21 5
+			; move to Umbacano's house (so player can't buy it right back)
+			set umbacanoCount to umbacanoCount + 1
+			set ms21.placeStatues to 1
+			set toUmbacano to 1
+			removeMe
+		endif
+	endif
+end
+

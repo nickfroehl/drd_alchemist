@@ -1,0 +1,9 @@
+scn SE02LoveLetterScript
+
+;When the player reads this love letter from Relmyna to Sheogorath, he learns about the two ways the gatekeeper can be hurt, so we set a stage and journal update
+
+Begin OnActivate Player
+	Activate	
+	setStage SE02 30
+	
+End

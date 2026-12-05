@@ -1,0 +1,23 @@
+scn XPKnottyBramDeadZealotEnableTriggerSCRIPT
+
+; Enables the bodies of the two dead Zealots in the crypt
+
+short triggered
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		SEKnottyBramZealot01REF.enable
+		SEKnottyBramZealot02REF.enable
+	endif
+
+end
+
+
+begin onReset
+
+	set triggered to 0
+
+end
+

@@ -1,0 +1,17 @@
+Scriptname SQ04NotesScript
+
+short GotNotes
+
+begin OnAdd player
+
+if ( GetStage SQ04 < 10 )
+	setstage SQ04 10
+	set GotNotes to 1
+endif
+
+if ( GetStage SQ04 >= 20 ) && ( GetStage SQ04 < 30 ) && ( GotNotes == 0 )
+	setstage SQ04 30
+	set GotNotes to 1
+endif
+
+end

@@ -1,0 +1,12 @@
+ScriptName HrormirsIcestaffScript
+
+Begin OnAdd Player
+	If GetQuestRunning TG05Misdirection == 1
+		Set TG05Misdirection.TG05StaffStolen to 1
+		SetStage TG05Misdirection 19
+	EndIf
+End
+
+Begin OnDrop TG05OntusChestRef
+	Set TG05Misdirection.TG05StaffInChest to 0
+End

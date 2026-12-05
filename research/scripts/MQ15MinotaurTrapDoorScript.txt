@@ -1,0 +1,8 @@
+scn MQ15MinotaurTrapDoorScript
+
+begin OnActivate
+	if IsActionRef player == 1
+		Activate
+		setstage MQ15 35
+	endif
+end

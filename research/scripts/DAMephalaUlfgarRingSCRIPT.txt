@@ -1,0 +1,16 @@
+scn DAMephalaUlfgarRingSCRIPT
+
+begin OnAdd player
+if ( GetStageDone DAMephala 90 == 0 ) &&  ( GetStageDone DAMephala 115 == 0 ) &&  ( GetStageDone DAMephala 50 == 0 ) && ( GetStage DAMephala >= 20 )
+    	SetStage DAMephala 50
+endif
+end
+
+begin OnAdd NivanDalviluREF
+if ( GetStageDone DAMephala 90 == 0 ) && ( GetStageDone DAMephala 115 == 0 ) &&  ( GetStageDone DAMephala 60 == 1 ) && ( GetStageDone DAMephala 65 == 0 )
+    	SetStage DAMephala 65
+	RemoveMe
+endif
+end
+
+

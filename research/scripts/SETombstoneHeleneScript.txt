@@ -1,0 +1,5 @@
+ScriptName SETombstoneHeleneScript
+
+Begin OnActivate
+	MessageBox "Helene the Deaf. She never heard it coming."
+End

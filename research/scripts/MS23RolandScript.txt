@@ -1,0 +1,36 @@
+Scriptname MS23RolandScript
+
+short Doonce
+short Doonce1
+
+begin OnDeath
+
+if ( GetStage MS23 < 30 )
+	setstage MS23 250
+endif
+
+end
+	
+begin OnDeath
+	set MS23.RolandDead to 1
+end
+
+begin OnDeath Player
+	setstage MS23 150
+end
+
+begin gamemode
+
+if ( GetStage MS23 >= 50 ) && ( Player.GetInCell RolandJensericsCabin == 1 ) && ( Doonce == 0 )
+	StartConversation Player, Greeting
+	set Doonce to 1
+endif
+
+if ( MS23.RolandGo == 1 ) && ( Doonce1 == 0 )
+	Modav Aggression 80
+	StartCombat Player
+	set Doonce1 to 1
+endif
+
+end
+

@@ -1,0 +1,83 @@
+Scriptname Dark16KissScript
+
+short LachanceRun
+short LachanceEval
+short UngolimMad
+short UngolimDead
+short LachanceTalk
+short UngolimEval
+float Hunted
+float fQuestDelayTime
+short ElfAttack
+ 
+
+Begin GameMode
+
+if UngolimMad == 0 && GetStage Dark16Kiss >= 10 
+	UngolimRef.moddisposition player, -100
+	set UngolimMad to 1
+endif
+
+if UngolimDead == 0 && UngolimRef.GetDead == 1 && GetStage Dark16Kiss == 10
+	SetStage Dark16Kiss 20
+	;player.SCAOnactor
+	Set UngolimDead to 1
+endif
+ 
+
+If UngolimEval == 0
+	If GetStage Dark16Kiss >= 10
+		If GameHour >= 18
+			If player.GetDistance NightMotherBaseRef <= 1000 && UngolimRef.GetDistance NightMotherBaseRef >= 1000
+				UngolimRef.MovetoMarker UngolimOutsideMarker
+				UngolimRef.EvaluatePackage
+				Set UngolimEval to 1
+			endif
+		endif
+	endif
+endif
+	
+	
+
+If GetStage Dark16Kiss == 20  
+	set LachanceRun to 1
+endif
+
+if LachanceEval == 0 && LachanceRun == 1
+	LucienHuntedRef.EvaluatePackage
+	set LachanceEval to 1
+endif
+
+;Make Lucien Lachance moveto player after Ungolim is killed
+if LachanceTalk == 0 && player.IsInCombat == 0
+	if GetStage Dark16Kiss == 20
+		DisablePlayerControls
+		LucienHuntedRef.MoveTo Player 20
+		set LachanceTalk to 1	 
+	endif
+endif
+
+if LachanceTalk == 1
+	;if MenuMode == 0
+		set Hunted to ( Hunted + GetSecondsPassed )
+		Message "Your blood turns to ice as a familiar shadow draws near..."
+	;endif
+endif
+
+
+ 
+;Make Lucien Lachance forcegreet the player after Ungolim has been killed
+if LachanceTalk == 1
+	if Hunted > 10
+		if Dark00General.LachanceGreet == 0
+			LucienHuntedRef.StartConversation player, Greeting
+			set Dark00General.LachanceGreet to 1
+			set Hunted to 0
+			set LachanceTalk to 2
+		endif	 
+	endif
+endif
+
+
+
+End

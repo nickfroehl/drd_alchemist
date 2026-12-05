@@ -1,0 +1,15 @@
+scn SE08Xeddefen03DoorSCRIPT
+
+BEGIN OnActivate Player
+
+	if ( GetStage SE08 == 70 )
+		if ( SE08.SheldenStay == 0 ) &&  ( SE08.SheldenFlee == 0 )
+			SESheldenREF.MoveTo SE08SheldenEscapeMarker1
+		endif
+	endif
+
+	activate
+
+END
+
+	

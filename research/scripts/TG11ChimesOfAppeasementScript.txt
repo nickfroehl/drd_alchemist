@@ -1,0 +1,32 @@
+ScriptName TG11ChimesOfAppeasementScript
+
+Float HoldTime
+Short Activated
+
+Begin OnLoad
+	SetRigidBodyMass 100
+	GiantClubRef.SetRigidBodyMass 100
+	GiantCrystalBallRef.SetRigidBodyMass 100
+End
+
+Begin OnActivate
+	If Activated == 0
+		; script visual effect
+		PlayMagicEffectVisuals DIAR
+		; PlayMagicShaderVisuals EffectFortify
+		If GetStage TG11Heist > 10
+			Set HoldTime to 3
+			Set Activated to 1
+		EndIf
+	EndIf
+End
+
+Begin GameMode
+	If Activated == 1
+		Set HoldTime to HoldTime - GetSecondsPassed
+		If HoldTime < 0
+			SetStage TG11Heist 40
+			Set Activated to 2
+		EndIf
+	EndIf
+End

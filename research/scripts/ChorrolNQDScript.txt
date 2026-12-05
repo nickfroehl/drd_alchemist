@@ -1,0 +1,47 @@
+ScriptName ChorrolNQDScript
+
+;these variables are for people in Chorrol and Generic convo
+short RenoitVAR
+short StrantusVAR
+short GreyMareVAR
+short BongondVAR
+short HonditarVAR
+short OakCrosierVAR
+short NorthernGoodsVAR
+short FireSteelVAR
+short ChapelVAR
+short ValgaVAR
+short OreynVAR
+short FGuildVAR
+short MGuildVAR
+short HundolinVAR
+short BruiantVAR
+short BeletteVAR
+short ScriboniaVAR
+short GlistelVAR
+short ILuvChorrolVAR
+short ILuvFGVAR
+short ILuvMGVAR
+short OakCrosier2VAR
+short HonditarQVAR
+short GlistelQVAR
+short ValgaQVAR
+short FireSteelQVAR
+short BeletteQVAR
+short BruiantQVAR
+short HundolinQVAR
+short ArenaQVAR
+short FGuildQVAR
+short MGuildQVAR
+short NorthernGoodsQVAR
+short OakCrosierQVAR
+short RenoitQVAR
+short ChapelQVAR
+short OreynQVAR
+short ScriboniaQVAR
+short BongondQVAR
+short GoblinVAR
+short MudcrabVAR
+short GoodbyeVAR
+
+

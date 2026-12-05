@@ -1,0 +1,5 @@
+Scriptname SETombstoneOrinthalSCRIPT
+
+Begin OnActivate
+	MessageBox "Numbers matter no more, for Orinthal has found eternity."
+End

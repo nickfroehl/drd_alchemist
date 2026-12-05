@@ -1,0 +1,20 @@
+scn AnvilLighthouseActivator
+
+begin OnActivate
+	if IsActionRef player == 1
+
+		if AnvilLighthouseFire.GetDisabled == 0
+			AnvilLighthouseFire.disable
+		else
+			AnvilLighthouseFire.enable
+		endif
+	elseif IsActionRef UlfgarFogEyeRef == 1
+;		message "DEBUG: Ulfgar activating lighthouse bowl"
+		; turn on if evening, turn off if morning
+		if gamehour <= 12
+			AnvilLighthouseFire.disable
+		else
+			AnvilLighthouseFire.enable
+		endif
+	endif
+end

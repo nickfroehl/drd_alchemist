@@ -1,0 +1,49 @@
+scn drdFnGetAlchMenuNumPotions
+;Returns the max number of potions possible to brew with currently selected ingredients
+
+ref rIng1
+ref rIng2
+ref rIng3
+ref rIng4
+ref rTemp
+
+short iResult
+
+begin Function { }
+
+	Let rIng1 := GetAlchMenuIngredient 0
+	Let rIng2 := GetAlchMenuIngredient 1
+	Let rIng3 := GetAlchMenuIngredient 2
+	Let rIng4 := GetAlchMenuIngredient 3
+
+	if IsFormValid rIng1
+		if iResult == 0
+			Let iResult := Player.GetItemCount rIng1
+		endif
+	endif
+	if IsFormValid rIng2
+		if Player.GetItemCount rIng2 < iResult || iResult == 0
+			Let iResult := Player.GetItemCount rIng2
+		endif
+	endif
+	if IsFormValid rIng3
+		if Player.GetItemCount rIng3 < iResult || iResult == 0
+			Let iResult := Player.GetItemCount rIng3
+		endif
+	endif
+	if IsFormValid rIng4
+		if Player.GetItemCount rIng4 < iResult || iResult == 0
+			Let iResult := Player.GetItemCount rIng4
+		endif
+	endif
+	if iResult < 1
+		Let iResult := 1
+	endif
+	if IsModLoaded "Haldar's Mods Pack.esp"
+		Let rTemp := GetFormFromMod "Haldar's Mods Pack.esp" 00F765
+		if iResult > Player.GetItemCount rTemp
+			Let iResult := Player.GetItemCount rTemp
+		endif
+	endif
+	SetFunctionValue iResult
+end

@@ -1,0 +1,36 @@
+scriptname Dark03MountHeadScript
+
+short Enabled
+
+begin GameMode
+
+
+;controls the enabling and disabling of the two version of mounted Minoutaur head
+;if enabled == 0
+	 ;if Dark03Accidents.BaenlinSquash == 0
+		;MountMinHeadFloor.Disable
+		;MountMinHeadWall.Enable
+		;set enabled to 1
+	;endif
+;endif
+
+
+;if enabled == 1
+	 ;if BaenlinSquash == 1
+		;MinotaurHeadFloor.Enable
+		;MinotaurHeadWall.Disable
+		;set enabled to 2
+	;endif
+;endif
+
+
+
+
+
+
+
+
+
+
+
+End

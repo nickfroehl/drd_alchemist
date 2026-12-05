@@ -1,0 +1,8 @@
+ScriptName TG10JaksDiaryScript
+
+Begin OnActivate
+	if isActionRef player == 1
+		SetStage TG10Boots 40
+	endif
+	Activate
+End

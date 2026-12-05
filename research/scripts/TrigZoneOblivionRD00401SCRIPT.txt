@@ -1,0 +1,23 @@
+scn TrigZoneOblivionRD00401SCRIPT
+
+; Activates linked Parent object once
+; Any object will activate this (arrows, havok objects)
+
+short triggered
+ref target
+ref mySelf
+
+begin onTrigger
+	if triggered == 0
+		if OblivionRD004TowerRightSwitch.bridgeExtend == 1 && OblivionRD004TowerLeftSwitch.bridgeExtend == 1
+			set target to getParentRef
+			set mySelf to getSelf
+			target.activate mySelf 1
+
+			set triggered to 1
+		endif
+	endif
+
+end
+
+

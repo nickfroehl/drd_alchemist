@@ -1,0 +1,27 @@
+scn SE03XedilianVoxTrigger001Script
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+;This is for use when the adventurers enter Xedilian and encounter the first room. When Grommok breaks the trigger zone, sets off a say.
+
+begin onTriggerActor
+
+	if triggered == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		SEGrommokRef.Say SE03GrommokChamberOneStart 1
+		set triggered to 1
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

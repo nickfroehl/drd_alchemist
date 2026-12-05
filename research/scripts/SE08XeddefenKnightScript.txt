@@ -1,0 +1,12 @@
+ScriptName SE08XeddefenKnightScript
+
+short	DoOnce
+
+BEGIN GameMode
+
+	if ( DoOnce == 0 ) && ( GetStageDone SE08 80 == 1 )
+		disable
+		set DoOnce to 1
+	endif
+
+END

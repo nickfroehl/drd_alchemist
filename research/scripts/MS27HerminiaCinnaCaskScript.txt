@@ -1,0 +1,18 @@
+scn MS27HerminiaCinnaCaskScript
+
+short doOnce
+
+begin gamemode
+
+if getstagedone ms27 5 == 1 && doOnce == 0
+	set doOnce to 1
+	removeitem MS27NenalataCrown 1
+	removeitem MS27NenalataAyleidCrown01 1
+	removeitem MS27NenalataAyleidCrown05 1
+	removeitem MS27NenalataAyleidCrown10 1
+	removeitem MS27NenalataAyleidCrown15 1
+	removeitem MS27NenalataAyleidCrown20 1
+	removeitem MS27NenalataAyleidCrown25 1
+endif
+
+end

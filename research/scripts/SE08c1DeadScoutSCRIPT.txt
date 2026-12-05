@@ -1,0 +1,16 @@
+scn SE08c1DeadScoutSCRIPT
+;	This script enables either a GS or DS corpse in Xeddefen
+;		depending on player choice in SE07 as to
+;		becoming duke of mania or dementia
+
+begin onLoad
+
+	if getStageDone SE08 35 == 1
+		if getStageDone SE07A 200 == 1
+			SE08c1DeadScoutDS.enable
+		elseif getStageDone SE07B 200 == 1
+			SE08c1DeadScoutGS.enable
+		endif
+	endif
+
+end

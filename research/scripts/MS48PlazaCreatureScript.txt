@@ -1,0 +1,15 @@
+ScriptName MS48PlazaCreatureScript
+
+
+;script for respawning creatures in the southern plaza
+; they will come back on cell load if quest isn't to 60 yet
+short doonce
+
+begin OnLoad
+	if getstage MS48 >= 60
+		disable
+	elseif getstage MS48 < 60 && getdead == 1 && getdisabled == 0
+		resurrect
+	endif
+end
+

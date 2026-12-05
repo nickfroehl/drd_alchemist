@@ -1,0 +1,57 @@
+scn SEAichan01TrigZonePLAYER02SCRIPT
+
+; Activates linked Parent object once
+
+short triggered
+ref mySelf01
+ref mySelf02
+ref mySelf03
+float timer
+
+begin onTrigger player
+	set triggered to 1
+	
+	if triggered == 1
+		
+		if (timer >= 0 && timer <=0.5)
+			set mySelf01 to Aichan01DartTrapFloor01aREF.getSelf
+			set mySelf02 to Aichan01DartTrapFloor01bREF.getSelf
+			set mySelf03 to Aichan01DartTrapFloor01cREF.getSelf
+
+			Aichan01DartTrapFloor01aREF.activate mySelf01 1
+			Aichan01DartTrapFloor01bREF.activate mySelf02 1
+			Aichan01DartTrapFloor01cREF.activate mySelf03 1
+		elseif (timer >= 3 && timer <=3.5)
+			set mySelf01 to Aichan01DartTrapFloor02aREF.getSelf
+			set mySelf02 to Aichan01DartTrapFloor02bREF.getSelf
+			set mySelf03 to Aichan01DartTrapFloor02cREF.getSelf
+
+			Aichan01DartTrapFloor02aREF.activate mySelf01 1
+			Aichan01DartTrapFloor02bREF.activate mySelf02 1
+			Aichan01DartTrapFloor02cREF.activate mySelf03 1
+
+		endif
+
+	endif
+
+end
+
+
+begin gameMode
+	
+	if triggered == 1 && timer >= 4
+		set triggered to 0
+		set timer to 0
+	endif
+
+	if timer >= 0 && triggered == 1
+		set timer to timer + getSecondsPassed
+	endif
+end
+
+
+begin onReset
+
+	set triggered to 0
+
+end

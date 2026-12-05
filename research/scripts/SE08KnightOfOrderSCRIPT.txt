@@ -1,0 +1,31 @@
+scn SE08KnightOfOrderSCRIPT
+
+begin OnLoad
+	; remove existing ability
+	removespell SEAbOrderKnight1BoundArmorWeapon
+	removespell SEAbOrderKnight2BoundArmorWeapon
+	removespell SEAbOrderKnight3BoundArmorWeapon
+	removespell SEAbOrderKnight4BoundArmorWeapon
+	removespell SEAbOrderKnight5BoundArmorWeapon
+	removespell SEAbOrderKnight6BoundArmorWeapon
+
+	; add "leveled" ability
+	if getLevel >= 20
+		addspell SEAbOrderKnight6BoundArmorWeapon	
+	elseif getLevel >= 15
+		addspell SEAbOrderKnight5BoundArmorWeapon
+	elseif getLevel >= 10
+		addspell SEAbOrderKnight4BoundArmorWeapon
+	elseif getLevel >= 6
+		addspell SEAbOrderKnight3BoundArmorWeapon
+	elseif getLevel >= 3
+		addspell SEAbOrderKnight2BoundArmorWeapon
+	else
+		addspell SEAbOrderKnight1BoundArmorWeapon
+	endif
+
+	if ( GetStage SE08 == 80 )
+		disable
+	endif
+
+end

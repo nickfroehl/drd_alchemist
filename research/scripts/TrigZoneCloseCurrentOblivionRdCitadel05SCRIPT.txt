@@ -1,0 +1,48 @@
+scn TrigZoneCloseCurrentOblivionRdCitadel05SCRIPT
+
+; Activates linked Parent object, resets after 2 seconds
+
+
+ref myParent
+ref mySelf
+short init
+short next
+
+begin onActivate
+
+	if isActionRef player == 0 
+		myParent.activate mySelf 1
+	endif
+end
+
+begin onTrigger player
+	
+	if SigilStoneRDCitadel05Ref.gotSigil == 1
+		fw SigilWhiteOut ;Sets White Out Fog
+		CloseCurrentOblivionGate
+		set next to 1
+	endif
+end
+
+begin gameMode
+
+	if init == 0
+		set myParent to getParentRef
+		set mySelf to getSelf
+		set init to 1
+	endif
+	
+	if next == 1	
+		myParent.activate mySelf 1
+	endif
+		
+end
+
+
+begin onReset
+
+set init to 0
+set next to 0
+
+end
+

@@ -1,0 +1,33 @@
+scn SE03XedilianC1TriggerScript
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+;This block is used when a player breaks the trigger zone between the switches in chamber one. It makes the adventurers enter the room automatically by forcing them to change package.
+
+begin onTrigger Player
+
+	if triggered == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		Set SE03A.PackGromGo to 1
+		Set SE03A.PackSyndelGo to 1
+		Set SE03A.PackLewinGo to 1
+		SEGrommokRef.Evp
+		SESyndelRef.Evp
+		SELewinRef.Evp
+		set triggered to 1
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end
+

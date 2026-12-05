@@ -1,0 +1,67 @@
+scn DASanguineDoorScript
+
+short openVAR
+short doOnce
+short convoVAR
+float timer
+short letinVAR
+
+
+Begin OnActivate
+
+if ( GetStage DASanguine == 20 ) || ( GetStage DASanguine == 25 )
+	if ( IsActionRef AlessiaCaroREF == 1 )
+		Activate
+		set openVAR to 1
+	elseif ( IsActionREF Player == 1 ) && ( letinVAR == 0 )
+		MessageBox "You cannot open this door."
+	elseif ( IsActionREF Player == 1 ) && ( letinVAR >= 1 )
+		Activate
+	endif
+else
+	;if ( GetStage DASanguine == 0 ) || ( GetStage DASanguine >= 100 )
+	;	if ( IsActionREF Player == 1 )
+	;		MessageBox "You cannot open this door."
+	;	else
+	;		Activate
+	;	endif
+	;endif
+	Activate
+endif
+
+End
+
+
+Begin GameMode
+
+if ( GetStage DASanguine > 0 ) && ( GetStage DASanguine < 30 )
+	if ( letinVAR == 1 )
+		SanguineGuardREF.evp
+		set letinVAR to 2
+	endif
+
+	if ( openVAR == 1 )
+		set timer to ( timer + GetSecondsPassed )
+		if ( timer >= 3.5 )
+			set SanguineGuardREF.throughdoor to 1
+			SetOpenState 0
+			set openVAR to 0
+			;MessageBox "SHOULD CHANGE HIS VARIABLE"
+		endif
+	endif
+
+	if ( openVAR == 0 ) && ( GetOpenState == 1 ) && ( letinVAR == 0 )
+		SetOpenState 0
+	endif
+
+	if ( openVAR == 1 ) && ( GetDistance Player <= 256 ) && ( convoVAR == 0 )
+		SanguineGuardREF.StartConversation Player
+		set convoVAR to 1
+	endif
+
+	if ( convoVAR == 2 )
+		set convoVAR to 0
+		Player.MoveToMarker DASanguineKickedOutMarker
+	endif
+endif
+End

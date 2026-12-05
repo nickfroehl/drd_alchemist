@@ -1,0 +1,11 @@
+ScriptName MethredhelsChestScript
+
+Begin OnActivate
+	If Player.GetItemCount TG01AmantiusDiary == 1
+		Player.RemoveItem TG01AmantiusDiary 1
+		MethredhelsChestRef.AddItem TG01AmantiusDiary 1
+		Message "You place Amantius Allectus' Diary into the chest."
+	Else
+		Activate
+	EndIf
+End

@@ -1,0 +1,10 @@
+scn MS29MacabreManifestSCRIPT
+
+begin OnActivate
+	
+if IsActionRef player == 1
+	activate
+	setstage MS29 65
+endif
+
+end

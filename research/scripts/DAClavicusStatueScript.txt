@@ -1,0 +1,155 @@
+ScriptName DAClavicusStatueScript
+
+short ClavicusSpeech
+short button
+short messageOn
+float timer
+
+;This section will control what happens when the player activates the statue
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if ( GetStage DAClavicusVile < 20 ) && ( Player.GetLevel >= 20 )
+	if ( player.getitemcount gold001 < 500 )
+		MessageBox "You do not have the proper offering Clavicus Vile requires."
+	elseif ( player.getitemcount gold001 >= 500 ) && ( Player.GetLevel >= 20 )
+		MessageBox "Do you wish to offer 500 gold to the altar of Clavicus?" "Yes" "No"
+		set messageOn to 1
+	endif
+elseif ( GetStage DAClavicusVile == 47 )
+	set ClavicusSpeech to 5
+elseif ( GetStage DAClavicusVile == 50 )
+	set ClavicusSpeech to 7
+elseif ( Player.GetLevel < 20 )
+	MessageBox "Clavicus Vile demands a more powerful champion to begin this quest."
+endif
+
+endif
+
+End
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+if ( ClavicusSpeech == -1 )
+	;DAClavicusDogShrineREF.Enable
+	set ClavicusSpeech to -2
+endif
+
+if ( messageOn == 1 )
+	
+	set button to GetButtonPressed
+
+	if ( button >= 0 ) 
+		set messageOn to 0
+	endif
+	
+	if ( button == 0 ) && ( ClavicusSpeech == 0 )
+		Player.RemoveItem gold001 500
+		;MessageBox "TOOK YOUR MONEY."
+		set button to 0
+		set ClavicusSpeech to 1
+	elseif ( button == 0 ) && ( ClavicusSpeech == 8 )
+		;Player.RemoveItem DAClavicusUmbraSword 1
+		set button to 0
+		Set ClavicusSpeech to 9
+	elseif ( button == 1 ) && ( ClavicusSpeech == 8 )
+		set button to 0
+		Set ClavicusSpeech to 12
+	else
+		set button to 0
+	endif
+endif
+
+
+;HERE DOWN HANDLES ALL THE AUDIO
+
+if ( ClavicusSpeech > 0 )
+	set timer to ( timer - GetSecondsPassed )
+endif
+
+if ( MessageOn == 0 )
+if ( timer <= 0 )
+	if ( GetStage DAClavicusVile <= 10 )
+		if ( ClavicusSpeech == 1 )
+			;PLAY AUDIO
+			DisablePlayerControls
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 2
+		elseif ( ClavicusSpeech == 2 )
+			;PLAY AUDIO2
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 3
+		elseif ( ClavicusSpeech == 3 )
+			;PLAY AUDIO3
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 4
+		elseif ( ClavicusSpeech == 4 ) && ( GetStage DAClavicusVile < 20 )
+			EnablePlayerControls
+			SetStage DAClavicusVile 20
+			Player.AddItem DAClavicusDogStatue 1
+			DAClavicusDogShrineREF.Disable
+			Addtopic UmbraTOPIC
+			Addtopic PellsGateTOPIC
+		endif
+	elseif ( GetStage DAClavicusVile == 47 )
+		if ( ClavicusSpeech == 5 )
+			;PLAY FIRST END AUDIO
+			;MessageBox "PLAYING PISSED OFF AUDIO, GIVING DOG REWARD, AND GIVING JOURNAL"
+			DisablePlayerControls
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 6
+		elseif ( ClavicusSpeech == 6 )
+			EnablePlayerControls
+			SetStage DAClavicusVile 105
+			set ClavicusSpeech to -1
+		endif
+	elseif ( GetStage DAClavicusVile == 50 ) && ( player.getItemCount DAClavicusUmbraSword > 0 )
+		if ( ClavicusSpeech == 7 )
+			DisablePlayerControls
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 8
+		elseif ( ClavicusSpeech == 8 )
+			MessageBox "Do you return the Umbra Sword to Clavicus Vile?" "Yes" "No"
+			Set MessageOn to 1
+		elseif ( ClavicusSpeech == 9 )
+			;MessageBox "PLAYING HAPPY AUDIO, TAKING SWORD, GIVING MASQUE"
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 10
+		elseif ( ClavicusSpeech == 10 ) 
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 11
+		elseif ( ClavicusSpeech == 11 )
+			EnablePlayerControls
+			Player.AddItem DAClavicusMasque 1
+			SetStage DAClavicusVile 100
+			Player.RemoveItem DAClavicusUmbraSword 1
+			;Player.RemoveItem DAClavicusDogStatue 1
+			ModPCFame 1
+			Set ClavicusSpeech to -1
+		elseif ( ClavicusSpeech == 12 )
+			;MessageBox "PLAYING ANGRY AUDIO"
+			DisablePlayerControls
+			set timer to DAClavicusShrineREFTEMP.say DAClavicusSpeech 1 DAClavicusVoice 1
+			set ClavicusSpeech to 13
+		elseif ( ClavicusSpeech == 13 )
+			EnablePlayerControls
+			;Player.RemoveItem DAClavicusDogStatue 1
+			SetQuestObject DAClavicusUmbraSword 0
+			SetStage DAClavicusVile 105
+			Set ClavicusSpeech to -1
+		endif		
+	endif
+endif
+endif
+
+End
+
+
+
+
+
+

@@ -1,0 +1,39 @@
+Scriptname MS06ForlornScript
+
+short SpeakOnce
+short Doonce
+float GhostTimer
+
+begin OnActivate
+	if isActionRef player == 1
+		Messagebox "The Watchman ignores you when you try to speak to him."
+	endif
+end
+
+begin gamemode
+
+
+;triggers the Ghostwalk after a given amount of time
+
+if ( MS06.EnableGhost == 1 ) && ( MS06.ForlornGo == 0 )
+	if ( GhostTimer < 30.0 )
+		set GhostTimer to ( GhostTimer + GetSecondsPassed )
+		else
+			set MS06.ForlornGo to 1
+	endif
+endif
+
+;this triggers the force greet by Ghost if Player is near his final position at end of his walk and is close enough
+
+if ( GetStage MS06 == 20 ) && ( GetDistance MS06GhostEndingMarker <= 100 ) && ( Player.GetDistance ForlornWatchmanRef <= 200 ) && ( SpeakOnce == 0 )
+	ForlornWatchmanRef.StartConversation Player, Greeting
+	set SpeakOnce to 1
+endif
+
+end
+
+begin OnPackageEnd MS06GhostWalk
+
+set MS06.Sentry to 1
+	
+end

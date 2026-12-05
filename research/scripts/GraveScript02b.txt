@@ -1,0 +1,4 @@
+scriptname GraveScript02b
+begin OnActivate
+MessageBox "[illegible]"
+end

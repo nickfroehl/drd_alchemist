@@ -1,0 +1,92 @@
+scn drdFnUIUpdatePotionEffects
+
+ref rCreatedPotion
+
+short index
+int code
+string_var sListPath
+string_var sNamePath
+string_var sEffectFull
+short bKnown
+short tileid
+short idTemp
+
+begin Function { rCreatedPotion }
+
+	while index < GetMagicItemEffectCount rCreatedPotion
+		Let code := GetNthEICode rCreatedPotion index
+		if drd.NUI == 0
+			Let sListPath := "alchemy_background\effect_list\"
+			Let sNamePath := "alchemy_background\name_background\name_text"
+		else
+			Let sListPath := "current_potion_card\content_box\current_potion_effects\effect_list\"
+			Let sNamePath := "current_potion_card\content_box\current_potion_name\value"
+		endif
+		Let bKnown := (Call drdFnIsNthPotionEffectKnown rCreatedPotion index) + 1
+
+		;Effect List
+		Let tileid := index + 1
+		if bKnown == 2 || drd.bDebug == 2
+			Let sEffectFull := Call drdFnGetNthEIString rCreatedPotion index
+		elseif bKnown == 1
+			Let sEffectFull := GetStringGameSetting sMiscUnknownEffect
+			tile_SetString "%z\#%g\user1|Menus\Icons\small\magic\unknown_icon00.dds" sListPath tileid 1040
+		endif
+		tile_SetString "%z\#%g\user3|%z" sListPath tileid sEffectFull 1040
+
+		if drd.CalculatePotion == 1
+			InsertXML "DRD\RemoveButtonIcon.xml|%z\#%g" sListPath tileid 1040
+			Let idTemp := index + 100
+			tile_SetFloat "%z\#%g\remove_button\id" sListPath tileid 1040 idTemp 1
+		endif
+
+		Let idTemp := ar_Size drd.aIndexesRemoved
+		if eval idTemp < drd.iMaxRemovedEffects
+			tile_SetFloat "%z\#%g\remove_button\visible" sListPath tileid 1040 2 0
+			;tile_SetString "%z\#%g\remove_button\filename|Menus\icons\icon_small_magnitude.dds" sListPath tileid 1040
+		else
+			tile_SetFloat "%z\#%g\remove_button\visible" sListPath tileid 1040 1 0
+			;tile_SetString "%z\#%g\remove_button\filename|Menus\icons\icon_small_quality.dds" sListPath tileid 1040
+		endif
+		if eval (ar_Find index drd.aIndexesRemoved) != -99999
+			tile_SetFloat "%z\#%g\effect_text\alpha" sListPath tileid 1040 75 1
+			tile_SetFloat "%z\#%g\effect_icon\alpha" sListPath tileid 1040 75 1
+			tile_SetFloat "%z\#%g\remove_button\visible" sListPath tileid 1040 2 0
+		else
+			tile_SetFloat "%z\#%g\effect_text\alpha" sListPath tileid 1040 255 1
+			tile_SetFloat "%z\#%g\effect_icon\alpha" sListPath tileid 1040 255 1
+		endif
+		if bKnown == 1 && drd.bDebug < 2
+			tile_SetFloat "%z\#%g\remove_button\visible" sListPath tileid 1040 1 0
+		endif
+		if drd.iMaxRemovedEffects == 0
+			tile_SetFloat "%z\#%g\remove_button\visible" sListPath tileid 1040 1 0
+		endif
+		if GetNthEICode rCreatedPotion index == GetMECode SEFF
+			tile_SetFloat "%z\#%g\effect_text\alpha" sListPath tileid 1040 75 1
+			tile_SetFloat "%z\#%g\effect_icon\alpha" sListPath tileid 1040 75 1
+		endif
+		if Player.GetAVSkillMasteryLevel Alchemy >= 3
+			if eval (IsMagicEffectHostileC code) && (Call drdFnIsPoisonCustom rCreatedPotion) == 0
+				tile_SetFloat "%z\#%g\effect_text\alpha" sListPath tileid 1040 75 1
+				tile_SetFloat "%z\#%g\effect_icon\alpha" sListPath tileid 1040 75 1
+				tile_SetFloat "%z\#%g\remove_button\visible" sListPath tileid 1040 1 0
+			endif
+		endif
+
+		if index == 0
+			if eval (tile_GetString "%z\string" sNamePath 1040) == GetNthEIName rCreatedPotion index	;Potion Name
+				tile_SetFloat "%z\visible" sNamePath 1040 bKnown 1
+			endif
+			if GetMagicItemEffectCount rCreatedPotion == 1
+				tile_SetFloat "%z\#%g\remove_button\visible" sListPath tileid 1040 1 1
+			endif
+		endif
+
+		Let index += 1
+	loop
+
+	tile_SetFloat "%z\visible" sListPath 1040 2 1
+	tile_SetString "alchemy_background\remove_counter_current\string|%.0f" idTemp 1040 0
+	sv_Destruct sListPath sNamePath sEffectFull
+end

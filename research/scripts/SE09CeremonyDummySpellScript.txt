@@ -1,0 +1,3 @@
+scn SE09CeremonyDummySpellScript
+
+;This spell does nothing and is used for its effect only

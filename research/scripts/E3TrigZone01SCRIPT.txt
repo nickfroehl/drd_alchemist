@@ -1,0 +1,15 @@
+scn E3TrigZone01SCRIPT
+
+short triggered
+ref target
+
+begin onTrigger player
+
+	if triggered == 0
+		set target to getParentRef
+		target.evaluatePackage
+
+		set triggered to 1
+	endif
+
+end

@@ -1,0 +1,34 @@
+Scriptname MS49KvatchLadderScript
+
+
+short doonce
+
+Begin OnActivate
+
+if isActionRef player == 1 && ( GetStage MS49 == 50 )
+	if ( doonce == 0 )
+		SavlianMatiusRef.moveto MS49SavlianGateMark
+
+		if ( GetDeadCount JesanRilian == 0 )
+			JesanRilianRef.moveto MS49JesanGateMark
+		endif
+
+		if ( GetDeadCount Merandil == 0 )
+			MerandilRef.moveto MS49MerandilGateMArk
+		endif
+		if ( GetDeadCount BerichInian == 0 )
+			BerichInianref.moveto MS49BerichGateMark
+		endif
+		if ( GetDeadCount Tierra == 0 )
+			Tierraref.moveto MS49TierraGateMark
+		endif
+		set doonce to 1
+		Activate
+	else
+		Activate
+	endif
+else
+	Activate
+endif
+
+End

@@ -1,0 +1,21 @@
+Scriptname SEKithlanScript
+
+;This script covers everything necessary for NPC SEKithlan
+
+short ChaliceInfo			;flag set when Kithlan says his piece on the Chalice for SE04
+short PrisonDistance		;flag set when Kithlan is in the prison cell for SE05
+
+
+
+Begin OnActivate
+
+	if SEHerdirRef.TargetRef == SEKithlanRef
+		if IsActionRef Player == 1 
+			return
+		endif
+	else
+		Activate
+	endif
+
+End
+

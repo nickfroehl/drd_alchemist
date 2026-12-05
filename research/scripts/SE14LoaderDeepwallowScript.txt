@@ -1,0 +1,8 @@
+scn SE14LoaderDeepwallowScript
+
+
+Begin OnLoad
+	if ( SE14.deepwallowattack == 1 )
+		set SE14.loadinVAR to 1
+	endif
+End

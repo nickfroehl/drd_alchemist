@@ -1,0 +1,11 @@
+Scriptname MS08RealDoorKeyScript
+
+begin OnAdd player
+
+;Sets stage 90 on key pickup
+
+if ( GetStage MS08 == 80 )
+	setstage MS08 90
+endif
+
+end

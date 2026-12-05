@@ -1,0 +1,7 @@
+scn TrigZoneAutoSaveSCRIPT
+
+begin onLoad
+
+	autosave
+
+end

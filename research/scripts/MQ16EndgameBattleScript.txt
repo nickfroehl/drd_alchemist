@@ -1,0 +1,57 @@
+scn MQ16EndgameBattleScript
+
+short startAnimating
+; 1 = trigger animation
+; 2 = animating
+; 3 = done
+
+short doonce
+short DayofLastUse
+ref target
+
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+	if GetDayofWeek == DayofLastUse
+		MessageBox "You've already received your blessing this day."
+	else
+		MessageBox "The blessings of Akatosh are upon you."
+		Cast AltarDragonStatue Player
+		Set DayofLastUse to GetDayofWeek
+	endif
+else
+	
+	set target to GetActionRef
+	Cast AltarNine target
+
+endif
+
+end
+
+
+begin gamemode
+	if doonce == 0											;days are numbered 0-6 - prevents first visit on 0 day and being told you've used it today
+		set DayofLastUse to 10
+		set doonce to 1
+	endif
+
+	if startAnimating == 1
+;		messagebox "TEMP: start Battle anim"
+		; disable entry anim
+		MQ16EndgameEntry.disable
+		; start fire effect
+		pms effectfiredragon
+		playgroup equip 1
+		set startAnimating to 2
+	elseif startAnimating == 2
+		if IsAnimPlaying == 0
+			set startAnimating to 3
+			; stop fire effect
+			sms effectfiredragon
+			setstage MQ16 60
+		endif
+	endif
+
+end

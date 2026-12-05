@@ -1,0 +1,34 @@
+scriptname MS_16AScript
+
+short conv
+short foundWeatherleah
+short OgresDead
+float fQuestDelayTime
+short following					; if 1, means that the Jemanes are following the PC
+
+begin gamemode
+
+;This triggers journal 20
+
+if foundWeatherleah == 0
+	if Player.GetDistance WeatherleahExteriorMarker <= 1000
+		set foundWeatherleah to 1
+	endif
+endif
+	
+if getstagedone ms16A 20 == 0
+	if ( GetStage MS16A >= 10 ) && ( foundWeatherleah == 1 )
+		setstage mS16A 20
+	endif
+endif
+
+; all the Ogres are dead -- Trigger stage 40
+
+if getstagedone MS16A 40 == 0
+	if ( getstagedone ms16A, 20 == 1 ) && ( OgresDead == 3 )
+		setstage MS16A 40
+		set fQuestDelayTime to 0
+	endif
+endif
+
+end

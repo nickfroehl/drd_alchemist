@@ -1,0 +1,12 @@
+Scriptname SQ06FangsScript
+
+short Doonce
+
+Begin OnAdd player
+
+if ( GetStage SQ06 >= 10 ) && ( GetStage SQ06 < 100 ) && ( Doonce == 0 )
+	set SQ06.FangCount to ( SQ06.FangCount + 1 )
+	set Doonce to 1
+endif
+
+end

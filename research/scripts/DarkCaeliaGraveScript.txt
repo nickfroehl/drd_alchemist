@@ -1,0 +1,8 @@
+ScriptName DarkCaeliaGraveScript
+
+begin OnActivate
+	if IsActionRef player == 1
+		 MessageBox "Here lies Caelia Draconis, dedicated daughter and noble member of the Leyawiin City Watch. Killed in action. "
+	endif
+end
+

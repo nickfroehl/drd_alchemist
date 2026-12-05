@@ -1,0 +1,20 @@
+scn TG11LibraryTrigZoneSCRIPT
+
+; Closes the door behind you and resets lever in hallway
+
+short triggered
+ref target
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0 && TG11Heist.LibraryDoorClosed == 0
+		set triggered to 1
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		Set TG11Heist.LibraryDoorClosed to 1
+		SetCellPublicFlag ICPalaceLibrary 1
+	endif
+
+end

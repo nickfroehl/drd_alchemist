@@ -1,0 +1,8 @@
+ScriptName HilTheTallScript
+
+Begin OnDeath Player
+	If GetStage TG03Elven >= 10 && GetStage TG03Elven < 100
+		Set TG03Elven.TotalDead to TG03Elven.TotalDead + 1
+		SetStage TG03BloodPrice 30
+	EndIf
+End

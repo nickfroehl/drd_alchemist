@@ -1,0 +1,13 @@
+ScriptName MGBloodwormHelmScript05
+
+Begin OnEquip Player
+
+addspell MG15BloodWormHelm05
+
+End
+
+Begin OnUnequip Player
+
+removespell MG15BloodWormHelm05
+
+End

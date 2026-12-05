@@ -1,0 +1,6 @@
+Scriptname SETombstoneCaldanaMonriusScript
+
+Begin OnActivate
+	MessageBox "Caldana Monrius' last words: 'Bring some skooma to my wake!'."
+End
+

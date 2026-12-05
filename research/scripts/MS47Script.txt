@@ -1,0 +1,14 @@
+scn MS47Script
+
+short castCount		; number of times the player has cast the Reverse Invisibility
+short ringEquipped	; 1 = player has Ancotar's ring equipped (meaning no side effects on him)
+short AncotarVisible	; 1 = player used the scroll inside Fort Caractacus
+
+short temp			; count actors affected by the spell
+
+short spoketoShagol		; used for post-quest dialogue
+short spoketoDiram		; used for post-quest dialogue
+short spoketoAdosi		; used for post-quest dialogue
+short spoketoUrnsi		; used for post-quest dialogue
+short spoketoSakeepa	; used for post-quest dialogue
+

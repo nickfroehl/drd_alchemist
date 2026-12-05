@@ -1,0 +1,42 @@
+scn SE03Room02HungerTesterSCRIPT
+
+; Starts the Hunger trap in XPXedilian01, set piece room 2
+; Not even sure if Al is still using this, but keeping it in just in case
+
+short powerOn					; Do once variable
+short onceOnly					; Another, only this one does not seem to be used now...
+short busy						; Can't be triggered again while the timer is > 0
+float timer						; Timer
+ref mySelf						; Self-explan
+
+begin onActivate				; Called from the button in the observation deck for Room02
+
+	if powerOn == 0 && busy == 0
+		playgroup forward 0
+		set powerOn to 1
+		set busy to 1
+		set mySelf to getSelf
+		SE03TreasureRoomHunger01REF.activate mySelf 1						; Hunger statue, activated to shoot its spell
+		SE03TreasureRoomHunger02REF.activate mySelf 1						; The other Hunger statue
+		set timer to 4
+	endif
+
+end
+
+begin gameMode
+
+	if busy == 1 && isAnimPlaying == 0 && timer <= 2								; Legacy script to control the button anims
+		set busy to 2
+		playgroup backward 0
+	endif
+
+	if busy == 2 && isAnimPlaying == 0 && timer <= 0								; Resets the script when everything is done
+		set busy to 0
+		set powerOn to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end

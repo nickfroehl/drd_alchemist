@@ -1,0 +1,16 @@
+scn SE03QuestGateOpenTriggerSCRIPT
+
+; Activates the gate leading into the main section of Xedilian. Does not reset & should only work once.
+
+short triggered
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0 && GetStage SE03 >= 8
+		set triggered to 1
+		set mySelf to getSelf
+		SE03NothingToSeeHereREF.activate mySelf 1
+	endif
+
+end

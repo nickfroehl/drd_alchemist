@@ -1,0 +1,13 @@
+ScriptName TG01BestThiefScript
+
+Short AmantiusDead
+Short RohssanDead
+Short PCHasBloodPrice
+Short MethredhelReady
+Short TimeToFlee
+Short ArmandHasDiary
+
+Float DayMethredhelDelivers
+Float BloodPrice
+Float StartClock
+

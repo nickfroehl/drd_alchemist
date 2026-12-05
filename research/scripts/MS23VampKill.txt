@@ -1,0 +1,5 @@
+Scriptname MS23VampKill
+
+begin onDeath
+	setstage MS23 95
+end

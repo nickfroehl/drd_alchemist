@@ -1,0 +1,40 @@
+scn SE12Script
+
+short OrderedGnarlCount		; number of Gnarls which have been ordered
+short OrderedPodsCount			; number of containers which have been ordered
+short OrderedDoorsCount		; number of doors which have been ordered
+short ManiaPoolOrdered			; 1 = ordered
+short DementiaPoolOrdered	; 1 = ordered
+
+short ManiaPriestsCount		; number of total priests to kill around Mania pool (set by stage 5)
+short DementiaPriestsCount		; number of total priests to kill around Dementia pool (set by stage 5)
+short ManiaPriestsDead			; tracks number of Mania Pool priests that have died
+short DementiaPriestsDead		; tracks number of Dementia Pool priests that have died
+
+short TraitorDead					; 1 = traitor (Syl or Thadon depending on SE07) is dead
+ref TraitorRef						; ref variable to hold traitor (Syl or Thadon) for convenience
+short EnableTraitorFlag			; 1 = move traitor to Mania pool, 2 = move traitor to Dementia pool, 3 = done
+short TraitorTalk					; 1 to get Syl/Thadon to taunt player prior to entering combat
+
+short IdleFlag						; 1 = gnarl open door idle
+
+short debug							; 1 = show debug messages
+
+begin gamemode
+	if TraitorRef.getdisabled == 1
+		if EnableTraitorFlag == 1
+			set EnableTraitorFlag to 3
+			; move to Mania pool
+			TraitorRef.enable
+			TraitorRef.setav aggression 0
+			TraitorRef.moveto SE12ManiaTraitorMarker
+		elseif EnableTraitorFlag == 2
+			set EnableTraitorFlag to 3
+			; move to Dementia pool
+			TraitorRef.enable
+			TraitorRef.setav aggression 0
+			TraitorRef.moveto SE12DementiaTraitorMarker
+		endif
+	endif
+end
+

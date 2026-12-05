@@ -1,0 +1,24 @@
+Scriptname DiveRockScript
+
+short message
+
+Begin GameMode
+
+if message == 0
+	if player.getdistance DiveRockMarker <= 100
+		MessageBox "Your vantage point on the tip of Dive Rock offers a rare view of the Imperial Province. You take note of a few dungeons, and mark their locations on your map."
+		ShowMap KingscrestCavernMapMarker
+		ShowMap FanacasMapMarker
+		ShowMap QuickwaterCaveMapMarker
+		set message to 1
+	endif
+endif
+
+
+
+
+
+
+
+
+End

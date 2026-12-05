@@ -1,0 +1,9 @@
+scn CGSewerExteriorDoorScript
+
+begin OnActivate
+	if IsActionRef player == 1 && getstage MQ02 == 100
+		messageBox "A sign on the door reads 'No entry on pain of death. Sealed by authority of Commander Adamus Phillida, Imperial Legion'."
+	else
+		Activate
+	endif
+end

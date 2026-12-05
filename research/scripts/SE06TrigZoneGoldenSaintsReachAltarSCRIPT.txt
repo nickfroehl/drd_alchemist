@@ -1,0 +1,21 @@
+scn SE06TrigZoneGoldenSaintsReachAltarSCRIPT
+
+short triggered
+ref target
+
+begin onTriggerActor
+
+	if triggered == 0
+		set target to getActionRef
+		; if golden saint activates it under right circumstances, setstage to trigger Dark Seducers to try to retake the altar
+		if target.GetInFaction SE06GoldenSaintFaction == 1
+			if getstage SE06 >= 100 && getstage SE06 < 130
+				setstage SE06Battle 200
+				set triggered to 1
+			endif
+		endif
+	endif
+
+end
+
+

@@ -1,0 +1,11 @@
+scn SEToveTheUnrestfulSCRIPT
+
+begin OnDeath
+	SETombstoneToveTheUnrestfulREF.enable
+	If GetStage SE42 == 10
+		SetStage SE42 210
+	Else
+		StopQuest SE42
+	EndIf
+end
+

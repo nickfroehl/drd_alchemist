@@ -1,0 +1,41 @@
+scn ARTrapGasEmitterRANDOM01SCRIPT
+
+; self-activated, randomly spurts gas
+
+float timer
+short started
+
+float fTrapDamage
+float fLevelledDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin gameMode
+
+	if started == 0	; "random" seed, so each emitter isn't spouting at exactly the same time
+		set timer to 6 + ( getRandomPercent / 3 )
+		
+		; set up the damage values
+		set fTrapDamage to 2
+		set fLevelledDamage to 0.125
+		set fTrapPushBack to 0
+		set fTrapMinVelocity to 10
+		set bTrapContinuous to 1
+
+		set started to 1
+		
+	endif
+
+	if ( timer <= 0 ) 	; time to spurt
+		playgroup forward 1
+		set timer to 11
+	endif	
+
+	set timer to timer - getSecondsPassed
+
+	if timer < 7
+		trapUpdate
+	endif
+
+end

@@ -1,0 +1,8 @@
+ScriptName DrelsTheranScript
+
+Begin OnDeath Player
+	If GetStage TG09Arrow >= 20 && GetStage TG09Arrow < 50
+		Set TG09Arrow.TotalDead to TG09Arrow.TotalDead + 1
+		SetStage TG09BloodPrice 90
+	EndIf
+End

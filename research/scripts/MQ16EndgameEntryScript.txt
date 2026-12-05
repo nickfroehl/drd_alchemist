@@ -1,0 +1,29 @@
+scn MQ16EndgameEntryScript
+
+short startAnimating
+; 1 = trigger animation
+; 2 = animating equip
+; 3 = animating unequip
+; 4 = done
+
+begin gamemode
+
+	if startAnimating == 1
+		playgroup equip 1
+		set startAnimating to 2
+	elseif startAnimating == 2
+		if IsAnimPlaying == 0
+			set startAnimating to 3
+			playgroup unequip 1
+			setstage MQ16 54
+		endif
+	elseif startAnimating == 3
+		if IsAnimPlaying == 0
+			set startAnimating to 4
+			setstage MQ16 58
+		endif
+	endif
+
+end
+
+

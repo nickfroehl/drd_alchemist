@@ -1,0 +1,54 @@
+scn SE08blessZoneSCRIPT
+;	This script was designed as part of a strategy to get an Order priest to cast a custom
+;		buffing spell on nearby knights of order.
+
+ref PriestRef
+ref ActionRef
+ref SpellTarget
+
+short triggered
+
+float timer
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onLoad
+
+	set priestRef to getParentRef
+	set SpellTarget to priestRef.getParentRef
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onTrigger
+
+	if triggered == 0
+		set ActionRef to getActionRef
+		if actionRef.getInFaction SEOrderFaction == 1
+			set triggered to 1
+		endif		
+	endif
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin gameMode
+
+
+	if triggered == 1
+		if timer <= 0	
+			set timer to 2
+			priestRef.cast SE08OrderBlessing actionRef; spellTarget
+			set triggered to 0
+		elseif timer > 0
+			set timer to (timer - getSecondsPassed)
+		endif
+	endif	
+		
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

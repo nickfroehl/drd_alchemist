@@ -1,0 +1,63 @@
+scn SEXidPuzButton2
+; rotates corresponding Statue
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+short busy
+short state	; state 0 = base rotation == 180
+				; state 1 = goal rotation  == 270
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 
+begin onActivate player
+
+	if busy == 0
+		if state == 0
+			set busy to 1
+			playgroup forward 1		; depress button
+			SEXedPuzDust2.activate player 1
+			SEXidPuzGrum2b.playsound3d DRSStoneOpen
+		elseif state == 1
+			set busy to 1
+			playgroup backward 0	; withdraw button
+			SEXedPuzDust2.activate player 1
+			SEXidPuzGrum2b.playsound3d DRSStoneOpen
+		endif
+	endif
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin gameMode
+
+	if busy == 1
+		if state == 0
+			if (SEXedPuzStatue2.getAngle z) < 270
+				SEXedPuzStatue2.rotate z, 30
+			elseif (SEXedPuzStatue2.getAngle z) >= 270
+				set busy to 0
+				set state to 1
+			endif
+		elseif state == 1
+			if (SEXedPuzStatue2.getAngle z) > 180
+				SEXedPuzStatue2.rotate z, -30
+			elseif (SEXedPuzStatue2.getAngle z) <= 180
+				set busy to 0
+				set state to 0
+			endif
+		endif
+	endif
+
+end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+begin onReset
+
+	reset3DState
+	set state to 0
+	set busy to 0
+
+end
+

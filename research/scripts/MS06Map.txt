@@ -1,0 +1,11 @@
+Scriptname MS06Map
+
+begin OnAdd player
+
+;this triggers journal when map taken
+
+if ( GetStage MS06 == 100 )
+	setstage MS06 110
+endif
+
+end

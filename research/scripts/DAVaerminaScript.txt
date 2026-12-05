@@ -1,0 +1,23 @@
+ScriptName DAVaerminaScript
+
+short doOnce
+
+Begin GameMode
+
+if ( player.getincell ArkvedsTower07 == 1 )
+	if ( doOnce == 0 )
+		ArkvedRef.setunconscious 1
+		ArkvedsTowerBackDoorExitRef.enable
+		set doOnce to 1
+	endif
+endif
+
+if ( GetStage DAVaermina > 0 ) 
+	if ( GetStage DAVaermina < 30 )
+		if ( player.GetItemCount DAVaerminaOrb > 0 )
+			SetStage DAVaermina 30
+		endif
+	endif
+endif
+
+End

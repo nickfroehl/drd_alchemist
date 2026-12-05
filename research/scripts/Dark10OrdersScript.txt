@@ -1,0 +1,13 @@
+Scriptname Dark10OrdersScript
+
+short Read
+
+begin OnEquip player
+
+if Read == 0
+	;SetStage Dark09RetirementFin 30
+	set Dark09RetirementFIN.orders to 1
+	set Read to 1
+endif	
+	 
+end

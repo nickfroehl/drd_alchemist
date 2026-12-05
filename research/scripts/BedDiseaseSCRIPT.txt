@@ -1,0 +1,23 @@
+scn BedDiseaseSCRIPT
+
+short diseasechance
+
+begin OnActivate
+	Activate
+
+	if IsActionRef player == 1
+		set diseasechance to getrandompercent
+	endif
+
+end
+
+begin menumode
+	if diseasechance > 80 && isPCSleeping == 1
+		player.addspell DisYellowTick
+		set diseasechance to 0
+	endif
+end
+
+begin gamemode
+	set diseasechance to 0
+end

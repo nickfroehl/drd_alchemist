@@ -1,0 +1,7 @@
+scn SE44CalmingPantsSpellScript
+
+Begin ScriptEffectStart
+
+	pme calm
+
+End

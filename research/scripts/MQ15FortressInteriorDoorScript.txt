@@ -1,0 +1,11 @@
+scn MQ15FortressInteriorDoorScript
+
+begin OnActivate
+
+if isActionRef player == 1
+	message "The door appears to be sealed."
+else
+	activate
+endif
+
+end

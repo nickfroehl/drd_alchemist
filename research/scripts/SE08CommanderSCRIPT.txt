@@ -1,0 +1,9 @@
+scn SE08CommanderSCRIPT
+
+BEGIN OnStartCombat Player
+
+	SetAv Aggression 5
+
+END 
+
+	

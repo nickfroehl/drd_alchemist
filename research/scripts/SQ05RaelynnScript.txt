@@ -1,0 +1,9 @@
+Scriptname SQ05RaelynnScript
+
+begin OnDeath
+	
+if ( GetStage SQ05 < 20 )
+	setstage SQ05 20
+endif
+
+end

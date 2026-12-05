@@ -1,0 +1,32 @@
+scriptname SE08KnightOfOrderInitialBattleScript
+
+short DoOnce
+
+BEGIN OnLoad
+
+	;Adds package to run into Passwall
+	AddScriptPackage SE08AllyKnightBattleRunTo
+
+END
+
+BEGIN GameMode
+
+	;When the Knight is placed in the world, this plays a magic effect and sends them into Passwall
+	if ( DoOnce == 0 )
+		pme SHLD
+		setalert 1
+		set DoOnce to 1
+	endif
+
+END
+
+BEGIN OnDeath
+
+	;If stage 20 is not complete, Knight will ressurrect. If stage 20 is complete, Knight's death will increase the Quest variable
+	if ( GetStageDone SE08 20 == 0 )
+		resurrect
+	elseif  ( GetStageDone SE08 20 == 1 )
+		set SE08.KnightDeathCount to ( SE08.KnightDeathCount +1 )
+	endif
+
+END

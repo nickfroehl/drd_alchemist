@@ -1,0 +1,56 @@
+scn SE07DementiaSwitchSCRIPT
+
+; activates parent and resets to starting position
+
+short busy
+short stage
+float timer
+ref mySelf
+
+begin onActivate
+
+	set mySelf to getSelf
+	
+	if ( GetStage SE07A >= 25 )
+		if busy == 0 && stage == 0
+			set stage to 1
+			set busy to 1
+			playgroup forward 1
+			set timer to 4
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	if stage == 1 && timer <= 3
+		set mySelf to getSelf
+		SE07DementiaSecretDoorRef.activate mySelf 1
+		set stage to 2
+	endif
+
+;	if (isAnimPlaying == 0) && stage == 2 && timer <= 2
+;		playgroup backward 0
+;		set stage to 3		
+;	endif
+
+	if (isAnimPlaying == 0) && stage == 2 && timer <= 0
+		set busy to 0
+		set stage to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set stage to 0
+	set busy to 0
+
+end
+

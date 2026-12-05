@@ -1,0 +1,19 @@
+scriptName OblivionRD002SwitchGateRight01
+
+short doonce
+
+begin onActivate
+
+	if ( doonce == 0 )
+
+		if IsActionRef player == 1
+			playgroup Forward, 1
+			OblivionRD002GateSwitchRight01.playgroup Forward, 1
+			OblivionRD002GateRight03.playgroup Forward, 1
+			set doonce to 1
+
+		endif
+
+	endif
+
+end

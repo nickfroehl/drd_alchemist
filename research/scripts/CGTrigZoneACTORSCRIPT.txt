@@ -1,0 +1,18 @@
+scn CGTrigZoneACTORSCRIPT
+
+; Activates assassins
+
+short triggered
+ref mySelf
+
+begin onTriggerActor
+
+	if triggered == 0
+		CGGenericAssassin1.setrestrained 0
+		CGGenericAssassin2.setrestrained 0
+		CGGenericAssassin3.setrestrained 0
+		set triggered to 1
+	endif
+
+end
+

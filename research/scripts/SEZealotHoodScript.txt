@@ -1,0 +1,10 @@
+ScriptName SEZealotHoodScript
+
+Begin OnEquip Player
+	Set SECrime.ZealotHood to 1
+End
+
+Begin OnUnEquip Player
+	Set SECrime.ZealotHood to 0
+End
+

@@ -1,0 +1,23 @@
+Scriptname ArenaHopeful2Script
+
+short Hopeful2Practice
+
+Begin GameMode
+
+if Hopeful2Practice == 0
+	if GetDistance HopefulTrainMarker2 <= 500
+		set Hopeful2Practice to 1
+	endif
+endif
+
+
+if Hopeful2Practice == 1
+	if GetDistance HopefulTrainMarker2 > 500
+		set Hopeful2Practice to 0
+	endif
+endif
+
+
+
+End
+

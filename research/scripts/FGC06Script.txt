@@ -1,0 +1,33 @@
+Scriptname FGC06Script
+
+begin gamemode
+
+short gaveweapon
+short goblinsdead
+
+if ( GetStage FGC06Courier == 20 )
+	if ( gaveweapon == 2 )
+		SetStage FGC06Courier 30
+		RiennaREF.evaluatepackage
+		ElidorREF.evaluatepackage
+		BragGroBhargREF.evaluatepackage
+	elseif ( gaveweapon == -2 )
+		SetStage FGC06Courier 30
+		RiennaREF.evaluatepackage
+		ElidorREF.evaluatepackage
+		BragGroBhargREF.evaluatepackage
+	endif
+endif
+
+if ( GetStage FGC06Courier >= 10 )
+	if ( goblinsdead >= 10 )
+		if ( GetStage FGC06Courier == 30 )
+			SetStage FGC06Courier 40
+			RiennaRef.StartConversation Player Greeting
+		else
+			SetStage FGC06Courier 40
+		endif
+	endif
+endif
+
+end

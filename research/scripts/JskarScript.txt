@@ -1,0 +1,75 @@
+Scriptname JskarScript
+
+short MG14Pos
+short doonce
+short enabled
+
+
+Begin OnMagicEffectHit DSPL
+
+if ( HasMagicEffect CHML == 1 )
+	removespell MG06JskarInvis
+	set MG06Bruma.invis to 2
+endif
+
+
+End
+
+
+Begin OnActivate
+
+if ( GetQuestRunning MG14Plot == 1 )
+	if ( GetStage MG14Plot >= 10 )
+		if ( GetDeadCount CamillaLollia == 1 )
+;			if ( MG14Plot.CreatureDeadCount < 9 )
+;				return
+;			else
+				Activate
+
+			endif
+		endif
+	endif
+else
+	Activate
+endif
+
+End
+
+
+
+
+Begin Gamemode
+
+
+
+
+if ( doonce == 0 )
+	if ( GetStage MG14Plot >= 100 )
+		setfactionrank brumafaction -1
+		setfactionrank icfaction 0
+		set doonce to 1
+	endif
+endif
+
+
+
+if ( MG14Pos == 1 )
+	if ( GetDistance MG14JskarRunMark1 < 200 )
+		set MG14Pos to 2
+		JskarRef1.EvaluatePackage
+	endif
+elseif ( MG14Pos == 2 )
+	if ( GetDistance MG14JskarRunMark2 < 200 )
+		set MG14Pos to 3
+		JskarRef1.EvaluatePackage
+	endif
+elseif ( MG14Pos == 3 )
+	if ( GetDistance MG14JskarRunMark3 < 200 )
+		set MG14Pos to 4
+		JskarRef1.EvaluatePackage
+	endif
+endif
+
+
+End
+

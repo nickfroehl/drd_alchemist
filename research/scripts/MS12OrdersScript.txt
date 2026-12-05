@@ -1,0 +1,10 @@
+scn MS12OrdersScript
+
+begin OnAdd player
+;journal when picking up the orders
+
+if ( GetStage MS12 >= 60 )
+	setstage MS12 70
+endif
+
+end

@@ -1,0 +1,18 @@
+scriptname MS48Script
+
+
+short SavlianPosition			;position variable for updating AI packages
+short SavlianOrders			;used to track which order Savlian has given
+short KvatchGatesClosed	;updates when Kvatch gate is closed, allows quest to start
+short QuestChoice				;used to make sure Savlian repeats the choice if player initially turns him down
+short conv						;used to track progress of Savlian's conversation with Tierra
+short monsterskilled 			;tracks # of Daedra in plaza that have been killed
+
+short happenedchoice		;updated when player has asked Savlian "what happened?"
+short donowchoice			;updated when player has asked Savlian "What will you do now?"
+
+short talkedtoMenien			;updated in dialogue, controls Dremora Guard movement
+short inOblivion				; set to 1 when the player is inside the Kvatch Oblivion gate
+
+
+

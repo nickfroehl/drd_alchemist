@@ -1,0 +1,19 @@
+scn MQ05AstavWirichScript
+
+begin gamemode
+	if getstage MQ05 == 25 && getiscurrentpackage MQ05AstavAtLutherBroads == 1 && getdistance BaurusRef > 400
+		setstage MQ05 30
+		evp
+	endif
+end
+
+begin OnDeath
+	setstage MQ05, 32
+end
+
+begin OnHit player
+	if getstage MQ05 < 31
+		setstage mq05 31
+	endif
+end
+

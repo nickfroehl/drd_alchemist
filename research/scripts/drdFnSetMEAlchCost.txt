@@ -1,0 +1,16 @@
+scn drdFnSetMEAlchCost
+
+int code
+float cost
+
+float costOld
+array_var aSingleMGEF
+
+begin Function { code, cost }
+	Let costOld := GetMEBaseCostC code
+	Let aSingleMGEF := ar_Map "code"::code "cost"::costOld
+	ar_Append drd.aMGEFCosts aSingleMGEF
+
+	SetMEBaseCostC cost code
+	PrintD "DRD: Set " + GetMENameC code + " base cost to " + $cost
+end

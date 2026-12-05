@@ -1,0 +1,13 @@
+ScriptName PetrineScript
+
+Begin OnActivate
+	If IsActionRef Player == 1
+		If HorsePCPaintBrumaRef.RespawnHorse ==1
+			HorsePCPaintBrumaRef.MoveTo BrumaHorseMarker
+			HorsePCPaintBrumaRef.Resurrect
+			HorsePCPaintBrumaRef.Disable
+			Set HorsePCPaintBrumaRef.RespawnHorse to 0
+		EndIf
+	EndIf
+	Activate
+End

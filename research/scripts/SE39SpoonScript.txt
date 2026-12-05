@@ -1,0 +1,5 @@
+scn SE39SpoonScript
+
+Begin OnAdd player
+	setStage SE39 40
+End

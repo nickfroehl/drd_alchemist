@@ -1,0 +1,16 @@
+Scriptname EyeOfNocturnalScript
+
+;DANocturnal
+
+
+Begin	GameMode 
+
+if ( GetStage DANocturnal > 0 )
+	if ( GetStage DANocturnal < 60 )
+		if ( player.GetItemCount DANocturnalEye > 0 )
+			SetStage DANocturnal 60
+		endif
+	endif
+endif
+
+End	GameMode

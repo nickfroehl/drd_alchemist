@@ -1,0 +1,18 @@
+scriptName AstiaInventiusScript
+
+begin GameMode
+
+	if (getDistance AnvilAstiaInventiusPaintMarker <= 210)
+
+		AnvilDocksPaintingRef.enable 
+
+	Else	
+
+		AnvilDocksPaintingRef.disable
+
+	Endif
+
+
+End 
+
+

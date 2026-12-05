@@ -1,0 +1,6 @@
+scn SE09SummonFleshAtronachScript
+
+Begin OnLoad
+		playMagicShaderVisuals effectSummonMythicDawn 2
+		setGhost 1
+End

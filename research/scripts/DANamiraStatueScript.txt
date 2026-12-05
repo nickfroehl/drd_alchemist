@@ -1,0 +1,99 @@
+ScriptName DANamiraStatueScript
+
+short NamiraSpeech
+short messageOn
+float timer
+
+;This section will control what happens when the player activates the statue
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if ( GetStage DANamira < 30 ) && ( Player.GetLevel >= 5 )
+	if ( player.getAV Personality > 20 )
+		MessageBox "You are not the type of follower Namira requires."
+	elseif ( player.getAV Personality <= 20 )
+		set messageOn to 1
+	endif
+elseif ( GetStage DANamira == 40 )
+	set NamiraSpeech to 8
+elseif ( Player.GetLevel < 5 )
+	MessageBox "Namira demands a more powerful champion to begin this quest."
+endif
+
+endif
+
+End
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+if ( messageOn == 1 )
+	
+		set messageOn to 0
+	
+	if ( NamiraSpeech == 0 )
+		set NamiraSpeech to 1
+	endif
+endif
+
+set timer to ( timer - GetSecondsPassed )
+
+if ( timer <= 0 )
+if ( GetStage DANamira <= 20 )
+	if ( NamiraSpeech == 1 )
+		DisablePlayerControls
+		;PLAY AUDIO
+		set timer to DANamiraShrineREF.say DANamiraSpeech 1 DANamiraVoice 1
+		set NamiraSpeech to 2
+	elseif ( NamiraSpeech == 2 )
+		;PLAY AUDIO2
+		set timer to DANamiraShrineREF.say DANamiraSpeech 1 DANamiraVoice 1
+		set NamiraSpeech to 3
+	elseif ( NamiraSpeech == 3 )
+		;PLAY AUDIO3
+		set timer to DANamiraShrineREF.say DANamiraSpeech 1 DANamiraVoice 1
+		set NamiraSpeech to 4
+	elseif ( NamiraSpeech == 4 )
+		set timer to DANamiraShrineREF.say DANamiraSpeech 1 DANamiraVoice 1
+		set NamiraSpeech to 5
+	elseif ( NamiraSpeech == 5 )
+		set timer to DANamiraShrineREF.say DANamiraSpeech 1 DANamiraVoice 1
+		set NamiraSpeech to 6
+	elseif ( NamiraSpeech == 6 )
+		EnablePlayerControls
+		AngaExRef.Enable
+		SetStage DANamira 30
+		set NamiraSpeech to 7
+		AddTopic TheForgottenOnesTOPIC
+		AddTopic AngaTOPIC
+		Player.AddSpell DANamiraDarkness
+	endif
+elseif ( GetStage DANamira == 40 )
+	if ( NamiraSpeech == 8 )
+		DisablePlayerControls
+		;PLAY END AUDIO
+		;MessageBox "PLAYING LAST AUDIO AND GIVING JOURNAL"
+		set timer to DANamiraShrineREF.say DANamiraSpeech 1 DANamiraVoice 1
+		set NamiraSpeech to 9
+	elseif ( NamiraSpeech == 9 )
+		set timer to DANamiraShrineREF.say DANamiraSpeech 1 DANamiraVoice 1
+		set NamiraSpeech to 10
+	elseif ( NamiraSpeech == 10 )
+		EnablePlayerControls
+		SetStage DANamira 100
+		Player.AddItem DARingNamira 1
+		Player.RemoveSpell DANamiraDarkness
+	endif
+endif
+endif
+
+End
+
+
+
+
+
+

@@ -1,0 +1,177 @@
+Scriptname ArenaICGrandChampFights
+
+short crazyidea
+short ReadyMatch
+short OneWeek
+float MatchTimer
+short Reset
+short FightOver
+short FightType
+short CityAnnounce
+float Timer1
+short FightAnnounce
+float Timer2
+short GateDown
+short AttackPlayer
+short KillCount
+short Victory
+float fQuestDelayTime
+short killed
+ 
+; combatant ref variables
+ref combatant1
+ref combatant2
+ref combatant3
+
+Begin GameMode
+
+if Victory == 1 
+	if OneWeek <= gamedayspassed
+		set Victory to 0
+	endif
+endif
+
+
+;--------------------------------------------------------------------------------------------
+
+;Creature Level Guide
+; 1 -- Rat, Goblin, Goblin Acolyte, Dog
+; 4 -- Goblin Skirmisher, Wolf
+; 5 -- Boar
+; 6 -- Troll
+; 8 -- Goblin Berserker
+; 10 -- Mountain Lion
+; 11 -- Spriggan
+; 12 -- Minotaur
+; 13 -- Goblin Shaman
+; 14 -- Bear
+; 15 -- Land Dreugh
+; 16 -- Ogre
+; 18 -- Minotaur Lord
+
+
+ 
+
+
+;this plays the announcer Intro sound file for the Imperial City Arena
+if CityAnnounce == 0 && ReadyMatch == 1
+	if ICMonsterFightPlayerRef.GetDistance Player <= 400
+		ICMonsterFightPlayerRef.Say ICMonsterAnnounce 1 ArenaMouth 1
+		set CityAnnounce to 1
+		;set fQuestDelayTime to .5
+	endif
+endif
+
+if CityAnnounce == 1
+	if FightAnnounce == 0
+		set Timer1 to ( Timer1 + GetSecondsPassed )
+
+		;this plays the sound file for the fight
+		if Timer1 > 14	
+			ICMonsterFightPlayerRef.Say ICMonsterAnnounce 1 ArenaMouth 1
+			set Timer1 to 0
+			player.SetFactionRank Arenaplayer, 0
+			set FightAnnounce to 1 
+		endif
+	endif
+endif
+
+if FightAnnounce == 1
+	if GateDown == 0
+		set Timer2 to ( Timer2 + GetSecondsPassed )
+
+		;this lowers the gates for the player and animals
+		if Timer2 > 10.5
+			ArenaICMonsterGateRef.Unlock
+			ArenaICPlayerGateRef.Unlock
+			ArenaICMonsterGateRef.Activate Player
+			ArenaICPlayerGateRef.Activate Player
+			Playsound "AMBArenaCrowdCheerWin"
+			set Timer2 to 0
+			set GateDown to 1
+			set AttackPlayer to 1
+		endif
+	endif
+endif
+
+; EVERYTHING BELOW THIS only runs when AttackPlayer == 1
+if AttackPlayer != 1
+	return
+endif
+
+if AttackPlayer == 1
+	; clear combatant refs
+	set combatant1 to 0
+	set combatant2 to 0
+	set combatant3 to 0
+
+	Set AttackPlayer to 2
+
+	if FightType == 1
+		set combatant1 to ICBoar5Ref
+	elseif FightType == 2
+		set combatant1 to ICWolf4Ref
+		set combatant2 to ICBoar5Ref
+	elseif FightType == 3
+		set combatant1 to ICWolf4Ref
+		set combatant2 to ICWolf4Ref2
+		set combatant3 to ICGobSkirm4Ref
+	elseif FightType == 4
+		set combatant1 to ICGobBer8Ref
+	elseif FightType == 5
+		set combatant1 to ICTroll6Ref
+		set combatant2 to ICTroll6Ref2
+	elseif FightType == 6
+		set combatant1 to ICGobBer8Ref
+		set combatant2 to ICGobBer8Ref2
+		set combatant3 to ICTroll6Ref
+	elseif FightType == 7
+		set combatant1 to ICMLion10Ref
+	elseif FightType == 8
+		set combatant1 to ICMLion10Ref
+		set combatant2 to ICMLion10Ref2
+	elseif FightType == 9
+		set combatant1 to ICMLion10Ref
+		set combatant2 to ICMLion10Ref2
+		set combatant3 to ICSprig11Ref
+	elseif FightType == 10
+		set combatant1 to ICBear14Ref
+	elseif FightType == 11
+		set combatant1 to ICMin12Ref
+		set combatant2 to ICMin12Ref2
+	elseif FightType == 12
+		set combatant1 to ICMin12Ref
+		set combatant2 to ICMin12Ref2
+		set combatant3 to ICBear14Ref
+	elseif FightType == 13
+		set combatant1 to ICOgre16Ref
+	elseif FightType == 14
+		set combatant1 to ICOgre16Ref
+		set combatant2 to ICOgre16Ref2
+	elseif FightType == 15
+		set combatant1 to ICOgre16Ref
+		set combatant2 to ICOgre16Ref2
+		set combatant3 to ICDreugh15Ref
+	elseif FightType == 16
+		set combatant1 to ICMinLord18Ref
+	elseif FightType == 17
+		set combatant1 to ICMinLord18Ref
+		set combatant2 to ICMinLord18Ref2
+	elseif FightType == 18
+		set combatant1 to ICMinLord18Ref
+		set combatant2 to ICMinLord18Ref2
+		set combatant3 to ICMinLord18Ref3
+	endif
+
+	combatant1.setav aggression 100
+	combatant1.startcombat player
+
+	combatant2.setav aggression 100
+	combatant2.startcombat player
+
+	combatant3.setav aggression 100
+	combatant3.startcombat player
+
+endif
+
+End

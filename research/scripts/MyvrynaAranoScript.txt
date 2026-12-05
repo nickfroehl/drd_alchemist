@@ -1,0 +1,14 @@
+ScriptName MyvrynaAranoScript
+
+Begin OnPackageDone TG03MyvrynaToJail
+	MyvrynaAranoRef.MoveTo MyvrynaInPrison
+	SetStage TG03Elven 76
+End
+
+Begin GameMode
+	If GetStage TG03Elven == 70 && TG03Elven.UmogAtHome == 0
+		If MyvrynaAranoRef.GetInCell ICWaterfrontMyvrynaAranoHouse == 1
+			Set TG03Elven.UmogAtHome to 1
+		EndIf
+	EndIf
+End

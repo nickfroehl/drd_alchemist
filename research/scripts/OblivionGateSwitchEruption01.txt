@@ -1,0 +1,37 @@
+scn OblivionGateSwitchEruption01
+
+ref myParent
+ref mySelf
+short GatesOpen
+short Busy
+
+begin OnActivate
+	
+	if Busy == 0
+		playgroup forward 0
+		set myParent to GetParentRef
+		set mySelf to getSelf
+		myparent.activate mySelf 1
+		set Busy to 1
+		set GatesOpen to 1
+		message "You have opened the Eruption Gate."
+	else
+		message "You may not use this switch at this time."
+	endif
+
+end
+
+begin Gamemode
+	
+	if IsAnimPlaying == 0
+		set Busy to 0	
+	endif
+end
+
+begin onReset
+
+
+set GatesOpen to 0
+set Busy to 0
+
+end

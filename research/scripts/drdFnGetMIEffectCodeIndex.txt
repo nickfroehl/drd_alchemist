@@ -1,0 +1,31 @@
+scn drdFnGetMIEffectCodeIndex
+;Returns index of provided effect code on a magic item
+
+ref magicItem
+int code
+int AVcode
+
+int index
+
+begin Function { magicItem, code, AVcode }
+
+	if MagicItemHasEffectCode code magicItem == 0
+		SetFunctionValue -1
+		return
+	endif
+
+	while index < GetMIEffectCount magicItem
+		if GetNthEICode magicItem index == code
+			if MEUsesAttributeC code
+				if GetNthEIAV magicItem index == AVcode
+					SetFunctionValue index
+					break
+				endif
+			else
+				SetFunctionValue index
+				break
+			endif
+		endif
+		Let index += 1
+	loop
+end

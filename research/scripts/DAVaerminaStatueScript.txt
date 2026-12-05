@@ -1,0 +1,111 @@
+ScriptName DAVaerminaStatueScript
+
+short VaerminaSpeech
+short button
+short messageOn
+float timer
+
+;This section will control what happens when the player activates the statue
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if ( GetStage DAVaermina < 20 ) && ( Player.GetLevel >= 5 )
+
+	if ( player.getitemcount BlackSoulGem == 0 ) && ( player.getitemcount BlackSoulGemFilled == 0 )
+		MessageBox "You do not have the proper offering Vaermina requires."
+	elseif ( player.getitemcount BlackSoulGem > 0 ) || ( player.getitemcount BlackSoulGemFilled > 0 )
+		MessageBox "Do you wish to offer a black soul gem to the altar of Vaermina?" "Yes" "No"
+		set messageOn to 1
+	endif
+elseif ( Player.GetLevel < 5 )
+	MessageBox "Vaermina demands a more powerful champion to begin this quest."
+endif
+
+if ( GetStage DAVaermina == 30 )
+	set VaerminaSpeech to 7
+endif
+
+endif
+
+End
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+if ( messageOn == 1 )
+	
+	set button to GetButtonPressed
+
+	if ( button >= 0 ) 
+		set messageOn to 0
+	endif
+	
+	if ( button == 0 ) && ( VaerminaSpeech == 0 )
+		if ( player.GetItemCount BlackSoulGem > 0 )
+			Player.RemoveItem BlackSoulGem 1
+		else
+			Player.RemoveItem BlackSoulGemFilled 1
+		endif
+		;MessageBox "TOOK YOUR BLACK SOUL GEM."
+		set button to 0
+		set VaerminaSpeech to 1
+	else
+		set button to 0
+	endif
+endif
+
+set timer to ( timer - GetSecondsPassed )
+
+if ( timer <= 0 )
+	if ( GetStage DAVaermina <= 10 )
+		if ( VaerminaSpeech == 1 )
+			DisablePlayerControls
+			;PLAY AUDIO1
+			set timer to DAVaerminaShrineREF.say DAVaerminaSpeech 1 DAVaerminaVoice 1
+			set VaerminaSpeech to 2
+		elseif ( VaerminaSpeech == 2 )
+			;PLAY AUDIO2
+			set timer to DAVaerminaShrineREF.say DAVaerminaSpeech 1 DAVaerminaVoice 1
+			set VaerminaSpeech to 3
+		elseif ( VaerminaSpeech == 3 )
+			;PLAY AUDIO3
+			set timer to DAVaerminaShrineREF.say DAVaerminaSpeech 1 DAVaerminaVoice 1
+			set VaerminaSpeech to 4
+		elseif ( VaerminaSpeech == 4 )
+			;PLAY AUDIO4
+			set timer to DAVaerminaShrineREF.say DAVaerminaSpeech 1 DAVaerminaVoice 1
+			set VaerminaSpeech to 5
+		elseif ( VaerminaSpeech == 5 )
+			;PLAY AUDIO5
+			set timer to DAVaerminaShrineREF.say DAVaerminaSpeech 1 DAVaerminaVoice 1
+			set VaerminaSpeech to 6
+		elseif ( VaerminaSpeech == 6 )
+			EnablePlayerControls
+			SetStage DAVaermina 20
+			ShowMap ArkvedsTowerMapMarker01
+			ArkvedsTowerDoorRef.enable
+		endif
+	elseif ( GetStage DAVaermina == 30 ) && (player.GetItemCount DAVaerminaOrb > 0 )
+		if ( VaerminaSpeech == 7 )
+			DisablePlayerControls
+			;PLAY END AUDIO1
+			set timer to DAVaerminaShrineREF.say DAVaerminaSpeech 1 DAVaerminaVoice 1
+			set VaerminaSpeech to 8
+		elseif ( VaerminaSpeech == 8 )
+			;PLAY END AUDIO2
+			set timer to DAVaerminaShrineREF.say DAVaerminaSpeech 1 DAVaerminaVoice 1
+			set VaerminaSpeech to 9
+		elseif ( VaerminaSpeech == 9 )
+			EnablePlayerControls
+			SetStage DAVaermina 100
+			Player.RemoveItem DAVaerminaOrb 1
+			Player.AddItem DASkullCorruption 1
+			ModPCFame 1
+		endif
+	endif
+endif
+
+End

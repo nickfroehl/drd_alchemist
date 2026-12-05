@@ -1,0 +1,129 @@
+scn drdHandlerPotionCreate
+
+ref potion
+int isUnique
+
+float fTotalCost
+short extraBatch
+short iCountOld
+short iCountNew
+short iDiff
+
+ref rIng1
+ref rIng2
+ref rIng3
+ref rIng4
+
+ref rTemp
+
+begin Function { potion, isUnique }
+	PrintD "DRD: Player created " + $potion
+	Let rIng1 := GetAlchMenuIngredient 0
+	Let rIng2 := GetAlchMenuIngredient 1
+	Let rIng3 := GetAlchMenuIngredient 2
+	Let rIng4 := GetAlchMenuIngredient 3
+	
+	if isUnique
+		Let fTotalCost := Call drdFnCalculatePotionCost potion
+		SetGoldValue fTotalCost potion
+		PrintD "DRD: " + $potion + " value set to " + $fTotalCost
+	endif
+	SetWeight fCustomPotionWeight potion
+
+	Let drd.CalculatePotion := 1
+	tile_SetFloat "alchemy_background\effect_list\visible" 1040 1 1
+	
+	if drd.iBatchCurrent > 1
+		Let extraBatch := drd.iBatchCurrent - 1
+		Player.AddItemNS potion extraBatch
+		ModPCMiscStat 12 extraBatch
+
+		if IsModLoaded "Haldar's Mods Pack.esp"
+			Let rTemp := GetFormFromMod "Haldar's Mods Pack.esp" 00F765
+			Player.RemoveItemNS rTemp extraBatch
+		endif
+
+		if IsFormValid rIng1
+			Let iCountOld := Player.GetItemCount rIng1
+			Player.RemoveItemNS rIng1 extraBatch
+			Let iCountNew := Player.GetItemCount rIng1
+			if iCountOld - iCountNew != extraBatch
+				Let iDiff := extraBatch - (iCountOld - iCountNew)
+				Player.RemoveItemNS rIng1 iDiff
+			endif
+		endif
+		if IsFormValid rIng2
+			Let iCountOld := Player.GetItemCount rIng2
+			Player.RemoveItemNS rIng2 extraBatch
+			Let iCountNew := Player.GetItemCount rIng2
+			if iCountOld - iCountNew != extraBatch
+				Let iDiff := extraBatch - (iCountOld - iCountNew)
+				Player.RemoveItemNS rIng2 iDiff
+			endif
+		endif
+		if IsFormValid rIng3
+			Let iCountOld := Player.GetItemCount rIng3
+			Player.RemoveItemNS rIng3 extraBatch
+			Let iCountNew := Player.GetItemCount rIng3
+			if iCountOld - iCountNew != extraBatch
+				Let iDiff := extraBatch - (iCountOld - iCountNew)
+				Player.RemoveItemNS rIng3 iDiff
+			endif
+		endif
+		if IsFormValid rIng4
+			Let iCountOld := Player.GetItemCount rIng4
+			Player.RemoveItemNS rIng4 extraBatch
+			Let iCountNew := Player.GetItemCount rIng4
+			if iCountOld - iCountNew != extraBatch
+				Let iDiff := extraBatch - (iCountOld - iCountNew)
+				Player.RemoveItemNS rIng4 iDiff
+			endif
+		endif
+
+		While extraBatch > 0
+			IncrementPlayerSkillUse Alchemy 0 1
+			let extraBatch -= 1
+		loop
+		Let drd.iBatchMax -= drd.iBatchCurrent
+		SetStringGameSettingEX "sPotionSucceded|You have created %.0f new potions" drd.iBatchCurrent
+	else
+		SetStringGameSettingEX "sPotionSucceded|You have created a new potion"
+	endif
+
+	if GetMIEffectCount potion == 0
+		SetStringGameSettingEX "sPotionSucceded|Your potion failed and your ingredients were lost"
+		SetGoldValue 0 potion
+	endif
+
+	if Player.GetAVSkillMasteryLevel Alchemy == 4
+		Player.AddItemNS potion drd.iBatchCurrent
+		ModPCMiscStat 12 drd.iBatchCurrent
+	endif
+	Call drdFnUIUpdateBatch 0
+	Call drdFnUIUpdateIngCount
+	if IsFormValid rIng1
+		Call drdFnLearnPotionIngEffects potion rIng1
+		if GetMIEffectCount drdDummyPotion > 0
+			Call drdFnLearnPotionIngEffects drdDummyPotion rIng1
+		endif
+	endif
+	if IsFormValid rIng2
+		Call drdFnLearnPotionIngEffects potion rIng2
+		if GetMIEffectCount drdDummyPotion > 0
+			Call drdFnLearnPotionIngEffects drdDummyPotion rIng2
+		endif
+	endif
+	if IsFormValid rIng3
+		Call drdFnLearnPotionIngEffects potion rIng3
+		if GetMIEffectCount drdDummyPotion > 0
+			Call drdFnLearnPotionIngEffects drdDummyPotion rIng3
+		endif
+	endif
+	if IsFormValid rIng4
+		Call drdFnLearnPotionIngEffects potion rIng4
+		if GetMIEffectCount drdDummyPotion > 0
+			Call drdFnLearnPotionIngEffects drdDummyPotion rIng4
+		endif
+	endif
+	RemoveAllEffectItems drdDummyPotion
+end

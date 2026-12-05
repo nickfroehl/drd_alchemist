@@ -1,0 +1,12 @@
+ScriptName SkeletonGuardianScript
+
+begin ScriptEffectStart
+;	PlayMagicShaderVisuals creatureEffectSkeletonGuardian
+end
+
+
+begin ScriptEffectFinish
+;	StopMagicShaderVisuals creatureEffectSkeletonGuardian
+end
+
+

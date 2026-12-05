@@ -1,0 +1,15 @@
+ScriptName TG09ArrowScript
+
+Short Chest1Searched
+Short Chest2Searched
+Short PCHasBloodPrice
+Short TotalDead
+Float BloodPrice
+
+Begin GameMode
+	If GetStage TG09Arrow == 50 && Player.GetInFaction ThievesGuild == 1
+		If GetAmountSoldStolen >= 800
+			SetStage TG09Arrow 100
+		EndIf
+	EndIf
+End

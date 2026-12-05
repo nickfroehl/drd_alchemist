@@ -1,0 +1,15 @@
+scriptName CGGoblinPatrol01SCRIPT
+
+short startPatrol
+
+begin gameMode
+	
+	; start off the patrol when player appears
+	if startPatrol == 0 && player.getLOS CGGoblinPatrol01REF == 1
+		set startPatrol to 1
+		set MQ01.stage to 80
+		set MQ01.timer to 1
+		evp
+	endif
+	
+end

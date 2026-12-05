@@ -1,0 +1,203 @@
+scn SE12AnimatingDoorSCRIPT
+
+short ordered			; 1 = player can't open
+ref myActionRef
+float timer				; used to time door closing again
+ref tempRef				; used for calling gnarls to open ordered doors
+
+ref	myParent			; linked animating crystals
+
+begin OnLoad
+	set myParent to GetParentRef
+
+	if ordered == 1 && getstage SE12 < 180
+		pms SEOrderShader
+		disablelinkedpathpoints
+		; animate linked crystals
+		if myParent != 0
+			myParent.Activate SEObeliskTurnOn 1
+		endif
+	else
+		set ordered to 0
+		sms SEOrderShader
+		enablelinkedpathpoints
+		; animate linked crystals
+		if myParent != 0
+			myParent.Activate SEObeliskTurnOff 1
+		endif
+	endif
+end
+
+
+begin OnActivate
+	if isactionRef player == 1
+		; player is activating
+		if ordered == 1 && getopenstate >= 3 && player.getitemcount SE12OrderKey == 0
+			message "The crystals prevent you from opening this door."
+
+			; **************************************************
+			; call followers to open door, if any alive
+			; **************************************************
+			; clear tempRef -- we'll use this to find a nearby gnarl cultivator
+			set tempRef to 0
+
+			; look at spawners in my cell -- they hold onto a reference to their current spawned gnarl
+			if GetInCell XPGloomstonePassage01 == 1
+				if SE12GnarlSpawner01A.myspawn != 0
+					set tempRef to SE12GnarlSpawner01A.mySpawn
+					; if he's dead, don't use him
+					if tempRef.getDead == 1
+						set tempRef to 0
+					endif
+				endif
+				if tempRef == 0 && SE12GnarlSpawner01B.myspawn != 0
+					set tempRef to SE12GnarlSpawner01B.mySpawn
+					; if he's dead, don't use him
+					if tempRef.getDead == 1
+						set tempRef to 0
+					endif
+				endif
+				if tempRef == 0 && SE12GnarlSpawner01C.myspawn != 0
+					set tempRef to SE12GnarlSpawner01C.mySpawn
+					; if he's dead, don't use him
+					if tempRef.getDead == 1
+						set tempRef to 0
+					endif
+				endif
+				if tempRef != 0 && tempRef.getDead == 0
+					tempRef.evp
+				endif
+			elseif GetInCell XPGloomstonePassage02 == 1
+				if SE12GnarlSpawner02A.myspawn != 0
+					set tempRef to SE12GnarlSpawner02A.mySpawn
+					; if he's dead, don't use him
+					if tempRef.getDead == 1
+						set tempRef to 0
+					endif
+				endif
+				if tempRef == 0 && SE12GnarlSpawner02B.myspawn != 0
+					set tempRef to SE12GnarlSpawner02B.mySpawn
+					; if he's dead, don't use him
+					if tempRef.getDead == 1
+						set tempRef to 0
+					endif
+				endif
+				if tempRef != 0 && tempRef.getDead == 0
+					tempRef.evp
+				endif
+			elseif GetInCell XPGloomstonePassage03 == 1
+				if SE12GnarlSpawner03A.myspawn != 0
+					set tempRef to SE12GnarlSpawner03A.mySpawn
+					; if he's dead, don't use him
+					if tempRef.getDead == 1
+						set tempRef to 0
+					endif
+				endif
+				if tempRef == 0 && SE12GnarlSpawner03B.myspawn != 0
+					set tempRef to SE12GnarlSpawner03B.mySpawn
+					; if he's dead, don't use him
+					if tempRef.getDead == 1
+						set tempRef to 0
+					endif
+				endif
+				if tempRef != 0 && tempRef.getDead == 0
+					tempRef.evp
+				endif
+			endif
+		else
+			if ordered == 1 && player.getitemcount SE12OrderKey > 0
+				message "You use a Shard of Order to open the door."
+				player.removeitem SE12OrderKey 1
+				; unorder door
+				set ordered to 0
+				sms SEOrderShader
+				enablelinkedpathpoints
+				; animate linked crystals
+				if myParent != 0
+					myParent.Activate SEObeliskTurnOff 1
+				endif
+				set SE12.OrderedDoorsCount to SE12.OrderedDoorsCount - 1
+			endif
+			set timer to 30
+			Activate
+		endif
+	else
+		if SE12.debug == 1
+			message "DEBUG: Door being activated.", 1
+		endif
+
+		; anything else is activating
+		set myActionRef to getActionRef
+		if myActionRef.getinfaction SE12GnarlFaction == 1
+			; Gnarl is activating me:
+			if myActionRef.isOwner SE12OrderedGnarlFaction == 1
+				; ordered Gnarl makes the door ordered
+				if ordered == 0
+					if SE12.debug == 1
+						message "TEMP: Door ordered."
+					endif
+					set SE12.OrderedDoorsCount to SE12.OrderedDoorsCount + 1
+					; close this door
+					SetOpenState 0
+					pme OPEN
+					; first time it happens, set stage 40
+					if getstage SE12 >= 10
+						setstage SE12 40
+					endif
+				endif
+				; failsafe: always set ordered to 1 and add shader
+				set ordered to 1
+				pms SEOrderShader
+				disablelinkedpathpoints
+				if myParent != 0
+					myParent.Activate SEObeliskTurnOn 1
+				endif
+			else
+				; unordered Gnarl makes the door unordered
+				if ordered == 1
+					set SE12.OrderedDoorsCount to SE12.OrderedDoorsCount - 1
+					pme OPEN
+					if SE12.debug == 1
+						message "TEMP: Door unordered."
+					endif
+				endif
+				; failsafe: always set ordered to 0 and remove shader
+				set ordered to 0
+				sms SEOrderShader
+				enablelinkedpathpoints
+				if myParent != 0
+					myParent.Activate SEObeliskTurnOff 1
+				endif
+			endif
+			; gnarls may head back to pool after opening door
+			if getrandompercent <= 33
+				myActionRef.additem SE12GnarlWidget 1
+;				myActionRef.evp
+			endif
+
+		endif
+		if ordered == 0
+			set timer to 30
+			if SE12.debug == 1
+				message "TEMP: Door ACTIVATE called", 1
+			endif
+
+			Activate
+		endif
+	endif
+end
+
+begin gamemode
+	if timer > 0
+		set timer to timer - getsecondsPassed
+		; first door, set stage 30
+		if getStageDone SE12 30 == 0
+			if timer < 27 && getIsReference XPGloomstone01DoorA == 1
+				setstage SE12 30
+			endif
+		endif
+	elseif getopenstate == 1		; door is open, so close it
+		setopenstate 0
+	endif
+end
+

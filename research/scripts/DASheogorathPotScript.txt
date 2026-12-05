@@ -1,0 +1,38 @@
+scn DASheogorathPotScript
+
+short doOnce
+short messageOn
+short button
+
+Begin OnActivate
+	if isActionRef player == 1
+
+		if ( GetStage DASheogorath >= 40 ) && ( GetStage DASheogorath <= 45 ) && ( Player.GetItemCount DASheogorathCheese == 1 )
+			MessageBox "Place the Olroy Cheese in the cooking pot?" "Yes" "No"
+			set messageOn to 1
+		endif
+	endif
+endif
+
+End
+
+Begin GameMode
+
+if ( MessageOn == 1 )
+	set button to GetButtonPressed
+	if ( button >= 0 ) 
+		set MessageOn to 0
+	endif
+	if ( button == 0 )
+		player.RemoveItem DASheogorathCheese 1
+		SetStage DASheogorath 47
+		set messageOn to 0
+		DASheogorathSmokeREF3.Enable
+		DASheogorathCheese2REF.Enable
+	else
+		set button to 0
+	endif
+endif
+
+
+End

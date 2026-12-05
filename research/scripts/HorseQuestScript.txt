@@ -1,0 +1,21 @@
+ScriptName HorseQuestScript
+
+Short OwnAnvilWhite
+Short OwnBravilBay
+Short OwnBrumaPaint
+Short OwnCheydinhalBlack
+Short OwnChorrolChestnut
+Short OwnLeyawiinPaint
+Short OwnSkingradBay
+Short OwnPriorMaborelsHorse
+Short OwnShadowmere
+
+Short AnvilErnestPresent
+Short BravilAntionePresent
+Short BrumaHumilisPresent
+Short CheydinhalMivrynaPresent
+Short ChorrolNardhilPresent
+Short LeyawiinAtahbaPresent
+Short SkingradTilmoPresent
+
+Short ICFollowPC

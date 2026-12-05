@@ -1,0 +1,262 @@
+scn SEObeliskNewSCRIPT
+
+float timer
+short respawn			; 0 = ready to respawn
+							; 1 = running timer before respawning
+							; 2 = respawning (can't activate me)
+							; 3 = finishing animation (can't activate me)
+
+short heartCount		; counts the number of hearts the player has added to the obelisk
+short button
+short active				; set to 1 when the obelisk becomes active (responds to player, spawns, etc.)
+short deactivated 		; set to 1 when player deactivates
+float temp
+
+ref mySelf				; me, used for activation
+ref myActivator			; who is activating me?
+ref myParent			; energy box (linked through parents to the spawn marker)
+ref mySpawn			; used to modify spawned knights
+short respawnCount	; increment when one of my spawned knights dies (replaces global variable)
+
+ref tempRef				; used for various temp purposes
+
+; GLOBALS USED:
+;   SEObeliskMaxHearts -- how many hearts needed to deactivate obelisk?
+;   SEKnightRespawnDelay -- how long between respawning knights?
+
+begin OnLoad
+	set myParent to GetParentRef
+	set mySelf to GetSelf
+
+	; activate parent to set up variables down the line
+	if myParent != 0
+		myParent.activate mySelf 1
+	endif
+
+	; destroy myself by default (so don't look like an activator)
+	if active == 0
+		setdestroyed 1
+	else
+		setdestroyed 0
+		if deactivated == 0
+			; I'm active -- play active animation
+			playgroup fastforward 1
+		endif
+	endif
+end
+
+begin OnActivate
+	set myActivator to GetActionRef
+	if isActionRef player == 1
+		if heartCount >= SEObeliskMaxHearts 
+			; obelisk is already deactivated
+			message "The obelisk has been deactivated."
+			; tell parent that player wants to open the container
+			if myParent != 0
+				myParent.activate SEObeliskOpenChest 1
+			endif
+		else
+			if player.getitemcount SEKnightHeart > 0 
+				if respawn < 2
+					messageBox "Do you want to place a Heart of Order into the obelisk?", "Yes", "No"
+				else
+					message "The obelisk does not respond."
+				endif
+			else
+				message "You don't have any Hearts of Order to place in the obelisk."
+			endif
+		endif
+	else
+		if myActivator.GetInFaction SEOrderPriestFaction == 1
+			; priest is activating me
+			if deactivated == 1
+;				message "TEMP: Obelisk script -- priest activating me"
+				myActivator.removeitem SEOrderPriestWidget 10
+				myActivator.modav aggression 100			; set aggression back to normal
+				myActivator.evp
+
+				; I've been deactivated, so activate me
+				set heartCount to 0
+				set deactivated to 0
+				clearownership
+
+				; play my active animation
+				playgroup forward 1
+
+				; tell linked objects to turn on
+				if myParent != 0
+					myParent.activate SEObeliskTurnOn 1
+				endif
+
+				; spawn a new knight
+				if respawnCount == 0
+					set respawnCount to 1
+				endif
+
+				; SPECIAL CASES:
+				; SE13 -- player bodyguard gives an audible warning
+				if getinworldspace SENSPalace == 1
+					set tempRef to SE13.bodyguardRef
+					if tempRef.getdead == 0
+						if myActivator.GetInFaction SEOrderPriestFactionA == 1
+							tempRef.sayto player SE13ObeliskAShout
+						elseif myActivator.GetInFaction SEOrderPriestFactionB == 1
+							tempRef.sayto player SE13ObeliskBShout
+						elseif myActivator.GetInFaction SEOrderPriestFactionC == 1
+							tempRef.sayto player SE13ObeliskCShout
+						endif
+					endif
+				endif
+
+			endif
+		elseif myActivator.GetInFaction SEOrderKnightRespawnFaction == 1
+			; knight is activating me to let me know he died
+			set respawnCount to respawnCount + 1
+		elseif myActivator.GetIsReference SEObeliskTurnOn == 1
+			; I'm being activated by script
+			set active to 1
+			set deactivated to 0
+			clearownership
+
+			; if I have no respawn count set, use default
+			if respawnCount == 0
+				set respawnCount to SEKnightRespawn
+			endif
+
+			; tell linked objects to turn on
+			if myParent != 0
+				; play my active animation -- put in here so it won't happen if not loaded
+				playgroup forward 1
+				myParent.activate SEObeliskTurnOn 1
+			endif
+		endif
+	endif
+
+end
+
+begin gameMode
+	If Active == 1 && GetDestroyed == 1					; safety net for destroyed status
+		SetDestroyed 0
+	ElseIf Active == 0 && GetDestroyed == 0
+		SetDestroyed 1
+	EndIf
+
+;	if active == 0 || getstagedone SE13 200 == 1
+;	if getstagedone SE13 200 == 1
+;		return
+;	endif
+
+	set button to getbuttonpressed
+	if button == 0
+		set heartCount to heartCount + 1
+		if heartCount == 1
+			message "You place a Heart of Order into the obelisk."
+			; tell linked objects
+			if myParent != 0
+				myParent.activate SEObeliskHeart1 1
+			endif
+		elseif heartCount == 2
+			message "You place a second Heart of Order into the obelisk."
+			; tell linked objects
+			if myParent != 0
+				myParent.activate SEObeliskHeart2 1
+			endif
+		elseif heartCount == 3
+			message "You place a third Heart of Order into the obelisk."
+			; tell linked objects
+			if myParent != 0
+				myParent.activate SEObeliskHeart3 1
+			endif
+		elseif heartCount == 4
+			message "You place a fourth Heart of Order into the obelisk."
+		endif
+
+		if heartCount >= SEObeliskMaxHearts
+			; message "[TEMP: The obelisk is now deactivated. This will eventually be obvious from the animation.]"
+		endif
+
+		player.removeitem SEKnightHeart 1
+
+		; spawn a new knight
+		if respawnCount > 0 && respawn != 1
+			; grab one from the respawn queue if not already in process of respawning
+			set respawnCount to respawnCount - 1
+		endif
+		; in any case, no delay -- spawn next knight immediately
+		set respawn to 1
+		set timer to 0
+
+		; if I've put in the right number of hearts, shut the obelisk down
+		if heartCount >= SEObeliskMaxHearts
+			set deactivated to 1
+			; use ownership to trigger priest package (Giant Kluge)
+			setownership SEOrderPriestFaction
+
+			; tell obelisk to deactivate when done idling
+			set deactivated to 2
+
+			; clear respawning count as a reward
+			set respawnCount to 0
+
+			if getstage SE13 > 5
+				; triggers next phase of SE13
+				if getIsReference SE13Obelisk1Ref == 1
+					setstage SE13 23			; obelisk1 shut down
+				elseif getIsReference SE13Obelisk2Ref == 1
+					setstage SE13 24			; obelisk2 shut down
+				endif
+			endif
+		endif
+	endif
+
+	; check global variable to see if time to respawn a knight
+	if respawnCount  > 0 && timer <= 0 && respawn == 0 && deactivated == 0
+		set respawnCount to respawnCount  - 1
+		set respawn to 1
+		set timer to SEKnightRespawnDelay
+	endif
+
+	; finished waiting to respawn? If so, pop out a new knight
+	if timer <= 0 && respawn == 1
+		set respawn to 2
+		; tell my parent that it's time to spawn
+		myParent.activate SEObeliskSpawn 1
+		; put "spawning" shader on obelisk
+		pms SEOrderShader
+		; run timer (obelisk can't be activating during spawn)
+		set timer to SEKnightSpawnTime
+	endif
+
+	if timer <= 2 && respawn == 2
+		; spawn new Knight
+		; special cases:
+		set respawn to 3			; still animating, so can't activate till done
+	endif
+
+	if timer <= 0 && respawn == 3
+		; done spawning
+		sms SEOrderShader
+		set respawn to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+	if isAnimPlaying == 0
+		if deactivated == 0 && active == 1
+			; play idle when active
+			playgroup fastforward 1
+		elseif deactivated == 2
+			playgroup backward 1
+			set deactivated to 1
+			; tell linked objects
+			if myParent != 0
+				myParent.activate SEObeliskTurnOff 1
+			endif
+		endif
+	endif
+end
+
+
+

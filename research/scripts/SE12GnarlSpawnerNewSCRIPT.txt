@@ -1,0 +1,104 @@
+scn SE12GnarlSpawnerNewSCRIPT
+
+ref myParent		; marker where I spawn a new gnarl
+ref mySpawn		; my current spawn
+ref mySelf			; the spawner itself (how original)
+float timer			; timer to prevent repeated spawning
+short triggered		; set to 1 while spawner is animating or not ready to spawn
+short GnarlGo		; added variable to set next stage & move spawning to GameMode block
+
+begin OnLoad
+	if triggered == 1
+		playgroup Idle 1
+	else
+		playgroup Backward 1
+	endif
+end
+
+begin OnActivate
+	set myParent to GetParentRef
+	set mySelf to getSelf
+
+	if isActionRef player == 1
+		; when player activates, check if spawn is dead or far away
+		if triggered == 1
+			if mySpawn == 0
+				set triggered to 0
+			else
+				if mySpawn.getDead == 1 || mySpawn.isOwner SE12OrderedGnarlFaction  == 1
+					set mySpawn to 0
+					set triggered to 0
+				elseif getDistance mySpawn > 2000
+					mySpawn.kill
+					set mySpawn to 0
+					set triggered to 0
+				endif
+			endif
+		endif
+	
+		if timer <= 0 && triggered == 0
+			set timer to 60
+			set triggered to 1
+			set GnarlGo to 1
+		else
+			message "The chrysalis appears to be empty."
+		endif	
+	endif
+
+end
+
+begin gamemode
+
+	if triggered == 1 && GnarlGo == 1 && timer <= 60
+		playgroup forward 1
+		set GnarlGo to 2
+	endif
+
+	; spawn correct gnarl depending on what cell I'm in
+	if triggered == 1 && GnarlGo == 2 && timer <= 59.25
+		if getincell XPGloomstonePassage01 == 1
+			set mySpawn to mySelf.placeAtMe SE12LL1Gnarl01Follower
+		elseif getincell XPGloomstonePassage02 == 1
+			set mySpawn to mySelf.placeAtMe SE12LL1Gnarl02Follower
+		elseif getincell XPGloomstonePassage03 == 1
+			set mySpawn to mySelf.placeAtMe SE12LL1Gnarl03Follower
+		elseif getincell XPGloomstonePassage04 == 1
+			set mySpawn to mySelf.placeAtMe SE12LL1Gnarl04Follower
+		else
+			set mySpawn to mySelf.placeAtMe SE12LL1Gnarl01
+		endif
+		set GnarlGo to 3
+	endif
+
+	; give journal first time player activates the spawner
+	if GnarlGo == 3 && timer <= 55
+		set GnarlGo to 4
+		setstage SE12 60
+	endif
+
+	if GnarlGo == 4 && timer <= 0
+		set GnarlGo to 0
+	endif
+
+	if triggered == 1 && timer <=0
+		; am I ready to spawn?
+		if mySpawn == 0
+			set triggered to 0
+		elseif mySpawn.isOwner SE12OrderedGnarlFaction  == 1 || mySpawn.getDead == 1
+			set triggered to 0
+			set mySpawn to 0		; clear mySpawn when dead or ordered so doors don't try to call them
+		endif
+		if triggered == 0
+			; animate back to "ready to spawn" state
+			playgroup Backward 1
+		else
+			; wait a while before checking if I'm ready to spawn again
+			set timer to 30
+		endif
+     endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif	
+
+end

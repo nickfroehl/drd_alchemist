@@ -1,0 +1,22 @@
+scn drdFnErasePoisonCounter
+
+ref rActor
+ref rWeapon
+
+array_var iter
+array_var SinglePoison
+short index
+
+begin Function { rActor, rWeapon }
+
+	ForEach iter <- drd.aPoisonsStored
+		Let SinglePoison := iter->value
+		if eval SinglePoison["actor"] == rActor && SinglePoison["weapon"] == rWeapon
+			Let index := iter->key
+			ar_Erase drd.aPoisonsStored index
+			PrintD "DRD: erasing poison counter for " + $SinglePoison["actor"] + "'s weapon " + $SinglePoison["weapon"]
+			break
+		endif
+	loop
+
+end

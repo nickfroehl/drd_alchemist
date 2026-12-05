@@ -1,0 +1,11 @@
+scn SigilStoneScript
+
+begin OnActivate
+
+	if IsActionRef player == 1
+		player.additem LL2SigilStones100 1
+		modpcfame 1
+		CloseCurrentOblivionGate
+	endif
+
+end

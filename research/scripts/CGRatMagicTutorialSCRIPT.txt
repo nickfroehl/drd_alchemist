@@ -1,0 +1,6 @@
+scn CGRatMagicTutorialSCRIPT
+
+begin onLoad
+	set MQ01.timer to 1
+	set MQ01.stage to 34
+end

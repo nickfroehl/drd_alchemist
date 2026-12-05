@@ -1,0 +1,42 @@
+Scriptname Blade3Script
+
+short Sentry
+short Look
+float LookTimer
+float LookTimer2
+
+
+Begin GameMode
+
+if Look == 0
+	if player.GetInCell CloudRulerTemple
+	 	if GetIsCurrentPackage CloudRulerBlade3WanderSentry == 1 
+			if GetDistance BladeScoutOutMarker <= 300
+				if GetDistance Player >= 150
+					if MenuMode == 0		
+						set LookTimer to ( LookTimer + GetSecondsPassed )
+					endif
+				endif
+			endif
+		endif
+	endif
+endif
+ 
+
+ 
+ 
+if LookTimer > 3
+	set Look to 1
+	set LookTimer2 to ( LookTimer2 + GetSecondsPassed )
+	set LookTimer to 0
+endif
+
+if Look == 1
+	if LookTimer2 > 3
+		set Look to 0
+		set LookTimer2 to 0
+	endif
+endif
+
+
+End

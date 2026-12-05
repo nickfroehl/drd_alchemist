@@ -1,0 +1,43 @@
+ScriptName NecroAltarScript
+
+;This handles creation of Black Soul Gems at Necromancer Altars
+
+ref self
+
+
+
+Begin OnMagicEffectHit STRP 
+
+
+
+;For every Grand Soul Gem in the container, swap out 1 with a Black Soul Gem
+
+if ( MGNecroAnchorites.Halo == 1 )
+	set self to GetSelf
+	cast MGAnchoriteAltarSpell self
+	if ( GetItemCount SoulGemEmpty5Grand > 0 )
+		removeitem SoulGemEmpty5Grand 1
+		additem BlackSoulGem 1
+	endif
+	if ( GetStage MG11NecroMoon == 50 )
+		SetStage MG11NecroMoon 60
+	endif
+endif
+
+End
+
+
+Begin OnMagicEffectHit 
+
+;if IsSpellTarget StandardSoulTrap3journeyman == 1
+;	MessageBox Test
+;	set self to GetSelf
+;	cast MGAnchoriteAltarSpell self
+;	if ( GetStage MG11NecroMoon == 50 )
+;		SetStage MG11NecroMoon 60
+;	endif
+
+;endif
+
+
+End

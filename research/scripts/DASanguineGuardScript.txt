@@ -1,0 +1,56 @@
+scn DASanguineGuardScript
+
+short countessmove
+short countessinside
+short throughdoor
+short moveback
+float timer
+short dinnerVAR
+short doOnce
+short doOnce2
+
+Begin GameMode
+
+if ( GetCurrentTime >= 18 ) && ( GetCurrentTime <=24 ) && ( GetDisabled == 0 )
+	if ( dinnerVAR == 0 )
+		Set dinnerVAR to 1
+	endif
+else
+	if ( dinnerVAR == 1 )
+		Set dinnerVAR to 0
+	endif
+endif
+
+if ( GetDistance AlessiaCaroREF <= 512 ) && ( countessmove == 0 ) && ( countessinside == 0 )
+	set countessmove to 1
+	set moveback to 0
+	;MessageBox "FIRST PART"
+	if ( doOnce == 0 )
+		evp
+		set doOnce to 1
+	endif
+endif
+
+if ( countessmove == 1 ) && ( throughdoor == 1 )
+	set moveback to 1
+	set countessinside to 1
+	set countessmove to 0
+	set throughdoor to 0
+	;MessageBox "SECOND PART"
+	if ( doOnce2 == 0 )
+		evp
+		set doOnce2 to 1
+	endif
+endif
+
+if ( moveback == 1 ) && ( countessmove == 1 )
+	set timer to ( timer + getsecondspassed )
+	if ( timer >= 4 )
+		;set countessmove to 0
+		set moveback to 0
+		;set throughdoor to 0
+	endif
+endif
+
+
+End

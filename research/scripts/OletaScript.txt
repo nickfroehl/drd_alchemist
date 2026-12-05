@@ -1,0 +1,9 @@
+ScriptName OletaScript
+
+Begin OnDeath
+
+if ( GetStage TrainingRestoration >= 10 ) && ( GetStage TrainingRestoration < 100 )
+	SetStage TrainingRestoration 200
+endif
+
+End

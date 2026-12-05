@@ -1,0 +1,12 @@
+ScriptName SEScalonScript
+
+Ref	OnMyself
+
+Begin OnStartCombat
+	If HasMagicEffect INVI == 0 && HasMagicEffect SLNC == 0 
+		If GetAv Magicka >= 10
+			Set OnMyself to GetSelf
+			Cast SELpScalonInvisibility OnMyself
+		EndIf
+	EndIf
+End

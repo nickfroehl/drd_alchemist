@@ -1,0 +1,9 @@
+Scriptname SQ03CorrickScript
+
+begin OnDeath
+
+if ( GetStage SQ03 >= 10 ) && ( GetStage SQ03 < 100 )
+	setstage SQ03 200
+endif
+
+end

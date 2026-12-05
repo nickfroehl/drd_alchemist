@@ -1,0 +1,68 @@
+	<image name="remove_counter_icon">
+		<depth> 6 </depth>
+		<visible>&true;</visible>
+		<filename> Menus\Icons\icon_small_magnitude.dds </filename>
+		<zoom> 75 </zoom>
+		<locus> &true; </locus>
+		<filewidth>  </filewidth>
+		<fileheight>  </fileheight>
+		<width> <copy src="me()" trait="filewidth" /> </width>
+		<height> <copy src="me()" trait="fileheight" /> </height>
+		<x> <copy src="sibling(effect_list)" trait="x" /> </x>
+		<y> 
+			<copy src="sibling(effect_list)" trait="y" />
+			<add src="sibling(effect_list)" trait="height" />
+			<add> 15 </add>
+		</y>
+	</image>
+
+	<text name="remove_counter_current">
+		<depth> 6 </depth>
+		<visible> <copy src="sibling(remove_counter_icon)" trait="visible" /> </visible>
+		<string> Cur </string>
+		<font> <copy src="sibling(ingredient_label)" trait="font" /> </font>
+		<red> <copy src="sibling(ingredient_label)" trait="red" /> </red>
+		<green> <copy src="sibling(ingredient_label)" trait="green" /> </green>
+		<blue> <copy src="sibling(ingredient_label)" trait="blue" /> </blue>
+		<alpha> 255 </alpha>
+		<x> 
+			<copy src="sibling(remove_counter_icon)" trait="x" />
+			<add src="sibling(remove_counter_icon)" trait="width" />
+			<add> 5 </add>
+		</x>
+		<y> <copy src="sibling(remove_counter_icon)" trait="y" /> </y>
+	</text>
+
+	<text name="remove_counter_slash">
+		<depth> 6 </depth>
+		<visible> <copy src="sibling(remove_counter_icon)" trait="visible" /> </visible>
+		<string>/</string>
+		<font> <copy src="sibling(remove_counter_current)" trait="font" /> </font>
+		<red> <copy src="sibling(remove_counter_current)" trait="red" /> </red>
+		<green> <copy src="sibling(remove_counter_current)" trait="green" /> </green>
+		<blue> <copy src="sibling(remove_counter_current)" trait="blue" /> </blue>
+		<alpha> 255 </alpha>
+		<x>
+			<copy src="sibling(remove_counter_current)" trait="x" />
+			<add src="sibling(remove_counter_current)" trait="width" />
+			<add> 1 </add>
+		</x>
+		<y> <copy src="sibling(remove_counter_icon)" trait="y" /> </y>
+	</text>
+
+	<text name="remove_counter_max">
+		<depth> 6 </depth>
+		<visible> <copy src="sibling(remove_counter_icon)" trait="visible" /> </visible>
+		<string> Max </string>
+		<font> <copy src="sibling(remove_counter_current)" trait="font" /> </font>
+		<red> <copy src="sibling(remove_counter_current)" trait="red" /> </red>
+		<green> <copy src="sibling(remove_counter_current)" trait="green" /> </green>
+		<blue> <copy src="sibling(remove_counter_current)" trait="blue" /> </blue>
+		<alpha> 255 </alpha>
+		<x>
+			<copy src="sibling(remove_counter_slash)" trait="x" />
+			<add src="sibling(remove_counter_slash)" trait="width" />
+			<add> 1 </add>
+		</x>
+		<y> <copy src="sibling(remove_counter_icon)" trait="y" /> </y>
+	</text>

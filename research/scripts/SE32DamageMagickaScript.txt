@@ -1,0 +1,8 @@
+ScriptName SE32DamageMagickaScript
+
+begin ScriptEffectStart
+	; when player is struck by this effect, Hloval has hit him with the dagger.
+	Set SE32.HlovalHitPC to 1
+end
+
+

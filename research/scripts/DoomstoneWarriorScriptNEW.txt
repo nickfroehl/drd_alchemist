@@ -1,0 +1,50 @@
+ScriptName DoomstoneWarriorScriptNEW
+
+short button
+
+Begin OnActivate
+
+if IsActionRef player == 1
+
+	if Gamehour < 6 || Gamehour >= 18
+		messagebox "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Warrior?", "No", "Yes"
+	else
+		MessageBox "No stars shine upon the doomstone."
+	endif
+
+endif
+
+end
+
+begin gamemode
+	set button to getbuttonpressed
+	if button > -1
+		if button == 1
+			; clear all existing doomstone powers
+			Player.RemoveSpell DoomstoneApprentice
+			Player.RemoveSpell DoomstoneAtronach
+			Player.RemoveSpell DoomstoneLady
+			Player.RemoveSpell DoomstoneLord
+			Player.RemoveSpell DoomstoneLover
+			Player.RemoveSpell DoomstoneMage
+			Player.RemoveSpell DoomstoneRitualMarasMercy
+			Player.RemoveSpell DoomstoneRitualMarasMilk
+			Player.RemoveSpell DoomstoneSerpent
+			Player.RemoveSpell DoomstoneShadow
+			Player.RemoveSpell DoomstoneSteed
+			Player.RemoveSpell DoomstoneThief
+			Player.RemoveSpell DoomstoneTower
+			Player.RemoveSpell DoomstoneTowerArmor
+			Player.RemoveSpell DoomstoneWarrior
+
+			; nice starry/sunny sky
+			setweather clear
+			MessageBox "The stars of the Warrior shine upon you. You have gained the War Cry Greater Power."
+			Player.AddSpell DoomstoneWarrior
+		endif
+	endif
+
+end
+
+
+

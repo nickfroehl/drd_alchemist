@@ -1,0 +1,11 @@
+scn SE13JyggalagKnockDownSpellSCRIPT
+
+ref bossRef
+ref selfRef
+
+begin ScriptEffectStart
+	set bossRef to SE13.bossRef
+	set selfRef to GetSelf
+	bossRef.pushActorAway selfRef 5	
+end
+

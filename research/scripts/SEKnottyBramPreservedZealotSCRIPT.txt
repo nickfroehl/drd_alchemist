@@ -1,0 +1,14 @@
+scn SEKnottyBramPreservedZealotSCRIPT
+
+begin OnLoad
+	SetDestroyed 1
+	SetGhost 1
+end
+
+begin onActivate
+
+	if isActionRef player == 1
+		return
+	endif
+
+end

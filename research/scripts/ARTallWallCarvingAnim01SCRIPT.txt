@@ -1,0 +1,64 @@
+scn ARTallWallCarvingAnim01SCRIPT
+
+; activated by linked child
+; activates optionally linked parent after 1 sec delay
+
+short open
+short next
+short busy
+float timer
+
+ref mySelf
+ref myParent
+
+begin onLoad
+
+	; set up parent ref vars
+	set mySelf to getSelf
+	set myParent to getParentRef
+
+	; prepare linked path nodes
+	disableLinkedPathPoints
+
+end
+
+begin onActivate
+
+	if isActionRef UmbacanoRef == 1 && busy == 0
+
+		if open == 0
+			; animate to "show carving"
+			playgroup forward 0
+			; activate sliding steps
+			myParent.activate mySelf 1
+			set open to 1	
+			enableLinkedPathPoints
+		endif
+
+		set next to 1
+;		set timer to 3
+		set busy to 1
+
+	endif
+
+end
+
+begin gameMode
+
+	; daisy-chain activation
+	if next == 1 && timer <=0 && open == 1
+		set next to 0
+		playgroup backward 0
+		set open to 2
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+	
+	if isAnimPlaying == 0 && busy == 1 && open == 2
+		set busy to 0
+		setstage ms27 80
+	endif
+
+end

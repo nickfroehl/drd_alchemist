@@ -1,0 +1,22 @@
+Scriptname MS02BenirusGhosts
+
+short GhostKill
+
+begin gamemode
+
+if ghostKill == 1
+	return
+endif
+
+if ( GetStage MS02 >= 90 ) && ( GhostKill == 0 )
+	Kill
+	set GhostKill to 1
+endif
+
+if ( GetDisabled == 0 ) && ( GetDead == 1 )
+	if ( Getstage MS02 >= 40 ) && ( getstage MS02 < 90 ) && ( Player.GetInCell AnvilBenirusManor == 0 )
+		Resurrect
+	endif
+endif
+
+end

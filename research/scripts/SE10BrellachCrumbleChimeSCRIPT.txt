@@ -1,0 +1,50 @@
+scn SE10BrellachCrumbleChimeSCRIPT
+;
+ref mySelf
+float timer
+short stage
+short triggered
+short init
+
+begin onActivate
+	
+	;set up vars when activated
+
+	if triggered == 0 && isActionRef SE10CrumbleTarget02REF == 1
+		triggerHitShader 3
+		set triggered to 1
+		set stage to 1
+		set timer to 2.5
+	endif
+
+end
+
+begin gameMode
+
+	;initialize
+
+	if init == 0
+		set mySelf to getSelf
+		set init to 1
+	endif
+	
+	;activate trap when timer runs out
+
+	if triggered == 1 && stage == 1 && timer <= 2
+		SE10CrumbleTrap04REF.activate mySelf 1
+		set stage to 2
+	endif
+
+; Disabled this bit for now
+;
+;	if triggered == 1 && stage == 2 && timer <= 2
+;		SE10CrumbleTrap05REF.activate mySelf 1
+;		set stage to 3
+;	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif		
+
+end
+

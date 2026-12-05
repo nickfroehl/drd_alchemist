@@ -1,0 +1,30 @@
+scn E3DremoraLordKvatchScript
+
+float timer
+
+begin gamemode
+	if timer > 0 
+		set timer to timer - getsecondspassed
+	endif
+
+	if getstage e3 == 66
+		setalert 1
+		moveto E3KvatchSpawnMarker
+		set timer to sayTo E3KvatchCaptain OblivionGateConv
+		set timer to timer + .1
+		setstage e3 68
+	endif
+
+	if getstage e3 == 68 && timer <= 0
+		setfactionrank daedrafaction 1
+		setav aggression 100
+		startCombat E3KvatchCaptain
+		setstage e3 70
+	endif
+
+end
+
+begin onDeath
+	playSound E3DremoraDeathSound
+end
+

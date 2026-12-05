@@ -1,0 +1,56 @@
+scn SE09VictimScript
+
+short doOnce
+short spellCount	;used to kill the NPC after Relmyna Casts a spell at him a certain number of times
+short imDead		;used as a condition on SERelmynaVerenim packages to kill and resurrect the victims
+short diedCounter	;used as condition on SERelmynaVerenim packages to kill and resurrect the victims (she kills and resurrects them 3 times before moving on)
+						;diedCounter is incremented on death of THIS actor, and reset by a package ending on Relmyna (see SERelmynaVerenimScript)
+ref self
+float sayLength	;used to time say commands
+
+
+Begin OnDeath
+	set imDead to 1
+	set diedCounter to diedCounter + 1
+	SERelmynaVerenimRef.evp
+End
+
+Begin GameMode
+
+	if doOnce == 0
+		set self to getSelf
+		set doOnce to 1
+	endif
+
+	;If the victim isn't dead make sure the imDead variable is reset and EVP Relmyna to make sure she isn't on the package to resurrect them
+	if self.getDead == 0
+		if imDead == 1
+			set imDead to 0
+			SERelmynaVerenimRef.evp
+		endif
+	endif
+
+	;make the victim scream if Relmyna is experimenting on him
+	if isSpellTarget SERelmynaExperimentSpell
+			if sayLength <= 0
+				set sayLength to Say SE09MiscScreamingInPain		;random infos in SE09Misc quest
+			else
+				Set sayLength to SayLength - GetSecondsPassed
+			endif
+	endif
+End
+
+Begin OnMagicEffectHit 			;SEFF
+	if IsSpellTarget SERelmynaExperimentSpell == 1
+		set SERelmynaVerenimRef.takeNotes to 1
+		SERelmynaVerenimRef.evp
+		if spellCount < 4
+			set spellCount to spellCount + 1
+		else
+			kill
+			set spellCount to 0
+		endif
+	endif
+End
+
+

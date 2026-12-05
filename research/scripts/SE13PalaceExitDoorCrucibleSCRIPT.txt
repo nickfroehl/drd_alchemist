@@ -1,0 +1,21 @@
+scn SE13PalaceExitDoorCrucibleSCRIPT
+
+; For now, this prevents anyone from using the doors during the battle
+; later, might be better to swap out the doors to prevent actors from even trying to use the doors
+
+begin OnActivate
+	if getstage SE13 >= 5 && getstage SE13 < 195
+		if IsActionRef player == 1
+			messageBox "I need to help defend the Palace from Order's attack."
+		endif
+	else
+		Activate
+		If IsActionRef Player == 1
+			If GetRandomPercent <33
+				ForceWeather SEFog					; Force weather to be of the right type. Otherwise you may get Mania weather in Dementia and vice versa.
+			Else
+				ForceWeather SEOvercast			; Force weather to be of the right type
+			EndIf
+		EndIf
+	endif
+end

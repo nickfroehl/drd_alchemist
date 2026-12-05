@@ -1,0 +1,86 @@
+scn MQ10OblivionGateScript
+
+float timer
+short count
+ref mySpawnMarker
+
+begin OnLoad
+	if mySpawnMarker == 0
+		set mySpawnMarker to getParentRef
+	endif
+end
+
+begin OnActivate
+	if IsActionRef player == 1
+		; we aren't "near" any gate anymore (we're in Oblivion!)
+		set MQ00.nearOblivionGate to 0
+		ReleaseWeatherOverride
+
+		if MQ10.playerInOblivion == 0
+			set MQ10.playerInOblivion to 1
+			; make sure things move along if player goes in early
+			if getstage MQ10 == 31 || getstage MQ10 == 32
+				setstage mq10 33
+			endif
+		else
+			set MQ10.playerInOblivion to 0
+		endif
+	endif
+
+	Activate
+end
+
+begin gamemode
+	if getstage MQ10 >= 50
+		return
+	endif
+
+	; no need to process further if destroyed
+	if getdestroyed == 1
+		setstage MQ10 50
+		return
+	endif
+		
+	if getinworldspace MQ10BrumaOblivionGate == 1
+		return
+	endif
+
+	; start churning out creatures when I'm turned on
+	if GetDisabled == 0 && GetDestroyed == 0
+		if IsAnimPlaying == 0
+			playgroup specialidle 1
+		endif
+
+		; make sure weather is eeeevil gate weather
+		if getiscurrentweather OblivionStormTamriel == 0
+			if getdistance player < 4000
+				if MQ00.nearOblivionGate == 0 && getdistance player < 1000
+					; this should only happen when I come out an Oblivion gate into Tamriel -- I'm suddenly close but the "near" variable hasn't been set
+					forceweather OblivionStormTamriel 1
+				else
+					setweather OblivionStormTamriel 1
+				endif
+				set MQ00.nearOblivionGate to GetSelf
+			endif
+		else
+			if getdistance player > 5000
+				ReleaseWeatherOverride
+			endif
+		endif
+
+		if getstage mq10 >= 33
+
+			if timer > 0
+				set timer to timer - getsecondspassed
+			elseif count < 3
+				set count to count + 1
+				playgroup forward 1
+				mySpawnMarker.placeatme LL1DaedricBeast100
+				set timer to 10
+			endif
+
+		endif
+	endif
+
+
+end

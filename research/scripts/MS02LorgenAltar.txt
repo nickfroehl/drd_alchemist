@@ -1,0 +1,40 @@
+Scriptname MS02LorgenAltar
+
+short Doonce
+short LorgrenBlab
+float Timer
+
+begin onActivate
+
+if ( GetStage MS02 >= 90 ) && ( GetStage MS02 < 100 ) && ( IsActionRef Player == 1 ) && ( Doonce == 0 )
+	set LorgrenBlab to 1
+	set Doonce to 1
+endif
+
+end
+
+begin gamemode
+
+if ( GetStage MS02 < 100 )
+	set timer to ( timer - GetSecondsPassed )
+endif
+
+if ( Timer <= 0 )
+	if ( GetStage MS02 < 100 ) && ( LorgrenBlab == 1 )
+		set Timer to MS02LorgrenAltarRef.Say LorgrenSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenBlab to 2
+	elseif ( LorgrenBlab == 2 )
+		set Timer to MS02LorgrenAltarRef.Say LorgrenSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenBlab to 3
+	elseif ( LorgrenBlab == 3 )
+		set Timer to MS02LorgrenAltarRef.Say LorgrenSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenBlab to 4
+	elseif ( LorgrenBlab == 4 )
+		set Timer to MS02LorgrenAltarRef.Say LorgrenSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenBlab to 5
+	elseif ( LorgrenBlab == 5 )
+		setstage MS02 100
+	endif
+endif
+
+end

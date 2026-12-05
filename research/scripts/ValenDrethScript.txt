@@ -1,0 +1,44 @@
+scn ValenDrethScript
+
+float timer
+short talk
+short lastStage
+
+begin gamemode
+	if timer > 0 
+		set timer to timer - getsecondspassed
+	elseif talk == 1
+		set lastStage to CharacterGen.tauntStage
+		set timer to SayTo player, CharGenTaunt2 1
+		if getstage characterGen == 9
+			set characterGen.convTimer to timer - .5
+			if characterGen.debug == 1
+				message "DEBUG: Valen Dreth last info, convTimer to %.2f", characterGen.convTimer
+			endif
+		endif
+		; pause briefly between taunt stages
+		if lastStage< CharacterGen.tauntStage
+			set timer to timer + 10
+		endif
+	endif
+
+	if talk == 0
+		if getstage charactergen == 6 && CGValenDrethTauntMarker.getdistance player < 610 && getstagedone MQ01 10 == 1
+			set talk to 1
+			evp
+		endif
+	endif
+
+	if talk == 2 && timer <= 0
+		set talk to 3
+		evp
+	endif
+	
+end
+
+begin onHit player
+	stopcombat
+	if getav health < 15
+		forceav health 15
+	endif
+end

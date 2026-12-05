@@ -1,0 +1,37 @@
+scn drdHandlerEatIngredient
+
+ref eater
+ref ingredient
+
+begin Function { eater, ingredient }
+	if eval (ar_Find ingredient drd.aIngEffect1Known) < 0
+		Call drdFnLearnIngredientEffect ingredient 0
+	endif
+	if Player.GetAVSkillMasteryLevel Alchemy >= 2
+		Call drdFnLearnIngredientEffect ingredient 1
+	endif
+	if Player.GetAVSkillMasteryLevel Alchemy >= 3
+		Call drdFnLearnIngredientEffect ingredient 2
+	endif
+	if Player.GetAVSkillMasteryLevel Alchemy >= 4
+		Call drdFnLearnIngredientEffect ingredient 3
+	endif
+
+	if drd.NoSkyrimAlchemy
+		return
+	endif
+	if MenuMode 1002
+		if GetActiveMenuSelection == ingredient
+			Call drdFnUIShowIngredientEffect ingredient 0 1
+			if Player.GetAVSkillMasteryLevel Alchemy >= 2
+				Call drdFnUIShowIngredientEffect ingredient 1 1
+			endif
+			if Player.GetAVSkillMasteryLevel Alchemy >= 3
+				Call drdFnUIShowIngredientEffect ingredient 2 1
+			endif
+			if Player.GetAVSkillMasteryLevel Alchemy >= 4
+				Call drdFnUIShowIngredientEffect ingredient 3 1
+			endif
+		endif
+	endif
+end

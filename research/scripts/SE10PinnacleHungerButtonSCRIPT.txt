@@ -1,0 +1,55 @@
+scn SE10PinnacleHungerButtonSCRIPT
+
+; activates the four hunger statues in XPPinnacleRock04
+; Extended delay in reset timer so that it can't be used like a machine gun
+
+short busy
+short stage
+float timer
+ref mySelf
+
+begin onActivate
+
+	if busy == 0 && stage == 0
+		set stage to 1
+		set busy to 1
+		playgroup forward 1
+		set timer to 10
+	endif
+
+end
+
+begin gameMode
+
+	if stage == 1 && timer <= 9
+		set mySelf to getSelf
+		PinnacleHunger01REF.activate mySelf 1
+		PinnacleHunger02REF.activate mySelf 1
+		PinnacleHunger03REF.activate mySelf 1
+		PinnacleHunger04REF.activate mySelf 1
+		set stage to 2
+	endif
+
+	if (isAnimPlaying == 0) && stage == 2 && timer <= 2
+		playgroup backward 0
+		set stage to 3		
+	endif
+
+	if (isAnimPlaying == 0) && stage == 3 && timer <= 0
+		set busy to 0
+		set stage to 0
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set stage to 0
+	set busy to 0
+
+end

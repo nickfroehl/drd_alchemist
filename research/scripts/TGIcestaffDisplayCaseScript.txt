@@ -1,0 +1,18 @@
+ScriptName TGIcestaffDisplayCaseScript
+
+Begin OnActivate
+	if isActionRef player == 1
+
+	If Player.GetItemCount TG05GrayFoxNote == 1
+		Player.RemoveItem TG05GrayFoxNote 1
+		TG05ArchmagesNightStandRef.AddItem TG05GrayFoxNote 1
+		Set TG05Misdirection.TG05NoteInCase to 1
+		SetStage TG05Misdirection 20
+	Else
+		Activate
+	EndIf
+
+	endif
+
+End
+

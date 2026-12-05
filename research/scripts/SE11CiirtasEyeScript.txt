@@ -1,0 +1,11 @@
+scriptname SE11CiirtasEyeScript
+
+BEGIN OnAdd Player
+
+	Set SE11.PlayerGotEye to 1
+
+	if ( GetStageDone SE11 191 == 0 )
+		SetStage SE11 191
+	endif
+
+END

@@ -1,0 +1,25 @@
+scn SE07BGreenmoteScript
+
+short MoteCount		;This counts how many doses the player has picked up and pops journal at right time
+
+;This counts how many doses the player has picked up and pops journal at right time
+
+begin OnAdd Player
+
+	if ( GetStage SE07B >= 15 )
+		if ( SE07B.MoteCount < 2 )
+			set SE07B.MoteCount to ( SE07B.MoteCount + 1 )
+		endif
+	endif
+
+end
+
+begin gamemode
+
+	if ( GetStage SE07B >= 15 )
+		if ( SE07B.MoteCount >= 2 )
+			SetStage SE07B 25
+		endif
+	endif
+
+end

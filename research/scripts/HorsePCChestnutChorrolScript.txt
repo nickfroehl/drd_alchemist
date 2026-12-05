@@ -1,0 +1,35 @@
+ScriptName HorsePCChestnutChorrolScript
+
+Short RespawnHorse
+Short TellPC
+Short Mounted
+
+Begin OnDeath
+	Set RespawnHorse to 1
+	Set Horses.OwnChorrolChestnut to 0
+	Set Mounted to 0
+	HorseSaleChestnutChorrolRef.Enable
+	ModPCMiscStat 14 -1
+End
+
+Begin OnPackageEnd HorsePCChorrolGoHome
+	If TellPC == 0
+		If GetInCell Chorrol == 1
+			Message "Your Chestnut horse has returned to Chorrol's stables."
+			Set TellPC to 1
+		EndIf
+	EndIf
+End
+
+Begin OnActivate
+	if isActionRef player == 1
+		If Horses.ChorrolNardhilPresent == 1
+			Set Horses.ChorrolNardhilPresent to 0
+			Set Mounted to 1
+		EndIf
+	endif
+	Set TellPC to 0
+	Activate
+	EvaluatePackage
+End
+

@@ -1,0 +1,12 @@
+Scriptname MS04TsarrinaScript
+
+short GangDie
+short Doonce1
+
+begin OnDeath
+
+if ( GetStage MS04 >= 50 )
+	set GangDie to 1
+endif
+
+end

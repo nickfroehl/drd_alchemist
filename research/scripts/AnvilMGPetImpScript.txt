@@ -1,0 +1,13 @@
+ScriptName AnvilMGPetImpScript
+
+begin ScriptEffectStart
+	PlayMagicShaderVisuals creatureAnvilMGPetImp
+end
+
+
+begin ScriptEffectFinish
+	StopMagicShaderVisuals creatureAnvilMGPetImp
+end
+
+
+

@@ -1,0 +1,27 @@
+scn SE14RezSpellScript
+
+Begin ScriptEffectStart
+	set SE14Rez.spellrunning to 0
+	if ( player.GetinCell SEVitharnBailey == 1 ) || ( player.GetinCell XPVitharn == 1 )
+		Message "Your power will not work in this location."
+	elseif ( GetPlayerinSEWorld == 0 )	
+		Message "That spell may only be used in the Shivering Isles."
+	else
+		set SE14Rez.spellrunning to 1
+	endif
+
+End
+
+Begin ScriptEffectUpdate
+
+	if ( GetPlayerinSEWorld == 0 ) || SE14Rez.spellrunning == 0
+		dispel SE14RezSpell
+	endif
+
+End
+
+Begin ScriptEffectFinish
+
+	set SE14Rez.spellrunning to 0
+
+End

@@ -1,0 +1,11 @@
+scriptname Dark08NelsScript
+
+
+begin onAlarm 4, player
+	set Dark08Whodunit.AttackDetect to 1
+	moddisposition player, -50
+end
+
+begin OnPackageDone Dark08NelsStagger
+	set Dark08Whodunit.Stagger to 1
+end

@@ -1,0 +1,54 @@
+scriptname SE11KnifepointHollowDoorScript
+
+short 	DoorUnlocked 	;checks to see if player has ever opened the door
+short 	Button 			;Control variable for messagebox
+short 	DoOnce			;Control variable
+short	Active
+
+float	Timer
+
+ref mySelf				;Self ref so that the door can activate the dust FX
+
+Begin OnActivate
+	;Contains the message boxes for unlocking the door
+
+	set mySelf to getSelf
+
+	if ( DoorUnlocked == 0 ) && ( player.getItemCount SE11SkullKey == 0 )
+		MessageBox "No matter how hard you pull, the door will not move."	
+	endif
+
+	if ( DoorUnlocked == 0 ) && ( player.getItemCount SE11SkullKey == 1 )
+		set DoorUnlocked to 1
+		pms SE11DoorEffect
+
+		;Added by mryan to implement crumbly door
+		playsound AMBThunderDistant
+		playgroup unequip 1
+		SE11DyusDoorDust01REF.activate mySelf 1
+		SE11DyusDoorDust02REF.activate mySelf 1
+
+		Player.RemoveItem SE11SkullKey 1
+		set Timer to 0
+		setstage SE11 30
+	endif 
+
+	if ( DoorUnlocked == 1 )
+		activate
+	endif
+	
+END
+
+BEGIN GameMode
+
+	if ( DoorUnlocked == 1 )
+		set Timer to ( Timer + GetSecondsPassed )
+		
+		if ( Timer >= 1 )
+			sms SE11DoorEffect
+			set DoorUnlocked to -1
+			setdestroyed 1
+		endif
+	endif
+
+END

@@ -1,0 +1,5 @@
+ScriptName TG07SealedForgedListScript
+
+Begin OnAdd Player
+	Set TG07Lex.ListInDesk to 0
+End

@@ -1,0 +1,19 @@
+ScriptName PublicanAllSaintsTriggerScript
+
+short doonce 
+
+
+Begin Gamemode
+
+if ( WilletRef.rent == 1 )
+	if ( WilletRef.Cleanup == 1 )
+		if ( doonce == 0 )
+			if ( GetDistance Player < 600 )
+				WilletRef.EvaluatePackage
+				set doonce to 1
+			endif
+		endif
+	endif
+endif
+
+End

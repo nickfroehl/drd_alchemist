@@ -1,0 +1,21 @@
+Scriptname MG09TestScript
+
+short test
+
+begin gamemode
+
+if ( test == 1 )
+	JanusHassildorRef.moveto player
+	SetStage MG09motives 30
+	set test to 2
+endif
+
+if ( test == 3 )
+	RaminusPolusRef.moveto player
+	SetStage MG09Motives 40
+	addtopic JanusHassildortopic
+	set test to 4
+endif
+
+
+End

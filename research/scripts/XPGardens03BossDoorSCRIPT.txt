@@ -1,0 +1,11 @@
+scriptName XPGardens03BossDoorSCRIPT
+
+short triggered
+
+Begin OnActivate
+
+	if isActionRef player
+		message "This Door is Opened Elsewhere"
+	endif
+
+end

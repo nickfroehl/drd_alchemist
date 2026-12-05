@@ -1,0 +1,8 @@
+scn MQ12GoblinEnable02Script
+
+begin onactivate
+	if IsActionRef player == 1
+		Activate
+		MQ12BridgeGuardREF.enable
+	endif
+end

@@ -1,0 +1,14 @@
+scn SENanetteDonScript
+
+
+Begin GameMode
+
+if getStage SE02 >= 200
+	if SE02.NanetteSecretTears > 0
+		if getDisposition Player > 25
+			modDisposition player -25
+		endif
+	endif
+endif
+
+End

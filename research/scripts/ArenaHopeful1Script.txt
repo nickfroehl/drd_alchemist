@@ -1,0 +1,59 @@
+Scriptname ArenaHopeful1Script
+
+short Hopeful1Practice
+short Skill
+float SkillTimer
+short Points
+short doonce
+
+Begin GameMode
+
+if Hopeful1Practice == 0
+	if GetDistance HopefulTrainMarker1 <= 500
+		set Hopeful1Practice to 1
+	endif
+endif
+
+
+if Hopeful1Practice == 1
+	if GetDistance HopefulTrainMarker1 > 500
+		set Hopeful1Practice to 0
+	endif
+endif
+
+
+if Skill == 0
+	if ArenaHopeful1Ref.GetIsCurrentPackage HopefulTrain1Package == 1
+		if ArenaHopeful1Ref.GetDistance Player <= 400
+			if player.getav HandToHand < 90
+				set SkillTimer to ( SkillTimer + GetSecondsPassed )
+				set Points to 1
+			endif
+		endif
+	endif
+endif
+
+if Points == 1
+	if SkillTimer > 60
+		if ArenaHopeful1Ref.GetDistance Player <= 400
+			if doonce == 0
+				ModPCSkill HandToHand 5
+				Messagebox "By watching the Arena hopefuls spar, you've picked up a few tips! Your Hand To Hand skill has increased by 5 points."
+				set Skill to 2
+				set SkillTimer to 0
+				set doonce to 1
+			endif
+		endif
+	endif
+endif
+
+if Points == 1
+	if ArenaHopeful1Ref.GetDistance Player > 400
+		set Skill to 0
+		set SkillTimer to 0
+		set Points to 0
+	endif
+endif
+
+
+End

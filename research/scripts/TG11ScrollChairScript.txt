@@ -1,0 +1,28 @@
+ScriptName TG11ScrollChairScript
+
+Begin OnActivate
+	If Player.IsInCombat == 0
+		Activate
+		If IsActionRef Player == 1 && GetStage TG11Heist < 85
+			DisablePlayerControls
+			SetStage TG11Heist 85
+		EndIf
+	EndIf
+End
+
+Begin GameMode
+	If TG11Heist.PCUpstairs == 0
+		If Player.GetDistance TG11LibraryUpstairsSouthMarker < 100
+			Set TG11Heist.PCUpstairs to 1
+			SetCellPublicFlag ICPalaceLibrary 0
+			TG11MothPriestM01Ref.SetActorValue Aggression 100
+			TG11MothPriestM02Ref.SetActorValue Aggression 100
+			TG11MothPriestF01Ref.SetActorValue Aggression 100
+			TG11MothPriestF02Ref.SetActorValue Aggression 100
+			TG11MothPriestBossM01Ref.SetActorValue Aggression 100
+			TG11MothPriestBossF01Ref.SetActorValue Aggression 100
+			TG11MothGuard01REF.SetActorValue Aggression 100
+			TG11MothGuard02REF.SetActorValue Aggression 100
+		EndIf
+	EndIf
+End

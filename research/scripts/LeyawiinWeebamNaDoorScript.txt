@@ -1,0 +1,12 @@
+ScriptName LeyawiinWeebamNaDoorScript
+
+
+begin OnActivate
+
+if IsActionRef player == 1
+		set DANocturnal.PlayerHere to 0
+endif
+
+activate
+
+end

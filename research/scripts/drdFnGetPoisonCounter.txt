@@ -1,0 +1,20 @@
+scn drdFnGetPoisonCounter
+
+ref rActor
+ref rWeapon
+
+array_var iter
+array_var SinglePoison
+
+begin Function { rActor, rWeapon }
+
+	ForEach iter <- drd.aPoisonsStored
+		Let SinglePoison := iter->value
+		if eval SinglePoison["actor"] == rActor && SinglePoison["weapon"] == rWeapon
+			SetFunctionValue SinglePoison["count"]
+			PrintD "DRD: poison counter for " + $SinglePoison["actor"] + "'s weapon " + $SinglePoison["weapon"] + " is " + $SinglePoison["count"]
+			break
+		endif
+	loop
+
+end

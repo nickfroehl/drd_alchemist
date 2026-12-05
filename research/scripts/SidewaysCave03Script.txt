@@ -1,0 +1,9 @@
+scn SidewaysCave03Script
+
+begin onActivate
+
+	if isActionRef player == 1
+		messagebox "[A hasty translation is scrawled here...] Stone-Settlers (builders?) not rest (wake?) Meridia.  Terror of the Most Terror. Haste to safehome."
+	endif
+
+End

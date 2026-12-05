@@ -1,0 +1,29 @@
+scn DaedraLeveledListSCRIPT
+
+; this script marks the leveled lists as destroyed when the parent is destroyed
+short doOnce
+
+ref myParent
+short tempdestroyed
+short temphaveparent
+
+begin OnLoad
+	set doOnce to 0
+end
+
+begin gamemode
+	if doOnce == 0
+		set doOnce to 1
+		set myParent to GetParentRef
+		if myParent > 0
+			set temphaveparent to 1
+			if myParent.getdestroyed == 1
+				setdestroyed 1
+				set tempdestroyed to 1
+			else
+				setdestroyed 0
+				set tempdestroyed to 0
+			endif
+		endif
+	endif
+end

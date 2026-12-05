@@ -1,0 +1,16 @@
+Scriptname DAMalacathOgreScript
+
+
+Begin OnDeath
+
+set DAMalacath.ogresdead to DAMalacath.ogresdead + 1
+
+End
+
+
+
+Begin OnDeath Player
+
+set DAMalacath.ogresPlayerKilled to DAMalacath.ogresPlayerKilled + 1
+
+End

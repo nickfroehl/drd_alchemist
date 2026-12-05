@@ -1,0 +1,9 @@
+ScriptName AlawenScript
+
+Begin OnDeath 
+
+if ( GetStage TrainingMarksman >= 10 ) && ( GetStage TrainingMarksman < 100 )
+	SetStage TrainingMarksman 200
+endif
+
+End

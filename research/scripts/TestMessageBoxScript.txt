@@ -1,0 +1,26 @@
+ScriptName TestMessageBoxScript
+
+begin OnAlarm 0
+	MessageBox "Alarm 0"
+end
+
+begin OnAlarm 1
+	MessageBox "Alarm 1"
+end
+
+begin OnAlarm 2
+	MessageBox "Alarm 2"
+end
+
+begin OnAlarm 3
+	MessageBox "Alarm 3"
+end
+
+begin OnAlarm 4
+	MessageBox "Alarm 4"
+end
+
+begin OnAlarm 5
+	MessageBox "Alarm 5"
+end
+

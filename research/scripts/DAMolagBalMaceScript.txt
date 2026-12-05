@@ -1,0 +1,7 @@
+scn DAMolagBalMaceScript
+
+Begin OnEquip MelusPetilusREF
+	
+	set DAMolagBal.maceequip to 1
+
+End

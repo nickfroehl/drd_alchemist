@@ -1,0 +1,60 @@
+scriptName LeyawiinCastleLever01SCRIPT
+
+;New Script - Dysfunctional
+;short next
+;short busy
+;short opened
+;
+;begin onActivate
+;
+;	if busy == 0
+;		set next to 1
+;		if ( opened == 0 )
+;			playgroup forward 1
+;			LeyawiinCastleSecretDoor01.playgroup forward 1
+;			set LeyawiinCastleSecretDoor01.open to 1
+;		else
+;			playgroup backward 1
+;			LeyawiinCastleSecretDoor01.playgroup backward 1
+;			set LeyawiinCastleSecretDoor01.open to 0
+;		endif
+;		set busy to 1
+;	endif
+;
+;end
+
+;begin gameMode
+;
+;	if busy == 1 && isAnimPlaying == 0
+;		set busy to 0
+;	endif
+;
+;end
+
+;begin onReset
+
+;	reset3DState
+;	set opened to 0
+;	set next to 0
+;	set busy to 0
+;
+;end
+;
+
+; original script below
+
+begin onActivate
+
+	if LeyawiinCastleSecretDoor01.open == 0
+		;AnvilSecretBlack01.disable
+		playgroup forward 1
+		LeyawiinCastleSecretDoor01.playgroup forward 1
+		set LeyawiinCastleSecretDoor01.open to 1
+	else
+		playgroup backward 1
+		LeyawiinCastleSecretDoor01.playgroup backward 1
+		set LeyawiinCastleSecretDoor01.open to 0
+	endif
+
+end
+

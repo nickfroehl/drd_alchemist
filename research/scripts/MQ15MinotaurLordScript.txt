@@ -1,0 +1,10 @@
+scn MQ15MinotaurLordScript
+
+short leverCount		; each lever that is pulled increases this by 1
+
+begin OnDeath
+	setstage MQ15 36
+end
+
+
+

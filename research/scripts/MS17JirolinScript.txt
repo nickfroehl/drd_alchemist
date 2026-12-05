@@ -1,0 +1,25 @@
+scriptname MS17JirolinScript
+
+
+short jirolinoutside
+
+
+
+
+begin gamemode
+
+
+;check if Jirolin is outside, for dialogue purposes
+
+if ( jirolinoutside == 0 )
+	if ( GetInCell ChorrolJirolinDoransHouse == 0 )
+		set jirolinoutside to 1
+	endif
+elseif ( jirolinoutside == 1 )
+	if ( GetInCell ChorrolJirolinDoransHouse == 0 )
+		set jirolinoutside to 0 
+	endif
+endif
+
+
+End

@@ -1,0 +1,6 @@
+Scriptname BlindMonkScript
+
+Begin OnLoad
+	SetActorValue Blindness 100
+	ModActorValue Sneak 15
+End

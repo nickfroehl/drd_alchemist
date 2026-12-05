@@ -1,0 +1,75 @@
+scn ARTrapChannelSpikes01SCRIPT
+
+; Flies down the channel, pause, return, pause, and continue the cycle
+
+short activated
+float timer
+short counter
+
+float fTrapDamage
+float fLevelledDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin onActivate
+
+	if activated == 0 && isActionRef player == 0
+
+		; set up the damage values
+		set fTrapDamage to 20
+		set fTrapPushBack to 1200
+		set fLevelledDamage to 1.5
+		set fTrapMinVelocity to 20
+		set bTrapContinuous to 0
+
+		set activated to 2
+	
+	elseif isActionRef player == 0
+		set activated to 0
+	endif
+
+end
+
+begin gameMode
+
+	if activated == 2 && timer <= 0
+		
+		; fly down the channel
+		set activated to 3
+		set timer to 9
+;		set counter to counter + 1
+		playgroup forward 0
+
+	elseif activated == 3 && timer <= 0
+		
+		; return to starting position
+		playgroup backward 0
+		set timer to 10
+		set activated to 2
+		; after five journeys stop
+;		if counter == 5
+;			set counter to 0
+;			set activated to 0
+;		endif
+
+	elseif activated == 4
+		
+		; return to starting position, reset everything
+		playgroup backward 60
+		set activated to 0
+
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+begin onReset
+	
+	reset3DState
+	set activated to 0
+
+end

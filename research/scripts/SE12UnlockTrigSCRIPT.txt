@@ -1,0 +1,42 @@
+scn SE12UnlockTrigSCRIPT
+
+;Unlocks parent and resets after 2 seconds
+
+short triggered
+ref target
+float timer
+
+
+begin onTrigger player
+
+	if triggered == 0
+		set target to getParentRef
+		target.unlock
+
+		set triggered to 1
+		set timer to 2
+	endif
+
+end
+
+
+begin onReset
+
+	set triggered to 0
+
+end
+
+
+begin gameMode
+
+	if triggered == 1 && timer <= 0
+		set triggered to 0
+	endif
+
+	if timer >= 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+

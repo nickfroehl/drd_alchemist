@@ -1,0 +1,41 @@
+scn SE03GnarlGoalieSCRIPT
+
+; To correct issues with the SE03 Gnarls leaving the combat room, we added
+; this activator. When called, it enables collision boxes at both ends of the room
+; and also disables the path points near those two ends of the space. Keeps the
+; Gnarls and the NPCs in the room... usually.
+
+short triggered
+short init
+ref mySelf
+
+begin onLoad										; Theoretically, this enables the path points when you first load the cell
+
+	if init == 0
+		enableLinkedPathPoints
+		set init to 1
+	endif
+
+end
+
+begin onActivate									; Activated in the Room01 button script (I think)
+
+	if isActionRef player == 0
+		if triggered == 0
+			disableLinkedPathPoints
+			set triggered to 1
+		elseif triggered == 1
+			enableLinkedPathPoints
+			set triggered to 2
+		endif
+	endif
+
+end
+
+begin onReset
+
+	Reset3DState
+	set triggered to 0
+	set init to 0
+
+end	

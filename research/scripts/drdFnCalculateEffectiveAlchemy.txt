@@ -1,0 +1,19 @@
+scn drdFnCalculateEffectiveAlchemy
+
+float avAlchemy
+float avLuck
+
+begin Function { }
+	Let avAlchemy := Player.GetBaseAV Alchemy
+	Let avLuck := Player.GetAV Luck
+	Let avAlchemy := GetLuckModifiedSkill avAlchemy avLuck
+
+	if drd.FOSKMode == 0
+		Let avAlchemy += Player.GetTotalAEEnchantmentMagnitude FOSK Alchemy
+	elseif drd.FOSKMode == 1
+		Let avAlchemy += Player.GetTotalAENonAbilityMagnitude FOSK Alchemy
+	endif
+
+	PrintD "DRD: Effective Alchemy skill is " + $avAlchemy
+	SetFunctionValue avAlchemy
+end

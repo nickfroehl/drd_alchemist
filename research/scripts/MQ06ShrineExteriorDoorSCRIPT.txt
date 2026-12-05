@@ -1,0 +1,12 @@
+scn MQ06ShrineExteriorDoorSCRIPT
+
+ref actionRef
+
+begin OnActivate
+	if getstage MQ06 >= 20
+		set actionRef to getActionRef
+		if actionRef.getinfaction MythicDawn == 1 || actionRef == player
+			Activate	
+		endif
+	endif
+end

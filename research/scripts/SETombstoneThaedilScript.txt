@@ -1,0 +1,5 @@
+ScriptName SETombstoneThaedilScript
+
+Begin OnActivate
+	MessageBox "In memory of Thaedil. A juggler beyond compare, at least in her own mind."
+End

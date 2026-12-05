@@ -1,0 +1,58 @@
+scn SE14VoiceofSheogorathSpell
+
+;spell attached to staff of sheogorath, freezes NPCs in combat in place without damage, doesn't allow them to be hit
+
+ref self
+short	invalidTarget		; set to 1 in ScriptEffectStart to signal ScriptEffectFinish block not to do anything
+								; do "invalidTarget" because local script effect variables are lost when changing process levels...
+
+Begin ScriptEffectStart
+;finds out who target is, makes sure they aren't a target that we don't want frozen, freezes target with setactorsai, paralyzes them briefly
+;also sets ghost and unconscious to disallow them being hit
+;plays a voice file when spell is cast
+	set self to GetSelf
+	if self.GetInFaction SEJyggalagFaction == 1
+		; strip Jyggalag of his regen power
+		removeSpell SE13AbJyggalag1
+		removeSpell SE13AbJyggalag2
+		removeSpell SE13AbJyggalag3
+		removeSpell SE13AbJyggalag4
+		removeSpell SE13AbJyggalag5
+		pms SE13JyggalagStaffEffect
+;		player.pushActorAway self 30
+	elseif ( self != player && self.GetDead != 1 && self.GetInFaction NoWabbaFaction  == 0 && ( self.getshouldattack player > 0 || self.IsInCombat == 1 ))
+		if ( GetDead == 0 )
+			self.setactorsai 0
+			self.setghost 1
+			self.setunconscious 1
+			DAClavicusDogStatueREF.say SE14SpellVoice 1 SE14VoiceofSheogorath 1
+		endif
+	else
+		set invalidTarget to 1
+	endif
+End
+
+
+Begin ScriptEffectFinish
+;removes the various effects to bring them back to normal, plays a voice file to show spell ending
+	if self.GetInFaction SEJyggalagFaction == 1
+		; give Jyggalag back his regen power
+		if self.GetIsID SECreatureJyggalag1 == 1 || self.GetIsID SECreatureJyggalag2 == 1 
+			addSpell SE13AbJyggalag1
+		elseif self.GetIsID SECreatureJyggalag3 == 1 || self.GetIsID SECreatureJyggalag4 == 1 
+			addSpell SE13AbJyggalag2
+		elseif self.GetIsID SECreatureJyggalag5 == 1 || self.GetIsID SECreatureJyggalag6 == 1 
+			addSpell SE13AbJyggalag3
+		elseif self.GetIsID SECreatureJyggalag7 == 1
+			addSpell SE13AbJyggalag4
+		elseif self.GetIsID SECreatureJyggalag8 == 1 
+			addSpell SE13AbJyggalag5
+		endif
+		sms SE13JyggalagStaffEffect
+	elseif invalidTarget == 0
+		setactorsai 1
+		setghost 0
+		setunconscious 0
+		DAClavicusDogStatueREF.say SE14SpellVoice2 1 SE14VoiceofSheogorath 1
+	endif
+End

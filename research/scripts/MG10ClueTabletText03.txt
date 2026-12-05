@@ -1,0 +1,8 @@
+scriptName MG10ClueTabletText03
+
+begin onActivate
+	if isActionRef player == 1
+		messagebox "The inscription reads: 'magicka loria'"
+		set MG10Vahtacen.damagevar to 1
+	endif
+End

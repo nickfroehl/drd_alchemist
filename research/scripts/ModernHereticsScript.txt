@@ -1,0 +1,24 @@
+Scriptname ModernHereticsScript
+
+short Read
+short DaedraInformant
+
+begin OnActivate
+
+activate
+
+if isactionref player == 1
+	if Read == 0
+		addtopic DaedraShrineTopic
+		addtopic DaedraCultTopic
+		set DaedraInformant to 1
+		showmap azurashrinemarker
+		set Read to 1
+	endif
+
+	if getstage mq08 >= 10 && getstage MQ08 < 20
+		setstage mq08 9
+	endif
+endif	
+
+end

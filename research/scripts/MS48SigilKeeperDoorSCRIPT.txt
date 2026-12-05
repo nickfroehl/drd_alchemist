@@ -1,0 +1,11 @@
+scn MS48SigilKeeperDoorSCRIPT
+
+; to keep the sigil keeper from following the player outside
+begin OnActivate
+	if isActionRef MS48DremoraSigilKeeperRef == 0
+		if isActionRef player == 1
+			player.scaonactor
+		endif
+		Activate
+	endif 
+end

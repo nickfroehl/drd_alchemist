@@ -1,0 +1,15 @@
+ScriptName	MG13VampScript
+
+short doonce
+
+
+Begin OnDeath
+
+if ( doonce == 0 )
+	set MG13Information.vampskilled to ( MG13Information.vampskilled + 1 )
+	set doonce to 1
+endif
+
+
+End
+

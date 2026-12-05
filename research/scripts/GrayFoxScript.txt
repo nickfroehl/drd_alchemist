@@ -1,0 +1,27 @@
+ScriptName GrayFoxScript
+
+Short SayIntro
+Float KneelTimer
+
+Begin GameMode
+	If TG11Heist.Kneel == 1
+		Set KneelTimer to KneelTimer - GetSecondsPassed
+		If KneelTimer < 0
+			StartConversation MillonaUmbranoxREF TG11TalkToMillona
+			Set TG11Heist.Kneel to 2
+			SetActorFullName "The Gray Fox"
+			AddItem TGGrayFoxCowl 1
+			EquipItem TGGrayFoxCowl 1
+			; PickIdle
+			; MillonaUmbranoxRef.PickIdle
+		EndIf
+	EndIf
+End
+
+Begin OnPackageChange TG11GrayFoxApproachMillona
+	Set TG11Heist.Kneel to 1
+	Set KneelTimer to 3
+	PickIdle
+	MillonaUmbranoxRef.PickIdle
+End
+

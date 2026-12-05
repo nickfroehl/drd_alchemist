@@ -1,0 +1,23 @@
+scn SigilStoneCoreEffectSCRIPT
+
+ref mySelf
+short activated
+float timer
+
+
+begin gameMode
+	if activated == 0
+		set mySelf to getSelf
+		mySelf.pms effectDestruction
+		set activated to 1
+		set timer to 3
+	endif
+
+	if timer >=0
+		set timer to timer - getSecondspassed
+	endif
+
+	;if timer <= 0	
+		;set activated to 0
+	;endif
+end

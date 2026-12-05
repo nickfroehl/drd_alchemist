@@ -1,0 +1,24 @@
+scn SECorpserotArenaWinnerSCRIPT
+
+ref mySelf
+short triggered
+short grummitesSmash
+
+begin onActivate
+
+	set mySelf to getSelf
+	if triggered == 0
+		set triggered to 1
+		SECorpserotOpenTheDamnPathREF.activate mySelf 1
+		set grummitesSmash to 1													; Variable flipped to kickoff AI packages
+	endif
+
+end
+
+
+begin onReset
+	
+	set triggered to 0
+	set grummitesSmash to 0
+
+end

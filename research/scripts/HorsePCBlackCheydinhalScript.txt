@@ -1,0 +1,35 @@
+ScriptName HorsePCBlackCheydinhalScript
+
+Short RespawnHorse
+Short TellPC
+Short Mounted
+
+Begin OnDeath
+	Set RespawnHorse to 1
+	Set Horses.OwnCheydinhalBlack to 0
+	Set Mounted to 0
+	HorseSaleBlackCheydinhalRef.Enable
+	ModPCMiscStat 14 -1
+End
+
+Begin OnPackageEnd HorsePCCheydinhalGoHome
+	If TellPC == 0 && Mounted == 1
+		If GetInCell Cheydinhal == 1
+			MessageBox "Your Black horse has returned to Cheydinhal's stables."
+			Set TellPC to 1
+		EndIf
+	EndIf
+End
+
+Begin OnActivate
+	if isActionRef player == 1
+		If Horses.CheydinhalMivrynaPresent == 1
+			Set Horses.CheydinhalMivrynaPresent to 0
+			Set Mounted to 1
+		Endif
+	EndIf
+	Set TellPC to 0
+	Activate
+	EvaluatePackage
+End
+

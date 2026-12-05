@@ -1,0 +1,100 @@
+Scriptname Publican_BorderWatchInnSthasa
+
+;CellName: BorderWatchInn
+;Publican: Sthasa
+;Room: First room upstairs on the left
+;Door Ref: BorderWatchRentDoor
+
+
+
+short rent
+
+short cleanup
+short setup
+short hourspassed
+
+float renthour
+float hourcheck
+
+begin gamemode
+
+
+if ( rent == 1 )
+	
+	if ( setup == 0 )
+		set renthour to GameHour
+		set setup to 1
+		set hourspassed to 0
+		set hourcheck to GameHour
+		BorderWatchRentDoor.unlock	
+		BorderWatchRentBed.SetOwnership
+
+	else
+	
+		if ( HoursPassed >= 24 )
+			set cleanup to 1
+		else
+			set hourcheck to GameHour
+			if ( renthour >= 23 )
+				if ( GameHour < 1 )
+					set HoursPassed to ( HoursPassed + 1 )
+					set renthour to GameHour
+				endif
+			else
+				if ( ( renthour + 1 ) < GameHour )
+					set HoursPassed to ( HoursPassed + 1 )
+					set renthour to GameHour
+				endif
+			endif
+		endif
+
+	endif
+
+	if ( Player.GetInCell BorderWatchInn == 0 )
+		if ( Cleanup == 1 )
+			set Cleanup to 2
+		endif
+	endif
+
+
+	if ( Cleanup == 2 )
+	
+		set rent to 0 
+		set renthour to 0
+		set hourspassed to 0
+		set setup to 0
+		set cleanup to 0
+		set BorderWatchTriggerRef.doonce to 0
+		BorderWatchRentDoor.SetOpenState 0
+		BorderWatchRentDoor.lock 30
+		BorderWatchRentBed.SetOwnership Sthasa
+	endif
+endif
+
+
+
+End
+
+Begin MenuMode
+
+if ( rent == 1 )
+	if ( setup == 1 )
+		if ( HoursPassed >= 24 )
+			set cleanup to 1
+		else
+			if ( renthour >= 23 )
+				if ( Gamehour < 1 )
+					set HoursPassed to ( HoursPassed + 1 )
+					set renthour to GameHour
+				endif
+			else
+				if ( ( renthour + 1 ) < GameHour )
+					set HoursPassed to ( HoursPassed + 1 )
+					set renthour to GameHour
+				endif
+			endif
+		endif
+	endif
+endif
+
+End	

@@ -1,0 +1,67 @@
+Scriptname RonaHassildorScript
+
+short doonce
+Short SayEscape
+
+
+Begin OnActivate
+if IsActionRef Player == 1
+	if ( MS40.endstate > 6 )
+		if ( MS40.endstate < 17 )
+			return
+		else
+			Activate
+		endif
+	endif
+else
+	Activate
+endif
+
+End
+
+
+begin gamemode
+
+if ( MS40.endstate == 9 )
+	if ( RonaHassildorRef.HasMagicEffect REFA )
+		set MS40.endstate to 10
+		RonaHassildorRef.setunconscious 0
+		RonaHassildorRef.EvaluatePackage
+	endif
+endif
+
+if ( doonce == 0 )
+	if ( GetSleeping == 3 )
+		Setunconscious 1
+		set doonce to 1
+	endif
+endif
+
+if ( MS40.RonaSleep == 0 )
+	if ( MS40.endstate < 6 )
+		EvaluatePackage
+		set MS40.RonaSleep to 1
+	endif
+endif
+
+	If GetStage TG06Atonement == 50 && TG06Atonement.PCSpotted == 0
+		If GetDetected Player ==1 || GetDetected AmuseiRef == 1
+			Player.ModCrimeGold TG06Atonement.EscapeCrimeGold
+			Set TG06Atonement.PCSpotted to 1
+		EndIf
+	EndIf
+	If GetStage TG06Atonement == 50 && SayEscape == 0
+		If GetDetected Player ==1 || GetDetected AmuseiRef == 1
+			SayTo Player TG06EscapedPrisoners
+			Set SayEscape to 1
+		EndIf
+	EndIf
+
+End
+
+Begin OnDeath Player
+	If GetStage TG06Atonement >= 10 && GetStage TG06Atonement < 69
+		Set TG06Atonement.TotalDead to TG06Atonement.TotalDead + 1
+		SetStage TG06BloodPrice 60
+	EndIf
+End

@@ -1,0 +1,8 @@
+ScriptName ICPrisonGuardScript
+
+Begin OnDeath Player
+	If GetStage TG07Lex >= 40 && GetStage TG07Lex < 100
+		Set TG07Lex.TotalDead to TG07Lex.TotalDead + 1
+		SetStage TG07BloodPrice 70
+	EndIf
+End

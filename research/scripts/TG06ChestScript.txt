@@ -1,0 +1,11 @@
+ScriptName TG06ChestScript
+
+Begin GameMode
+	If GetStage TG06Atonement == 50
+		If AmuseiRef.GetFactionRank EscapedPrisoner == 0
+			If AmuseiRef.GetDistance SkingradCastleCourtyardMarker <= 384
+				AmuseiRef.SetFactionRank EscapedPrisoner -1
+			EndIf
+		EndIf
+	EndIf
+End

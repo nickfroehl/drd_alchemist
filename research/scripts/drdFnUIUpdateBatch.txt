@@ -1,0 +1,36 @@
+scn drdFnUIUpdateBatch
+
+;0 - update
+;1 - scroll left
+;2 - scroll right
+
+short mode
+
+begin Function { mode }
+	
+	if mode == 0
+		if drd.iBatchCurrent > drd.iBatchMax
+			Let drd.iBatchCurrent := drd.iBatchMax
+		endif
+	endif
+
+	Let drd.iBatchMax := Call drdFnGetAlchMenuNumPotions
+	if mode == 1
+		Let drd.iBatchCurrent -= 1
+		if drd.iBatchCurrent < 1
+			Let drd.iBatchCurrent := drd.iBatchMax
+		endif
+	endif
+
+	if mode == 2
+		Let drd.iBatchCurrent += 1
+		if drd.iBatchCurrent > drd.iBatchMax
+			Let drd.iBatchCurrent := 1
+		endif
+	endif
+
+	if drd.iBatchCurrent == 0
+		Let drd.iBatchCurrent := 1
+	endif
+	tile_SetString "alchemy_background/batch_count/string|%.0f" drd.iBatchCurrent 1040
+end

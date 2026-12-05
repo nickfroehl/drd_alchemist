@@ -1,0 +1,7 @@
+scn STTombOfRemanIISCRIPT
+
+begin OnActivate
+	if isactionref player == 1
+		messageBox "Here lies Reman II of Cyrodiil, crowned Emperor of Tamriel in the year 2812. He fell in battle against the Dark Elves, in the fifty-seventh year of his age, after a reign of thirty-nine years and eight months wanting a day."
+	endif
+end

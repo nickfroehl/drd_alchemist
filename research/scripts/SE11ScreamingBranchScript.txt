@@ -1,0 +1,11 @@
+scriptname SE11ScreamingBranchScript
+
+BEGIN OnAdd
+
+	Set SE11.PlayerGotBranch to 1
+
+	if ( GetStageDone SE11 190 == 0 )
+		SetStage SE11 190
+	endif
+
+END

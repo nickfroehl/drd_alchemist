@@ -1,0 +1,15 @@
+scn E3TrigLoadCitySCRIPT
+
+; Activates linked Parent object once
+
+short triggered
+
+begin onTrigger player
+
+	if triggered == 0
+		set gamehour to 10
+		player.moveto E3ChorrolStreetScene
+		set triggered to 1
+	endif
+
+end

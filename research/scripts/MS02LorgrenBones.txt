@@ -1,0 +1,49 @@
+Scriptname MS02LorgrenBones
+
+short ILiveAgain
+short Doonce
+short LorgrenYap
+float Timer
+
+begin onActivate
+
+if ( GetStage MS02 >= 100 ) && ( GetStage MS02 < 110 ) && ( IsActionRef Player == 1 ) && ( Doonce == 0 ) && ( Player.GetItemCount MS02SkeletonHand == 1 )
+	set LorgrenYap to 1
+	set Doonce to 1
+endif
+
+end
+
+begin gamemode
+
+if ( GetStage MS02 < 110 )
+	set timer to ( timer - GetSecondsPassed )
+endif
+
+if ( Timer <= 0 )
+	if ( GetStage MS02 < 110 ) && ( LorgrenYap == 1 )
+		BenirusDoorRef.Activate
+		BenirusDoorRef.Lock 100
+		set Timer to MS02LorgrenAltarRef.Say LorgrenLichSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenYap to 2
+	elseif ( LorgrenYap == 2 )
+		set Timer to MS02LorgrenAltarRef.Say LorgrenLichSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenYap to 3
+	elseif ( LorgrenYap == 3 )
+		set Timer to MS02LorgrenAltarRef.Say LorgrenLichSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenYap to 4
+	elseif ( LorgrenYap == 4 )
+		set Timer to MS02LorgrenAltarRef.Say LorgrenLichSpeech 1 LorgrenBenirusNPC 1
+		set LorgrenYap to 5
+	elseif ( LorgrenYap == 5 )
+		MS02LichMarker.pme MYTH
+		MS02LorgrenLichRef.Playsound AMBBenirusLich
+		playgroup forward ,0
+		Player.RemoveItem MS02SkeletonHand 1
+		MS02LorgrenLichRef.Enable
+		set ILiveAgain to 1
+		set LorgrenYap to 6
+	endif
+endif
+
+end	

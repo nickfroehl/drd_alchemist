@@ -1,0 +1,11 @@
+scriptname SE11DopplegangerSpellScript
+
+Begin OnActivate
+	;blank activate block to prevent looting
+End
+
+Begin GameMode
+
+	pms SE11bCloneShader
+
+End

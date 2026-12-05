@@ -1,0 +1,107 @@
+ScriptName DASanguineStatueScript
+
+short SanguineSpeech
+short button
+short messageOn
+float timer
+
+;This section will control what happens when the player activates the statue
+
+Begin OnActivate
+
+if isActionRef player == 1
+
+if ( GetStage DASanguine < 20 ) && ( Player.GetLevel >= 8 )
+	if ( player.getitemcount PotionCyrodiilicBrandy == 0 )
+		MessageBox "You do not have the proper offering Sanguine requires."
+	elseif ( player.getitemcount PotionCyrodiilicBrandy > 0 )
+		MessageBox "Do you wish to offer Cyrodiilic Brandy to the altar of Sanguine?" "Yes" "No"
+		set messageOn to 1
+	endif
+elseif ( GetStage DASanguine == 30 )
+	set SanguineSpeech to 6
+elseif ( Player.GetLevel < 8 )
+	MessageBox "Sanguine demands a more powerful champion to begin this quest."
+endif
+
+endif
+
+End
+
+;This section will control the audio files played when the statue is activated
+
+Begin GameMode
+
+if ( messageOn == 1 )
+	
+	set button to GetButtonPressed
+
+	if ( button >= 0 ) 
+		set messageOn to 0
+	endif
+	
+	if ( button == 0 ) && ( SanguineSpeech == 0 )
+		Player.RemoveItem PotionCyrodiilicBrandy 1
+		;MessageBox "TOOK YOUR BRANDY."
+		set button to 0
+		set SanguineSpeech to 1
+	else
+		set button to 0
+	endif
+endif
+
+set timer to ( timer - GetSecondsPassed )
+
+if ( timer <= 0 )
+	if ( GetStage DASanguine <= 10 )
+		if ( SanguineSpeech == 1 )
+			DisablePlayerControls
+			;PLAY AUDIO
+			set timer to DASanguineShrineRef.say DASanguineSpeech 1 DASanguineVoice 1
+			set SanguineSpeech to 2
+		elseif ( SanguineSpeech == 2 )
+			;PLAY AUDIO2
+			set timer to DASanguineShrineRef.say DASanguineSpeech 1 DASanguineVoice 1
+			set SanguineSpeech to 3
+		elseif ( SanguineSpeech == 3 )
+			;PLAY AUDIO3
+			set timer to DASanguineShrineRef.say DASanguineSpeech 1 DASanguineVoice 1
+			set SanguineSpeech to 4
+		elseif ( SanguineSpeech == 4 )
+			set timer to DASanguineShrineRef.say DASanguineSpeech 1 DASanguineVoice 1
+			set SanguineSpeech to 5
+		elseif ( SanguineSpeech == 5 )
+			EnablePlayerControls
+			SetStage DASanguine 20
+			Player.AddSpell DASanguineStark
+			SanguineGuardREF.Enable
+			set DASanguine.dinnertime to 1
+			DASanguineDoorREF.SetOpenState 0
+		endif
+	elseif ( GetStage DASanguine == 30 )
+		if ( SanguineSpeech == 6 )
+			DisablePlayerControls
+			;PLAY END AUDIO
+			;MessageBox "PLAYING LAST AUDIO AND GIVING JOURNAL"
+			set timer to DASanguineShrineRef.say DASanguineSpeech 1 DASanguineVoice 1
+			set SanguineSpeech to 7
+		elseif ( SanguineSpeech == 7 )
+			set timer to DASanguineShrineRef.say DASanguineSpeech 1 DASanguineVoice 1
+			set SanguineSpeech to 8
+		elseif ( SanguineSpeech == 8 )
+			EnablePlayerControls
+			SetStage DASanguine 100
+			Player.RemoveSpell DASanguineStark
+			Player.AddItem DASanguineRose 1
+			SanguineGuardREF.Disable
+			ModPCFame 1
+		endif
+	endif
+endif
+End
+
+
+
+
+
+

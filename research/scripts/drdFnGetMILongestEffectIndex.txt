@@ -1,0 +1,23 @@
+scn drdFnGetMILongestEffectIndex
+
+ref magicItem
+int index
+float effectDurMain
+float effectDur
+int code
+int result
+
+begin Function { magicItem }
+	while index < GetMIEffectCount magicItem
+		Let code := GetNthEICode magicItem index
+		if MEHasNoDurationC code == 0
+			Let effectDur := GetNthEIDuration magicItem index
+		endif
+		if effectDur > effectDurMain
+			Let effectDurMain := effectDur
+			Let result := index
+		endif
+		Let index += 1
+	loop
+	SetFunctionValue result
+end

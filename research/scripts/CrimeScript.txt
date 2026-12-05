@@ -1,0 +1,4 @@
+ScriptName CrimeScript
+
+Long PCBounty
+Short PCEscaped

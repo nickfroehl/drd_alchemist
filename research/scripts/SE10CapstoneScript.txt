@@ -1,0 +1,212 @@
+Scriptname SE10CapstoneScript
+
+;This script handles the capstone used in SE10
+
+
+short cast			;flag set that triggers scripting to cast spell and disable the container
+
+float timer			;used to delay quest journal pop-up after the Capstone has been destroyed
+float EffectTimer	;used to delay magic effects and destruction of capstone after chimes are activated
+ref self				;reference var used for spellcasting
+
+;Begin OnActivate
+
+;if ( cast ==  0 )
+;	set cast to 1
+;endif
+
+;End
+
+
+
+Begin Gamemode
+
+	;Update Stage when player passes through Trigger zone in Brellach
+	
+	if ( GetStage SE10 == 45 )
+		if ( SE10BrellachStageTriggerRef.Triggered == 1 )
+			SetStage SE10 53
+		endif
+	endif
+
+	if ( GetStage SE10 == 40 )
+		if ( SE10PRStageTriggerRef.Triggered == 1 )
+			SetStage SE10 48
+		endif
+	endif
+
+
+
+	;set Cast to 1 when all four Brellach chimes are active
+	if ( cast == 0 )
+		if ( SE10BrellachChime1Ref.active == 1 )
+			if ( SE10BrellachChime2Ref.active == 1 )
+				if ( SE10BrellachChime3Ref.active == 1 )
+					if ( SE10BrellachChime4Ref.active == 1 )
+						set cast to 1
+					endif
+				endif
+			endif
+		endif
+	endif
+
+	;or set Cast to 1 when all four Pinnacle Rock chimes are active
+	if ( cast == 0 )
+		if ( SE10PRChime1Ref.active == 1 )
+			if ( SE10PRChime2Ref.active == 1 )
+				if ( SE10PRChime3Ref.active == 1 )
+					if ( SE10PRChime4Ref.active == 1 )
+						set cast to 1
+					endif
+				endif
+			endif
+		endif
+	endif
+
+
+	;when cast is set to 1, cast SE10Capstonespell on self, then disable and set timer
+	if ( cast == 1 )
+		set EffectTimer to 1
+		set cast to 2
+	elseif ( cast == 2 )
+		if ( EffectTimer <= 0 )
+			SE10BrellachCapRef.PMS EffectShield
+			SE10PRCapRef.PMS EffectShield
+			set cast to 3
+			set Effecttimer to 0.4
+		else
+			set EffectTimer to ( EffectTimer - GetSecondsPassed )
+		endif
+	elseif ( cast == 3 )	
+		if ( EffectTimer <= 0 )
+			SE10BrellachCapRef.PMS EffectShield
+			SE10PRCapRef.PMS EffectShield
+			set cast to 4
+			set Effecttimer to 0.2
+		else
+			set EffectTimer to ( EffectTimer - GetSecondsPassed )
+		endif
+	elseif ( cast == 4 )
+		if ( EffectTimer <= 0 )
+
+			set self to GetSelf
+			set SE10.Cell5Chime to 1
+			cast SE10CapstoneSpell self
+			SE10BrellachCapRef.PlaySound AMBObeliskClose
+			SE10PRCapRef.PlaySound AMBObeliskClose
+			SE10BrellachCapRef.PlayGroup Forward 1
+			SE10PRCapRef.PlayGroup Forward 1
+			SE10BrellachFountainSoundRef.Enable
+			SE10PRFountainSoundRef.Enable
+			SE10Pinnacle01WaterREF.Enable
+			SE10Pinnacle02WaterREF.Enable
+			SE10Pinnacle04WaterREF.Enable
+			SE10Pinnacle05WaterREF.Enable
+
+			SE10Brellach01WaterREF.Enable
+			SE10Brellach02WaterREF.Enable
+			SE10Brellach04WaterREF.Enable
+			SE10Brellach05WaterREF.Enable
+			set timer to 3
+			set cast to 5
+		else
+			set EffectTimer to ( EffectTimer - GetSecondsPassed )
+		endif
+	endif
+
+
+
+
+
+	;run timer down and update Quest Stage (dependent on which half of quest player is doing)
+	if ( cast == 5 )
+		if ( timer <= 0 )
+			if ( GetStageDone SE10 45 == 1 )
+
+				;Resurrect Saints and move them to the final room 
+				if ( SE10BrellachCell5GateRef.open != 1 )
+					SE10BrellachCell5GateRef.Activate
+				endif
+				if ( Pinnacle05GatetoCapREF.open != 1 )
+					Pinnacle05GateToCapREF.Activate
+				endif
+				SEStaadaRef.Resurrect 1
+				SEStaadaRef.StopMagicShaderVisuals SE10DeadWarriorShader
+				SEStaadaRef.Moveto SE10StaadaEndMark
+				SEStaadaRef.EvaluatePackage
+				SetEssential SEStaada 1
+				SEIssmiRef.Resurrect 1
+				SEIssmiRef.StopMagicShaderVisuals SE10DeadWarriorShader
+				SEIssmiRef.Moveto SE10StaadaEndMark
+				SE10SaintWarrior1Ref.Resurrect 1
+				SE10SaintWarrior1Ref.StopMagicShaderVisuals SE10DeadWarriorShader
+				SE10SaintWarrior1Ref.Moveto SE10StaadaEndMark
+				SE10SaintWarrior2Ref.Resurrect 1
+				SE10SaintWarrior2Ref.StopMagicShaderVisuals SE10DeadWarriorShader
+				SE10SaintWarrior2Ref.Moveto SE10StaadaEndMark
+
+				;and do the same for any males that joined
+				if ( SE10SaintMaleRef1.GetDisabled == 0 )
+					SE10SaintMaleRef1.Resurrect 1
+					SE10SaintMaleRef1.StopMagicShaderVisuals SE10DeadWarriorShader
+					SE10SaintMaleRef1.moveto SE10StaadaEndMark
+				endif
+				if ( SE10SaintMaleRef2.GetDisabled == 0 )
+					SE10SaintMaleRef2.Resurrect 1
+					SE10SaintMaleRef2.StopMagicShaderVisuals SE10DeadWarriorShader
+					SE10SaintMaleRef2.moveto SE10StaadaEndMark
+				endif
+				if ( SE10SaintMaleRef3.GetDisabled == 0 )
+					SE10SaintMaleRef3.Resurrect 1
+					SE10SaintMaleRef3.StopMagicShaderVisuals SE10DeadWarriorShader
+					SE10SaintMaleRef3.moveto SE10StaadaEndMark
+				endif
+				if ( SE10SaintMaleRef4.GetDisabled == 0 )
+					SE10SaintMaleRef4.Resurrect 1
+					SE10SaintMaleRef4.StopMagicShaderVisuals SE10DeadWarriorShader
+					SE10SaintMaleRef4.moveto SE10StaadaEndMark
+				endif
+
+				;update quest stage when knights are defeated
+
+				if ( SE10.KnightsDead >= 5 )
+					SetStage SE10 55
+				else
+					SetStage SE10 54
+				endif
+				set cast to -1
+
+			;repeat the above for Pinnacle Rock
+
+			else
+
+				SEDyloraRef.Resurrect 1
+				SEDyloraRef.StopMagicShaderVisuals SE10DeadWarriorShader
+				SEDyloraRef.Moveto SE10DyloraEndMark
+				SEDyloraRef.EvaluatePackage
+				SetEssential SEDylora 1
+				SEAdeoRef.Resurrect 1
+				SEAdeoRef.StopMagicShaderVisuals SE10DeadWarriorShader
+				SEAdeoRef.Moveto SE10DyloraEndMark
+				SE10SeducerWarrior1Ref.Resurrect 1
+				SE10SeducerWarrior2Ref.StopMagicShaderVisuals SE10DeadWarriorShader
+				SE10SeducerWarrior2Ref.Moveto SE10DyloraEndMark
+				SE10SeducerWarrior2Ref.Resurrect 1
+				SE10SeducerWarrior1Ref.StopMagicShaderVisuals SE10DeadWarriorShader
+				SE10SeducerWarrior1Ref.Moveto SE10DyloraEndMark
+				if ( SE10.KnightsDead >= 5 )
+					SetStage SE10 50
+				else
+					SetStage SE10 49
+				endif
+				set cast to -1
+
+			endif
+		else
+			set timer to ( timer - GetSecondsPassed )
+		endif
+	endif
+
+
+
+End

@@ -1,0 +1,9 @@
+scn AmuletofKingsSCRIPT
+
+ref tempRef
+
+begin OnEquip player
+	MessageBox "The Amulet of Kings slips off as you try to fasten it around your neck."
+	set tempRef to GetContainer
+	tempRef.unequipitem AmuletofKings 1
+end

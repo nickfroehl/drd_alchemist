@@ -1,0 +1,15 @@
+ScriptName SE10KnightTemplateScript
+
+;This script is used to update a variable in SE10QuestScript to determine when all Knights of Order are defeated
+
+short DoOnce	;flag set so script only runs once
+
+Begin OnDeath
+
+	if ( DoOnce == 0 )
+		set SE10.KnightsDead to ( SE10.KnightsDead + 1 )
+		set DoOnce to 1
+	endif
+
+End
+

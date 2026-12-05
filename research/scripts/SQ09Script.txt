@@ -1,0 +1,82 @@
+Scriptname SQ09Script
+
+short ScaleCount
+short SQ09Complete
+
+begin gamemode
+
+;Enables SlaughterfishScales as a quest object
+if ( GetStage SQ09 >= 10 ) && ( GetStage SQ09 <= 90 )
+	set ScaleCount to Player.GetItemCount SQ09SlaughterfishScales
+	set SQ09Complete to 0
+endif
+
+;Tracks scales collected and advances stage
+if ( GetStage SQ09 >= 10 ) && ( GetStage SQ09 <= 90 )
+
+	if ( ScaleCount == 1 )
+		setstage SQ09 15
+	endif
+
+	if ( ScaleCount == 2 )
+		setstage SQ09 20
+	endif
+
+	if ( ScaleCount == 3 )
+		setstage SQ09 25
+	endif
+
+	if ( ScaleCount == 4 )
+		setstage SQ09 30
+	endif
+	
+	if ( ScaleCount == 5 )
+		setstage SQ09 35
+	endif
+
+	if ( ScaleCount == 6 )
+		setstage SQ09 40
+	endif
+
+	if ( ScaleCount == 7 )
+		setstage SQ09 45
+	endif
+
+	if ( ScaleCount == 8 )
+		setstage SQ09 50
+	endif
+
+	if ( ScaleCount == 9 )
+		setstage SQ09 55
+	endif
+
+	if ( ScaleCount == 10 )
+		setstage SQ09 60
+	endif
+
+	if ( ScaleCount == 11 )
+		setstage SQ09 65
+	endif
+
+	if ( ScaleCount == 12 )
+			setstage SQ09 90
+	endif
+endif
+
+;Disables SlaughterfishScales as a quest object and activates slaughterfish spawners 
+if ( GetStage SQ09 >= 100 ) && ( SQ09Complete != 1 )
+	SetQuestObject SQ09SlaughterfishScales 0
+	SQ09SlaughterfishTarget01.enable
+	SQ09SlaughterfishTarget06.enable
+	SQ09SlaughterfishTarget12.enable
+	set SQ09Complete to 1
+endif
+
+if ( GetStage SQ09 >=10 ) && ( GetStage SQ09 < 100 ) && ( SQ09Complete != 1 )
+	if ( AelwinMerowaldRef.GetDead == 1 )
+		setstage SQ09 200
+		set SQ09Complete to 1
+	endif
+endif
+
+end

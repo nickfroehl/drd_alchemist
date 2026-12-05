@@ -1,0 +1,30 @@
+Scriptname ArenaExteriorDoorScript
+
+Short GateOpen
+
+ 
+Begin OnActivate
+
+if IsActionRef player == 1
+;this gives a pop-up message on the exterior Arena door when the is unauthorized to enter
+If ArenaSpectator.ReadyMatch == 0
+	MessageBox "You must bet on a match in order to enter the Arena. Speak with the Arena Gatekeeper between 9:00 a.m. and 9:00 p.m. to gain entrance. "
+endif
+
+If ArenaSpectator.ReadyMatch == 1	
+	Activate	 
+endif
+
+elseif ArenaSpectator.DoorLock == 0
+	; NPCs activate the door normally
+	Activate
+endif
+
+End
+
+ 
+ 
+
+ 
+
+ 

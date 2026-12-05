@@ -1,0 +1,34 @@
+scn MQ06AcolyteScript
+
+short looking
+short lastCount			; so they don't repeat themselves
+
+begin onStartCombat player
+	setstage MQ06 46
+end
+
+Begin OnHit player
+	setstage MQ06 46
+End
+
+Begin OnAlarm 3, player
+	setstage MQ06 46
+End
+
+Begin OnAlarm 1, player
+	setstage MQ06 46
+End
+
+begin gamemode
+
+	if getstage MQ06 < 51
+		if ( lastCount < MQ06.mankarSpeech && MQ06.speaker == 2  )
+			; time to talk (but don't set timer, since Ruma is the "master NPC" of this part
+			SayTo MankarCamoranRef MQ06MankarSpeech
+			set lastCount to MQ06.mankarSpeech
+		endif
+	endif
+
+end
+
+

@@ -1,0 +1,15 @@
+ScriptName MG18MannimarcoSpellScript1
+
+
+ref self
+
+Begin ScriptEffectStart
+
+set self to GetSelf
+
+if ( Self.GetisReference Player == 1 )
+	DisablePlayerControls
+endif
+
+
+End

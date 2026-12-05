@@ -1,0 +1,55 @@
+scn drdHandlerPotionApply
+
+ref magicItem
+ref caster
+
+short iPoisonCounter
+ref casterWeapon
+
+array_var iter
+int code
+int index
+
+Begin Function { magicItem, caster }
+	if GetMIType magicItem != 3			;Only potions
+		return
+	endif
+	PrintD "DRD: " + $magicItem + " is appiled to " + $GetSelf
+	ForEach iter <- GetActiveEffectCodes
+		Let index := iter->key
+		Let code := iter->value
+
+		if GetNthAEMagicItem index != magicItem || IsNthAEApplied index
+			continue
+		else
+			if GetNthAEIndex index > 0
+				break
+			endif
+
+			if IsPoison magicItem
+				if caster.GetAVSkillMasteryLevel Alchemy > 0 && caster != 0
+					Let casterWeapon := caster.GetEquippedObject 16
+					if IsFormValid casterWeapon == 0
+						break
+					endif
+					if GetWeaponType casterWeapon == 5
+						break
+					endif
+					Let iPoisonCounter := Call drdFnGetPoisonCounter caster casterWeapon
+					if iPoisonCounter == 0
+						ar_Append drd.aPoisonsStored (ar_Map "actor"::caster "weapon"::casterWeapon "poison"::magicItem "count"::1)
+						PrintD "DRD: poison counter for " + $caster + "'s weapon " + $casterWeapon + " saved as 1 (first hit)"
+					endif
+					if iPoisonCounter > 0
+						Let iPoisonCounter += 1
+						if iPoisonCounter < Call drdFnGetMaxPoisonHits caster
+							Call drdFnSetPoisonCounter caster casterWeapon iPoisonCounter
+						else
+							Call drdFnErasePoisonCounter caster casterWeapon
+						endif
+					endif
+				endif
+			endif
+		endif
+	loop
+End

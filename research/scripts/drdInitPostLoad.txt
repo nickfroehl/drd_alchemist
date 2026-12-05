@@ -1,0 +1,192 @@
+scn drdInitPostLoad
+
+ref rTemp
+
+ref rPotion
+array_var iter
+int code
+int ModIndex
+
+begin Function { }
+	SetDebugMode drd.bDebug
+	if GetGameRestarted
+		SetEventHandler "OnMagicEffectHit" drdHandlerEffectCUPO "second"::"CUPO"
+		SetEventHandler "OnDrinkPotion" drdHandlerPotionDrink "first"::PlayerRef
+		SetEventHandler "OnEatIngredient" drdHandlerEatIngredient "first"::PlayerRef
+		SetEventHandler "OnMagicApply" drdHandlerPotionApply
+		SetEventHandler "OnRelease"	drdHandlerRelease
+		SetEventHandler "OnActivate" drdHandlerActivate "second"::PlayerRef
+		SetEventHandler "OnCreatePotion" drdHandlerPotionCreate
+		if IsModLoaded "Gather Ye Rosebuds.esp"
+			Let rTemp := GetFormFromMod "Gather Ye Rosebuds.esp" 006EE8
+			SetEventHandler "OnActivate" drdHandlerActivate "second"::rTemp
+		endif
+		if IsModLoaded "Area Harvest.esp"
+			Let rTemp := GetFormFromMod "Area Harvest.esp" 002352
+			SetEventHandler "OnActivate" drdHandlerActivate "second"::rTemp
+		endif
+		if IsModLoaded "Harvest Whilst Waiting.esp"
+			Let rTemp := GetFormFromMod "Harvest Whilst Waiting.esp" 0015AA
+			SetEventHandler "OnActivate" drdHandlerActivate "second"::rTemp
+		endif
+		if IsModLoaded "LINK.esp"
+			SetEventHandler "OnSettingsUpdated" drdInitLINK
+		endif
+		Let rTemp := drdHandlerInventoryOpen
+		SetMenuEventHandler "OnOpen" rTemp 1002
+		Let rTemp := drdHandlerAlchemyOpen
+		SetMenuEventHandler "OnOpen" rTemp 1040
+		Let rTemp := drdHandlerAlchemyClose
+		SetMenuEventHandler "OnClose" rTemp 1040
+		Let rTemp := drdHandlerIngSelectClose
+		SetMenuEventHandler "OnClose" rTemp 1035
+		Let rTemp := drdHandlerIngSelectOpen
+		SetMenuEventHandler "OnOpen" rTemp 1035
+		Let rTemp := drdHandlerAlchemyClick
+		SetMenuEventHandler "OnClick" rTemp 1040; 2
+		;SetMenuEventHandler "OnClick" rTemp 1040 2001
+		;SetMenuEventHandler "OnClick" rTemp 1040 2002
+		Let rTemp := drdHandlerIngSelectMouseover
+		SetMenuEventHandler "OnMouseover" rTemp 1002
+		SetMenuEventHandler "OnMouseover" rTemp 1008
+		SetMenuEventHandler "OnMouseover" rTemp 1035
+
+		SetStringGameSettingEX "sAttributeDescEndurance|Affects how much Fatigue you have, your Health, how many potions you can drink at once, and how much your Health will increase when you sleep and raise levels. Governs the skills of Block, Armorer, and Heavy Armor."
+
+		SetIsFood 1 HouseServantMead
+		SetIsFood 1 HumanBlood
+		SetIsFood 1 SQ08ShadowbanishWine
+		SetIsFood 1 PotionCyrodiilicBrandy
+
+		Call drdInitIngredientRebalance
+
+		;SetNGS fPotionGoldValueMult 0.25
+		SetNGS fPotionMortPestleMult 0.15
+		SetNGS fPotionT1MagMult 3
+		SetNGS fPotionT1AleMagMult 0
+		SetNGS fPotionT1AleDurMult -0.025
+		SetNGS fPotionT1CalMagMult 0.0075
+		SetNGS fPotionT1CalDurMult 0
+		SetNGS fPotionT1RetMagMult 0
+		SetNGS fPotionT1RetDurMult 0.02
+		SetNGS fPotionT2CalDurMult 0
+		SetNGS fPotionT2RetDurMult 0.025
+		SetNGS fPotionT2AleDurMult -0.015
+		SetNGS fPotionT3CalMagMult 0.01
+		SetNGS fPotionT3RetMagMult 0
+		SetNGS fPotionT3AleMagMult -0.02
+
+		ForEach iter <- GetLoadedTypeArray 40
+			Let rPotion := iter->value
+			if IsClonedForm rPotion
+				SetWeight fCustomPotionWeight rPotion
+				continue
+			endif
+			Let ModIndex := GetSourceModIndex rPotion
+			if eval (GetModelPath rPotion) == "Clutter\Potions\Potion01.nif" || (GetModelPath rPotion) == "Clutter\Potions\PotionPoison.nif"
+				if IsModLoaded "Av Latta Magicka.esm"
+					Let rTemp := GetFormFromMod "Av Latta Magicka.esm" 035293
+					Let code := Call rTemp rPotion
+				else
+					Let code := Call drdFnGetMILongestEffectIndex rPotion
+				endif
+				Let code := GetNthEICode rPotion code
+				if GetMESchoolC code == 0
+					SetModelPath "Clutter\Potions\PotionAlteration.nif" rPotion
+					PrintD "DRD: set potion bottle model to Alteration on " + $rPotion + " potion " + " from " + $GetNthModName ModIndex
+				elseif GetMESchoolC code == 1
+					SetModelPath "Clutter\Potions\PotionConjuration.nif" rPotion
+					PrintD "DRD: set potion bottle model to Conjuration on " + $rPotion + " potion " + " from " + $GetNthModName ModIndex
+				elseif GetMESchoolC code == 2
+					SetModelPath "Clutter\Potions\PotionDestruction.nif" rPotion
+					PrintD "DRD: set potion bottle model to Destruction on " + $rPotion + " potion " + " from " + $GetNthModName ModIndex
+				elseif GetMESchoolC code == 3
+					SetModelPath "Clutter\Potions\PotionIllusion.nif" rPotion
+					PrintD "DRD: set potion bottle model to Illusion on " + $rPotion + " potion " + " from " + $GetNthModName ModIndex
+				elseif GetMESchoolC code == 4
+					SetModelPath "Clutter\Potions\PotionMysticism.nif" rPotion
+					PrintD "DRD: set potion bottle model to Mysticism on " + $rPotion + " potion " + " from " + $GetNthModName ModIndex
+				elseif GetMESchoolC code == 5
+					SetModelPath "Clutter\Potions\PotionRestoration.nif" rPotion
+					PrintD "DRD: set potion bottle model to Restoration on " + $rPotion + " potion " + " from " + $GetNthModName ModIndex
+				endif
+			endif
+		loop
+	endif
+
+	if drd.NoSkyrimAlchemy
+		SetDescription "Your stained fingers attest to your diligence in mixing potions and learning their secrets. Create potions and gain benefits from alchemical ingredients more effectively." SkillAlchemy
+		SetDescription "As an Apprentice of Alchemy, you can now identify the first two of ingredient's effects and create potions from up to three ingredients. Poisons on your weapons last for one additional hit." SkillAlchemy 0
+		SetDescription "As a Journeyman of Alchemy, you can now identify the first three of ingredient's effects and create potions from up to four ingredients. You can also gather twice as many ingredients when harvesting." SkillAlchemy 1
+		SetDescription "As an Expert of Alchemy, you can now identify all of ingredient's effects and all negative effects will be removed from created potions. Poisons on your weapons last for one additional hit." SkillAlchemy 2
+		SetDescription "You are now a Master of Alchemy and can create twice as many potions from the same ingredients. Additionally, you can create a potion from a single ingredient's first effect." SkillAlchemy 3
+		SetNGS iWortcraftMaxEffectsNovice 1
+		SetNGS iWortcraftMaxEffectsApprentice 2
+		SetNGS iWortcraftMaxEffectsJourneyman 3
+	else
+		SetDescription "Your stained fingers attest to your diligence in mixing potions and learning their secrets. Create potions and gain benefits from alchemical ingredients more effectively." SkillAlchemy
+		SetDescription "As an Apprentice of Alchemy, you can now create potions from up to three ingredients. Poisons on your weapons last for one additional hit." SkillAlchemy 0
+		SetDescription "As a Journeyman of Alchemy, you can now create potions from up to four ingredients, and eating an inredient reveals its first two effects. You can also gather twice as many ingredients when harvesting." SkillAlchemy 1
+		SetDescription "As an Expert of Alchemy, all negative effects will be removed from created potions, and eating an inredient reveals its first three effects. Poisons on your weapons last for one additional hit." SkillAlchemy 2
+		SetDescription "You are now a Master of Alchemy and can create twice as many potions from the same ingredients and eating an ingredient reveals all its effects. Additionally, you can create a potion from a single ingredient's first effect." SkillAlchemy 3
+		SetNGS iWortcraftMaxEffectsNovice 4
+		SetNGS iWortcraftMaxEffectsApprentice 4
+		SetNGS iWortcraftMaxEffectsJourneyman 4
+	endif
+
+	;Ingredient ignore list
+	if eval (ar_Size drd.aIngredientIgnoreList) == -1
+		Let drd.aIngredientIgnoreList := ar_Construct Array
+	endif
+	if eval (ar_Find MS39Nirnroot drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList MS39Nirnroot
+	endif
+	if eval (ar_Find SE38Item1 drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList SE38Item1
+	endif
+	if eval (ar_Find SE38Item2 drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList SE38Item2
+	endif
+	if eval (ar_Find SE38Item12 drd.aIngredientIgnoreList) == -99999
+		ar_Append drd.aIngredientIgnoreList SE38Item12
+	endif
+	if IsModLoaded "Morrowind_ob.esm"
+		Call drdFnCompatibilityMorroblivion
+	endif
+	if IsModLoaded "Reedstand.esp"
+		Call drdFnCompatibilityReedstand
+	endif
+
+	if eval (ar_Size drd.aPoisonsStored) == -1
+		Let drd.aPoisonsStored := ar_Construct Array
+	endif
+
+	if eval (ar_Size drd.aIngEffect1Known) == -1
+		Let drd.aIngEffect1Known := ar_Construct Array
+		Let drd.aIngEffect2Known := ar_Construct Array
+		Let drd.aIngEffect3Known := ar_Construct Array
+		Let drd.aIngEffect4Known := ar_Construct Array
+	endif
+
+	if eval (ar_Size drd.aIndexesRemoved) == -1
+		Let drd.aIndexesRemoved := ar_Construct Array
+	endif
+
+	if FileExists "menus\prefabs\darn\magic_config.xml" ;DarNified UI
+		Let drd.sMagicPopupPath := "magicpop_fake_background\magicpop_background"
+		Let drd.NUI := 0
+	elseif FileExists "menus\prefabs\NorthernUI\bottom_bar.xml"
+		Let drd.sMagicPopupPath := "magicpop_fake_background\magicpop_background"
+		Let drd.NUI := 1
+	else
+		Let drd.sMagicPopupPath := "magicpop_background"
+		Let drd.NUI := 0
+	endif
+	Let drd.sUnknownEffect := GetStringGameSetting sMiscUnknownEffect
+
+	Let drd.PotionMax := Call drdFnGetMaxActorPotions PlayerRef
+	Let drd.PotionCur := Call drdFnGetNumActorPotions PlayerRef
+	Call drdFnSetCanDrinkPotion
+
+	Let drd.fQuestDelayTime := 0.05
+end

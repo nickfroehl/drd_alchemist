@@ -1,0 +1,18 @@
+scn FanacasTrigPressurePlate01SCRIPT
+
+short activated
+ref mySelf
+
+begin gameMode
+
+	if activated == 0
+		if getDistance player < 64
+			set mySelf to getSelf
+			FanacasGate01REF.activate mySelf 1
+			FanacasGate02REF.activate mySelf 1
+			set activated to 1
+			playgroup forward 0
+		endif
+	endif
+
+end

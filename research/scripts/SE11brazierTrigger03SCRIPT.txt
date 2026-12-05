@@ -1,0 +1,42 @@
+scn SE11brazierTrigger03SCRIPT
+
+float timer
+
+begin onTrigger
+
+	if SE11.c2aFlameDoOnce != 1
+		if getDisabled == 0
+			if isActionRef SE11c2aTorchWidgetREF == 1
+				SE11c2aFlameMarker03.enable									; not happy, but parenting doesn't seem to work
+				set SE11.c2aFlameStatus to (SE11.c2aFlameStatus + 1)	; increment status counter in SE11QuestScript
+				cast SE11c2aTimerSpell03 player									; Just provides player an on-screen timer icon
+				set timer to 10
+				disable
+			endif
+		endif
+	endif
+
+end
+
+begin gameMode
+
+	if SE11.c2aFlameDoOnce != 1
+		if SE11.c2aFlameStatus >= 3
+			SE11c2aPuzzleChestREF.unlock										; unlock widget chest
+			set SE11.c2aFlameDoOnce to 1
+		endif
+	endif
+
+	if SE11.c2aFlameDoOnce != 1
+		if timer <= 0 && getDisabled == 1
+			SE11c2aFlameMarker03.disable										; have to use specifics.  Blah.
+			set SE11.c2aFlameStatus to (SE11.c2aFlameStatus - 1)			; decrement status counter
+			enable																		; turn trigger back on
+		endif
+	endif
+	
+	if timer >= 0
+		set timer to (timer - getSecondsPassed)
+	endif
+
+end

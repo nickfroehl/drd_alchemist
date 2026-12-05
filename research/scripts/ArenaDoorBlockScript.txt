@@ -1,0 +1,15 @@
+Scriptname ArenaDoorBlockScript
+
+Begin OnActivate
+
+if IsActionRef player == 1
+	;Unlock
+	Activate Player
+	OwynICArenaRef.MoveToMarker ICArenaOwynStand
+	YsabelRef.MoveTo YsabelStool
+	player.SCAOnactor
+	;Lock 100
+endif
+
+
+End

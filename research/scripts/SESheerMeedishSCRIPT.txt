@@ -1,0 +1,7 @@
+scn SESheerMeedishSCRIPT
+
+begin OnDeath
+	SETombstoneSheerMeedishREF.enable
+end
+
+

@@ -1,0 +1,23 @@
+Scriptname DABoethiaExitPortal
+
+Short button
+
+Begin OnActivate
+
+if IsActionRef player == 1
+	messagebox "Will you return to the world of men and claim your prize?" "Yes." "First I must claim the spoils from the fallen."
+endif
+
+end
+
+begin gamemode
+
+set button to getbuttonpressed
+
+if button == 0
+	player.moveto BoethiaShrineMarker
+elseif button == 1
+	message "Then return when you are ready."
+endif
+
+end

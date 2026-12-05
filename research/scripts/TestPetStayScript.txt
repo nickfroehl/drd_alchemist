@@ -1,0 +1,10 @@
+ScriptName TestPetStayScript
+
+BEGIN ScriptEffectStart
+
+	TestSkeletalHoundRef.StopCombat
+	Set TestSkeletalHoundRef.stay to 1
+	Set TestSkeletalHoundRef.follow to 0
+	TestSkeletalHoundRef.evp
+
+END

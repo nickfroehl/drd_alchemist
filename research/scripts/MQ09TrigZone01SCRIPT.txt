@@ -1,0 +1,34 @@
+scn MQ09TrigZone01SCRIPT
+
+short pcSpeed
+float timer
+
+begin onTrigger player
+	if timer <= 0
+		cast MQ09DrainWillpower player
+		set timer to 15
+
+		;This section will choose the trap spell based on the PC's speed
+		set pcSpeed to player.getbaseav speed
+		if pcSpeed >= 90
+			cast MQ09DrainSpeed5 player
+		elseif pcSpeed >= 70
+			cast MQ09DrainSpeed4 player
+		elseif pcSpeed >= 50
+			cast MQ09DrainSpeed3 player
+		elseif pcSpeed >= 30
+			cast MQ09DrainSpeed2 player
+		else
+			cast MQ09DrainSpeed1 player
+		endif
+	endif
+
+end
+
+begin gamemode
+
+	if timer > 0
+		set timer to timer - getsecondspassed
+	endif
+
+end

@@ -1,0 +1,25 @@
+scriptName CGGoblinTrap01SCRIPT
+
+short triggered
+float timer
+ref self
+
+begin gameMode
+	
+	if triggered == 0
+		set self to getself
+		playgroup forward 1
+		set triggered to 1
+		set timer to 1
+	elseif triggered == 1 && timer <= 0		
+		set triggered to 2
+	endif
+
+	if timer > 0
+		set timer to timer - getSecondsPassed
+	endif
+
+end
+
+
+	

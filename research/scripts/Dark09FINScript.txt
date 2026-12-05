@@ -1,0 +1,12 @@
+Scriptname Dark09FINScript
+
+short orders
+
+Begin GameMode
+
+if orders == 1
+	SetStage Dark09RetirementFin 30
+	set orders to 2
+endif
+
+End

@@ -1,0 +1,8 @@
+ScriptName CheydinhalPrisonDoorScript
+
+Begin GameMode
+	Set NQDGuard.CheydinhalDoorOpen to 0
+	If GetLocked == 0
+		Set NQDGuard.CheydinhalDoorOpen to 1	
+	EndIf
+End

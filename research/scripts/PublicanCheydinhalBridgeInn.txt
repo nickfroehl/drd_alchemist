@@ -1,0 +1,69 @@
+Scriptname Publican_CheydinhalBridgeInn
+
+;CellName: CheydinhalBridgeInn
+;Publican: MarianaAncharia
+;Room: Only room upstairs
+;Door Ref: CheydinhalBridgeRentDoor
+
+
+
+short rent
+short rentday
+short rentmonth
+short cleanup
+short setup
+
+float renthour
+
+begin gamemode
+
+
+if ( rent == 1 )
+	
+	if ( setup == 0 )
+		set rentday to GameDay
+		set rentmonth to GameMonth
+		set renthour to GameHour
+		set setup to 1
+		CheydinhalBridgeRentDoor.unlock	
+		CheydinhalBridgeRentBed.SetOwnership
+
+	else
+	
+		if ( GameDay > rentday )
+			if ( renthour >= 23 )
+				if ( GameDay > ( rentday + 1 ) )
+					set cleanup to 1
+				endif
+			elseif ( GameHour > ( renthour + 1 ) )
+				set cleanup to 1
+			endif
+		elseif ( GameMonth != rentmonth )
+			set cleanup to 1
+		endif
+	endif
+
+	If ( Player.GetinCell CheydinhalBridgeInn == 0 )
+		if ( Cleanup == 1 )
+			set Cleanup to 2
+		endif
+	endif
+
+	if ( Cleanup == 2 )
+
+			set rent to 0 
+			set setup to 0
+			set rentday to 0
+			set rentmonth to 0
+			set cleanup to 0
+			set CheydinhalBridgeInnTriggerRef.doonce to 0
+			CheydinhalBridgeRentDoor.SetOpenState 0
+			CheydinhalBridgeRentDoor.lock 30
+			CheydinhalBridgeRentBed.SetOwnership MarianaAncharia
+		endif
+	endif
+endif
+
+
+End
+

@@ -1,0 +1,16 @@
+scn SE03DisablePathTriggerSCRIPT
+
+short triggered
+
+
+begin onActivate
+
+	if triggered == 0 && isActionRef player == 0
+		disableLinkedPathPoints
+		set triggered to 1
+	elseif triggered == 1 && isActionRef player == 0
+		enableLinkedPathPoints
+		set triggered to 0
+	endif
+
+end

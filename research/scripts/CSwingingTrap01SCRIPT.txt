@@ -1,0 +1,23 @@
+scn CSwingingTrap01SCRIPT
+
+short activated
+
+float fTrapDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin OnActivate
+
+	if activated == 0
+		playgroup unequip 1
+		set fTrapDamage to 10
+		set fTrapPushBack to 1000
+		set fTrapMinVelocity to 20
+		set bTrapContinuous to 0
+		set activated to 1
+	elseif activated == 1
+		trapUpdate
+	endif
+
+end

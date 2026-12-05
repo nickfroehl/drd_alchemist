@@ -1,0 +1,64 @@
+scriptname SECiirtaScript
+
+short 	DoOnce			;Control variable
+short	DoOnce2			;Control variable
+
+;BEGIN OnActivate
+;Message for player to get Ciirta's eye
+;
+;	if ( GetStageDone SE11 191 == 0 )
+;		if ( getDead == 1 ) && ( doOnce == 0 )
+;			message "You carefully cut out Ciirta's eye."	
+;			player.addItem SE11CiirtasGreenEye 1
+;			set SE11.PlayerGotEye to 1
+;			setStage SE11 191
+;			set DoOnce to 1
+;
+;			else
+;				activate
+;		endif 
+;	else
+;		activate
+;	endif
+;	
+;END
+
+BEGIN GameMode
+
+	if ( SE11.TraitorsRunToCiirta == 1 )
+		if ( DoOnce2 == 0 )
+			evp
+			set DoOnce2 to 1
+		endif
+	endif
+
+;Controls disposition for robes
+
+	if ( GetInSameCell Player == 1 )
+		if ( SE11.IsDisguised == 0 )
+			ModDisposition Player -200
+		endif
+	endif
+
+END
+
+BEGIN OnDeath
+;Sets quest stage on Ciirta's death
+
+	if ( GetStageDone SE11 191 == 0 )
+		setstage SE11 140
+		additem SE11CiirtasBlueEye 1
+	endif
+
+	set SE11.CiirtaBetrayalBegin to 0
+	set SE11.CiirtaDaggersGive to 0						
+	set SE11.TraitorsRunToCiirta to 0						
+	set SE11.CiirtaBetrayalScene to 0	
+
+END
+
+BEGIN OnStartCombat
+
+	SayTo Player SE11CiirtaStartCombat
+
+END

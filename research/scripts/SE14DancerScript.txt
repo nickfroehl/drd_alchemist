@@ -1,0 +1,86 @@
+scn SE14DancerScript
+
+;this script will handle the movement and actions of the summonable dancers
+
+short moveVAR 	;a variable to track the position and state of the dancer
+float timer
+short idleVAR		;a variable to track idles
+
+Begin GameMode
+
+if ( SE14.getdancers == 1 ) && ( moveVAR == 0 ) ;tells dancer to start process
+	set moveVAR to 1
+	evp
+endif 
+
+if ( moveVAR == 2 ) &&  ( SE14.bownow == 1 )		;makes dancer bow before dancing
+	pickidle
+	set timer to ( timer + GetSecondsPassed )
+	if ( timer >= 4 )
+		set SE14.bownow to 0
+		set moveVAR to 3
+		set timer to 0
+	endif
+endif
+
+if ( moveVAR == 3 )				;makes dancer dance after bowing
+	set SE14.dancenow to 1
+	set moveVAR to 4
+endif
+
+if ( moveVAR == 4 )									;makes dancer dance for 30 seconds
+	set timer to ( timer + GetSecondsPassed )
+	if ( timer >= 2 ) && ( idleVAR == 0 )
+		evp
+		pickidle
+		set idleVAR to 1
+	elseif ( timer >= 34 )
+		set timer to 0
+		set moveVAR to 5
+		set idleVAR to 0
+	endif
+endif
+
+if ( moveVAR == 5 )				;gets dancer ready to bow before leaving
+	set SE14.dancenow to 0
+	set SE14.bownow to 1
+	set moveVAR to 6
+endif
+
+if ( moveVAR == 6 )				;makes dancer bow before leaving
+	Look SESheogorathThroneREF
+	pickidle
+	set timer to ( timer + GetSecondsPassed )
+	if ( timer >= 4 )
+		set moveVAR to 7
+		set SE14.bownow to 0
+		set timer to 0
+	endif
+endif
+
+if ( moveVAR == 7 )				;sends dancer back to original spot
+	set SE14.GetDancers to -1
+	evp
+	set moveVAR to 8
+	StopLook
+endif
+
+End
+
+Begin OnPackageDone SE14DancerMove					;checks when dancer is at marker, gets them ready to bow
+
+if ( moveVar == 1 )	
+	Look Player
+	set SE14.bownow to 1
+	set moveVar to 2
+endif
+
+End
+
+Begin OnPackageDone SE14DancerMoveAway			;resets variables when dancer is back at original spot
+
+set moveVAR to 0
+set SE14.GetDancers to 0
+StopLook
+
+End

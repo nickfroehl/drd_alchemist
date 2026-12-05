@@ -1,0 +1,52 @@
+scn drdFnCalculateT1EffectMag
+
+int code
+ref rMort
+ref rAle
+ref rCal
+ref rRet
+short bPoison
+
+float result
+float effectCost
+float baseMult
+
+begin Function { code, rMort, rRet, rAle, rCal, bPoison }
+	Let effectCost := GetMEBaseCostC code
+	if effectCost == 0
+		SetFunctionValue 1
+		return
+	endif
+
+	Let result := (drd.AlchemySkill + (GetQuality rMort * GetGS fPotionMortPestleMult))
+	Let result /= (effectCost / GetGS fPotionT1MagMult)
+	Let result := result ^ (1 / (1 + GetGS fMagicCostScale))				;Base Magnitude
+
+	Let baseMult := 1
+	if IsFormValid rCal
+		Let baseMult += GetQuality rCal * GetGS fPotionT1CalMagMult			;Calcinator Effect
+	endif
+	if IsFormValid rRet
+		if IsMEHostileC code == 0
+			Let baseMult += GetQuality rRet * GetGS fPotionT1RetMagMult		;Retort Effect
+		endif
+	endif
+	if IsFormValid rAle
+		if IsMEHostileC code
+			if bPoison
+				Let baseMult -= GetQuality rAle * GetGS fPotionT1AleMagMult
+			else
+				Let baseMult += GetQuality rAle * GetGS fPotionT1AleMagMult
+			endif
+		endif
+	endif
+	
+	Let result *= baseMult
+	Let result *= fCustomPotionMagMult
+	Let result := Call drdFnRoundValue result 1
+	
+	if result < 1
+		Let result := 1
+	endif
+	SetFunctionValue result
+end

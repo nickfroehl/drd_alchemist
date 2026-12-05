@@ -1,0 +1,48 @@
+
+scn MS08FortGriefIslandSwitchOutdoorScript
+
+ref myParent
+ref mySelf
+short open
+short init
+
+short Busy
+
+begin OnActivate
+	
+if Busy == 0 && open == 0
+	playgroup forward 0
+	myparent.activate MySelf 1
+	set Busy to 1
+	set open to 1
+	if ( IsActionRef Player == 1 )
+		message "You have activated the gate to Fort Grief."
+	endif
+elseif Busy == 0 && open == 1
+	playgroup backward 0
+	myparent.activate MySelf 1
+	set Busy to 1
+	set open to 0
+	if ( IsActionRef Player == 1 )
+		message "You have activated the gate to Fort Grief."
+	endif
+else
+	if ( IsActionRef Player == 1 )
+		message "You may not use this switch at this time."
+	endif
+endif
+
+end
+
+begin Gamemode
+
+	if init == 0
+		set myParent to GetParentRef
+		set mySelf to getSelf
+		set init to 1
+	endif
+
+	if IsAnimPlaying == 0
+		set Busy to 0	
+	endif
+end

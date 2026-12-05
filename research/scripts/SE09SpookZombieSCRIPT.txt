@@ -1,0 +1,18 @@
+scn SE09SpookZombieSCRIPT
+
+ref myParent														; Parent object of the trigger is corpse
+
+short BaseFatigue													; We'll store our parent fatigue max
+
+short Offset															; Use this Variable to tweak Leveling!!!
+
+begin onTrigger player
+
+	set myParent to getParentRef
+	set BaseFatigue to 200                                               ;myParent.getBaseAV fatigue
+	myParent.forceAV fatigue BaseFatigue			          ; Restore Full Fatigue
+	
+	
+	Disable															; Disable this Trigger
+
+end

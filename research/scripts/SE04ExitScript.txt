@@ -1,0 +1,15 @@
+scn SE04ExitScript
+
+;If I point a QT at Thadon while in XPDunrootBurrow05, even after unlocking the door
+;in stage 60, it routes the player all the way through the dungeon again
+;So we point to this door instead, then update a blank journal stage to 65
+;Then the QT points to Thadon with a condition of Stage = 65
+
+Begin OnActivate
+	if getStage SE04 == 60
+		setStage SE04 65
+	endif
+
+	activate
+
+End

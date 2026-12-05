@@ -1,0 +1,15 @@
+ScriptName SapStorageTank02Script
+
+short activated
+short tankdrain
+
+begin gameMode
+	
+	if SapPump01.activated == 1 && SapPump02.activated == 1 && tankdrain == 0	
+		playgroup forward, 1	
+		set tankdrain to 1
+
+
+	endif
+
+end

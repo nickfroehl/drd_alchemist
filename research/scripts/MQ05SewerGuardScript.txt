@@ -1,0 +1,47 @@
+scn MQ05SewerGuardScript
+
+ref backupRef
+short doOnce
+
+begin OnDeath
+	if getdeadcount MQ05MythicDawnGuard01 > 0 && getdeadcount MQ05MythicDawnGuard02 > 0 && RavenRef.getdead == 1 && BaurusRef.getdead == 0
+		BaurusRef.SayTo player HELLO
+	endif
+end
+
+begin gamemode
+	if doOnce == 0 && getStage MQ05 == 80	
+		set backupRef to MQ05.backupRef
+	endif
+
+	if backupRef > 0 
+		if getstage MQ05 >= 79 && getstage MQ05 < 85 && GetDetected backupRef > 0
+			sayTo RavenRef MQ05RavenSpeech
+			set MQ05.speaker to 3
+			setstage MQ05 85
+		endif
+	endif
+end
+
+Begin OnHit
+	if getstagedone MQ05, 85 == 0
+		set MQ05.speaker to 4
+		setstage MQ05 85
+	endif
+End
+
+Begin OnAlarm 3, player
+	if getstagedone MQ05, 85 == 0
+		set MQ05.speaker to 4
+		setstage MQ05 85
+	endif
+End
+
+Begin OnAlarm 1, player
+	if getstagedone MQ05, 85 == 0
+		set MQ05.speaker to 4
+		setstage MQ05 85
+	endif
+End
+
+

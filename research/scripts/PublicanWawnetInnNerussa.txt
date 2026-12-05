@@ -1,0 +1,62 @@
+Scriptname Publican_WawnetInnNerussa
+
+;CellName: WawnetInnTavern
+;Publican: Nerussa
+;Room: upstairs, last door on the right
+;Door Ref: WawnetInnRentDoor
+
+
+
+short rent
+short rentday
+short rentmonth
+short cleanup
+short setup
+
+
+
+begin gamemode
+
+
+if ( rent == 1 )
+	
+	if ( setup == 0 )
+		set rentday to GameDay
+		set rentmonth to GameMonth
+		set setup to 1
+		WawnetInnRentDoor.unlock	
+		WawnetInnRentBed.SetOwnership
+
+	else
+	
+		if ( GameDay != rentday )
+			set cleanup to 1
+		elseif ( GameMonth != rentmonth )
+			set cleanup to 1
+		endif
+	endif
+
+	if ( Player.GetInCell WawnetInnTavern == 0 )
+		if ( Cleanup == 1 )
+			set Cleanup to 2
+		endif
+	endif
+
+	if ( Cleanup == 2 )
+		
+		set rent to 0 
+		set setup to 0
+		set rentday to 0
+		set rentmonth to 0
+		set cleanup to 0
+		WawnetInnRentDoor.SetOpenState 0
+		WawnetInnRentDoor.lock 30
+		WawnetInnRentBed.SetOwnership Nerussa
+	endif
+endif
+
+
+
+End
+
+

@@ -1,0 +1,14 @@
+scn CGTrigZoneEmperorBirthsignSCRIPT
+
+; Activates linked Parent object once
+
+short triggered
+
+begin onTrigger player
+
+	if triggered == 0
+		set charactergen.inAmbushBRoom to 1
+		set triggered to 1
+	endif
+
+end

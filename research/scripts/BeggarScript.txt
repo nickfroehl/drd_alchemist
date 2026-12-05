@@ -1,0 +1,13 @@
+ScriptName BeggarScript
+
+
+;This script updates a variable in TandilweScript if a beggar is killed during quest TrainingSpeechcraft
+
+Begin OnDeath
+
+if ( GetStage TrainingSpeechcraft == 20 )
+	set TandilweRef.BeggarKilled to ( TandilweRef.BeggarKilled + 1 )
+endif
+
+
+End

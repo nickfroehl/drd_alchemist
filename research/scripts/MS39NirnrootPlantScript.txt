@@ -1,0 +1,8 @@
+Scriptname MS39NirnrootPlantScript
+
+begin OnActivate
+	Activate
+	Disable
+endif
+
+end

@@ -1,0 +1,18 @@
+scn SEXiditteArbiterTrapSCRIPT
+
+short doOnce
+
+begin onTrigger player
+
+	if doOnce == 0
+		SEXiditteArbiterREF.stopcombat player
+		SEXiditteArbiterREF.setav aggression 0
+		SEXiditteArbiterREF.addScriptPackage SEXiditteArbiterTrapPKG
+		SEXiditteArbiterREF.evp
+		set doOnce to 1
+	endif
+
+end
+
+		
+		

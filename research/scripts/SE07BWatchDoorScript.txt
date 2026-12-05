@@ -1,0 +1,27 @@
+scn SE07BWatchDoorScript
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+;This block controls Wide-Eye finding the Greenmote Door and the Player's rection by Disabling Player Controls and then Setting a Stage when the if's are satisfied.
+
+
+begin onTrigger player
+
+	if ( GetStage SE07B >= 15 ) && ( GetStage SE07B < 20 )
+		if ( SEWideEyeRef.GetDistance SE07BWEGreenmoteMarker01 < 1100 )
+			if triggered == 0
+				set triggered to 1
+				set target to getParentRef
+				set mySelf to getSelf
+				target.activate mySelf 1
+				DisablePlayerControls
+				SetStage SE07B 18
+			endif
+		endif
+	endif
+
+end

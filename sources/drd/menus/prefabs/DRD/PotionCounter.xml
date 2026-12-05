@@ -1,0 +1,72 @@
+	<image name="potion_counter_icon">
+		<visible>&true;</visible>
+		<depth> 6 </depth>
+		<filename> Menus\Icons\clutter\potions\iconpotion01.dds </filename>
+		<zoom> 
+			<copy src="sibling(inv_money_icon)" trait="zoom" />
+			<div> 2 </div>
+		</zoom>
+		<width>
+			<copy src="sibling(inv_money_icon)" trait="width" />
+		</width>
+		<height>
+			<copy src="sibling(inv_money_icon)" trait="height" />
+		</height>
+		<x> 
+			<copy src="sibling(inv_money_icon)" trait="x" />
+			<sub src="sibling(inv_money_icon)" trait="width" />
+			<sub> 70 </sub>
+		</x>
+		<y> <copy src="sibling(inv_money_icon)" trait="y" /> </y>
+	</image>
+
+	<text name="potion_counter_text">
+		<depth> 6 </depth>
+		<visible> <copy src="sibling(potion_counter_icon)" trait="visible" /> </visible>
+		<string> Cur </string>
+		<font> <copy src="sibling(inv_money_text)" trait="font" /> </font>
+		<red> <copy src="sibling(inv_money_text)" trait="red" /> </red>
+		<green> <copy src="sibling(inv_money_text)" trait="green" /> </green>
+		<blue> <copy src="sibling(inv_money_text)" trait="blue" /> </blue>
+		<alpha> 255 </alpha>
+		<x> 
+			<copy src="sibling(potion_counter_icon)" trait="x" />
+			<add src="sibling(potion_counter_icon)" trait="width" />
+			<add> 5 </add>
+		</x>
+		<y> <copy src="sibling(inv_money_text)" trait="y" /> </y>
+	</text>
+
+	<text name="potion_counter_slash">
+		<depth> 6 </depth>
+		<visible> <copy src="sibling(potion_counter_icon)" trait="visible" /> </visible>
+		<font> <copy src="sibling(inv_money_text)" trait="font" /> </font>
+		<red> <copy src="sibling(inv_money_text)" trait="red" /> </red>
+		<green> <copy src="sibling(inv_money_text)" trait="green" /> </green>
+		<blue> <copy src="sibling(inv_money_text)" trait="blue" /> </blue>
+		<alpha> 255 </alpha>
+		<x>
+			<copy src="sibling(potion_counter_text)" trait="x" />
+			<add src="sibling(potion_counter_text)" trait="width" />
+			<add> 1 </add>
+		</x>
+		<y> <copy src="sibling(inv_money_text)" trait="y" /> </y>
+		<string>/</string>
+	</text>
+
+	<text name="potion_counter_max">
+		<depth> 6 </depth>
+		<visible> <copy src="sibling(potion_counter_icon)" trait="visible" /> </visible>
+		<string> Max </string>
+		<font> <copy src="sibling(inv_money_text)" trait="font" /> </font>
+		<red> <copy src="sibling(inv_money_text)" trait="red" /> </red>
+		<green> <copy src="sibling(inv_money_text)" trait="green" /> </green>
+		<blue> <copy src="sibling(inv_money_text)" trait="blue" /> </blue>
+		<alpha> 255 </alpha>
+		<x>
+			<copy src="sibling(potion_counter_slash)" trait="x" />
+			<add src="sibling(potion_counter_slash)" trait="width" />
+			<add> 1 </add>
+		</x>
+		<y> <copy src="sibling(inv_money_text)" trait="y" /> </y>
+	</text>

@@ -1,0 +1,13 @@
+scn MQ12UndeadInventorySCRIPT
+
+short DoOnce
+
+Begin GameMode
+	if (DoOnce == 0)
+		if GetItemCount MQ12UndeadArmorSpoof == 0
+			AddItem MQ12UndeadArmorSpoof, 1
+		endif
+		set DoOnce to 1
+	endif
+
+End

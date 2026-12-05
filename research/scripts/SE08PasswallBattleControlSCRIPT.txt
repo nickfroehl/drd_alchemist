@@ -1,0 +1,89 @@
+ScriptName SE08PasswallBattleControlSCRIPT
+
+short	BattleActive		;Set to 1 if the battle is currently happening
+short	DoOnce			;Internal control variable
+
+float	Timer				;Variable for timer.
+
+BEGIN GameMode
+
+	if ( GetStage SE08 == 26 ) 
+		if ( DoOnce == 0 )
+			set Timer to 6
+			set DoOnce to 1
+		endif
+
+		if ( DoOnce == 1 )
+			set Timer to ( Timer - GetSecondsPassed )
+
+			if ( Timer <= 0 )
+				set BattleActive to 1
+				set DoOnce to -1
+			endif
+		endif
+	endif
+
+	if ( BattleActive == 1 )
+		;Sets up the variables for the battle
+		if ( SE08.PasswallBattleBegin == 1 ) && ( SE08.PasswallBattleWaveOne != 1 )
+			Set SE08.PasswallBattleWaveOne to 1
+			Set SE08.PasswallInitialBattleDone to -1
+			Set SE08.WaveOneRespawnCount to 0
+			Set SE08.WaveOneKnightDeathCount to 0
+		endif
+
+		;If the player is near Passwall, the scene will be set as complex with pathing still on
+		if ( getDistance Player <= 4000 )
+				setSceneIsComplex 1
+				SetAllReachable 0
+		endif
+
+		;Spawns the first wave of knights
+		if ( SE08.PasswallBattleWaveOne == 1 )
+			if ( SE08.WaveOneRespawnCount == 0 ) && ( SE08.WaveOneRespawns == 0 )
+				SE08PasswallBattleMarker01.PlaceAtMe SE08LL1KnightOfOrderBattle, 1
+				SE08PasswallBattleMarker02.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+				SE08PasswallBattleMarker03.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+
+				SE08KiskellaUdicoRef.Say SE08CommanderBattle01
+				SE08AurigDeshaRef.Say SE08CommanderBattle01
+				Set SE08.WaveOneRespawns to 1
+
+		;Spawns the second wave of knights
+			elseif ( SE08.WaveOneRespawnCount == 3 ) && ( SE08.WaveOneRespawns == 1 )
+				SE08PasswallBattleMarker04.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+				SE08PasswallBattleMarker02.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+				SE08PasswallBattleMarker03.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+
+				SE08KiskellaUdicoRef.Say SE08CommanderBattle02
+				SE08AurigDeshaRef.Say SE08CommanderBattle02
+				Set SE08.WaveOneRespawns to 2
+
+		;Spawns the third wave of knights
+			elseif ( SE08.WaveOneRespawnCount == 6 ) && ( SE08.WaveOneRespawns == 2 )
+				SE08PasswallBattleMarker04.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+				SE08PasswallBattleMarker02.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+				SE08PasswallBattleMarker05.PlaceAtMe SE08LL1KnightOfOrderBattle,1
+
+				SE08KiskellaUdicoRef.Say SE08CommanderBattle03
+				SE08AurigDeshaRef.Say SE08CommanderBattle03
+				Set SE08.WaveOneRespawns to -1
+				Set SE08.WaveOneRespawnCount to -1
+			endif
+		endif
+
+		;Sets variables to complete the battle
+		if ( SE08.WaveOneKnightDeathCount >= 9 )
+			Set SE08.PasswallBattleWaveOne to 0
+			Set SE08.WaveOneComplete to 1
+			Set BattleActive to -1
+		endif
+
+		;Sets the proper stage when the battle is complete
+		if ( SE08.WaveOneComplete == 1 )
+			SetStage SE08 30
+		endif
+		
+	endif	
+
+END

@@ -1,0 +1,10 @@
+scn CGHeavyArmorScript
+
+begin OnAdd player
+	set MQ01.heavyarmor to 1
+end
+
+begin OnEquip player
+	set MQ01.heavyArmorEquip to 1
+end
+

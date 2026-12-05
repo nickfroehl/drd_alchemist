@@ -1,0 +1,25 @@
+scn drdInitIngredientRebalance
+
+begin Function {  }
+	if IsModLoaded "MercerIngredientsCore.esp"
+		return
+	endif
+	Call drdFnSetIngredientEffects MandrakeRoot (GetMECode RSPO) 0 (GetMECode CUDI) 0 (GetMECode CUPO) 0 (GetMECode FOAT) 2
+	Call drdFnSetIngredientEffects ClannfearClaws (GetMECode DGHE) 0 (GetMECode RSDI) 0 (GetMECode PARA) 0 (GetMECode CUDI) 0
+	Call drdFnSetIngredientEffects RootPulp (GetMECode FOAT) 0 (GetMECode LISH) 0 (GetMECode CUDI) 0 (GetMECode CUPA) 0
+	Call drdFnSetIngredientEffects MS39Nirnroot (GetMECode DGHE) 0 (GetMECode NEYE) 0 (GetMECode FOHE) 0 (GetMECode FOFA) 0
+	Call drdFnSetIngredientEffects SE07RendilsUnrefinedGreenmote (GetMECode DGFA) 0 (GetMECode DGHE) 0 (GetMECode DGSP) 0 (GetMECode SLNC) 0
+	Call drdFnSetIngredientEffects SEAshenRemains (GetMECode FOFA) 0 (GetMECode FOAT) 7 (GetMECode SLNC) 0 (GetMECode FIDG) 0
+	Call drdFnSetIngredientEffects CinnabarPolyporeCap02 (GetMECode RSPO) 0 (GetMECode WAWA) 0 (GetMECode DGFA) 0 (GetMECode PARA) 0
+	Call drdFnSetIngredientEffects EmeticRussulaCap (GetMECode DGFA) 0 (GetMECode SHLD) 0 (GetMECode NEYE) 0 (GetMECode SHDG) 0
+	Call drdFnSetIngredientEffects SummerBoleteCap (GetMECode REAT) 3 (GetMECode RSDI) 0 (GetMECode SHLD) 0 (GetMECode DGAT) 5
+	Call drdFnSetIngredientEffects HumanHeart (GetMECode DGHE) 0 (GetMECode WABR) 0 (GetMECode RESP) 0 (GetMECode PARA) 0
+	Call drdFnSetIngredientEffects BogBeaconAscoCap01 (GetMECode RESP) 0 (GetMECode SHLD) 0 (GetMECode WABR) 0 (GetMECode SLNC) 0
+	Call drdFnSetIngredientEffects CinnabarPolyporeCap01 (GetMECode REAT) 5 (GetMECode FOAT) 5 (GetMECode FOAT) 6 (GetMECode RFLC) 0
+	Call drdFnSetIngredientEffects Flour (GetMECode REFA) 0 (GetMECode FOAT) 6 (GetMECode FOFA) 0 (GetMECode RSSH) 0
+	Call drdFnSetIngredientEffects Leek (GetMECode REFA) 0 (GetMECode FOAT) 3 (GetMECode FOSP) 0 (GetMECode DGAT) 0
+	Call drdFnSetIngredientEffects Lettuce (GetMECode REFA) 0 (GetMECode REAT) 7 (GetMECode CUPO) 0 (GetMECode FOAT) 5
+	Call drdFnSetIngredientEffects Pumpkin (GetMECode REFA) 0 (GetMECode REAT) 3 (GetMECode FOAT) 0 (GetMECode DTCT) 0
+	Call drdFnSetIngredientEffects Sweetroll (GetMECode REFA) 0 (GetMECode RSDI) 0 (GetMECode REAT) 6 (GetMECode FOHE) 0
+	Call drdFnSetIngredientEffects WheatGrain (GetMECode REFA) 0 (GetMECode DGSP) 0 (GetMECode FOHE) 0 (GetMECode RSSH) 0
+end

@@ -1,0 +1,42 @@
+Scriptname SE41Script
+
+;Actors
+;SESicklyBernice- The main quest giver
+
+;Objects
+;SE41PoolTrigger - A trigger zone. When broken, it sets a stage and "fills" the Aquanostrum container
+;SE41AquanostrumEmpty - The empty version of the container given by the quest giver
+;SE41AquanostrumFull - The full version of the container needed by the quest giver, and the goal of the quest
+
+short Entry
+short Pool
+float fQuestDelayTime
+
+begin gamemode
+
+;This is the entry trigger for entering Knotty Bramble for the first time after quest starts.
+;It checks the player's distance from an X marker (200 units) for triggering purposes.
+;Once player is in that range, Stage 20 is set
+
+	if ( Entry == 0 )
+		if ( GetStage SE41 >= 10 )
+			if ( Player.GetDistance SE41EntryTrigger <= 200 )
+				SetStage SE41 20
+				Set Entry to 1
+			endif
+		endif
+	endif
+
+;This is the trigger for warning the player they are near the pool of water at a distance of 800 units.
+;Once player is within that range, Stage 25 is set
+
+	if ( Pool == 0 )
+		if ( GetStage SE41 >= 20 )
+			if ( Player.GetDistance SE41PoolTriggerRef <= 800 )
+				SetStage SE41 25
+				Set Pool to 1
+			endif
+		endif
+	endif
+
+end

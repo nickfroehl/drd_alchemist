@@ -1,0 +1,44 @@
+scn TrigZoneOblivionRD001Gates
+; Activates linked Parent object once
+; Any object will activate this (arrows, havok objects)
+
+short triggered
+ref target
+ref mySelf
+short Aopen 
+short Bopen
+
+begin onTrigger
+	if triggered == 0
+		if RD001Tower02Switch01.GatesOpen == 1 && Aopen == 0
+			set target to getParentRef
+			set mySelf to getSelf
+			target.activate mySelf 1
+			set Aopen to 1
+		endif
+
+		if RD001Tower01Switch01.GatesOpen == 1 && Bopen == 0
+			set target to getParentRef
+			set mySelf to getSelf
+			target.activate mySelf 1
+			set BOpen to 1
+		endif
+		
+		if Aopen ==1 && Bopen == 1
+			set triggered to 1
+		endif
+
+	endif
+
+end
+
+begin onReset
+	set Aopen to 0
+	set Bopen to 0
+	set triggered to 0
+
+end
+
+
+
+

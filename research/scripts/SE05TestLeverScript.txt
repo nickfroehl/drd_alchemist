@@ -1,0 +1,77 @@
+ScriptName SE05TestLeverScript
+
+;TEMPORARY SCRIPT
+;may be revised or replaced once final space is implemented
+
+
+
+short update
+short busy
+short opened
+float timer
+
+
+Begin OnActivate
+
+	if ( IsActionRef Player == 1 )
+		return
+	endif
+
+
+	if busy == 0
+
+		if ( opened == 0 )
+			playgroup forward 0
+			set opened to 1
+
+		else
+			playgroup backward 0
+			set opened to 0
+		endif
+		set timer to 0.5
+		set busy to 1
+		set update to 1
+
+
+	endif
+
+end
+
+Begin GameMode
+
+	if ( timer <= 0 )
+		if ( update == 1 )
+		
+
+
+
+
+
+		
+
+
+
+
+			endif
+		endif
+	else
+		set timer to ( timer - GetSecondsPassed )
+	endif
+
+	if busy == 1 && isAnimPlaying == 0
+		set busy to 0
+	endif
+
+
+
+end
+
+begin onReset
+
+	reset3DState
+	set opened to 0
+	set update to 0
+	set busy to 0
+
+end
+

@@ -1,0 +1,20 @@
+ScriptName MS49CourtyardScampScript
+
+
+short dead 		;incremented when creature dies, so quest variable is only incremented once per creature
+
+Begin Gamemode
+
+;increment courtyardkilled var in script MS49Script
+;next stage of the quest triggers when all refs ( 8 in editor) are dead
+
+if ( dead == 0 )
+	if ( GetDead == 1 )
+		Set MS49.courtyardkilled to  ( MS49.Courtyardkilled + 1 )
+		set dead to 1
+	endif
+endif
+
+End
+
+

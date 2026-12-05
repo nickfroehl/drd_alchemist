@@ -1,0 +1,29 @@
+scn drdFnGetNumActorPotions
+
+ref rActor
+short index
+ref rPotion
+array_var iter
+short iCount
+
+begin Function { rActor }
+
+	ForEach iter <- rActor.GetActiveEffectCodes
+		Let index := iter->key
+		Let rPotion := rActor.GetNthAEMagicItem index
+
+		if GetMIType rPotion == 3		;Effect comes from potion
+			if IsPoison rPotion == 0 && IsFood rPotion == 0
+				if GetMIEffectCount rPotion > 1
+					if eval (rActor.GetNthAEIndex index) == (Call drdFnGetMILongestEffectIndex rPotion)			;Only increase count for the longest effect of any potion
+						Let iCount += 1
+					endif
+				else
+					Let iCount += 1
+				endif
+			endif
+		endif
+	loop
+
+	SetFunctionValue iCount
+end

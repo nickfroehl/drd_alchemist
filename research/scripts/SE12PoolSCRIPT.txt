@@ -1,0 +1,52 @@
+scn SE12PoolSCRIPT
+
+ref myActionRef
+ref myParent
+
+short ordered			; set to 1 to "order" this pool (meaning it orders all Gnarls who activate it)
+
+begin OnLoad
+	if ordered == 1 && getstage SE12 < 180
+		; TODO: trigger animating crystals
+	else
+		; unorder pools post-quest
+		set ordered to 0
+		; TODO: trigger animating crystals? but maybe they handle this on their own (i.e. ordered by default)
+	endif
+end
+
+begin OnActivate
+	set myActionRef to GetActionRef
+	if myActionRef.getInFaction SE12GnarlFaction == 1
+		if ordered == 1
+			if SE12.debug == 1
+				message "TEMP: Gnarl ordered."
+			endif
+			; "order" the Gnarl
+			myActionRef.setownership SE12OrderedGnarlFaction
+			myActionRef.pms SEOrderShader
+			myActionRef.forceav aggression 70
+		else
+			; "unorder" the Gnarl
+			if SE12.debug == 1
+				message "TEMP: Gnarl UNordered."
+			endif
+			myActionRef.setownership	SEGnarlFaction	; clear ownership
+			myActionRef.sms SEOrderShader
+			myActionRef.forceav aggression 0
+		endif
+		; remove "back to pool" widget from gnarls
+		myActionRef.removeItem SE12GnarlWidget 10
+	
+	elseif myActionRef.getInFaction SE12OrderFaction == 1
+		; priest is notifying me that he's dead
+		set ordered to 0
+		; if a minor pool, set quest stage
+		if GetIsID SE12PoolMinor == 1
+			setstage SE12 50	
+		endif
+		; notify healing pool (my parent) that I'm unordered
+		set myParent to getParentRef
+		myParent.Activate myActionRef 1		
+	endif
+end

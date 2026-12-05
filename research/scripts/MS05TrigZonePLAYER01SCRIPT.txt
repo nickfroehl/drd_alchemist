@@ -1,0 +1,28 @@
+scn MS05TrigZonePLAYER01SCRIPT
+
+; Activates linked Parent object once
+
+short triggered
+ref target
+ref mySelf
+
+begin onTrigger player
+
+	if triggered == 0
+		set triggered to 1
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		MS05Mino01Ref.Enable
+		MS05Mino01Ref.StartCombat Player
+		MS05Mino02Ref.Enable
+		MS05Mino02Ref.StartCombat Player
+	endif
+
+end
+
+begin onReset
+
+	set triggered to 0
+
+end

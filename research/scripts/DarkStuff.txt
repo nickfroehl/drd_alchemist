@@ -1,0 +1,13 @@
+Scriptname DarkStuff
+
+Begin GameMode
+
+addtopic contract
+set Dark00General.SancDoorPass to 1
+setstage Dark01Knife 30
+
+
+
+
+
+End

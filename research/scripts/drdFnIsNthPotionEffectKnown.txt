@@ -1,0 +1,65 @@
+scn drdFnIsNthPotionEffectKnown
+;Returns 1 if the Nth effect of the potion being created is known
+
+ref rPotion
+short index
+
+int code
+int AVcode
+ref rIng1
+ref rIng2
+ref rIng3
+ref rIng4
+short knownCount
+short ingCount
+
+begin Function { rPotion, index }
+	if drd.NoSkyrimAlchemy
+		SetFunctionValue 1
+		return
+	endif
+	Let code := GetNthEICode rPotion index
+	Let AVcode := GetNthEIAV rPotion index
+	Let rIng1 := GetAlchMenuIngredient 0
+	Let rIng2 := GetAlchMenuIngredient 1
+	Let rIng3 := GetAlchMenuIngredient 2
+	Let rIng4 := GetAlchMenuIngredient 3
+	Let ingCount := IsFormValid rIng1 + IsFormValid rIng2 + IsFormValid rIng3 + IsFormValid rIng4
+
+	if IsFormValid rIng1
+		if MagicItemHasEffectCode code rIng1
+			if eval (Call drdFnIsNthIngredientEffectKnown rIng1 (Call drdFnGetMIEffectCodeIndex rIng1 code AVcode))
+				Let knownCount += 1
+			endif
+		endif
+	endif
+	if IsFormValid rIng2
+		if MagicItemHasEffectCode code rIng2
+			if eval (Call drdFnIsNthIngredientEffectKnown rIng2 (Call drdFnGetMIEffectCodeIndex rIng2 code AVcode))
+				Let knownCount += 1
+			endif
+		endif
+	endif
+	if IsFormValid rIng3
+		if MagicItemHasEffectCode code rIng3
+			if eval (Call drdFnIsNthIngredientEffectKnown rIng3 (Call drdFnGetMIEffectCodeIndex rIng3 code AVcode))
+				Let knownCount += 1
+			endif
+		endif
+	endif
+	if IsFormValid rIng4
+		if MagicItemHasEffectCode code rIng4
+			if eval (Call drdFnIsNthIngredientEffectKnown rIng4 (Call drdFnGetMIEffectCodeIndex rIng4 code AVcode))
+				Let knownCount += 1
+			endif
+		endif
+	endif
+
+	if knownCount >= 2 || (knownCount == 1 && Player.GetAVSkillMasteryLevel Alchemy == 4 && ingCount == 1)
+		SetFunctionValue 1
+		PrintD "DRD: " + $rPotion + "'s effect number " + $index + "(" + GetNthEIName rPotion index + ") is known"
+	else
+		SetFunctionValue 0
+		PrintD "DRD: " + $rPotion + "'s effect number " + $index + "(" + GetNthEIName rPotion index + ") is unknown"
+	endif
+end

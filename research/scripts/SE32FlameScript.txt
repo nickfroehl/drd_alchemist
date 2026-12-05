@@ -1,0 +1,32 @@
+ScriptName SE32FlameScript
+
+Short Button				; stores button response to Yes/No question
+
+Begin OnLoad
+	If GetStage SE32 < 200
+		PMS SE32GhostEffectParticle
+	EndIf
+End
+
+Begin OnActivate 								; if PC has doll, toss it in the fire	
+	If IsActionRef Player == 1
+		If Player.GetItemCount SE32Doll >= 1
+			MessageBox "Do you want to put the doll in the fire?"  "Yes" "No" 
+		ElseIf GetStage SE32 < 190 && GetStageDone SE32 55 == 0
+			MessageBox "The fire seems to pull at you, as if seeking something."
+		EndIf
+	EndIf
+End
+
+Begin gameMode					; Generic to the flame activators
+	Set Button to GetButtonPressed
+	If Button > -1
+		If GetStageDone SE32 50 == 0 && GetStageDone SE32 55 == 0
+			If Button == 0								; Yes is selected
+				SetStage SE32 50						; burn doll
+				Set Button to -1
+			EndIf
+		EndIf
+	EndIf
+End
+

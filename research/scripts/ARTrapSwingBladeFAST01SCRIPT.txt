@@ -1,0 +1,73 @@
+scn ARTrapSwingBladeFAST01SCRIPT
+
+; start swinging on activation
+
+float timer
+short swingState
+short activated
+short nextTrap
+ref target
+ref mySelf
+
+float fTrapDamage
+float fLevelledDamage
+float fTrapPushBack
+float fTrapMinVelocity
+short bTrapContinuous
+
+begin onActivate
+
+	if activated == 0
+		set timer to 2
+		set swingState to 1
+		playgroup forward 0
+		
+		set fTrapDamage to 20
+     	set fTrapPushBack to 1000
+		set fLevelledDamage to 1.5
+     	set fTrapMinVelocity to 20
+     	set bTrapContinuous to 0
+
+		set activated to 1
+	endif
+		
+end
+
+begin gameMode
+	
+	if activated == 1
+		; swing the blade
+	
+		if swingState == 0 && timer <= 2
+			playgroup forward 0
+			set swingState to 1
+		elseif swingState == 1 && timer <= 0
+			playgroup backward 0
+			set swingState to 0
+			set timer to 4
+		endif			
+
+		; set the next trap going if its linked as a parent
+		if nextTrap == 0 && timer <= 7
+			set target to getParentRef
+			set mySelf to getSelf
+			target.activate mySelf 1
+			set nextTrap to 1
+		endif
+
+		set timer to timer - getSecondsPassed
+
+		trapUpdate
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set activated to 0
+
+end
+
+
+

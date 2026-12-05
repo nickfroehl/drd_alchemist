@@ -1,0 +1,5 @@
+scn SE02NanettesBookScript
+
+Begin OnAdd Player
+	setStage SE02 115
+End		;onAdd Player

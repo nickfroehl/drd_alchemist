@@ -1,0 +1,19 @@
+Scriptname MG03Script
+
+;this script contains all variables and commands needed for running quest MG03Illusion
+
+short talkedtoKudEi
+short talkedtoVaron
+short talkedtoSoris
+
+
+Begin gamemode
+
+if ( GetStage MG03Illusion >= 20 ) && ( GetStage MG03Illusion < 60 )
+	if ( Player.getitemcount "MG03Staff" >= 1 )
+		SetStage MG03Illusion 90
+	endif
+endif
+
+
+End

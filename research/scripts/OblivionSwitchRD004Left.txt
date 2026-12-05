@@ -1,0 +1,37 @@
+scriptName OblivionSwitchRD004Left
+
+short bridgeExtend
+
+begin onActivate
+
+	if ( bridgeExtend == 0 )
+
+		if IsActionRef player == 1
+			playgroup Forward, 1
+			OblivionRD004LaftchLefta.playgroup Forward, 1
+			OblivionRD004LaftchLeftb.playgroup Forward, 1
+
+					if OblivionRD004TowerRightSwitch.bridgeExtend == 0 
+						Message "Lock one of two has released"
+						OblivionRD004TowerSpan.playgroup Forward, 1
+					endif
+
+					if OblivionRD004TowerRightSwitch.bridgeExtend == 1
+						OblivionRD004BridgeLeft.playgroup Forward, 1
+						OblivionRD004BridgeRight.playgroup Forward, 1
+						OblivionRD004TowerSpan.playgroup Backward, 1
+						Message "Lock two of two has released"
+
+					endif
+					if OblivionRD004TowerRightSwitch.bridgeExtend >= 2
+						Message "Bridges have been extended."
+					endif
+
+			set bridgeExtend to bridgeExtend + 1
+		
+
+		endif
+
+	endif
+
+end

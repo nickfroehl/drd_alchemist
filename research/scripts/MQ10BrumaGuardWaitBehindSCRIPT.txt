@@ -1,0 +1,11 @@
+scn MQ10BrumaGuardWaitBehindSCRIPT
+
+begin OnLoad
+	setignorefriendlyhits 1
+end
+
+begin OnPackageDone MQ10SoldiersLeaveBattlefield
+	disable
+end
+
+

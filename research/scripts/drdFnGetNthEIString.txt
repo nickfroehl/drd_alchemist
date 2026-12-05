@@ -1,0 +1,55 @@
+scn drdFnGetNthEIString
+
+ref magicItem
+int index
+
+int effectCode
+float mag
+string_var result
+
+begin Function { magicItem, index }
+
+	;========> Name
+	Let result := GetNthEffectItemName magicItem index
+	Let effectCode := GetNthEffectItemCode magicItem index
+
+	;========> Magnitude
+	if GetNthEffectItemMagnitude magicItem index
+		Let mag := GetNthEffectItemMagnitude magicItem index
+
+		if IsMagicEffectMagnitudePercentC effectCode
+			Let result += " " + $mag + " " + GetStringGameSetting "sMagicEffectItemPercent"
+		elseif effectCode == MECodeFromChars "CALM" || effectCode == MECodeFromChars "COCR" || effectCode == MECodeFromChars "COHU" || effectCode == MECodeFromChars "DEMO" || effectCode == MECodeFromChars "FRNZ" || effectCode == MECodeFromChars "TURN"|| effectCode == MECodeFromChars "BANI"|| effectCode == MECodeFromChars "UNBN"|| effectCode == MECodeFromChars "REAN"
+			Let mag *= GetGS fMagicLevelMagnitudeMult
+			Let mag := Floor mag
+			Let result += " " + GetStringGameSetting "sMagicEffectItemUpToLevel" + " " + $mag
+		elseif effectCode == MECodeFromChars "DTCT" || effectCode == MECodeFromChars "LGHT" || effectCode == MECodeFromChars "TELE" || effectCode == MECodeFromChars "DEDE"
+			Let result += " " + GetStringGameSetting "sMagicEffectItemIn" + " " + $mag + " " + GetStringGameSetting "sMagicEffectItemFeet"
+		else
+			Let result += " " + $GetNthEffectItemMagnitude magicItem index + " "
+			if mag == 1
+				Let result += GetStringGameSetting "sMagicEffectItemPointsSingular"
+			else
+				Let result += GetStringGameSetting "sMagicEffectItemPointsPlural"
+			endif
+		endif
+	endif
+
+	;========> Duration
+	if GetNthEffectItemDuration magicItem index
+		Let result += " " + GetStringGameSetting "sMagicEffectItemFor" + " " + $GetNthEffectItemDuration magicItem index + " "
+		if GetNthEffectItemDuration magicItem index == 1
+			Let result += GetStringGameSetting "sMagicEffectItemSecondsSingular"
+		else
+			Let result += GetStringGameSetting "sMagicEffectItemSecondsPlural"
+		endif
+	endif
+
+;	if eval (Call drdFnIsPoisonCustom magicItem) == 0
+;		Let result += " " + GetStringGameSetting "sMagicEffectItemOn" + " " + GetStringGameSetting "sMagicRangeSelf"
+;	endif
+
+	Let result := sv_Percentify result
+	SetFunctionValue result
+	sv_Destruct result
+end

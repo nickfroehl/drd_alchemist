@@ -1,0 +1,20 @@
+Scriptname SQ07Script
+
+float fQuestDelayTime
+
+begin gamemode
+
+;Trigger for entering empty house
+
+if ( Player.GetDistance SQ07ArrivalMarker <= 400 ) && ( GetStage SQ07 < 10 )
+	setstage SQ07 10
+endif
+
+;Trigger for nearing Slythe's corpse
+
+if ( Player.GetDistance SlytheSeringiRef <= 400 ) && ( SlytheSeringiRef.GetDisabled == 0 ) && ( GetStage SQ07 < 40 )
+	setstage SQ07 40
+	set fQuestDelayTime to 0
+endif
+
+end

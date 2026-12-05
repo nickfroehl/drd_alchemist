@@ -1,0 +1,7 @@
+ScriptName PCPrisonCellDoorScript
+
+Begin OnLoad
+	If IsPlayerInJail == 1
+		Lock
+	EndIf
+End

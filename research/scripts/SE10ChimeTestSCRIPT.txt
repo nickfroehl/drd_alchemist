@@ -1,0 +1,42 @@
+Scriptname SE10ChimeTestSCRIPT
+
+; test script for using hit shader in Brellach/Pinnacle Rock
+
+
+short bellCount		; how many bells are currently ringing? (hit shader increases in strength and frequency)
+float timer			; timer for hitshader
+short hitStrength	; how much hitshader to apply
+
+Begin Gamemode
+	; don't do anything while disabled
+	if GetDisabled == 1
+		return
+	endif
+
+	; how many bells are ringing?
+	set bellCount to 0
+	if ( SE10BrellachChime1Ref.active == 1 || SE10PRChime1Ref.active == 1 )
+		set bellCount to bellCount + 1
+	endif
+	if ( SE10BrellachChime2Ref.active == 1 || SE10PRChime2Ref.active == 1 )
+		set bellCount to bellCount + 1
+	endif
+	if ( SE10BrellachChime3Ref.active == 1 || SE10PRChime3Ref.active == 1 )
+		set bellCount to bellCount + 1
+	endif
+	if ( SE10BrellachChime4Ref.active == 1 || SE10PRChime4Ref.active == 1 )
+		set bellCount to bellCount + 1
+	endif
+
+	if timer > 0	
+		set timer to timer - getSecondsPassed
+	elseif bellCount > 0
+		set hitstrength to bellCount
+		TriggerHitShader bellCount
+		; test playing a periodic sound
+		player.playSound AMBStoneShift03
+
+		set timer to ( 5 - bellcount )
+	endif
+
+End

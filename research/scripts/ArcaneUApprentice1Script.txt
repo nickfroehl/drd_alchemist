@@ -1,0 +1,26 @@
+Scriptname ArcaneUApprentice1Script
+
+Begin Gamemode
+
+
+if ( Player.GetFactionRank MagesGuild < 9 )
+	return
+endif
+
+if ( MageConvSystem.ArchFollower == 0 )
+	if ( MageConvSystem.Student1Var == 1 )
+		set MageConvSystem.ArchFollower to 1
+	endif
+endif
+
+End
+
+
+Begin OnDeath
+
+if ( MageConvSystem.Student1Var > 0 )
+	set MageConvSystem.clear to 1
+endif
+
+
+End

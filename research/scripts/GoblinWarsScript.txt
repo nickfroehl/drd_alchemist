@@ -1,0 +1,34 @@
+scn GoblinWarsScript
+
+short init
+
+begin gamemode
+
+; below here is run once init stuff
+	if init > 0
+		return
+	endif
+
+	if init == 0
+		set init to 1
+
+		set GoblinHeadCrackedWood.home to 1				; Cracked Wood Cave tribe owns it
+		set GoblinHeadTimberscar.home to 2				; Timberscar Cave tribe owns
+		set GoblinHeadWenderbek.home to 3				; Wenderbek Cave tribe owns it
+		set GoblinHeadJim.home to 4							; Goblin Jim tribe owns it
+		set GoblinHeadBarrenMine.home to 5				; Barren Mine tribe owns it
+		set GoblinHeadPlunderedMine.home to 6			; Plundered Mine tribe owns it
+		set GoblinHeadDerelictMine.home to 7				; Derelict Mine tribe owns it
+
+		set GoblinHeadCrackedWood.myLocation to 2		; Timberscar Cave tribe has it
+		set GoblinHeadTimberscar.myLocation to 2		; Timberscar Cave tribe has it
+		set GoblinHeadWenderbek.myLocation to 3		; Wenderbek Cave tribe has it
+		set GoblinHeadJim.myLocation to 7					; Derelict Mine tribe has it
+		set GoblinHeadBarrenMine.myLocation to 5		; Barren Mine tribe has it
+		set GoblinHeadPlunderedMine.myLocation to 6	; Plundered Mine tribe has it
+		set GoblinHeadDerelictMine.myLocation to 7		; Derelict Mine tribe has it
+
+		stopquest goblinwarsquest
+	endif
+
+end

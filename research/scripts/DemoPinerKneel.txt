@@ -1,0 +1,48 @@
+scriptname DemoPinerKneel
+
+short nearAltar
+short playerNearAltar
+float timer
+
+begin gameMode
+
+if playerNearAltar == 0 && player.getdistance chorrolchapelaltarmarker < 64
+		set playerNearAltar to 1
+endif
+
+if playerNearAltar == 1
+	set timer to timer + GetSecondsPassed
+	if timer > 2
+		set nearAltar to 4
+		set playerNearAltar to 2
+		evaluatepackage
+		set timer to 0
+	endif
+endif
+
+if nearAltar == 4
+	if getDistance ChorrolChapelAltarMarker < 25
+		set nearAltar to 1
+		PickIdle
+	endif
+endif
+
+if nearAltar == 1
+	set timer to timer + getSecondsPassed
+		if timer > 1
+			Say PrayAltar
+			set timer to 0
+			set nearAltar to 2
+		endif
+endif
+
+if nearAltar == 2
+	set timer to ( timer + GetSecondsPassed )
+	if (timer > 10 )
+		set nearAltar to 3
+		evaluatePackage
+		set timer to 0
+	endif
+endif
+
+end

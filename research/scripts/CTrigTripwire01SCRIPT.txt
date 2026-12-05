@@ -1,0 +1,39 @@
+scn CTrigTripwire01SCRIPT
+
+short triggered
+ref target
+ref mySelf
+
+begin onActivate
+
+	if triggered == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		playgroup forward 0
+		set triggered to 1
+		setDestroyed 1
+	endif
+
+end
+
+begin onTrigger
+
+	if triggered == 0
+		set target to getParentRef
+		set mySelf to getSelf
+		target.activate mySelf 1
+		playgroup forward 0
+		set triggered to 1
+		setDestroyed 1
+	endif
+
+end
+
+begin onReset
+
+	reset3DState
+	set triggered to 0
+	setDestroyed 0
+
+end

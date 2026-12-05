@@ -1,0 +1,11 @@
+scn drdFnClearAlchMenuIngredient
+
+short slot
+
+begin Function { slot }
+
+	if slot == 0
+		Let drd.RemoveIng := 1
+		ClickMenuButton "alchemy_background\ingredient_one" 1040
+	endif
+end

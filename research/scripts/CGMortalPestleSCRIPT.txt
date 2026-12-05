@@ -1,0 +1,5 @@
+scn CGMortalPestleSCRIPT
+
+begin OnAdd player
+	setstage MQ01 64
+end
