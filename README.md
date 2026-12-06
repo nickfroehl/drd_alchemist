@@ -50,7 +50,7 @@ The resolved catalog has:
 | Ordered ingredient-effect slots | 656 |
 | Distinct effects used after DRD | 67 |
 
-Effects are identified by **magic-effect code plus applicable actor value**, not just code. Fortify Strength and Fortify Willpower must not be collapsed into FOAT. Scripted effects additionally retain their script FormID/custom name, so Poisoned Apple's Deadly Poison is not merged with Felldew or other SEFF effects. Ingredient identity is FormID, not display name: quest/duplicate variants remain separate.
+Effects are identified by **magic-effect code plus applicable actor value**, not just code. Fortify Strength and Fortify Willpower must not be collapsed into FOAT. Scripted effects additionally retain their script FormID/custom name, so Poisoned Apple's Deadly Poison is not merged with Felldew or other SEFF effects. The generator normalizes the Poisoned Apple effect to **Deadly Poison** (`SEFF:000C4319:Deadly Poison`) in both current and vanilla baseline data without editing the source plugin. This changes the catalog fingerprint; discovery profiles for the previous catalog need to be regenerated or explicitly migrated before use. Ingredient identity is FormID, not display name: quest/duplicate variants remain separate.
 
 ### Scope: original game vs. Shivering Isles
 

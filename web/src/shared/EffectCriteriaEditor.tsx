@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { SearchField } from './SearchField';
 import { useCatalogSearch } from '../api/queries';
 import { useCatalog } from '../catalog';
 import { ArtworkIcon } from './ArtworkIcon';
@@ -10,46 +12,57 @@ export function EffectCriteriaEditor({ target, label }: { target: CriteriaTarget
   const names = useCatalogSearch('effects', draft.mode === 'checks' ? draft.nameQuery : '', draft.fuzzy);
   const namedIds = new Set(names.value ?? []);
   const choices = catalog.effects.filter((effect) => !names.active || namedIds.has(effect.id));
-  const anonymous = target === 'edgeCriteria' && catalog.edges.some((edge) => edge.effectId === null);
+  const edgeFilter = target === 'edgeCriteria';
+  const anonymous = edgeFilter && catalog.edges.some((edge) => edge.effectId === null);
+  const effectNames = new Map(catalog.effects.map(({ id, name }) => [id, name]));
+  const effectName = (id: string) => id === UNKNOWN_EFFECT ? 'Unknown effects' : effectNames.get(id) ?? id;
+  const measure = useRef<HTMLDivElement>(null);
+  const [pickerWidth, setPickerWidth] = useState(250);
+  useLayoutEffect(() => {
+    const node = measure.current;
+    if (!node) return;
+    const fit = () => setPickerWidth(Math.ceil(node.getBoundingClientRect().width));
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [draft.mode, catalog]);
   const update = (patch: Partial<CriteriaDraft>) => useWorkspace.setState((state) => ({ [target]: { ...state[target], ...patch } }));
   function updateChecks(effectIds: string[], combine: CriteriaDraft['combine']) {
-    const terms = effectIds.map((id) => id === UNKNOWN_EFFECT ? id : JSON.stringify(`id:${id}`));
+    const terms = effectIds.map((id) => id === UNKNOWN_EFFECT ? id : JSON.stringify(effectName(id)));
     update({ effectIds, combine, query: terms.join(combine === 'all' ? ' AND ' : ' OR ') });
   }
   function toggle(id: string) {
     const ids = draft.effectIds;
-    updateChecks(ids.includes(id) ? ids.filter((value) => value !== id) : [...ids, id], draft.combine);
+    updateChecks(ids.includes(id) ? ids.filter((value) => value !== id) : [...ids, id], edgeFilter ? 'any' : draft.combine);
   }
 
   return <section className="criteria" aria-label={label}>
     <div className="criteria-toolbar">
       <button aria-pressed={draft.mode === 'text'} onClick={() => update({ mode: 'text' })}>Query syntax</button>
       <button aria-pressed={draft.mode === 'checks'} onClick={() => update({ mode: 'checks' })}>Checkboxes</button>
-      <label className="inline-check"><input type="checkbox" checked={draft.fuzzy}
-        onChange={(event) => update({ fuzzy: event.currentTarget.checked })} /> Allow typos</label>
-      {draft.mode === 'checks' && <label>Match <select aria-label="Match checked effects" value={draft.combine}
-        onChange={(event) => updateChecks(draft.effectIds, event.currentTarget.value === 'any' ? 'any' : 'all')}>
-        <option value="all">All (AND)</option><option value="any">Any (OR)</option>
-      </select></label>}
     </div>
     {draft.mode === 'text' ? <>
-      <label className="query-field">{target === 'edgeCriteria' ? 'Edge effect query' : 'Ingredient effect query'}
-        <input type="search" spellCheck={false} maxLength={2048} value={draft.query}
-          placeholder={'"Restore Health" OR "Restore Fatigue"'} onChange={(event) => update({ query: event.currentTarget.value })} />
-      </label>
+      <SearchField label={edgeFilter ? 'Edge effect query' : 'Ingredient effect query'} value={draft.query}
+        placeholder={'"Restore Health" OR "Restore Fatigue"'} onChange={(query) => update({ query })}
+        fuzzy={draft.fuzzy} onToggleFuzzy={() => update({ fuzzy: !draft.fuzzy })} />
       <small>Use AND, OR, NOT and parentheses. Quote a single effect name, or use <code>id:REFA</code> for an exact ID.
         {anonymous && ' Use @unknown for anonymous edges.'}</small>
-    </> : <div className="effect-check-layout">
+    </> : <div className="effect-check-layout" style={{ '--picker-width': `${pickerWidth}px` } as CSSProperties}>
+      <div ref={measure} className="effect-lookup-measure" aria-hidden="true">
+        {/* Measure the longest displayed name, without resizing the list as search results change. */}
+        {anonymous && <span>Unknown effects</span>}
+        {catalog.effects.map(({ id, name }) => <span key={id}>{name}</span>)}
+      </div>
       <div className="effect-lookup">
-        <div className="effect-lookup-measure" aria-hidden="true">
-          {/* Measure the longest displayed name, without resizing the list as search results change. */}
-          {anonymous && <span>Unknown effects</span>}
-          {catalog.effects.map(({ id, name }) => <span key={id}>{name}</span>)}
-        </div>
-        <label className="query-field">Find effect names
-          <input type="search" spellCheck={false} maxLength={2048} placeholder="Search effects" value={draft.nameQuery}
-            onChange={(event) => update({ nameQuery: event.currentTarget.value })} />
-        </label>
+        <SearchField label="Find effect names" placeholder="Search effects" value={draft.nameQuery}
+          onChange={(nameQuery) => update({ nameQuery })} fuzzy={draft.fuzzy} onToggleFuzzy={() => update({ fuzzy: !draft.fuzzy })} />
+        {!edgeFilter && <select className="effect-combine" aria-label="Match checked effects" title="Match all or any checked effects"
+          value={draft.combine} onChange={(event) => updateChecks(draft.effectIds, event.currentTarget.value === 'any' ? 'any' : 'all')}>
+          <option value="all">All</option><option value="any">Any</option>
+        </select>}
+      </div>
+      <div className="effect-choice-row">
         <div className="effect-choices">
           {names.error && <p className="query-error" role="alert">{names.error}</p>}
           {names.pending && <small role="status">Finding effects…</small>}
@@ -64,13 +77,13 @@ export function EffectCriteriaEditor({ target, label }: { target: CriteriaTarget
             <ArtworkIcon url={effect.iconUrl} lazy /><span className="effect-choice-name">{effect.name}</span>
           </label>)}
         </div>
+        {!!draft.effectIds.length && <div className="checked-effects" role="group" aria-label="Checked effects">
+          {draft.effectIds.map((id) => {
+            const name = effectName(id);
+            return <button key={id} className="effect-chip" aria-label={`Remove ${name}`} onClick={() => toggle(id)}>{name} ×</button>;
+          })}
+        </div>}
       </div>
-      {draft.effectIds.length > 0 && <div className="checked-effects" role="group" aria-label="Checked effects">
-        {draft.effectIds.map((id) => {
-          const name = id === UNKNOWN_EFFECT ? 'Unknown effects' : catalog.effects.find((effect) => effect.id === id)?.name ?? id;
-          return <button key={id} className="effect-chip" aria-label={`Remove ${name}`} onClick={() => toggle(id)}>{name} ×</button>;
-        })}
-      </div>}
     </div>}
   </section>;
 }

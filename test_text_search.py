@@ -23,12 +23,27 @@ class TextQueryTests(unittest.TestCase):
         self.assertTrue(TextQuery('resist AND NOT fire').matches('Resist Shock'))
         self.assertTrue(TextQuery('NOT NOT fortify').matches('Fortify'))
     def test_normalization_and_literal_not_regex(self):
-        self.assertTrue(TextQuery('ＦＯＲＴＩＦＹ  "MAXIMUM   HEALTH"').matches('Fortify maximum health'))
+        self.assertTrue(TextQuery('ＦＯＲＴＩＦＹ  "MAXIMUM HEALTH"').matches('Fortify maximum health'))
         self.assertTrue(TextQuery('STRASSE').matches('Straße'))
         self.assertFalse(TextQuery('resist.*').matches('Resist Shock'))
         self.assertTrue(TextQuery('100%').matches('Potion 100%'))
         self.assertTrue(TextQuery(r'"say \"hi\""').matches('say "hi"'))
         self.assertTrue(TextQuery('   ').matches('anything'))
+    def test_quoted_whitespace_is_significant(self):
+        for fuzzy in (False,True):
+            query=TextQuery('" Shield"',fuzzy=fuzzy)
+            self.assertTrue(query.matches('Frost Shield'))
+            self.assertFalse(query.matches('Shield'))
+            self.assertTrue(query.term_matches('PHRASE',' shield','Frost Shield'))
+            self.assertFalse(query.term_matches('PHRASE',' shield','Shield'))
+        self.assertTrue(TextQuery('"Shield "').matches('Shield Wall'))
+        self.assertFalse(TextQuery('"Shield "').matches('Frost Shield'))
+        self.assertTrue(TextQuery('"Frost  Shield"').matches('Frost  Shield'))
+        self.assertFalse(TextQuery('"Frost  Shield"').matches('Frost Shield'))
+        self.assertTrue(TextQuery('" "').matches('Frost Shield'))
+        self.assertFalse(TextQuery('" "').matches('Shield'))
+        self.assertTrue(TextQuery('frost   shield').matches('Frost Shield'))
+
     def test_opt_in_fuzzy_single_edits(self):
         for typo in ('frotify','fortfy','fortiffy','fortity'):
             self.assertFalse(TextQuery(typo).matches('Fortify Strength'))
@@ -62,6 +77,16 @@ class CatalogTextTests(unittest.TestCase):
         self.assertEqual([i.ingredient_id for i in search_ingredient_names(self.view,'berry OR cherry')],[Y,Z])
         self.assertEqual(len(search_effects(self.view,'shcok',fuzzy=True)),2)
         self.assertEqual(len(search_ingredient_names(self.view,'aplpe',fuzzy=True)),1)
+    def test_catalog_quoted_space_excludes_unqualified_shield(self):
+        view=CatalogAccess(Catalog('shield-fixture',(
+            CatalogIngredient(X,'Plain','Shield',(CatalogEffect(1,'SHLD','Shield'),)),
+            CatalogIngredient(Y,'Frost','Frost Shield',(CatalogEffect(1,'FRSH','Frost Shield'),)),
+        ))).view()
+        for fuzzy in (False,True):
+            self.assertEqual([e.name for e in search_effects(view,'" Shield"',fuzzy=fuzzy)],['Frost Shield'])
+            self.assertEqual([i.ingredient_id for i in search_ingredients_by_effect(view,'" Shield"',fuzzy=fuzzy)],[Y])
+            self.assertEqual([i.ingredient_id for i in search_ingredient_names(view,'" Shield"',fuzzy=fuzzy)],[Y])
+
     def test_masking_no_identity_backfill_or_io(self):
         profile=self.access.profile([(X,1)])
         for scheme in ('hide_unknown','opaque_unknown'):

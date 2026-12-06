@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore, type DragEvent } from 'react';
 import { DockviewReact, themeAbyss, type DockviewApi, type DockviewReadyEvent, type IDockviewPanelProps, type SerializedDockview } from 'dockview-react';
 import { useCatalog } from '../catalog';
 import { EffectMatchesProvider } from './EffectMatches';
@@ -28,6 +28,7 @@ const components = Object.fromEntries(tools.map(({ kind, component: ToolPanel })
   return [kind, MountedTool];
 }));
 const layoutKey = 'alchemy.spike.layout';
+const tabDragType = 'application/x-alchemy-tool-tab';
 
 function showTool(api: DockviewApi, tool: Tool) {
   const existing = api.getPanel(tool.kind);
@@ -35,8 +36,9 @@ function showTool(api: DockviewApi, tool: Tool) {
     existing.api.setActive();
     return existing;
   }
-  const finder = api.getPanel('ingredients');
-  const other = (tool.kind === 'effects' && finder) || api.panels[0];
+  const docked = api.panels.filter((panel) => panel.api.location.type === 'grid');
+  const finder = docked.find((panel) => panel.id === 'ingredients');
+  const other = (tool.kind === 'effects' && finder) || docked[0];
   const direction = tool.kind === 'graph' ? 'right' : tool.kind === 'effects' && finder ? 'below' : 'left';
   return api.addPanel({
     id: tool.kind,
@@ -73,6 +75,8 @@ const lensLabels = {
 export function DockWorkspace() {
   const { context } = useCatalog();
   const [api, setApi] = useState<DockviewApi>();
+  const shell = useRef<HTMLElement>(null);
+  const draggedTab = useRef<string | null>(null);
   const linked = useWorkspace((state) => state.linked);
   const titleCollapsed = useWorkspace((state) => state.titleCollapsed);
   const lens = <span className="badge">{lensLabels[context.lens]}{context.scope === 'non_se_prefix' ? ' · Non-SE prefix' : ''}</span>;
@@ -100,47 +104,67 @@ export function DockWorkspace() {
       timer = window.setTimeout(persist, 180);
     });
     const close = api.onDidRemovePanel(({ id }) => useWorkspace.getState().clearLinkFrom(id));
-    return () => { layout.dispose(); close.dispose(); window.clearTimeout(timer); };
+    const drag = api.onWillDragPanel(({ panel, nativeEvent }) => {
+      if (nativeEvent instanceof window.DragEvent && nativeEvent.dataTransfer) {
+        nativeEvent.dataTransfer.setData(tabDragType, panel.id);
+        draggedTab.current = panel.id;
+      }
+    });
+    const endDrag = () => { draggedTab.current = null; };
+    window.addEventListener('dragend', endDrag, true);
+    return () => {
+      layout.dispose(); close.dispose(); drag.dispose(); window.clearTimeout(timer);
+      window.removeEventListener('dragend', endDrag, true);
+    };
   }, [api]);
 
-  function placeGraph(direction: 'center' | 'right') {
-    if (!api) return;
-    const finder = showTool(api, tools[0]);
-    const graph = showTool(api, tools[1]);
-    if (direction === 'right' || finder.group !== graph.group) graph.api.moveTo({ group: finder.group, position: direction });
-    graph.api.setActive();
-  }
+  // Make the app chrome an explicit drop target. Dockview keeps control of all drops inside the dock.
+  const floatDrop = {
+    onDragOver(event: DragEvent<HTMLElement>) {
+      if (draggedTab.current && event.dataTransfer.types.includes(tabDragType)) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+      }
+    },
+    onDrop(event: DragEvent<HTMLElement>) {
+      const id = event.dataTransfer.getData(tabDragType);
+      if (!id || id !== draggedTab.current) return;
+      draggedTab.current = null;
+      const panel = id && api?.getPanel(id);
+      const bounds = shell.current?.getBoundingClientRect();
+      if (!api || !panel || !bounds) return;
+      event.preventDefault();
+      const width = Math.min(panel.id === 'graph' ? 680 : 430, bounds.width);
+      const height = Math.min(445, bounds.height);
+      api.addFloatingGroup(panel, {
+        width, height,
+        x: Math.max(0, Math.min(bounds.width - width, event.clientX - bounds.left - width / 2)),
+        y: Math.max(0, Math.min(bounds.height - height, event.clientY - bounds.top - 18)),
+      });
+    },
+  };
 
   return <>
-    <header id="app-title" className="app-header" hidden={titleCollapsed}>
+    <header id="app-title" className="app-header" hidden={titleCollapsed} {...floatDrop}>
       <div className="brand"><span className="eyebrow">OBLIVION · DE RERUM DIRENNIS</span><h1>Alchemy Workbench</h1></div>
-      {!titleCollapsed && lens}
     </header>
-    <nav className="workspace-actions" aria-label="Workspace tools">
+    <nav className="workspace-actions" aria-label="Workspace tools" {...floatDrop}>
       <span className="eyebrow">TOOLS</span>
       {tools.map((tool) => <button key={tool.kind} onClick={() => api && showTool(api, tool)}>{tool.title}</button>)}
+    </nav>
+    <main ref={shell} className="dock-shell" aria-label="Dockable workspace">
+      <EffectMatchesProvider><DockviewReact theme={themeAbyss} components={components} onReady={ready} /></EffectMatchesProvider>
+    </main>
+    <footer className="app-footer" {...floatDrop}>
+      <label><input type="checkbox" checked={linked} onChange={(event) => useWorkspace.setState({ linked: event.currentTarget.checked, link: null })} /> Link ingredient selections</label>
       <div className="layout-actions">
-        <button onClick={() => placeGraph('center')}>Stack tabs</button>
-        <button onClick={() => placeGraph('right')}>Dock beside</button>
-        <button onClick={() => {
-          if (!api) return;
-          const graph = showTool(api, tools[1]);
-          if (graph.api.location.type !== 'floating') api.addFloatingGroup(graph, { width: 680, height: 445 });
-        }}>Float graph</button>
         <button onClick={() => api && defaultLayout(api)}>Reset layout</button>
         <button aria-controls="app-title" aria-expanded={!titleCollapsed}
           onClick={() => useWorkspace.setState({ titleCollapsed: !titleCollapsed })}>
           {titleCollapsed ? 'Show title' : 'Hide title'}
         </button>
-        {titleCollapsed && lens}
+        {lens}
       </div>
-    </nav>
-    <main className="dock-shell" aria-label="Dockable workspace">
-      <EffectMatchesProvider><DockviewReact theme={themeAbyss} components={components} onReady={ready} /></EffectMatchesProvider>
-    </main>
-    <footer className="app-footer">
-      <label><input type="checkbox" checked={linked} onChange={(event) => useWorkspace.setState({ linked: event.currentTarget.checked, link: null })} /> Link ingredient selections</label>
-      <span>Local Python catalog view</span>
     </footer>
   </>;
 }

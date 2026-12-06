@@ -107,6 +107,12 @@ def build():
         eid = code + (f':{av}' if av is not None else '')
         if code == 'SEFF':
             name = e['custom_name'] or name
+            # Oblivion.esm's Poisoned Apple (INGR 000918F0) supplies a FULL
+            # effect name with a resistance-bypass parenthetical. Canonicalize
+            # by script identity before storing either the name or effect ID;
+            # this applies to both current and vanilla baseline memberships.
+            if e['script'] == '000C4319':
+                name = 'Deadly Poison'
             eid += ':'+e['script']+':'+name
         hostile = e['scit_hostile'] if code == 'SEFF' else int(bool(flags & 1))
         db.execute('INSERT OR IGNORE INTO effects VALUES(?,?,?,?,?,?,?)',

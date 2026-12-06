@@ -57,7 +57,6 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
         <option value="nearby">Selected neighborhood</option><option value="all">Whole graph</option>
       </select></div>
       {showMatchingNodes && <button onClick={() => useWorkspace.setState({ showMatchingNodes: false })}>Clear node scope</button>}
-      <button className="fit" onClick={() => graphView.current?.fit()}>Fit graph</button>
     </div>
     <ResizablePane className="graph-criteria" layoutId={`${instanceId}:edge-filter`} label="Filter edges by shared effects"
       resizeLabel="Resize edge filter">
@@ -84,6 +83,10 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
       <span className="graph-counts">{allowedNodes ? `${nodeCount} / ${catalog.ingredients.length}` : nodeCount} ingredients · {drawn.toLocaleString()} / {catalog.edges.length.toLocaleString()} edges drawn</span>
       {anonymous && <span>Dashed edges: unknown effect</span>}
       <span className="graph-selection">{names.length ? `${names.length} selected: ${names.join(', ')}` : 'Click to select · Ctrl/Cmd-click to toggle · Scroll to zoom'}</span>
+      <div className="graph-actions">
+        <button disabled={!nodeCount} onClick={() => graphView.current?.orient()}>Orient nodes</button>
+        <button disabled={!nodeCount} onClick={() => graphView.current?.fit()}>Fit graph</button>
+      </div>
     </div>
   </section>;
 }

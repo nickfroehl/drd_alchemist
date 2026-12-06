@@ -1,6 +1,7 @@
 import { useCatalog, type Catalog } from '../catalog';
 import { useSelection, useWorkspace } from '../workspace/state';
 import { ArtworkIcon } from './ArtworkIcon';
+import { IngredientEffects } from './IngredientEffects';
 import { ResizablePane } from './ResizablePane';
 
 const weightFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 });
@@ -28,9 +29,7 @@ export function IngredientResults({ rows, instanceId, inspectOutsideResults = fa
         <div><strong>{inspected.name}</strong>
           <small>Base value: {inspected.value == null ? '—' : `${inspected.value} gold`} · Weight: {inspected.weight == null ? '—' : weightFormat.format(inspected.weight)}</small></div>
       </div>
-      {inspected.effects.length ? <ol>{inspected.effects.map((effect) => <li key={effect.slot} value={effect.slot}>
-        <span className="effect-line"><ArtworkIcon url={effect.iconUrl} unknown={effect.id === null} />{effect.name ?? 'Unknown effect'}</span>
-      </li>)}</ol> : <p>No visible effects.</p>}
+      <IngredientEffects effects={inspected.effects} />
     </ResizablePane>}
   </>;
 }

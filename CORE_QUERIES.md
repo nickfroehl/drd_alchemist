@@ -25,13 +25,17 @@ effects = search_effects(view, compiled)
 | `resist shock` | Both literal substrings, in either order; whitespace implies AND. |
 | `resist OR shock` | Either substring. Keywords are case-insensitive. |
 | `"resist shock"` | One literal phrase, in that order. |
+| `" Shield"` | Literal leading space: matches Frost Shield but not Shield. |
 | `resist AND NOT fire` | Contains resist and does not contain fire. |
 | `(resist OR fortify) AND speed` | Parenthesized composition. |
 | `"or"` | The literal substring or, not the OR keyword. |
 
-Precedence: NOT, then AND, then OR. Text normalizes Unicode NFKC, case, and
-whitespace. Terms/phrases are literal substrings, not regex or SQL patterns.
-Double-quoted phrases allow escaped quotes/backslashes. Empty/whitespace input
+Precedence: NOT, then AND, then OR. Text normalizes Unicode NFKC and case.
+Whitespace outside quotes separates terms. Inside quotes, leading, trailing, and
+repeated whitespace is preserved and significant; `"Frost  Shield"` requires two
+spaces. Whitespace-only quotes such as `" "` search for that literal whitespace;
+empty quotes remain invalid. Terms/phrases are literal substrings, not regex or
+SQL patterns. Double-quoted phrases allow escaped quotes/backslashes. Empty/whitespace input
 returns all eligible named entries. Malformed syntax raises `TextQueryError`
 (a ValueError), suitable for a panel validation message; incomplete expressions
 are not silently reinterpreted. Inputs are bounded to 2048 characters, 256
@@ -104,8 +108,10 @@ The workbench uses `effect_filter.py` to bind each text term to the disclosed
 IDs whose names match it, or to an exact visible ID for `id:CODE`. For a scripted
 identity with spaces, quote the entire `id:…` term. The Boolean operators then
 act on **memberships**, so `"Restore Fatigue" AND "Damage Health"` may match two
-separate slots on the same ingredient. Quoted phrases still match a single name
-as a literal substring. In contrast, the **Find effect names** box applies the
+separate slots on the same ingredient. In membership queries a quoted phrase
+prefers an exact effect name when present, otherwise it matches literal
+substrings. This preserves selection when checkboxes generate a text query;
+`"Shield"` does not also select `Fire Shield`. In contrast, the **Find effect names** box applies the
 whole text expression to each name; it only narrows the checkbox list.
 
 In the graph, the membership universe is the set of shared effect edges on each

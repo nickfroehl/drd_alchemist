@@ -15,7 +15,7 @@ DGAT:6,DGAT,6,Damage Personality,1,,Oblivion.esm,0
 DGAT:4,DGAT,4,Damage Speed,1,,Oblivion.esm,6
 DGAT:0,DGAT,0,Damage Strength,1,,Oblivion.esm,5
 DGAT:2,DGAT,2,Damage Willpower,1,,Oblivion.esm,7
-SEFF:000C4319:Deadly Poison (bypasses poison resistances),SEFF,,Deadly Poison (bypasses poison resistances),0,000C4319,Oblivion.esm,1
+SEFF:000C4319:Deadly Poison,SEFF,,Deadly Poison,0,000C4319,Oblivion.esm,1
 DTCT,DTCT,,Detect Life,0,,Oblivion.esm,12
 DSPL,DSPL,,Dispel,0,,Oblivion.esm,12
 DRAT:3,DRAT,3,Drain Agility,1,,Oblivion.esm,0

@@ -16,8 +16,9 @@ class TextQueryError(ValueError):
     """Invalid or oversized text syntax, suitable for a user-facing message."""
 
 
-def _normalize(text):
-    return ' '.join(unicodedata.normalize('NFKC',text).casefold().split())
+def _normalize(text, *, preserve_whitespace=False):
+    normalized=unicodedata.normalize('NFKC',text).casefold()
+    return normalized if preserve_whitespace else ' '.join(normalized.split())
 
 
 def _tokens(source):
@@ -43,7 +44,7 @@ def _tokens(source):
                 value.append(source[i]);i+=1
             if i==len(source):raise TextQueryError('Unclosed quoted phrase')
             i+=1
-            phrase=_normalize(''.join(value))
+            phrase=_normalize(''.join(value),preserve_whitespace=True)
             if not phrase:raise TextQueryError('Quoted phrases must not be empty')
             result.append(('PHRASE',phrase))
         else:
@@ -110,8 +111,9 @@ def _one_edit(a,b):
 class TextQuery:
     """Compile once and reuse for labels. Empty input matches every label.
 
-    Normalization uses Unicode NFKC + casefold + collapsed whitespace. Ordinary
-    terms/phrases are literal substrings, not patterns. Fuzzy short words are
+    Normalization uses Unicode NFKC + casefold. Quoted whitespace is significant,
+    including leading/trailing/repeated spaces; unquoted whitespace separates
+    terms. Terms/phrases are literal substrings, not patterns. Fuzzy short words are
     deliberately disabled to avoid broad noisy matches. No relevance ranking is
     implied. Syntax errors raise TextQueryError; non-bool fuzzy raises TypeError.
     """
@@ -123,11 +125,11 @@ class TextQuery:
         if type(self.fuzzy) is not bool:raise TypeError('fuzzy must be a bool')
         object.__setattr__(self,'_tree',_Parser(_tokens(self.source)).parse())
 
-    def term_matches(self, kind, term, label):
+    def term_matches(self, kind, term, label, *, exact=False):
         """Match a parsed WORD or PHRASE against one label."""
         if not isinstance(label,str):raise TypeError('label must be text')
-        text=_normalize(label)
-        return self._term_matches(kind,term,text,re.findall(r'\w+',text) if self.fuzzy else ())
+        text=_normalize(label,preserve_whitespace=True)
+        return term == text if exact else self._term_matches(kind,term,text,re.findall(r'\w+',text) if self.fuzzy else ())
 
     def _term_matches(self,kind,term,text,words):
         return term in text or (kind=='WORD' and self.fuzzy and len(term)>=4 and term.isalnum()
@@ -150,7 +152,7 @@ class TextQuery:
 
     def matches(self,label):
         if not isinstance(label,str):raise TypeError('label must be text')
-        text=_normalize(label)
+        text=_normalize(label,preserve_whitespace=True)
         words=re.findall(r'\w+',text) if self.fuzzy else ()
         return self.bind(term=lambda kind,term:self._term_matches(kind,term,text,words),true=True,
                          conjunction=lambda a,b:a and b(),disjunction=lambda a,b:a or b(),negation=lambda a:not a)
@@ -164,23 +166,17 @@ def _compile(query,fuzzy):
     return TextQuery(query,fuzzy=fuzzy)
 
 
-def search_effects(view,query,*,fuzzy=False,label=None):
+def search_effects(view,query,*,fuzzy=False):
     """Disclosed effect summaries matching a single name; no opaque name inference.
 
     Empty input returns all named summaries, not anonymous groups. ingredient_count
     is the view's disclosed occurrence count, not all equivalent unknown members.
-    An optional label function runs only on disclosed summaries and doesn't change their identities.
     """
     from catalog_access import CatalogView
     if not isinstance(view,CatalogView):raise TypeError('view must be a CatalogView')
     compiled=_compile(query,fuzzy)
-    matches=[]
-    for e in view.effects():
-        if e.name is not None:
-            name=label(e) if label else e.name
-            if compiled.matches(name):
-                matches.append((name,e))
-    return tuple(e for _,e in sorted(matches,key=lambda pair:(_normalize(pair[0]),pair[1].effect_id or '',pair[1].match_id)))
+    return tuple(sorted((e for e in view.effects() if e.name is not None and compiled.matches(e.name)),
+                        key=lambda e:(_normalize(e.name),e.effect_id or '',e.match_id)))
 
 
 def search_ingredients_by_effect(view,query,*,fuzzy=False):

@@ -26,6 +26,17 @@ declare global {
   }
 }
 
+const PITCH = 64;
+
+function gridColumns(count: number, width: number, height: number) {
+  const aspect = count > 4 ? Math.max(0.5, width / Math.max(1, height)) : 1;
+  return Math.max(1, Math.min(count, Math.ceil(Math.sqrt(count * aspect))));
+}
+
+function gridPoint(index: number, columns: number, rowOffset = 0): Position {
+  return { x: (index % columns) * PITCH, y: (Math.floor(index / columns) + rowOffset) * PITCH };
+}
+
 function measurePaint(name: string, start: number) {
   if (import.meta.env.MODE === 'test') {
     // A paint opportunity, not an isolated GPU benchmark.
@@ -41,14 +52,12 @@ export function createGraphView(
   const start = performance.now();
   // Choose an initial aspect ratio from the canvas, but never squeeze model-space cell spacing.
   // The built-in grid used canvas pixels as positions, allowing rows closer than the 33px artwork.
-  const aspect = catalog.ingredients.length > 4 ? Math.max(0.5, host.clientWidth / Math.max(1, host.clientHeight)) : 1;
-  const columns = Math.max(1, Math.ceil(Math.sqrt(catalog.ingredients.length * aspect)));
-  const pitch = 64;
+  const columns = gridColumns(catalog.ingredients.length, host.clientWidth, host.clientHeight);
   const cy: Core = cytoscape({
     container: host,
     elements: catalog.ingredients.map(({ id, name, iconUrl }, index) => ({
       data: { id, name, iconUrl },
-      position: initial?.positions[id] ?? { x: (index % columns) * pitch, y: Math.floor(index / columns) * pitch },
+      position: initial?.positions[id] ?? gridPoint(index, columns),
       classes: iconUrl ? 'has-art' : '',
     })),
     layout: { name: 'preset', fit: false },
@@ -166,6 +175,19 @@ export function createGraphView(
 
   return {
     fit,
+    orient() {
+      const visible = cy.nodes(':visible');
+      if (!visible.length) return;
+      const columns = gridColumns(visible.length, cy.width(), cy.height());
+      // Reserve distinct cells for hidden nodes so clearing a filter does not create overlaps.
+      const hiddenColumns = gridColumns(cy.nodes().length, cy.width(), cy.height());
+      const hiddenStart = Math.ceil(visible.length / columns);
+      cy.batch(() => {
+        visible.positions((_, i) => gridPoint(i, columns));
+        cy.nodes(':hidden').positions((_, i) => gridPoint(i, hiddenColumns, hiddenStart));
+      });
+      fit();
+    },
     draw(ids: readonly string[], scope: 'nearby' | 'all', allowedEdges: ReadonlySet<string> | null,
       allowedNodes: ReadonlySet<string> | null) {
       const startDraw = performance.now();

@@ -31,6 +31,21 @@ Check `APPARATUS.md` before interpreting apparatus numbers. Its APPA layout and 
 
 `extract_brewing.py` depends on already extracted DRD source texts. A fresh setup should use the full builder or run retention first, rather than assuming the script folder is populated. Rebuild publication is not yet atomic; do not intentionally test failures against the only copy of a valuable derived dataset until TODO T3 is addressed.
 
+### Catalog rebuilds while the web workbench is running
+
+After `python build_db.py`, **stop and restart `python -m gui_server` with the same database/lens/profile options, then reload every open workbench tab**. Browser cache clearing alone is insufficient. No npm build is needed for catalog-only changes. If the rebuild changes the catalog fingerprint, masked startup requires a regenerated or explicitly migrated discovery profile; do not bypass that check.
+
+The complete effect-name dataflow is:
+
+1. `sources/Oblivion.esm` -> `tes4.records`/`text` decode INGR subrecords. Poisoned Apple (`000918F0`, `Dark10Apple`) has a scripted-effect `FULL` name containing a resistance-bypass parenthetical and SCIT script `000C4319`.
+2. `build_db.build` collects that `custom_name`; its nested `effect_id` canonicalizes script `000C4319` to `Deadly Poison` **before** constructing the identity and writing `effects`. Both `ingredient_effects` and `vanilla_effects` reference the normalized identity. The builder also exports the CSVs; the GUI does not read those CSVs.
+3. At server startup, `catalog_cli.selected_view` -> `CatalogAccess.from_sqlite` -> `discovery.Catalog.from_sqlite` loads `ingredient_effect_list` from the selected SQLite file (default: project-root `alchemy.sqlite`), computes the semantic fingerprint, and **closes the database connection**. The selected lens projects this into an immutable `CatalogView`.
+4. `gui_server.__main__.main` creates one `Workbench` from that view. API routes capture that instance; `Workbench.effects`, ingredients, and graph are additionally cached in memory. Replacing SQLite does not update the startup view, even before those properties are cached. Restart intentionally replaces the whole consistent snapshot rather than hot-reloading individual resources.
+5. `web/src/main.tsx` calls `api/client.ts:fetchCatalog` once per page load: context -> revision-bound ingredients/effects/graph -> React `CatalogContext`. `EffectCriteriaEditor` renders names directly from `catalog.effects`; effect search returns IDs from the server and filters those choices. There is no UI name normalization or bundled catalog.
+6. Both HTTP responses and browser fetches use `no-store`, but that does not invalidate the server's Python objects or an already-open page's React context. Restart creates a fresh `viewRevision`; old tabs must reload (stale revision-bound requests receive HTTP 409).
+
+To diagnose stale data, compare `/api/v1/context`'s `catalogId` with `CatalogAccess.from_sqlite(the_same_database).view().catalog_id`. Fetch `/api/v1/effects` using the context's `viewRevision` as the `X-View-Revision` header. A different catalog fingerprint on disk versus the live server means the server has a different startup snapshot (or was launched against a different database), not a browser HTTP cache issue.
+
 ## 3. Add a core operation without bypassing the lens
 
 Accept a **CatalogView** at the operation boundary. Use its ingredients/memberships/effect lookup methods; obtain it once from `CatalogAccess.view(Lens(...))` at the interface/workflow boundary. Do not introduce independent SQLite queries, raw effect-name lookups, or per-operation profile masks.

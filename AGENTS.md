@@ -35,7 +35,7 @@ This is a small, standard-library Python project for **Oblivion (2006) + De Reru
 - `alchemy.sqlite`, `data/`: derived database, exports, formula inputs. Change generators rather than hand-editing derived facts.
 - `research/scripts/`: **78 retained sources: 59 DRD + 19 vanilla**. Script filtering is sufficient for now; the user explicitly does not want a deeper cleanup pass without a new need.
 - `research/summary.json`: source hashes and catalog totals. `research/script-manifest.tsv`: all source-script retention decisions, including omitted scripts.
-- `test_*.py`: unittest regressions. Latest verified baseline: **152 tests passed**; catalog has 173 ingredients, 18 DRD replacements, 656 slots, 67 current effects.
+- `test_*.py`: unittest regressions. Latest verified baseline: **154 tests passed**; catalog has 173 ingredients, 18 DRD replacements, 656 slots, 67 current effects.
 
 Normal check: `python -m unittest -v`. Rebuild, when needed: `python build_db.py`. Both run from the project root. No third-party package installation is required.
 

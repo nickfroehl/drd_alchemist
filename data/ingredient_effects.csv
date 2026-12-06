@@ -432,7 +432,7 @@ form_id,editor_id,ingredient,si_editor_prefix,slot,effect_id,effect,code,actor_v
 000CBD45,MS04HornGift,Pinarus' Prize Minotaur Horn,0,2,BRDN,Burden,BRDN,,1,vanilla
 000CBD45,MS04HornGift,Pinarus' Prize Minotaur Horn,0,3,FOAT:5,Fortify Endurance,FOAT,5,0,vanilla
 000CBD45,MS04HornGift,Pinarus' Prize Minotaur Horn,0,4,RSPA,Resist Paralysis,RSPA,,0,vanilla
-000918F0,Dark10Apple,Poisoned Apple,0,1,SEFF:000C4319:Deadly Poison (bypasses poison resistances),Deadly Poison (bypasses poison resistances),SEFF,,0,vanilla
+000918F0,Dark10Apple,Poisoned Apple,0,1,SEFF:000C4319:Deadly Poison,Deadly Poison,SEFF,,0,vanilla
 0003368C,Potato,Potato,0,1,REFA,Restore Fatigue,REFA,,0,vanilla
 0003368C,Potato,Potato,0,2,SHLD,Shield,SHLD,,0,vanilla
 0003368C,Potato,Potato,0,3,BRDN,Burden,BRDN,,1,vanilla

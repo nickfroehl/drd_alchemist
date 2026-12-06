@@ -6,6 +6,7 @@ const workspace = (page: Page) => page.getByRole('navigation', { name: 'Workspac
 const size = (page: Page) => page.evaluate(() => window.graphProbe?.size());
 const drawn = (page: Page) => page.evaluate(() => window.graphProbe?.drawn());
 const point = (page: Page, id: string) => page.evaluate((id) => window.graphProbe!.point(id), id);
+const tab = (page: Page, name: string) => page.getByRole('tab', { name, exact: true });
 
 async function dragVertically(page: Page, grip: Locator, dy: number) {
   const { x, y, width, height } = (await grip.boundingBox())!;
@@ -78,6 +79,9 @@ test('searches effect names, scopes graph nodes and swaps edge query modes', asy
   await workspace(page).getByRole('button', { name: 'Effect Filter' }).click();
   const effects = page.getByRole('region', { name: 'Effect filter tool' });
   const search = effects.getByRole('searchbox', { name: 'Find effect names' });
+  const searchRow = (await effects.locator('.effect-lookup').boundingBox())!;
+  const effectResults = (await effects.locator('.effect-choices').boundingBox())!;
+  expect(searchRow.width).toBeCloseTo(effectResults.width, 0);
   await search.fill('restore fatigue');
   await effects.getByRole('checkbox', { name: 'Restore Fatigue', exact: true }).check();
   await search.fill('damage health');
@@ -85,13 +89,13 @@ test('searches effect names, scopes graph nodes and swaps edge query modes', asy
   await expect(effects).toContainText('13 matching ingredients');
   await effects.getByRole('checkbox', { name: 'Show only matches in graph' }).check();
   await expect(graph(page)).toContainText('13 / 173 ingredients');
-  const nodes = await page.evaluate(() => window.graphProbe!.visibleNodes());
-  expect(nodes).toHaveLength(13);
-  expect(nodes).toContain('0003365D');
+  await expect.poll(() => page.evaluate(() => window.graphProbe!.visibleNodes())).toEqual(
+    expect.arrayContaining(['0003365D']));
+  await expect.poll(() => page.evaluate(() => window.graphProbe!.visibleNodes().length)).toBe(13);
   await expect(effects.getByRole('button', { name: /Pear / })).toBeVisible();
   await expect(effects.getByRole('button', { name: /Flour / })).toHaveCount(0);
   await effects.getByRole('button', { name: 'Query syntax' }).click();
-  await expect(effects.getByRole('searchbox', { name: 'Ingredient effect query' })).toHaveValue('"id:REFA" AND "id:DGHE"');
+  await expect(effects.getByRole('searchbox', { name: 'Ingredient effect query' })).toHaveValue('"Restore Fatigue" AND "Damage Health"');
   await expect(effects).toContainText('13 matching ingredients');
 
   const edgeFilter = graph(page).getByRole('region', { name: 'Graph edge filter' });
@@ -101,14 +105,24 @@ test('searches effect names, scopes graph nodes and swaps edge query modes', asy
   const colors = await page.evaluate(() => Object.values(window.graphProbe!.colors()));
   expect(new Set(colors).size).toBe(2);
   await page.screenshot({ path: info.outputPath('effect-filter.png') });
+  await graph(page).getByRole('button', { name: 'Orient nodes' }).click();
+  const arrangedRows = await page.evaluate(() => new Set(window.graphProbe!.nodeBounds().map((box) => box.y1)).size);
+  expect(arrangedRows).toBeLessThan(5);
+  expect(await artworkOverlap(page)).toBe(false);
   await edgeFilter.getByRole('button', { name: 'Checkboxes' }).click();
+  await expect(edgeFilter.getByRole('combobox')).toHaveCount(0);
   await edgeFilter.getByRole('searchbox', { name: 'Find effect names' }).fill('restore fatigue');
   await edgeFilter.getByRole('checkbox', { name: 'Restore Fatigue', exact: true }).check();
   await expect.poll(() => drawn(page)).toBe(78);
   await edgeFilter.getByRole('button', { name: 'Query syntax' }).click();
   const edgeQuery = edgeFilter.getByRole('searchbox', { name: 'Edge effect query' });
-  await expect(edgeQuery).toHaveValue('"id:REFA"');
+  await expect(edgeQuery).toHaveValue('"Restore Fatigue"');
   await expect.poll(() => drawn(page)).toBe(78);
+  await edgeFilter.getByRole('button', { name: 'Checkboxes' }).click();
+  await edgeFilter.getByRole('searchbox', { name: 'Find effect names' }).fill('damage health');
+  await edgeFilter.getByRole('checkbox', { name: 'Damage Health', exact: true }).check();
+  await edgeFilter.getByRole('button', { name: 'Query syntax' }).click();
+  await expect(edgeQuery).toHaveValue('"Restore Fatigue" OR "Damage Health"');
   await edgeQuery.fill('NOT (');
   await expect(graph(page).getByRole('alert')).toBeVisible();
   await expect.poll(() => drawn(page)).toBe(0);
@@ -117,7 +131,7 @@ test('searches effect names, scopes graph nodes and swaps edge query modes', asy
   await expect(effects).toContainText('76 matching ingredients');
   await expect(graph(page)).toContainText('76 / 173 ingredients');
   await effects.getByRole('button', { name: 'Query syntax' }).click();
-  await expect(effects.getByRole('searchbox', { name: 'Ingredient effect query' })).toHaveValue('"id:REFA" OR "id:DGHE"');
+  await expect(effects.getByRole('searchbox', { name: 'Ingredient effect query' })).toHaveValue('"Restore Fatigue" OR "Damage Health"');
   await effects.getByRole('button', { name: 'Checkboxes' }).click();
   await effects.getByRole('button', { name: 'Remove Restore Fatigue' }).click();
   await effects.getByRole('button', { name: 'Remove Damage Health' }).click();
@@ -128,12 +142,16 @@ test('searches effect names, scopes graph nodes and swaps edge query modes', asy
 });
 
 test('collapses the title and resizes scrollable details and graph filter panes', async ({ page }) => {
+  const footer = page.getByRole('contentinfo');
+  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(36);
+  await expect(footer.getByRole('button', { name: 'Reset layout' })).toBeVisible();
+  await expect(footer.getByText('Full information', { exact: true })).toBeVisible();
   const initial = (await size(page))!.height;
-  await workspace(page).getByRole('button', { name: 'Hide title' }).click();
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Hide title' }).click();
   await expect(page.getByRole('heading', { name: 'Alchemy Workbench' })).toBeHidden();
-  await expect(workspace(page).getByText('Full information', { exact: true })).toBeVisible();
+  await expect(page.getByRole('contentinfo').getByText('Full information', { exact: true })).toBeVisible();
   await expect.poll(async () => (await size(page))!.height).toBeGreaterThan(initial + 40);
-  await workspace(page).getByRole('button', { name: 'Show title' }).click();
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Show title' }).click();
   await expect(page.getByRole('heading', { name: 'Alchemy Workbench' })).toBeVisible();
 
   await finder(page).getByRole('button', { name: /Apple .*0003365D/ }).click();
@@ -168,6 +186,64 @@ test('collapses the title and resizes scrollable details and graph filter panes'
   expect(await artworkOverlap(page)).toBe(false);
 });
 
+test('resizes and collapses Effect Filter controls without losing the filter', async ({ page }) => {
+  await workspace(page).getByRole('button', { name: 'Effect Filter' }).click();
+  const effects = page.getByRole('region', { name: 'Effect filter tool' });
+  const filter = effects.getByRole('region', { name: 'Filter ingredients by effects' });
+  await filter.getByRole('searchbox', { name: 'Find effect names' }).fill('restore fatigue');
+  await filter.getByRole('checkbox', { name: 'Restore Fatigue', exact: true }).check();
+  await expect(effects).toContainText('43 matching ingredients');
+  const results = await effects.locator('.ingredients').innerText();
+  const grip = filter.getByRole('separator', { name: 'Resize ingredient effect filter' });
+  await grip.press('Home');
+  expect((await filter.boundingBox())!.height).toBeLessThan(85);
+  await dragVertically(page, grip, 130);
+  expect((await filter.boundingBox())!.height).toBeGreaterThan(160);
+  await filter.getByRole('button', { name: 'Filter ingredients by effects' }).click();
+  await expect(filter.locator('.subpane-body')).toBeHidden();
+  expect(await effects.locator('.ingredients').innerText()).toBe(results);
+  await filter.getByRole('button', { name: 'Filter ingredients by effects' }).click();
+  await expect(filter.getByRole('searchbox', { name: 'Find effect names' })).toHaveValue('restore fatigue');
+  await expect(filter.getByRole('checkbox', { name: 'Restore Fatigue', exact: true })).toBeChecked();
+  await expect(effects).not.toContainText('Matches individual ingredients using visible effects, not recipes.');
+});
+
+test('uses icon-only search controls and reflows the numbered slots 1, 2, then 4 across', async ({ page }) => {
+  const tool = finder(page);
+  const input = tool.getByRole('searchbox');
+  const typos = tool.getByRole('button', { name: 'Allow Typos' });
+  const clear = tool.getByRole('button', { name: 'Clear Text' });
+  await expect(typos).toHaveAttribute('title', 'Allow Typos');
+  await expect(clear).toHaveAttribute('title', 'Clear Text');
+  await input.fill('Nirnrot');
+  await expect(tool).toContainText('0 results');
+  await typos.click();
+  await expect(typos).toHaveAttribute('aria-pressed', 'true');
+  await tool.getByRole('button', { name: /Nirnroot .*0004E940/i }).click();
+  await clear.click();
+  await expect(input).toHaveValue('');
+  await expect(input).toBeFocused();
+
+  const slots = tool.locator('.ingredient-effects');
+  const sash = page.locator('.dv-sash').first();
+  async function dragSash(dx: number) {
+    const { x, y, width, height } = (await sash.boundingBox())!;
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width / 2 + dx, y + height / 2, { steps: 8 });
+    await page.mouse.up();
+  }
+  await dragSash(-110);
+  await expect(slots).toHaveAttribute('data-columns', '1');
+  await dragSash(140);
+  await expect(slots).toHaveAttribute('data-columns', '2');
+  await dragSash(330);
+  await expect(slots).toHaveAttribute('data-columns', '4');
+  expect(await slots.getByRole('listitem').allTextContents()).toEqual([
+    '1.Damage Health', '2.Night-Eye', '3.Fortify Health', '4.Fortify Fatigue',
+  ]);
+});
+
 test('keeps graph icons separated and moves effect chips below the picker only when needed', async ({ page }, info) => {
   // Mount against a shallow canvas (the old grid derived row spacing from canvas height).
   await page.setViewportSize({ width: 1360, height: 560 });
@@ -178,11 +254,16 @@ test('keeps graph icons separated and moves effect chips below the picker only w
   await editor.getByRole('button', { name: 'Checkboxes' }).click();
   const search = editor.getByRole('searchbox', { name: 'Find effect names' });
   const list = editor.locator('.effect-choices');
-  const width = (await search.boundingBox())!.width;
+  const bubble = editor.locator('.search-bubble');
+  const width = (await bubble.boundingBox())!.width;
   expect(width).toBeLessThan(300);
   expect((await list.boundingBox())!.width).toBeCloseTo(width, 0);
   await search.fill('deadly poison');
-  await expect(editor.getByRole('checkbox', { name: 'Deadly Poison', exact: true })).toBeVisible();
+  await editor.getByRole('checkbox', { name: 'Deadly Poison', exact: true }).check();
+  await editor.getByRole('button', { name: 'Query syntax' }).click();
+  await expect(editor.getByRole('searchbox')).toHaveValue('"Deadly Poison"');
+  await editor.getByRole('button', { name: 'Checkboxes' }).click();
+  await editor.getByRole('button', { name: 'Remove Deadly Poison' }).click();
   await search.fill('restore intelligence');
   const longest = list.getByText('Restore Intelligence', { exact: true });
   await expect(longest).toBeVisible();
@@ -191,8 +272,14 @@ test('keeps graph icons separated and moves effect chips below the picker only w
   await editor.getByRole('checkbox', { name: 'Fortify Intelligence', exact: true }).check();
   const chips = editor.getByRole('group', { name: 'Checked effects' });
   await expect(chips).toBeVisible();
-  expect((await search.boundingBox())!.width).toBeCloseTo(width, 0);
-  expect((await chips.boundingBox())!.x).toBeGreaterThan((await search.boundingBox())!.x + width);
+  expect((await bubble.boundingBox())!.width).toBeCloseTo(width, 0);
+  expect((await chips.boundingBox())!.x).toBeGreaterThan((await bubble.boundingBox())!.x + width);
+  expect((await chips.boundingBox())!.y).toBeCloseTo((await list.boundingBox())!.y, 0);
+  await search.fill('damage health');
+  await editor.getByRole('checkbox', { name: 'Damage Health', exact: true }).check();
+  const firstChip = (await chips.getByRole('button', { name: 'Remove Fortify Intelligence' }).boundingBox())!;
+  const secondChip = (await chips.getByRole('button', { name: 'Remove Damage Health' }).boundingBox())!;
+  expect(firstChip.y).toBeCloseTo(secondChip.y, 0);
   expect(await artworkOverlap(page)).toBe(false);
   await page.screenshot({ path: info.outputPath('compact-effect-picker.png') });
   await page.setViewportSize({ width: 620, height: 780 });
@@ -214,12 +301,13 @@ test('resizes, floats, stacks, restores, closes and reopens the renderer', async
 
   await finder(page).getByRole('searchbox').fill('Nirnroot');
   await finder(page).getByRole('button', { name: /Nirnroot/ }).click();
-  await actions.getByRole('button', { name: 'Float graph' }).click();
+  await tab(page, 'Ingredient Graph').dragTo(page.locator('.app-footer'));
   await expect.poll(async () => (await size(page))!.width).toBeLessThan(710);
-  await actions.getByRole('button', { name: 'Dock beside' }).click();
+  const fullFinder = (await finder(page).boundingBox())!;
+  await tab(page, 'Ingredient Graph').dragTo(finder(page), { targetPosition: { x: fullFinder.width - 20, y: 140 } });
   await expect(graph(page)).toBeVisible();
   await expect(finder(page)).toBeVisible();
-  await actions.getByRole('button', { name: 'Stack tabs' }).click();
+  await tab(page, 'Ingredient Graph').dragTo(tab(page, 'Ingredient Finder'));
   await expect(finder(page)).toBeHidden();
   await expect.poll(async () => (await size(page))!.width).toBeGreaterThan(1200);
   await actions.getByRole('button', { name: 'Ingredient Finder' }).click();
@@ -244,9 +332,18 @@ test('resizes, floats, stacks, restores, closes and reopens the renderer', async
   await expect.poll(() => size(page)).toBeUndefined();
   await actions.getByRole('button', { name: 'Ingredient Graph' }).click();
   await expect(graph(page)).toBeVisible();
-  await actions.getByRole('button', { name: 'Reset layout' }).click();
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Reset layout' }).click();
   await expect(finder(page)).toBeVisible();
   await expect(graph(page)).toBeVisible();
+});
+
+test('floats Finder and Effect Filter by dropping their tabs onto the app chrome', async ({ page }) => {
+  const floating = page.locator('.dv-floating-overlay-host');
+  await tab(page, 'Ingredient Finder').dragTo(page.locator('.app-header'), { targetPosition: { x: 280, y: 35 } });
+  await expect(floating.getByRole('tab', { name: 'Ingredient Finder' })).toBeVisible();
+  await workspace(page).getByRole('button', { name: 'Effect Filter' }).click();
+  await tab(page, 'Effect Filter').dragTo(workspace(page));
+  await expect(floating.getByRole('tab', { name: 'Effect Filter' })).toBeVisible();
 });
 
 test('drags a tab into another tool group and recovers a bad saved layout', async ({ page }) => {
@@ -254,7 +351,7 @@ test('drags a tab into another tool group and recovers a bad saved layout', asyn
   const finderTab = page.getByRole('tab', { name: 'Ingredient Finder' });
   await graphTab.dragTo(finderTab, { sourcePosition: { x: 52, y: 12 }, targetPosition: { x: 85, y: 12 } });
   await expect(page.getByRole('tablist').filter({ has: graphTab }).getByRole('tab', { name: 'Ingredient Finder' })).toBeVisible();
-  await workspace(page).getByRole('button', { name: 'Dock beside' }).click();
+  await page.getByRole('contentinfo').getByRole('button', { name: 'Reset layout' }).click();
   await expect(finder(page)).toBeVisible();
   await expect(graph(page)).toBeVisible();
   await page.evaluate(() => localStorage.setItem('alchemy.spike.layout', '{invalid!'));

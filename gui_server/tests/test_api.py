@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from catalog_access import CatalogAccess, Lens
+from catalog_access import CatalogAccess
 from discovery import Catalog, CatalogEffect, CatalogIngredient
 from gui_server.__main__ import main
 from gui_server.api import create_app
@@ -43,6 +43,23 @@ class ViewApiTests(unittest.TestCase):
             results[resource] = response.json()
         self.assertEqual({i['id'] for i in results['ingredients']}, set(results['graph']['vertexIds']))
         return results
+
+    def test_shipped_catalog_deadly_poison_reaches_api(self):
+        service = Workbench(CatalogAccess.from_sqlite().view())
+        identity = 'SEFF:000C4319:Deadly Poison'
+        with client_for(service) as client:
+            context = client.get(f'{PREFIX}/context').json()
+            self.assertEqual(context['catalogId'], service.view.catalog_id)
+            headers = {'X-View-Revision': context['viewRevision']}
+            effects = client.get(f'{PREFIX}/effects', headers=headers).json()
+            self.assertEqual([e for e in effects if e['id'].startswith('SEFF:000C4319:')],
+                             [{'id': identity, 'name': 'Deadly Poison', 'iconUrl': None}])
+            matches = client.get(f'{PREFIX}/search/effects', params={'q': 'deadly poison'}, headers=headers)
+            self.assertEqual(matches.json(), [identity])
+            ingredients = client.get(f'{PREFIX}/ingredients', headers=headers).json()
+            apple = next(i for i in ingredients if i['id'] == '000918F0')
+            self.assertEqual(apple['effects'],
+                             [{'slot': 1, 'id': identity, 'name': 'Deadly Poison', 'iconUrl': None}])
 
     def test_all_modes_use_only_selected_view(self):
         for lens in ('full', 'hide_unknown', 'opaque_unknown'):
@@ -214,24 +231,17 @@ class ViewApiTests(unittest.TestCase):
                 self.assertEqual(apply('edges', mode='checks', combine='all',
                                        effectIds=['not-visible']).status_code, 400)
 
-    def test_short_deadly_poison_label_keeps_canonical_identity_and_disclosure(self):
-        source_name = 'Deadly Poison (bypasses poison resistances)'
-        identity = f'SEFF:000C4319:{source_name}'
+    def test_quoted_complete_name_does_not_also_match_longer_effect_names(self):
         access = CatalogAccess(Catalog('fixture-catalog', (
-            CatalogIngredient(APPLE, 'FixtureApple', 'Fixture Apple', (CatalogEffect(1, identity, source_name),)),
+            CatalogIngredient(APPLE, 'FixtureApple', 'Fixture Apple', (CatalogEffect(1, 'SHLD', 'Shield'),)),
+            CatalogIngredient(BARLEY, 'FixtureBarley', 'Fixture Barley', (CatalogEffect(1, 'FISH', 'Fire Shield'),)),
         )))
-        views = (access.view(), access.view(Lens('opaque_unknown', access.profile([]), b'fixture-key-synthetic-only')))
-        for view in views:
-            full = view.scheme == 'full'
-            with self.subTest(lens=view.scheme), client_for(Workbench(view)) as client:
-                headers = {'X-View-Revision': client.get(f'{PREFIX}/context').json()['viewRevision']}
-                slot, = client.get(f'{PREFIX}/ingredients', headers=headers).json()[0]['effects']
-                self.assertEqual((slot['id'], slot['name']), (identity, 'Deadly Poison') if full else (None, None))
-                for query, expected in (('"Deadly Poison"', [identity] if full else []), ('bypasses', [])):
-                    self.assertEqual(client.get(f'{PREFIX}/search/effects', params={'q': query}, headers=headers).json(), expected)
-                for query in ('"Deadly Poison"', f'"id:{identity}"'):
+        with client_for(Workbench(access.view())) as client:
+            headers = {'X-View-Revision': client.get(f'{PREFIX}/context').json()['viewRevision']}
+            for query, expected in (('"Shield"', [APPLE]), ('Shield', [APPLE, BARLEY]), ('"Fire Sh"', [BARLEY])):
+                with self.subTest(query=query):
                     response = client.post(f'{PREFIX}/filter/ingredients', headers=headers, json={'mode': 'text', 'query': query})
-                    self.assertEqual(response.json(), [APPLE] if full else [])
+                    self.assertEqual(response.json(), expected)
 
     def test_failed_masked_startup_does_not_serve_full_mode(self):
         with patch('sys.argv', ['gui_server', '--lens', 'hide_unknown']), patch('gui_server.__main__.serve') as serve:

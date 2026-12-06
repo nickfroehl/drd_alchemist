@@ -1,9 +1,9 @@
 """Bind user-text terms to disclosed effects; match against ingredient or pair memberships."""
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from typing import Literal
 
-from catalog_access import CatalogView, EffectSummary
+from catalog_access import CatalogView
 from effect_queries import AllOf, AnyOf, Effect, Expression, Not
 from ingredient_graph import IngredientGraph
 from text_search import TextQuery
@@ -17,11 +17,10 @@ def _any(operands):
 
 
 def text_expression(view: CatalogView, source: str, *, fuzzy: bool = False,
-                    allow_anonymous: bool = False,
-                    label: Callable[[EffectSummary], str] | None = None) -> Expression:
+                    allow_anonymous: bool = False) -> Expression:
     """Reuse text syntax/term matching, but bind each term before combining memberships."""
     query = TextQuery(source, fuzzy=fuzzy)
-    effects = tuple((e.effect_id, label(e) if label else e.name)
+    effects = tuple((e.effect_id, e.name)
                     for e in view.effects() if e.effect_id is not None and e.name is not None)
 
     def resolve(kind, term):
@@ -31,6 +30,13 @@ def text_expression(view: CatalogView, source: str, *, fuzzy: bool = False,
             return Effect(ANONYMOUS)
         if term.startswith('id:'):
             return _any(Effect(identity) for identity, _ in effects if identity.casefold() == term[3:])
+        if kind == 'PHRASE':
+            # A complete name copied from a checkbox must not broaden to other effects
+            # (e.g. "Shield" must not also select Fire Shield).
+            exact = tuple(Effect(identity) for identity, name in effects
+                          if query.term_matches(kind, term, name, exact=True))
+            if exact:
+                return _any(exact)
         return _any(Effect(identity) for identity, name in effects if query.term_matches(kind, term, name))
 
     return query.bind(term=resolve, true=AllOf(), conjunction=lambda left, right: AllOf((left, right())),

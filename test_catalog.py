@@ -30,6 +30,12 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(rows,[])
     def test_count_distinct_not_slots(self):
         self.assertEqual(self.db.execute("SELECT ingredient_count FROM effect_counts WHERE effect_id='DGHE'").fetchone()[0],46)
+    def test_deadly_poison_is_canonical(self):
+        identity = 'SEFF:000C4319:Deadly Poison'
+        self.assertEqual(self.db.execute("SELECT effect_id, name FROM effects WHERE script_form_id='000C4319'").fetchall(),
+                         [(identity, 'Deadly Poison')])
+        self.assertEqual(self.db.execute("SELECT effect_id FROM vanilla_effects WHERE ingredient_id='000918F0'").fetchall(), [(identity,)])
+        self.assertEqual(self.db.execute("SELECT effect_id FROM ingredient_effects WHERE ingredient_id='000918F0'").fetchall(), [(identity,)])
     def test_special_script_effects_separate(self):
         self.assertGreater(self.db.execute("SELECT COUNT(*) FROM effects WHERE code='SEFF'").fetchone()[0],1)
 

@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
-from catalog_access import CatalogView, EffectSummary
+from catalog_access import CatalogView
 from effect_filter import checked_expression, matching_edges, text_expression
 from effect_queries import Expression, search_ingredients
 from ingredient_graph import IngredientGraph, build_graph
@@ -74,17 +74,6 @@ class CheckboxCriteria(BaseModel):
 Criteria = Annotated[TextCriteria | CheckboxCriteria, Field(discriminator='mode')]
 
 
-def _effect_label(identity: str | None, name: str) -> str:
-    # Presentation only: preserve the canonical scripted identity and original source data.
-    if identity == 'SEFF:000C4319:Deadly Poison (bypasses poison resistances)':
-        return 'Deadly Poison'
-    return name
-
-
-def _summary_label(effect: EffectSummary) -> str:
-    return _effect_label(effect.effect_id, effect.name or '')
-
-
 @dataclass(frozen=True)
 class Workbench:
     view: CatalogView
@@ -108,14 +97,14 @@ class Workbench:
                            weight=i.weight, value=i.value,
                            iconUrl=self.artwork.ingredient_url(i.ingredient_id), effects=[
                                EffectSlot(slot=e.slot, id=e.effect_id,
-                                          name=_effect_label(e.effect_id, e.name) if e.name is not None else None,
+                                          name=e.name,
                                           iconUrl=self.artwork.effect_url(e.effect_id) if e.name is not None else None)
                                for e in i.effects
                            ]) for i in rows]
 
     @cached_property
     def effects(self) -> list[Effect]:
-        return [Effect(id=e.effect_id, name=_summary_label(e), iconUrl=self.artwork.effect_url(e.effect_id))
+        return [Effect(id=e.effect_id, name=e.name, iconUrl=self.artwork.effect_url(e.effect_id))
                 for e in self.view.effects() if e.effect_id is not None and e.name is not None]
 
     def search_ingredient_ids(self, query: str, fuzzy: bool) -> list[str]:
@@ -125,13 +114,13 @@ class Workbench:
         return list(dict.fromkeys([*exact, *(i.ingredient_id for i in by_name)]))
 
     def search_effect_ids(self, query: str, fuzzy: bool) -> list[str]:
-        return [e.effect_id for e in search_effects(self.view, query, fuzzy=fuzzy, label=_summary_label)
+        return [e.effect_id for e in search_effects(self.view, query, fuzzy=fuzzy)
                 if e.effect_id is not None]
 
     def _expression(self, criteria: Criteria, *, graph: bool = False) -> Expression:
         if isinstance(criteria, TextCriteria):
             return text_expression(self.view, criteria.query, fuzzy=criteria.fuzzy,
-                                   allow_anonymous=graph, label=_summary_label)
+                                   allow_anonymous=graph)
         return checked_expression(self.view, criteria.effectIds, criteria.combine, allow_anonymous=graph)
 
     def filter_ingredient_ids(self, criteria: Criteria) -> list[str]:

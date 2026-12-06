@@ -1,6 +1,7 @@
 import { useCatalogSearch } from '../api/queries';
 import { useCatalog } from '../catalog';
 import { IngredientResults } from '../shared/IngredientResults';
+import { SearchField } from '../shared/SearchField';
 import { useWorkspace } from '../workspace/state';
 
 export function IngredientsPanel({ instanceId }: { instanceId: string }) {
@@ -13,11 +14,9 @@ export function IngredientsPanel({ instanceId }: { instanceId: string }) {
 
   return <section className="panel finder" aria-label="Ingredient tool">
     <div className="finder-search">
-      <label htmlFor="ingredient-search">Find ingredients</label>
-      <input id="ingredient-search" type="search" placeholder="Name, Editor ID, or FormID" value={query} maxLength={2048}
-        onChange={(event) => useWorkspace.setState({ query: event.currentTarget.value })} />
-      <label className="inline-check"><input type="checkbox" checked={fuzzy}
-        onChange={(event) => useWorkspace.setState({ fuzzyIngredients: event.currentTarget.checked })} /> Allow typos</label>
+      <SearchField label="Find ingredients" placeholder="Name, Editor ID, or FormID" value={query}
+        onChange={(value) => useWorkspace.setState({ query: value })} fuzzy={fuzzy}
+        onToggleFuzzy={() => useWorkspace.setState({ fuzzyIngredients: !fuzzy })} />
       {search.error ? <small className="query-error" role="alert">{search.error}</small>
         : <small role="status">{search.pending ? 'Searching…' : `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`}</small>}
     </div>

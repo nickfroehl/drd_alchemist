@@ -60,7 +60,7 @@ The selected view's topology and connectivity can be explored interactively with
 
 | ID | Capability | Behavior |
 |---|---|---|
-| Q2 | User text-name searches | Literal substring/phrase queries with AND/OR/NOT and parentheses; shared disclosed-effect, ingredient-by-effect, and ingredient-name searches. Optional conservative one-edit typo tolerance; selected-lens facts only. |
+| Q2 | User text-name searches | Literal substring/phrase queries with significant quoted whitespace, AND/OR/NOT and parentheses; shared disclosed-effect, ingredient-by-effect, and ingredient-name searches. Optional conservative one-edit typo tolerance; selected-lens facts only. |
 | Q1 | Boolean ingredient search | Compose exact effect identity predicates with AND/OR/NOT over the selected view's visible-membership relation. Explicit anonymous tokens are supported; NOT is not proof that hidden effects are absent. |
 | S1 | Enumerate candidate ingredient sets | Deterministic unique 1–4 type sets within an explicit visible ingredient scope and required-type constraints, with an exact combinatorial preflight budget. Pair scope is the default. |
 | S2 | Evaluate/rank bounded recipe scopes | Use existing crafting evaluation and caller-provided objective/constraints, keeping deterministic top-k results and completeness/counter metadata for the requested scope only. Optional synchronous progress/cancellation returns explicitly partial rankings when stopped. Full advanced default maximizes crafted base value including yield; basic/masked ranking requires an explicit safe objective. |
