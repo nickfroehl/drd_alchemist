@@ -1,6 +1,7 @@
 import { useCatalog, type Catalog } from '../catalog';
 import { useSelection, useWorkspace } from '../workspace/state';
 import { ArtworkIcon } from './ArtworkIcon';
+import { IngredientGraphVisibility } from './GraphScopeActions';
 import { IngredientEffects } from './IngredientEffects';
 import { ResizablePane } from './ResizablePane';
 
@@ -29,6 +30,7 @@ export function IngredientResults({ rows, instanceId, inspectOutsideResults = fa
         <div><strong>{inspected.name}</strong>
           <small>Base value: {inspected.value == null ? '—' : `${inspected.value} gold`} · Weight: {inspected.weight == null ? '—' : weightFormat.format(inspected.weight)}</small></div>
       </div>
+      <IngredientGraphVisibility id={inspected.id} name={inspected.name} />
       <IngredientEffects effects={inspected.effects} />
     </ResizablePane>}
   </>;

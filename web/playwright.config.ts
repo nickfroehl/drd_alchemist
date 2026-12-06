@@ -11,7 +11,7 @@ const server = (port: number, module: string) => ({
 });
 
 export default defineConfig({
-  testDir: './spike',
+  testDir: './tests',
   workers: 1,
   use: {
     baseURL: 'http://127.0.0.1:4273',

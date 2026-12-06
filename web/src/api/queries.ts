@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useCatalog } from '../catalog';
-import type { CriteriaDraft } from '../workspace/state';
+import type { CriteriaDraft, EffectFilterSubject } from '../shared/effectCriteria';
 import { filterCatalog, searchCatalog, type Criteria } from './client';
 
 type Task = (signal: AbortSignal) => Promise<string[]>;
@@ -38,7 +38,7 @@ export function useCatalogSearch(kind: 'ingredients' | 'effects', query: string,
   return { active, ...useResults(active ? task : null) };
 }
 
-export function useCatalogFilter(kind: 'ingredients' | 'edges', draft: CriteriaDraft) {
+export function useCatalogFilter(kind: EffectFilterSubject, draft: CriteriaDraft) {
   const { context } = useCatalog();
   const { mode } = draft;
   // Input for the inactive editor and the checkbox name search do not affect membership.

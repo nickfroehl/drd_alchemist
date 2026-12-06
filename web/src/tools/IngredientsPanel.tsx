@@ -1,5 +1,6 @@
 import { useCatalogSearch } from '../api/queries';
 import { useCatalog } from '../catalog';
+import { GraphResultActions } from '../shared/GraphScopeActions';
 import { IngredientResults } from '../shared/IngredientResults';
 import { SearchField } from '../shared/SearchField';
 import { useWorkspace } from '../workspace/state';
@@ -19,6 +20,7 @@ export function IngredientsPanel({ instanceId }: { instanceId: string }) {
         onToggleFuzzy={() => useWorkspace.setState({ fuzzyIngredients: !fuzzy })} />
       {search.error ? <small className="query-error" role="alert">{search.error}</small>
         : <small role="status">{search.pending ? 'Searching…' : `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`}</small>}
+      <GraphResultActions rows={rows} ready={!search.pending && search.error === null} />
     </div>
     <IngredientResults rows={rows} instanceId={instanceId} inspectOutsideResults />
   </section>;

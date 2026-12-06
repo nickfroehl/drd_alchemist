@@ -143,6 +143,11 @@ h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 24px; 
 .criteria-toolbar { display: flex; gap: 5px 8px; flex-wrap: wrap; align-items: center; }
 .criteria-toolbar button[aria-pressed=true] { background: var(--hover); border-color: #a48151; color: var(--accent); }
 .inline-check { display: flex; align-items: center; gap: 4px; }
+.scope-actions { display: grid; gap: 5px; }
+.scope-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.scope-buttons > span { color: var(--muted); }
+.scope-buttons button, .ingredient-graph-visibility { padding: 3px 6px; }
+.ingredient-graph-visibility { margin: 5px 0; }
 .query-field { display: grid; gap: 3px; min-width: 0; }
 .effect-check-layout { position: relative; min-width: 0; }
 .effect-lookup { display: flex; align-items: end; gap: 5px; width: min(100%, var(--picker-width)); }

@@ -4,15 +4,19 @@ import { useCatalogSearch } from '../api/queries';
 import { useCatalog } from '../catalog';
 import { ArtworkIcon } from './ArtworkIcon';
 import { UNKNOWN_COLOR, UNKNOWN_EFFECT } from './effectColors';
-import { useWorkspace, type CriteriaDraft, type CriteriaTarget } from '../workspace/state';
+import type { CriteriaDraft, EffectFilterSubject } from './effectCriteria';
 
-export function EffectCriteriaEditor({ target, label }: { target: CriteriaTarget; label: string }) {
+export function EffectCriteriaEditor({ subject, label, draft, onPatch }: {
+  subject: EffectFilterSubject;
+  label: string;
+  draft: CriteriaDraft;
+  onPatch: (patch: Partial<CriteriaDraft>) => void;
+}) {
   const catalog = useCatalog();
-  const draft = useWorkspace((state) => state[target]);
   const names = useCatalogSearch('effects', draft.mode === 'checks' ? draft.nameQuery : '', draft.fuzzy);
   const namedIds = new Set(names.value ?? []);
   const choices = catalog.effects.filter((effect) => !names.active || namedIds.has(effect.id));
-  const edgeFilter = target === 'edgeCriteria';
+  const edgeFilter = subject === 'edges';
   const anonymous = edgeFilter && catalog.edges.some((edge) => edge.effectId === null);
   const effectNames = new Map(catalog.effects.map(({ id, name }) => [id, name]));
   const effectName = (id: string) => id === UNKNOWN_EFFECT ? 'Unknown effects' : effectNames.get(id) ?? id;
@@ -27,10 +31,9 @@ export function EffectCriteriaEditor({ target, label }: { target: CriteriaTarget
     observer.observe(node);
     return () => observer.disconnect();
   }, [draft.mode, catalog]);
-  const update = (patch: Partial<CriteriaDraft>) => useWorkspace.setState((state) => ({ [target]: { ...state[target], ...patch } }));
   function updateChecks(effectIds: string[], combine: CriteriaDraft['combine']) {
     const terms = effectIds.map((id) => id === UNKNOWN_EFFECT ? id : JSON.stringify(effectName(id)));
-    update({ effectIds, combine, query: terms.join(combine === 'all' ? ' AND ' : ' OR ') });
+    onPatch({ effectIds, combine, query: terms.join(combine === 'all' ? ' AND ' : ' OR ') });
   }
   function toggle(id: string) {
     const ids = draft.effectIds;
@@ -39,13 +42,13 @@ export function EffectCriteriaEditor({ target, label }: { target: CriteriaTarget
 
   return <section className="criteria" aria-label={label}>
     <div className="criteria-toolbar">
-      <button aria-pressed={draft.mode === 'text'} onClick={() => update({ mode: 'text' })}>Query syntax</button>
-      <button aria-pressed={draft.mode === 'checks'} onClick={() => update({ mode: 'checks' })}>Checkboxes</button>
+      <button aria-pressed={draft.mode === 'text'} onClick={() => onPatch({ mode: 'text' })}>Query syntax</button>
+      <button aria-pressed={draft.mode === 'checks'} onClick={() => onPatch({ mode: 'checks' })}>Checkboxes</button>
     </div>
     {draft.mode === 'text' ? <>
       <SearchField label={edgeFilter ? 'Edge effect query' : 'Ingredient effect query'} value={draft.query}
-        placeholder={'"Restore Health" OR "Restore Fatigue"'} onChange={(query) => update({ query })}
-        fuzzy={draft.fuzzy} onToggleFuzzy={() => update({ fuzzy: !draft.fuzzy })} />
+        placeholder={'"Restore Health" OR "Restore Fatigue"'} onChange={(query) => onPatch({ query })}
+        fuzzy={draft.fuzzy} onToggleFuzzy={() => onPatch({ fuzzy: !draft.fuzzy })} />
       <small>Use AND, OR, NOT and parentheses. Quote a single effect name, or use <code>id:REFA</code> for an exact ID.
         {anonymous && ' Use @unknown for anonymous edges.'}</small>
     </> : <div className="effect-check-layout" style={{ '--picker-width': `${pickerWidth}px` } as CSSProperties}>
@@ -56,7 +59,7 @@ export function EffectCriteriaEditor({ target, label }: { target: CriteriaTarget
       </div>
       <div className="effect-lookup">
         <SearchField label="Find effect names" placeholder="Search effects" value={draft.nameQuery}
-          onChange={(nameQuery) => update({ nameQuery })} fuzzy={draft.fuzzy} onToggleFuzzy={() => update({ fuzzy: !draft.fuzzy })} />
+          onChange={(nameQuery) => onPatch({ nameQuery })} fuzzy={draft.fuzzy} onToggleFuzzy={() => onPatch({ fuzzy: !draft.fuzzy })} />
         {!edgeFilter && <select className="effect-combine" aria-label="Match checked effects" title="Match all or any checked effects"
           value={draft.combine} onChange={(event) => updateChecks(draft.effectIds, event.currentTarget.value === 'any' ? 'any' : 'all')}>
           <option value="all">All</option><option value="any">Any</option>

@@ -1,21 +1,18 @@
 import { create } from 'zustand';
+import type { CriteriaDraft } from '../shared/effectCriteria';
 
 export interface Selection {
   origin: string;
   ids: readonly string[];
 }
 
-export interface CriteriaDraft {
-  mode: 'text' | 'checks';
-  query: string;
-  fuzzy: boolean;
-  nameQuery: string;
-  effectIds: string[];
-  combine: 'all' | 'any';
-}
-
 const emptyCriteria = { query: '', fuzzy: false, nameQuery: '', effectIds: [], combine: 'all' } as const;
-export type CriteriaTarget = 'edgeCriteria' | 'ingredientCriteria';
+type CriteriaTarget = 'edgeCriteria' | 'ingredientCriteria';
+
+export type NodeScope =
+  | { mode: 'all' }
+  | { mode: 'follow' }
+  | { mode: 'manual'; revision: string; ids: ReadonlySet<string> };
 
 export interface SubpaneLayout {
   collapsed?: boolean;
@@ -33,7 +30,8 @@ interface WorkspaceState {
   edgeScope: 'nearby' | 'all';
   edgeCriteria: CriteriaDraft;
   ingredientCriteria: CriteriaDraft;
-  showMatchingNodes: boolean;
+  patchCriteria: (target: CriteriaTarget, patch: Partial<CriteriaDraft>) => void;
+  nodeScope: NodeScope;
   select: (origin: string, ids: readonly string[]) => void;
   clearLinkFrom: (origin: string) => void;
 }
@@ -52,7 +50,8 @@ export const useWorkspace = create<WorkspaceState>((set) => ({
   edgeScope: 'nearby',
   edgeCriteria: { ...emptyCriteria, effectIds: [], mode: 'text' },
   ingredientCriteria: { ...emptyCriteria, effectIds: [], mode: 'checks' },
-  showMatchingNodes: false,
+  patchCriteria: (target, patch) => set((state) => ({ [target]: { ...state[target], ...patch } })),
+  nodeScope: { mode: 'all' },
   select: (origin, ids) => set((state) => ({
     local: { ...state.local, [origin]: ids },
     link: state.linked ? { origin, ids } : null,

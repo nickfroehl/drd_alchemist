@@ -5,7 +5,7 @@ import { ArtworkIcon } from '../shared/ArtworkIcon';
 import { EffectCriteriaEditor } from '../shared/EffectCriteriaEditor';
 import { ResizablePane } from '../shared/ResizablePane';
 import { UNKNOWN_COLOR } from '../shared/effectColors';
-import { useEffectMatches } from '../workspace/EffectMatches';
+import { useGraphScope } from '../workspace/graphScope';
 import { selectionFor, useSelection, useWorkspace } from '../workspace/state';
 import { createGraphView, type Viewport } from './graphView';
 
@@ -18,14 +18,11 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
   const selected = useSelection(instanceId);
   const edgeScope = useWorkspace((state) => state.edgeScope);
   const edgeCriteria = useWorkspace((state) => state.edgeCriteria);
-  const showMatchingNodes = useWorkspace((state) => state.showMatchingNodes);
+  const patchCriteria = useWorkspace((state) => state.patchCriteria);
+  const { mode: nodeMode, allowedNodes, followingPending, followingError, clear } = useGraphScope();
   const edges = useCatalogFilter('edges', edgeCriteria);
-  const matches = useEffectMatches();
   const { active: edgeFilterActive, value: edgeIds } = edges;
-  const { active: nodeFilterActive, value: nodeIds } = matches;
   const allowedEdges = useMemo(() => edgeFilterActive ? new Set(edgeIds ?? []) : null, [edgeFilterActive, edgeIds]);
-  const allowedNodes = useMemo(() => showMatchingNodes && nodeFilterActive ? new Set(nodeIds ?? []) : null,
-    [showMatchingNodes, nodeFilterActive, nodeIds]);
   const [drawn, setDrawn] = useState(0);
   const [inspected, inspectEdge] = useState<Edge | null>(null);
 
@@ -56,11 +53,15 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
       <div><label htmlFor={`${instanceId}-scope`}>Edges</label> <select id={`${instanceId}-scope`} value={edgeScope} onChange={(event) => useWorkspace.setState({ edgeScope: event.currentTarget.value === 'all' ? 'all' : 'nearby' })}>
         <option value="nearby">Selected neighborhood</option><option value="all">Whole graph</option>
       </select></div>
-      {showMatchingNodes && <button onClick={() => useWorkspace.setState({ showMatchingNodes: false })}>Clear node scope</button>}
+      <div className="scope-buttons" role="group" aria-label="Graph node scope">
+        <span>Nodes: {nodeMode === 'follow' ? 'Live effect matches' : nodeMode === 'manual' ? 'Edited set' : 'All ingredients'}</span>
+        {nodeMode !== 'all' && <button onClick={clear}>Clear node scope</button>}
+      </div>
     </div>
     <ResizablePane className="graph-criteria" layoutId={`${instanceId}:edge-filter`} label="Filter edges by shared effects"
       resizeLabel="Resize edge filter">
-      <EffectCriteriaEditor target="edgeCriteria" label="Graph edge filter" />
+      <EffectCriteriaEditor subject="edges" label="Graph edge filter" draft={edgeCriteria}
+        onPatch={(patch) => patchCriteria('edgeCriteria', patch)} />
       <small className={edges.error ? 'query-error' : undefined} role={edges.error ? 'alert' : 'status'}>
         {edges.error ?? (edges.pending ? 'Matching shared effects…'
           : allowedEdges ? `${allowedEdges.size.toLocaleString()} matching edges before display scope` : 'No effect constraint on edges')}
@@ -74,8 +75,8 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
         <span>{edgeEffect?.name ?? 'Unknown effect'}</span>
       </section>}
       {nodeCount === 0 && <p className="graph-hint">{!allowedNodes ? 'No ingredients in this view.'
-        : matches.error ? 'Node filter failed. Check the query in Effect Filter.'
-          : matches.pending ? 'Matching ingredients…' : 'No matching nodes to show.'}</p>}
+        : followingError ? 'Node filter failed. Check the query in Effect Filter.'
+          : followingPending ? 'Matching ingredients…' : 'No nodes in this scope.'}</p>}
     </div>
     <div className="graph-status" aria-live="polite">
       <span className="graph-counts">{allowedNodes ? `${nodeCount} / ${catalog.ingredients.length}` : nodeCount} ingredients · {drawn.toLocaleString()} / {catalog.edges.length.toLocaleString()} edges drawn</span>

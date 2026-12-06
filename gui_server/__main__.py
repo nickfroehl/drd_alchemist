@@ -4,14 +4,14 @@ from pathlib import Path
 
 import uvicorn
 
-from catalog_cli import add_view_arguments, selected_view
+from alchemy_core.cli.view_options import add_view_arguments, selected_view
+from alchemy_core.paths import PROJECT_ROOT
 
 from .api import create_app
 from .service import Workbench
 
-ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / 'web' / 'dist'
-DEFAULT_ICONS = ROOT / '.local' / 'oblivion-icons'
+DIST = PROJECT_ROOT / 'web' / 'dist'
+DEFAULT_ICONS = PROJECT_ROOT / '.local' / 'oblivion-icons'
 DEFAULT_PORT = 4173
 
 

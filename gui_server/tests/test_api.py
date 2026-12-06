@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from catalog_access import CatalogAccess
-from discovery import Catalog, CatalogEffect, CatalogIngredient
+from alchemy_core.catalog_access import CatalogAccess
+from alchemy_core.discovery import Catalog, CatalogEffect, CatalogIngredient
 from gui_server.__main__ import main
 from gui_server.api import create_app
 from gui_server.service import Workbench

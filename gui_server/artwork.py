@@ -3,7 +3,7 @@ import json
 from pathlib import Path, PureWindowsPath
 from secrets import token_urlsafe
 
-from catalog_access import CatalogView
+from alchemy_core.catalog_access import CatalogView
 
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 MAX_ICON_BYTES = 1024 * 1024

@@ -1,8 +1,8 @@
 """Emit OpenAPI for client type generation without opening any catalog file."""
 import json
 
-from catalog_access import CatalogView
-from discovery import CatalogProjection
+from alchemy_core.catalog_access import CatalogView
+from alchemy_core.discovery import CatalogProjection
 
 from .api import create_app
 from .service import Workbench

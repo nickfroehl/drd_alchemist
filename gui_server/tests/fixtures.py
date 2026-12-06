@@ -3,8 +3,8 @@ import json
 import struct
 import zlib
 
-from catalog_access import CatalogAccess, Lens
-from discovery import Catalog, CatalogEffect, CatalogIngredient
+from alchemy_core.catalog_access import CatalogAccess, Lens
+from alchemy_core.discovery import Catalog, CatalogEffect, CatalogIngredient
 from gui_server.service import Workbench
 
 APPLE, BARLEY, CLOVER = '00000001', '00000002', '00000003'

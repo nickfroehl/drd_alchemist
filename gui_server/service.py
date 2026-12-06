@@ -7,11 +7,11 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
-from catalog_access import CatalogView
-from effect_filter import checked_expression, matching_edges, text_expression
-from effect_queries import Expression, search_ingredients
-from ingredient_graph import IngredientGraph, build_graph
-from text_search import search_effects, search_ingredient_names
+from alchemy_core.catalog_access import CatalogView
+from alchemy_core.effect_filter import checked_expression, matching_edges, text_expression
+from alchemy_core.effect_queries import Expression, search_ingredients
+from alchemy_core.ingredient_graph import IngredientGraph, build_graph
+from alchemy_core.text_search import search_effects, search_ingredient_names
 
 from .artwork import Artwork
 
