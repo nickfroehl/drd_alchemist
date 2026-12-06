@@ -78,7 +78,6 @@ export function DockWorkspace() {
   const shell = useRef<HTMLElement>(null);
   const draggedTab = useRef<string | null>(null);
   const linked = useWorkspace((state) => state.linked);
-  const titleCollapsed = useWorkspace((state) => state.titleCollapsed);
   const lens = <span className="badge">{lensLabels[context.lens]}{context.scope === 'non_se_prefix' ? ' · Non-SE prefix' : ''}</span>;
 
   function ready(event: DockviewReadyEvent) {
@@ -145,13 +144,13 @@ export function DockWorkspace() {
   };
 
   return <>
-    <header id="app-title" className="app-header" hidden={titleCollapsed} {...floatDrop}>
+    <header className="app-header" {...floatDrop}>
       <div className="brand"><span className="eyebrow">OBLIVION · DE RERUM DIRENNIS</span><h1>Alchemy Workbench</h1></div>
+      <nav className="workspace-actions" aria-label="Workspace tools">
+        <span className="eyebrow">TOOLS</span>
+        {tools.map((tool) => <button key={tool.kind} onClick={() => api && showTool(api, tool)}>{tool.title}</button>)}
+      </nav>
     </header>
-    <nav className="workspace-actions" aria-label="Workspace tools" {...floatDrop}>
-      <span className="eyebrow">TOOLS</span>
-      {tools.map((tool) => <button key={tool.kind} onClick={() => api && showTool(api, tool)}>{tool.title}</button>)}
-    </nav>
     <main ref={shell} className="dock-shell" aria-label="Dockable workspace">
       <EffectMatchesProvider><DockviewReact theme={themeAbyss} components={components} onReady={ready} /></EffectMatchesProvider>
     </main>
@@ -159,10 +158,6 @@ export function DockWorkspace() {
       <label><input type="checkbox" checked={linked} onChange={(event) => useWorkspace.setState({ linked: event.currentTarget.checked, link: null })} /> Link ingredient selections</label>
       <div className="layout-actions">
         <button onClick={() => api && defaultLayout(api)}>Reset layout</button>
-        <button aria-controls="app-title" aria-expanded={!titleCollapsed}
-          onClick={() => useWorkspace.setState({ titleCollapsed: !titleCollapsed })}>
-          {titleCollapsed ? 'Show title' : 'Hide title'}
-        </button>
         {lens}
       </div>
     </footer>

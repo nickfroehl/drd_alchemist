@@ -141,18 +141,19 @@ test('searches effect names, scopes graph nodes and swaps edge query modes', asy
   await expect.poll(() => page.evaluate(() => window.graphProbe!.visibleNodes().length)).toBe(173);
 });
 
-test('collapses the title and resizes scrollable details and graph filter panes', async ({ page }) => {
+test('keeps title and tools in one compact row and resizes scrollable subpanes', async ({ page }) => {
   const footer = page.getByRole('contentinfo');
   expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(36);
   await expect(footer.getByRole('button', { name: 'Reset layout' })).toBeVisible();
   await expect(footer.getByText('Full information', { exact: true })).toBeVisible();
-  const initial = (await size(page))!.height;
-  await page.getByRole('contentinfo').getByRole('button', { name: 'Hide title' }).click();
-  await expect(page.getByRole('heading', { name: 'Alchemy Workbench' })).toBeHidden();
-  await expect(page.getByRole('contentinfo').getByText('Full information', { exact: true })).toBeVisible();
-  await expect.poll(async () => (await size(page))!.height).toBeGreaterThan(initial + 40);
-  await page.getByRole('contentinfo').getByRole('button', { name: 'Show title' }).click();
   await expect(page.getByRole('heading', { name: 'Alchemy Workbench' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Hide|Show) title$/ })).toHaveCount(0);
+  const header = (await page.getByRole('banner').boundingBox())!;
+  const brand = (await page.locator('.brand').boundingBox())!;
+  const tools = (await workspace(page).boundingBox())!;
+  expect(header.height).toBeLessThanOrEqual(55);
+  expect(tools.x).toBeGreaterThan(brand.x + brand.width);
+  expect(Math.abs(tools.y + tools.height / 2 - brand.y - brand.height / 2)).toBeLessThan(2);
 
   await finder(page).getByRole('button', { name: /Apple .*0003365D/ }).click();
   const details = finder(page).getByRole('region', { name: 'Selected ingredient details' });

@@ -23,7 +23,6 @@ export interface SubpaneLayout {
 }
 
 interface WorkspaceState {
-  titleCollapsed: boolean;
   subpanes: Record<string, SubpaneLayout>;
   updateSubpane: (id: string, patch: SubpaneLayout) => void;
   local: Record<string, readonly string[]>;
@@ -41,7 +40,6 @@ interface WorkspaceState {
 
 // Only layout goes to disk. Query, graph controls and selection survive panel unmounts in memory.
 export const useWorkspace = create<WorkspaceState>((set) => ({
-  titleCollapsed: false,
   subpanes: {},
   updateSubpane: (id, patch) => set((state) => ({
     subpanes: { ...state.subpanes, [id]: { ...state.subpanes[id], ...patch } },

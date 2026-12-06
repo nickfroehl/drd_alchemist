@@ -73,11 +73,9 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
         <ArtworkIcon url={edgeEffect?.iconUrl ?? null} unknown={!edgeEffect} />
         <span>{edgeEffect?.name ?? 'Unknown effect'}</span>
       </section>}
-      {nodeCount === 0 ? <p className="graph-hint">{!allowedNodes ? 'No ingredients in this view.'
+      {nodeCount === 0 && <p className="graph-hint">{!allowedNodes ? 'No ingredients in this view.'
         : matches.error ? 'Node filter failed. Check the query in Effect Filter.'
-          : matches.pending ? 'Matching ingredients…' : 'No matching nodes to show.'}</p>
-        : edgeScope === 'nearby' && !selected.some((id) => !allowedNodes || allowedNodes.has(id)) && !inspected
-          && <p className="graph-hint">Select an ingredient or choose Whole graph to draw connections.</p>}
+          : matches.pending ? 'Matching ingredients…' : 'No matching nodes to show.'}</p>}
     </div>
     <div className="graph-status" aria-live="polite">
       <span className="graph-counts">{allowedNodes ? `${nodeCount} / ${catalog.ingredients.length}` : nodeCount} ingredients · {drawn.toLocaleString()} / {catalog.edges.length.toLocaleString()} edges drawn</span>
