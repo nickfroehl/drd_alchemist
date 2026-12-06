@@ -1,6 +1,6 @@
 # De Rerum Dirennis alchemy catalog & tools
 
-Local, reproducible SQLite catalog for **Oblivion (2006) + De Rerum Dirennis 1.07.1**. No packages, internet, game runtime, or SQLite executable required: Python 3 standard library only.
+Local, reproducible SQLite catalog for **Oblivion (2006) + De Rerum Dirennis 1.07.1**. The core and CLI need only Python 3's standard library. The optional [graphical workbench](web/README.md) adds a dockable Ingredient Finder and Graph backed by the same full or masked catalog view.
 
 ## Required Files (not committed to repo)
 Authentic copy of `Oblivion.esm` from your game installation; place under `sources/`.
@@ -16,6 +16,8 @@ Start with **[AGENTS.md](AGENTS.md)** for a concise code/document map. Work trac
 - **[BREWING.md](BREWING.md)**, **[APPARATUS.md](APPARATUS.md)**, **[POTIONS_AND_POISONS.md](POTIONS_AND_POISONS.md)** — mechanics, formulas, and limitations.
 
 - **[CATALOG_VIEWS.md](CATALOG_VIEWS.md)** — shared catalog access → configured lens → data view architecture, used by catalog queries and crafting.
+- **[GRAPH_ARCHITECTURE.md](GRAPH_ARCHITECTURE.md)** — graph topology, property overlays, external analyses, design alternatives, and scenario examples.
+- **[CORE_QUERIES.md](CORE_QUERIES.md)** — composable Boolean ingredient queries, bounded recipe enumeration/ranking, and acquisition-profit objectives.
 - **[DISCOVERY.md](DISCOVERY.md)** — discovery profiles, projection semantics, and the future save/co-save importer plan.
 
 Going forward, document capabilities separately from their interfaces; link interface descriptions to capability IDs.

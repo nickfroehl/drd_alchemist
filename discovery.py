@@ -210,7 +210,7 @@ def match_projection(projection, ingredient_ids):
             if len(identities)!=1:
                 raise ValueError('Inconsistent projected effect identity')
             eid,name=next(iter(identities))
-            known.append(dict(effect_id=eid,name=name,ingredient_count=len(contributors)))
+            known.append(dict(match_id=token,effect_id=eid,name=name,ingredient_count=len(contributors)))
         else:
             unknown.append(dict(opaque_id=token,ingredient_count=len(contributors)))
     return dict(scheme=projection.scheme,known_effects=known,unknown_effects=unknown,

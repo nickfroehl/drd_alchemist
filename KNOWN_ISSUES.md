@@ -32,6 +32,18 @@ This is a continuation checklist, not a second copy of the mechanics references.
 - HMAC aliases preserve equivalence, which permits inference. Known and unknown occurrences share aliases by design. This is spoiler control, **not a security boundary** against someone with the raw catalog or correlated observations.
 - No managed opaque-key persistence/rotation system exists. Keys are supplied by callers/files and need to remain stable for stable aliases. Do not commit real private keys/profiles accidentally.
 
+## Graph foundations / deferred analyses
+
+- The ingredient multigraph, property overlays, Boolean ingredient search, and bounded recipe ranking are implemented. General walks, inventory/production optimization, graph UI, and executable module loading are not part of these core modules.
+- Bounded search is exhaustive only within its recorded scope. It supports cooperative cancellation/progress between candidates; cancelled prefix rankings are explicitly incomplete, not scope optima. Large scopes are rejected by preflight budget, not silently truncated. Special/quest records participate unless the caller narrows the scope.
+- Ingredient-query NOT is visible-membership absence, not proof of actual effect absence. Full recipe-result predicates are separately implemented in `recipe_predicates.py`; they inspect resulting effects, not AND-filtered individual ingredients. Masked recipe predicates remain unsupported.
+- Utility scoring requires successful full advanced results and explicit weights/default policy. Magnitude-duration weighting is only a declared proxy with effect-dependent units; it is not a combat/resistance simulator or an automatic hostility-to-utility mapping.
+- Graph edges represent pairwise shared-effect incidence, not independent potion contributions. Repeated shared effects form cliques; edge sums can double/triple-count recipe effects. A recipe is an ingredient set, not a graph path, and a valid four-ingredient recipe can contain disconnected matched pairs.
+- Profiles are bound to a specific graph/view identity. Reusing a scenario across scopes/discovery changes requires regenerating its assignments, not silently ignoring stale IDs. Missing properties raise unless the analysis chooses a default.
+- Raw Python evaluation functions are trusted local code, not sandboxed plugins, and are not serialized by saving profile JSON. Profile/property validation does not validate domain units or enforce all objective-specific constraints.
+- Display skins and semantic graph filters are distinct future operations. Hiding anonymous edges visually must not silently remove computational connectivity.
+- See `GRAPH_ARCHITECTURE.md` / `CORE_QUERIES.md` before extending ranking; plain objective/constraint functions suffice, without a universal plugin framework.
+
 ## Implementation / operational debt
 
 - Rebuilds are not atomic: `build_db.py` unlinks the previous database before success, and exports/formula inputs are published in stages. Failure can leave partial/mismatched artifacts. TODO T3.

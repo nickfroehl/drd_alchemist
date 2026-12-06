@@ -6,8 +6,9 @@ No item below should be interpreted as authorization to implement every future f
 
 ### T1 — Repository hygiene / private local artifacts
 
-- [ ] Ignore Python caches; remove the **already tracked** `.pyc` files from the Git index while retaining local files if desired. Adding an ignore rule alone does not untrack them.
-- [ ] Define ignored locations for real save/co-save files, discovery profiles containing player state, and private opaque-key files. Current `.gitignore` only excludes `sources/Oblivion.esm`.
+- [x] Ignore newly generated Python cache files (current rule: `*/*.pyc`).
+- [ ] Remove the **10 already tracked** `.pyc` files from the Git index while retaining local files if desired. Adding an ignore rule alone does not untrack them.
+- [x] Use ignored `.local/` for real save/co-save files, discovery profiles containing player state, private opaque keys, and extracted local artwork. Do not serve this directory.
 - [ ] Consider an explicit text line-ending policy. The last commit's normal whitespace check flagged CRLF as trailing whitespace; `git -c core.whitespace=cr-at-eol diff --cached --check` passed. Do not mass-reformat extracted evidence incidentally.
 
 **Done when:** routine tests do not dirty the working tree with caches; private fixtures/keys have a documented local location and are not accidentally staged. Do not rewrite existing Git history as part of this task.
@@ -48,9 +49,111 @@ After T4: read-only parser/export adapter -> normalized complete profile -> vali
 
 When a new operation needs them, specify the chosen lens's treatment of anonymous membership, negation, hidden properties, and output disclosure. Keep the existing generic access seam; do not add SQL bypasses. Advanced crafting currently fails closed under masked lenses. Its extension needs private computation/public projection rules, not merely renaming unknown effects after computing everything.
 
-### T7 — Expression representation and one evaluator
+### T7 — Expression representation and one evaluator — DONE
 
-Pick one first: per-ingredient Boolean membership search **or** recipe satisfiability. Define variables, effect identity/attribute variants, ingredient universe, NOT/unknown semantics, and recipe arity. Implement a reusable expression representation rather than `eval` or a one-off CLI grammar tied to the full database. Do not conflate ingredient matches with craftable potion matches.
+Current core implementation pass:
+
+- [x] Immutable effect-ID expression AST with AND/OR/NOT and explicit empty-expression behavior; no eval or CLI-only grammar.
+- [x] Deterministic ingredient search against the selected CatalogView only, including explicit opaque-token predicates.
+- [x] Define the initial operation as Boolean **visible-membership** search; NOT means absence from the selected relation, not proof of absence in the game.
+- [x] Structured, GUI-consumable result metadata and full/hide/opaque/no-DB-bypass tests.
+
+Implemented in `effect_queries.py`; public semantics in `CORE_QUERIES.md`.
+
+Recipe-expression satisfiability/solution enumeration remains separate future work. Do not conflate matching ingredients with craftable potion effects.
+
+### T8 — Bounded candidate evaluation/ranking — DONE
+
+Topology/property-context foundations are implemented in `ingredient_graph.py`; do not start by adding a graph plugin registry. Read `GRAPH_ARCHITECTURE.md` first. Current pass adds deterministic 1–4 ingredient-set generation (pair default), explicit combinatorial budgets, required-ingredient/subset scopes, existing crafting evaluation, and callable ranking objectives/constraints. Reuse GraphContext via objective closures rather than hard-coupling the search to graph storage.
+
+- [x] Full-view default ranks crafted total base value, including yield; arbitrary objectives/constraints and minimization are supported.
+- [x] Candidate generation, crafting evaluation, and objective scoring are separate and consume the selected view; no edge-sum potion values.
+- [x] `recipe_objectives.acquisition_profit` consumes supplied graph profiles and explains net value/effort; missing data, units, and positive effort are explicit.
+- [x] Exhaustive fixture references cover repeated effects, disconnected four-ingredient pairs, Master single-ingredient crafting, budgets, deterministic ties, and masked isolation.
+- [x] No scenario schema, module registry, generic graph algorithm dependency, or renderer was needed.
+
+Implemented in `recipe_search.py` / `recipe_objectives.py`. Full current-catalog pair scope: 14,878 candidates, 3 menu-converted invalid sets skipped, 4,521 successful eligible sets at default Player; about 1 second locally. This includes special/quest ingredients, not just ordinarily obtainable stock.
+
+**Done when:** one end-to-end objective ranks valid recipe candidates with explicit assumptions, while graph/profile/scoring components remain independently usable. Advanced masked numeric scoring remains blocked until its policy/evaluator exists.
+
+### T10 — Integrate the first core query/ranking pipeline — DONE
+
+- [x] Test expression search -> candidate ingredient scope -> recipe evaluation -> graph-property-backed acquisition-profit objective end-to-end.
+- [x] Verify exact-for-scope versus global claims, limits, deterministic ties, invalid/missing objective data, and masked numeric failures.
+- [x] Document public Python contracts separately from capabilities; preserve current GUI work and avoid GUI-specific core dependencies.
+
+`test_core_pipeline.py` covers cross-component behavior; full suite: **95 tests passed**.
+
+**Done when:** a small reference pipeline is tested and GUI consumers can call the same core operations without reproducing their logic. No new GUI widgets, universal solver, or module registry is part of this pass.
+
+### T11 — Cancellation/progress for bounded core searches — DONE
+
+- [x] `should_cancel()` / `on_progress(SearchProgress)` hooks; no GUI/event-loop dependency.
+- [x] Cancelled SearchResult has `complete=False`, `cancelled=True`, and deterministic prefix top-k. Final exhaustion wins over late cancellation.
+- [x] Tests cover cancellation before formula loading, after candidates, ineligible/failed/invalid runs, masked isolation, callback failures, and unchanged no-hook behavior.
+
+Implemented in `recipe_search.py`; cancellation is cooperative between candidates, not inside brewing/callbacks.
+
+**Done when:** callers can stop an expensive allowed scope without background work silently continuing or reporting a complete optimum. Pair defaults already run in about one second; this does not block current small-scope consumers.
+
+### T12 — Explicit recipe-effect expression filtering — DONE
+
+- [x] `recipe_matches` / `recipe_predicate` reuse the AST for **resulting recipe effects**, not individual ingredient matches.
+- [x] Full basic/shared versus advanced/final semantics respect cleanup, manual removal, and attribute variants; projected output/opaque atoms fail explicitly.
+- [x] Bounded search integration and exhaustive fixtures cover AND combinations, NOT/empty expressions, failure, disconnected pairs, and no I/O.
+
+Implemented in `recipe_predicates.py`. Failed brews never match, even a NOT-only or empty-AND expression. No-result only proves absence when enumeration completed for the specified scope.
+
+**Done when:** callers can ask for craftable effect combinations within a bounded scope without implementing a separate crafting engine. General SAT/ILP solvers and stock production planning remain deferred.
+
+### T13 — Shared user-text search primitives — DONE
+
+- [x] Disclosed effect-name, ingredient-by-effect, and ingredient-name APIs with deterministic results.
+- [x] Explicit text syntax: implicit AND, OR/AND/NOT keywords, quoted phrases, parentheses, validation errors and input bounds.
+- [x] Optional one-edit typo tolerance with transpositions; quoted phrases and short terms remain literal.
+- [x] Full/hide/opaque tests, same-effect-name versus cross-slot semantics, no hidden-name backfill or database reopening.
+
+Implemented in `text_search.py`; `CORE_QUERIES.md` defines the UI-facing semantics. Existing `CatalogView.find_*` behavior is unchanged. GUI search and membership wiring is covered by T16 below.
+
+### T17 — Explainable effect-utility profiles — DONE
+
+- [x] Data-only immutable signed effect-ID weights with strict versioned JSON round-trip and explicit missing-weight policy.
+- [x] Pure final-recipe scoring: each realized effect once, never shared graph edge counts; per-effect, positive, negative, and net explanations.
+- [x] Explicit presence versus magnitude-duration units; no automatic hostile-to-utility mapping, invented enemy resistances, or implicit merchant/combat simulation.
+- [x] Compose with bounded search constraints and recipe-result predicates; tests cover Expert/manual removal, effect variants, missing data, overflow, masked rejection, and cancellation.
+
+Implemented in `effect_utility.py`. Advanced full successful results only; per-item utility, explicit None dimensions are factor 1. Scoring mode and omission policy are operation inputs, not saved by the weight profile alone. Full suite after integration: **152 tests passed**.
+
+**Done when:** a caller can supply an Ice Mage-style scenario profile and rank actual final recipes with inspectable contributions. Custom nonlinear objectives remain ordinary Python functions; no plugin/module loader is needed.
+
+### T18 — Quantity-aware single-recipe stock feasibility — NEXT bounded stock capability
+
+- [ ] Define inventory as a separate manually supplied state, not a discovery profile; canonical visible ingredient IDs map to nonnegative integer quantities.
+- [ ] Compute recipe availability, maximum repeatable batches, consumed ingredient units, and output yield for one selected recipe; distinguish original selected IDs from menu-converted identities.
+- [ ] Return an explicit remaining-stock snapshot after a requested feasible batch count; reject overdrafts and ambiguous duplicate types.
+- [ ] Test scarce partners, zero stock, Master output yield, masked ingredient scope, and immutable inputs. State whether omitted quantities mean zero or unspecified.
+
+**Done when:** callers can ask 'how many of this recipe can I make?' without pretending to solve a globally optimal multi-recipe production schedule. Defer inventory extraction and combinatorial stock scheduling.
+
+## GUI work (independent of T4–T8)
+
+### T9 — Validate the graphical workbench stack — DONE
+
+Keep Dockview and Cytoscape.js. Four Playwright checks passed in Windows/Edge against the current full catalog, including pointer docking/resizing, renderer close/reopen, layout recovery, and multi-selection. Default to drawn neighborhood edges, not the whole graph. [Run the prototype and reproduce the measurements](web/README.md).
+
+### T14 — View-aware workbench data access — DONE
+
+The Finder and Graph now consume the startup-selected `CatalogView` through the loopback Python API. The static catalog exporter and fallback are gone. Full/hide/opaque HTTP and browser checks cover serialized disclosure, stale revisions, and absent raw routes. Extracted artwork is available through view-issued PNG URLs only: visible ingredient and disclosed effect icons in the Finder, Graph and effect picker. The archive/cache directory and manifest are not mounted. See [run instructions and asset notes](web/README.md).
+
+### T16 — Workbench text search and effect filtering — DONE
+
+Finder and Effect Filter now use shared Boolean text search. Effect Filter offers a matching ingredient list and optional graph node scope. The graph filters pairs by shared effects with text or checkboxes, and draws distinct effect colors with dashed anonymous edges. Full/hide/opaque tests cover scoped membership and disclosure. The compact-layout pass added resizable details and edge controls, non-overlapping initial graph positions, and responsive effect pickers with automatic checkbox-to-query updates. See [workbench usage](web/README.md#search-and-filter).
+
+### T15 — Finder → Recipe Builder vertical slice — NEXT GUI task
+
+Extend the verified view boundary with capability metadata and recipe previews. Reuse the workspace shell; make **Add to recipe** an explicit shared command. Do not recover undisclosed facts or enable advanced calculations on masked views.
+
+**Done when:** add ingredients without retyping, update skill/Luck/apparatus and see the Python prediction, and close/reopen panels without losing the active draft. Repeat under both fixture masks: visible projected matches only, explicit rejection of advanced output, no hidden fields in serialized responses. See [GUI_ARCHITECTURE.md](GUI_ARCHITECTURE.md#delivery-and-acceptance-gates).
 
 ## Explicitly not a current cleanup task
 

@@ -11,6 +11,10 @@ ROOT = Path(__file__).resolve().parent
 APPARATUS_QUALITIES = dict(novice=10, apprentice=25, journeyman=50, expert=75, master=100, none=0)
 
 
+class DuplicateIngredientError(ValueError):
+    """Distinct selections resolve to the same type, including menu conversions."""
+
+
 def apparatus_quality(value):
     """CLI tier name or raw APPA quality (not weight or normalized strength)."""
     if value.lower() in APPARATUS_QUALITIES:
@@ -146,7 +150,7 @@ def brew(tokens, *, player=None, view=None, database=ROOT/'alchemy.sqlite', form
                 ingredients[i]=replacement
     ids=[i['form_id'] for i in ingredients]
     if len(ids) != len(set(ids)):
-        raise ValueError('Duplicate ingredient types do not count twice (including menu-converted forms)')
+        raise DuplicateIngredientError('Duplicate ingredient types do not count twice (including menu-converted forms)')
     matches=defaultdict(list)
     raw_matches=defaultdict(set)
     definitions={}

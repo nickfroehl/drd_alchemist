@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/spike-catalog.json
+test-results/
+playwright-report/

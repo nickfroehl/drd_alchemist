@@ -1,0 +1,96 @@
+"""Same-origin local HTTP adapter; never accepts database, asset or profile paths."""
+from pathlib import Path
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+
+from .artwork import ICON_ROUTE
+from .service import Context, Criteria, Effect, Graph, Ingredient, Workbench
+
+PREFIX = '/api/v1'
+
+
+def create_app(workbench: Workbench, *, authority: str, dist: Path | None = None) -> FastAPI:
+    app = FastAPI(title='Alchemy Workbench', version='1', openapi_url=None,
+                  docs_url=None, redoc_url=None)
+    origin = f'http://{authority}'
+
+    @app.middleware('http')
+    async def local_only(request: Request, call_next):
+        request_origin = request.headers.get('origin')
+        if request.headers.get('host') != authority or (request_origin is not None and request_origin != origin):
+            response = JSONResponse({'detail': 'Unexpected Host or Origin'}, status_code=403)
+        elif request.url.path.startswith(f'{PREFIX}/') and request.headers.get('sec-fetch-site') not in (None, 'none', 'same-origin'):
+            response = JSONResponse({'detail': 'Use the same local origin'}, status_code=403)
+        else:
+            response = await call_next(request)
+        response.headers['Cache-Control'] = 'no-store'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        return response
+
+    @app.get(f'{PREFIX}/context')
+    def context() -> Context:
+        return workbench.context()
+
+    def require_view(revision: Annotated[str | None, Header(alias='X-View-Revision')] = None):
+        if revision != workbench.revision:
+            raise HTTPException(409, detail='Missing or stale view revision. Reload the workbench.')
+
+    data = APIRouter(prefix=PREFIX, dependencies=[Depends(require_view)])
+
+    @data.get('/ingredients')
+    def ingredients() -> list[Ingredient]:
+        return workbench.ingredients
+
+    @data.get('/effects')
+    def effects() -> list[Effect]:
+        return workbench.effects
+
+    @data.get('/graph')
+    def graph() -> Graph:
+        return workbench.graph
+
+    def evaluate(operation, *args):
+        try:
+            return operation(*args)
+        except ValueError as exc:
+            raise HTTPException(400, detail=str(exc)) from exc
+
+    @data.get('/search/ingredients')
+    def search_ingredients(q: Annotated[str, Query(max_length=2048)] = '', fuzzy: bool = False) -> list[str]:
+        return evaluate(workbench.search_ingredient_ids, q, fuzzy)
+
+    @data.get('/search/effects')
+    def search_effects(q: Annotated[str, Query(max_length=2048)] = '', fuzzy: bool = False) -> list[str]:
+        return evaluate(workbench.search_effect_ids, q, fuzzy)
+
+    @data.post('/filter/ingredients')
+    def filter_ingredients(criteria: Criteria) -> list[str]:
+        return evaluate(workbench.filter_ingredient_ids, criteria)
+
+    @data.post('/filter/edges')
+    def filter_edges(criteria: Criteria) -> list[str]:
+        return evaluate(workbench.filter_edge_ids, criteria)
+
+    app.include_router(data)
+
+    @app.get(f'{ICON_ROUTE}/{{token}}', include_in_schema=False)
+    def icon(token: str):
+        # <img> and canvas image loads cannot send the revision header. The URL token
+        # is issued by this exact projection, is regenerated on each launch, and
+        # can never be interpreted as an ingredient ID, effect ID or filesystem path.
+        png = workbench.artwork.image(token)
+        if png is None:
+            raise HTTPException(404, detail='Icon not available in this view')
+        return Response(content=png, media_type='image/png')
+
+    if dist is not None:
+        # Vite's public directory is disabled. Never mount the project or the build root.
+        @app.get('/', include_in_schema=False)
+        def index():
+            return FileResponse(dist / 'index.html')
+
+        app.mount('/assets', StaticFiles(directory=dist / 'assets'), name='app-assets')
+    return app

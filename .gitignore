@@ -1,2 +1,5 @@
 sources/Oblivion.esm
-*/*.pyc
+*.pyc
+.venv/
+.local/
+local_testing/
