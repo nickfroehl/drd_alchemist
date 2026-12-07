@@ -14,6 +14,7 @@ from alchemy_core.ingredient_graph import IngredientGraph, build_graph
 from alchemy_core.text_search import search_effects, search_ingredient_names
 
 from .artwork import Artwork
+from .crafting import BrewingContext, Crafting
 
 
 class Context(BaseModel):
@@ -21,6 +22,7 @@ class Context(BaseModel):
     catalogId: str
     lens: Literal['full', 'hide_unknown', 'opaque_unknown']
     scope: Literal['installed_master', 'non_se_prefix']
+    brewing: BrewingContext
 
 
 class Effect(BaseModel):
@@ -79,6 +81,7 @@ class Workbench:
     view: CatalogView
     base_only: bool = False
     icons_dir: Path | None = None
+    recipes_path: Path | None = None
     revision: str = field(default_factory=lambda: uuid4().hex, init=False)
     artwork: Artwork = field(init=False, repr=False, compare=False)
 
@@ -86,9 +89,13 @@ class Workbench:
         # Build once before serving concurrent catalog requests, with this exact view.
         object.__setattr__(self, 'artwork', Artwork(self.view, self.icons_dir))
 
+    @cached_property
+    def crafting(self) -> Crafting:
+        return Crafting(self.view, self.recipes_path)
+
     def context(self) -> Context:
-        return Context(viewRevision=self.revision, catalogId=self.view.catalog_id,
-                       lens=self.view.scheme, scope='non_se_prefix' if self.base_only else 'installed_master')
+        return Context(viewRevision=self.revision, catalogId=self.view.catalog_id, lens=self.view.scheme,
+                       scope='non_se_prefix' if self.base_only else 'installed_master', brewing=self.crafting.context())
 
     @cached_property
     def ingredients(self) -> list[Ingredient]:

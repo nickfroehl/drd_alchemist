@@ -22,7 +22,7 @@ This is a continuation checklist, not a second copy of the mechanics references.
 
 ## Masking / discovery
 
-- **Save import is not implemented.** `scripts/tes4.py` reads plugins, not `.ess` or extender co-saves. DRD knowledge resides in quest-held xOBSE arrays; an `.ess`-only parser may be insufficient. See `DISCOVERY.md` and TODO T4.
+- **Save import is restricted** to PC ESS 0.125, OBSE ARVR v1, and DRD 1.07.1 quest layout. Requires a genuine matching co-save; no shared transaction ID authenticates pairing. Controlled before/after/runtime-dump verification is still outstanding. Inventory needs all matching save-listed plugins for final catalog counts; without them output is explicitly deltas-only. No arbitrary mod-added catalog reconciliation or automatic stock masking. See [SAVE_IMPORT.md](SAVE_IMPORT.md) and TODO T4–T5.
 - Complete empty profile = nothing discovered. Missing/failed/partial import must not become that profile; absent profile is also different from an empty one.
 - The schema is strict and catalog-bound. Current fingerprints use resolved-catalog-v2; profiles created with the earlier fingerprint need explicit regeneration/migration. No migration tool exists.
 - Fingerprints include catalog properties but not every formula input or player parameter. They are insufficient as complete keys for future prediction caches.

@@ -16,7 +16,7 @@ def main():
             view=view.subset(lambda i:not i.si_editor_prefix)
         if a.command=='effects':
             header=('effect_id','effect','ingredient_count')
-            rows=[(e.effect_id or e.match_id,e.name or 'Unknown Effect',e.ingredient_count) for e in view.effects()]
+            rows=[(e.effect_id or e.match_id,e.name or '(Unknown Effect)',e.ingredient_count) for e in view.effects()]
         elif a.command=='ingredients':
             header=('form_id','name','editor_id','provenance')
             rows=[(i.ingredient_id,i.name,i.editor_id,i.provenance) for i in sorted(view.ingredients(),key=lambda i:(i.name,i.ingredient_id))]

@@ -1,6 +1,6 @@
 # Discovery profiles and spoiler-aware visibility
 
-Profiles record which ingredient slots have been learned in one catalog. For creation and selection, see [lens selection](INTERFACES.md#shared-lens-selection-and-catalog-access) and the [Python profile API](INTERFACES.md#discoveryprojection-python-api). Importing from a save is not supported yet.
+Profiles record which ingredient slots have been learned in one catalog. For creation and selection, see [lens selection](INTERFACES.md#shared-lens-selection-and-catalog-access) and the [Python profile API](INTERFACES.md#discoveryprojection-python-api). The [save importer](INTERFACES.md#save-import-cli) can create these profiles from a matched classic Oblivion/DRD save and OBSE co-save; see its restricted version/scope contract.
 
 ## Discovery semantics
 

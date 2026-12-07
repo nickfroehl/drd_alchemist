@@ -24,5 +24,6 @@ export default defineConfig({
     server(4273, 'gui_server --port 4273'),
     server(4274, 'gui_server.tests.serve_fixture hide_unknown 4274'),
     server(4275, 'gui_server.tests.serve_fixture opaque_unknown 4275'),
+    server(4276, 'gui_server.tests.serve_fixture full 4276'),
   ],
 });

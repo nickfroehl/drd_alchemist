@@ -8,6 +8,9 @@ from .catalog_access import CatalogAccess, CatalogView
 from .paths import DEFAULT_DATABASE, DEFAULT_FORMULA_DATA
 
 
+APPARATUS_TIERS = (('Novice', 10), ('Apprentice', 25), ('Journeyman', 50), ('Expert', 75), ('Master', 100))
+
+
 class DuplicateIngredientError(ValueError):
     """Distinct selections resolve to the same type, including menu conversions."""
 
@@ -82,6 +85,17 @@ def parameters(effect, count, poison, effective, player, data):
     return int(drd_round(x, 5 if x > 25 else 1)), None
 
 
+def player_setup(player, formula_data):
+    """Effective strength skill and removal budget for validated player/apparatus inputs."""
+    settings = formula_data['settings'] | player.settings
+    effective = player.effective_skill
+    if effective is None:
+        effective = min(100, max(0, int(player.skill) + settings['iActorLuckSkillBase']
+                                 + settings['fActorLuckSkillMult'] * int(player.luck))) + player.fortify
+    qualities = player.mortar + player.retort + player.alembic + player.calcinator
+    return effective, int((effective + qualities / 4) / 50)
+
+
 def brew(tokens, *, player=None, view=None, database=DEFAULT_DATABASE, formula_data=None):
     """With player=None, pure 2+-distinct-ingredient matching. Otherwise apply DRD rules."""
     if view is None:
@@ -101,10 +115,7 @@ def brew(tokens, *, player=None, view=None, database=DEFAULT_DATABASE, formula_d
             raise ValueError('effective_skill must be finite and nonnegative')
         data=formula_data or json.loads(DEFAULT_FORMULA_DATA.read_text(encoding='utf8'))
         s=data['settings'] | player.settings
-        effective=player.effective_skill
-        if effective is None:
-            effective=min(100,max(0,int(player.skill)+s['iActorLuckSkillBase']+s['fActorLuckSkillMult']*int(player.luck)))+player.fortify
-        removal_budget=int((effective+(player.mortar+player.retort+player.alembic+player.calcinator)/4)/50)
+        effective, removal_budget = player_setup(player, data)
         if len(set(player.remove)) > removal_budget:
             raise ValueError(f'Apparatus/effective skill permit at most {removal_budget} manual removals')
         limit = 2 if player.skill < 25 else 3 if player.skill < 50 else 4

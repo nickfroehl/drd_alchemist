@@ -11,7 +11,6 @@ export function GraphResultActions({ rows, ready, canFollowEffects = false }: {
   const rowIds = () => rows.map(({ id }) => id);
   return <div className="scope-actions">
     <div className="scope-buttons" role="group" aria-label="Graph nodes from results">
-      <span aria-hidden="true">Graph nodes:</span>
       <button disabled={!ready} onClick={() => apply('replace', rowIds())}
         aria-label="Replace graph nodes with results" title="Show only this result set">Replace</button>
       <button disabled={!canModify || allowedNodes === null} onClick={() => apply('add', rowIds())}

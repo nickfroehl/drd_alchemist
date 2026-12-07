@@ -31,7 +31,7 @@ npm --prefix web run build
 python -m gui_server
 ```
 
-Open **<http://127.0.0.1:4173>**. Try typing `Apple` in **Ingredient Finder** and selecting a result to see its effects. Open **Effect Filter** from the Tools bar to find ingredients by effect. See the [workbench guide](web/README.md) for graph controls and spoiler-aware launch options.
+Open **<http://127.0.0.1:4173>**. In **Ingredient Finder**, select Apple and click **Add to Brew** in Details, then do the same for Flour. Change the apparatus in **Recipe Builder** to see a new prediction, or **Save as New** and open **Saved Recipes** from the Tools bar. See the [workbench guide](web/README.md) for graph controls, comparison, and spoiler-aware launch options.
 
 **Later runs:** activate `.venv` and run `python -m gui_server`. Press `Ctrl+C` in the server terminal to stop it. Rebuild with `npm --prefix web run build` if the frontend changes; rerun `npm --prefix web ci` first if the frontend dependencies changed. Normal use after setup needs no Node runtime, internet connection, or game artwork.
 
@@ -45,7 +45,7 @@ python brew.py Apple Flour
 python brew.py Apple Flour --advanced --skill 50 --mortar novice --retort journeyman
 ```
 
-Run `python alchemy.py --help` or `python brew.py --help` for options. The advanced calculator predicts item **base gold value**, not a merchant's barter offer. The default catalog shows all effects; use a discovery profile and a masked lens for spoiler-aware use. See the [CLI and API reference](docs/reference/INTERFACES.md) for flags and examples, or [query SQLite directly](docs/reference/SQLITE.md) for unmasked data.
+Run `python alchemy.py --help` or `python brew.py --help` for options. The advanced calculator predicts item **base gold value**, not a merchant's barter offer. The default catalog shows all effects; use a discovery profile and a masked lens for spoiler-aware use. A [restricted save importer](docs/reference/INTERFACES.md#save-import-cli) can extract DRD discovery and catalog ingredient stock from a matched `.ess`/`.obse` pair. See the [CLI and API reference](docs/reference/INTERFACES.md) for flags and examples, or [query SQLite directly](docs/reference/SQLITE.md) for unmasked data.
 
 ## Optional: rebuild the catalog
 

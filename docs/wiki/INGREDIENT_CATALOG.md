@@ -23,6 +23,12 @@ The local `Oblivion.esm` includes Shivering Isles records. DRD directly referenc
 
 `si_editor_prefix` marks the 45 records whose editor IDs begin `SE` (the expansion's naming convention). `--base-only` excludes those and returns 128 original-game/non-SE records, including special/quest variants. This is an explicitly labeled **editor-ID convention filter**, not an independently verified release-2006 master comparison or proof of in-game availability. The copied master is the installed patched game file, not a verified launch-day master.
 
+### Creature Diversity source inspection
+
+The separately copied, ignored `Creature Diversity.esp` (header description: version 1.14) contains **21 additional ingredient records and 75 ordered effect slots**, with two to four slots per ingredient. It uses the same TES4 INGR binary layout as `Oblivion.esm`; all 34 referenced effect codes are defined by that master. Four ingredients have Fortify Skill variants, unlike the current catalog's attribute-only actor-value variants. The eight Creature Diversity ingredients found in the player's discovery arrays are only a subset of the mod's ingredient records.
+
+These are inspected **source-plugin facts**, not a claim about every runtime modification. Creature Diversity is **not yet included** in the catalog counts above, recipe operations, or normalized discovery profiles. See [source inspection and integration requirements](../developer/DEVELOPMENT.md#inspect-an-additional-plugin-without-changing-the-catalog).
+
 ### Evidence and replacement semantics
 
 Curated readable source scripts are in `research/scripts/`: all 59 DRD sources plus 19 relevant vanilla sources, not a dump of every game script. [Research retention policy](../developer/SCRIPT_RETENTION.md) explains the structural filters, manual review, provenance manifest, and regeneration rules. Original binary source is preserved in the copied plugins.

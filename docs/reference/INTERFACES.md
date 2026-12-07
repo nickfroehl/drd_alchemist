@@ -46,9 +46,9 @@ For opaque views, pass `Lens('opaque_unknown', profile, key_bytes)`. Exact named
 
 ## Local graphical workbench
 
-The dockable **Ingredient Finder**, **Ingredient Graph**, and **Effect Filter** expose catalog inspection, Boolean text search, and visible effect membership in the chosen view. Effect Filter can optionally restrict the graph to its ingredient results; the graph's own shared-effect filter changes only the drawn edges. See [web/README.md](../../web/README.md) for controls, examples, and setup. Run `python -m gui_server` and open `http://127.0.0.1:4173`. The launcher accepts the shared database/lens/profile/key flags above, plus `--base-only`, `--port`, and optional `--icons-dir PATH` (default `.local/oblivion-icons`). Restart and reload to change views. Failed startup validation does not fall back to full mode. No recipe preview is exposed in the GUI yet.
+The dockable workbench exposes catalog inspection, search and graph filtering, Recipe Builder previews (R2–R8 or K4), and Saved Recipes (R9). See [web/README.md](../../web/README.md) for controls and setup. Run `python -m gui_server` and open `http://127.0.0.1:4173`. The launcher accepts the shared database/lens/profile/key flags above, plus `--base-only`, `--port`, `--icons-dir PATH` (default `.local/oblivion-icons`), and `--recipes-file PATH` (default `.local/recipes.json`). Restart and reload to change views. Failed startup validation does not fall back to full mode.
 
-The browser and adapter use the same loopback origin. `GET /api/v1/context` supplies the lens, scope, catalog ID, and `viewRevision`. Send that revision as `X-View-Revision` on the following requests; a missing/stale revision returns `409`. Paths are relative to `/api/v1`:
+The browser and adapter use the same loopback origin. `GET /api/v1/context` supplies the lens, scope, catalog ID, `viewRevision`, and `brewing` mode/options/defaults/library capability. Send that revision as `X-View-Revision` on the following requests; a missing/stale revision returns `409`. Paths are relative to `/api/v1`:
 
 | Route | Payload |
 |---|---|
@@ -58,8 +58,14 @@ The browser and adapter use the same loopback origin. `GET /api/v1/context` supp
 | `GET /search/ingredients`, `GET /search/effects` | Query parameters `q` and optional `fuzzy=true`; returns matching visible ingredient or disclosed effect IDs. Ingredient search also accepts exact Editor ID/FormID. |
 | `POST /filter/ingredients` | Matching ingredient IDs based on each ingredient's own visible effects. |
 | `POST /filter/edges` | Matching edge IDs based on each pair's shared effects, before neighborhood and node display limits. |
+| `POST /brew-setup` | Complete full-view brewing settings (same shape as `context.brewing.defaults`), no ingredient IDs. Returns `effectiveSkill` for strength and `removalBudget` for this player/apparatus setup. Masked requests receive `403`. |
+| `POST /brew-preview` | `{mode, ingredientIds}` plus complete `settings` in `full` mode (see `context.brewing.defaults`). Returns a discriminated full prediction or a projected match summary. Exact canonical visible IDs only. |
+| `GET /recipes` | Saved named recipes and frozen predictions for the compatible full view only. |
+| `POST /recipes` | `{draft, customName?, overwrite?: {id, version}}`, where `draft` is a full preview request. The server computes and saves a successful prediction. Omit `overwrite` or send `null` to create a new entry. |
 
 Both filter endpoints accept `{"mode":"text","query":"id:REFA AND \"Damage Health\"","fuzzy":false}` or `{"mode":"checks","combine":"all","effectIds":["REFA","DGHE"]}` (`combine` is `all` or `any`). Blank text and empty selections are unfiltered. `@unknown` is a graph-only category, not an anonymous matching token. Syntax errors and invalid checkbox identities return `400`. The catalog stores the scripted effect as `Deadly Poison` (`SEFF:000C4319:Deadly Poison`). See [CORE_QUERIES.md](CORE_QUERIES.md) for membership and `NOT` semantics.
+
+`projected` mode returns disclosed matches and an anonymous match count, never opaque tokens or strength/value/classification. `full` mode uses the server's trusted formula inputs; invalid recipe rules return `400`, schema or bounded-input violations return `422`, and a legally evaluated recipe with no effects returns `200` with null item stats. Advanced previews and library requests fail with `403` under masks. A stale overwrite version returns `409`; an unreadable/unwritable library returns `503` without silently resetting it. The versioned file is scoped by catalog identity and permitted ingredient set; formula versions are recorded with each snapshot. The server never accepts a client-provided result or library file path, and the library is not served raw.
 
 An `iconUrl` points to `GET /api/v1/icons/{token}`, a same-origin PNG response for an image authorized by the active view. The token is opaque and valid only for this server launch; image requests do not require the revision header. Unissued tokens return `404`. No handler accepts a database, asset or profile path. The raw files, artwork cache or manifest are not mounted. Responses are not cached; only the app's compiled index and bundle are available as static content.
 
@@ -131,7 +137,7 @@ advanced = brew(['Apple', 'Flour'], player=Player(skill=50, mortar=10, retort=10
 
 ## Discovery/projection Python API
 
-Low-level K1–K4 projection functions remain available. Prefer the shared catalog-access interface above for multi-operation workflows. Masking CLI lens selection is implemented; save import is not. See [profile and visibility semantics](DISCOVERY_PROFILES.md).
+Low-level K1–K4 projection functions remain available. Prefer the shared catalog-access interface above for multi-operation workflows. Masking CLI lens selection and restricted [save import](#save-import-cli) are implemented. See [profile and visibility semantics](DISCOVERY_PROFILES.md).
 
 ```python
 from pathlib import Path
@@ -139,7 +145,7 @@ import secrets
 from alchemy_core.discovery import Catalog, DiscoveryProfile, project, match_projection
 
 catalog = Catalog.from_sqlite('alchemy.sqlite')
-# Today, callers supply normalized facts; a future save importer supplies these.
+# Supply normalized facts directly, or use the save importer below.
 profile = catalog.profile([('0003365D', 1), ('00033674', 1)])
 Path('discovery.json').write_text(profile.dumps(), encoding='utf8')
 restored = DiscoveryProfile.loads(Path('discovery.json').read_text(encoding='utf8'))
@@ -161,7 +167,40 @@ Profiles serialize to strict schema-version-1 JSON with `catalog_id`, `coverage=
 
 `Catalog.profile()` explicitly creates an empty complete profile: nothing is discovered, not everything. The key is not embedded in a profile or projection; key persistence/rotation is the caller's responsibility. Keys and projections are not a security boundary against access to the original catalog or equivalence inference.
 
-The existing `brew.py --known`/`Player.known` interface remains full-information diagnostic output and **must not be used as a redacting interface**. Select a masking lens instead. Advanced masked recipe output and binary save parsing remain planned.
+The existing `brew.py --known`/`Player.known` interface remains full-information diagnostic output and **must not be used as a redacting interface**. Select a masking lens instead. Advanced masked recipe output remains planned.
+
+## Save import CLI
+
+Capabilities K5–K6. Run from the repository root:
+
+```sh
+python -m scripts.import_save "path/to/save.ess" \
+  --profile-output .local/discovery.json --inventory-output .local/inventory.json \
+  --mo2-profile "C:/prog/MO2/instances/Oblivion/profiles/Trial1" \
+  --game-data "path/to/Oblivion/Data"
+```
+
+Inputs: selected `--database` (default shared catalog path), matched adjacent `.obse`, PC ESS 0.125, OBSE format/ARVR v1, DRD 1.07.1. Outputs must be **new distinct files**; existing files are not overwritten. The profile is schema v1 with complete catalog coverage, directly usable as `--discovery-profile` on catalog/brew/server commands. The importer prints learned-slot count, outside-catalog discovery references, and inventory coverage. It does not choose a lens or create an opaque key.
+
+Inventory output has schema version, catalog ID, scope, coverage, and `ingredient_deltas`. With plugin resolution it additionally has `ingredient_counts` and `coverage=complete_for_catalog`; otherwise it is explicitly `deltas_only` with **no final counts**. To resolve plugins, use repeated `--plugin-root` directories in highest-file-priority-first order, optionally MO2 profile enabled mods/overwrite, then `--game-data` at lowest priority. Every save-listed plugin must be found. Plugin contents must match the save; a current installation cannot authenticate historical contents. No stock filtering is applied to recipes automatically.
+
+Missing co-save, missing/uninitialized arrays, unsupported binary layouts, invalid references, missing baseline plugins, and negative final counts fail explicitly. Matching basenames cannot detect every stale/mismatched co-save; use a genuine pair. Independent controlled in-game before/after validation remains outstanding. See [format and evidence](../developer/SAVE_IMPORT.md).
+
+```python
+from alchemy_core.save_import import import_save
+imported = import_save('path/to/save.ess', catalog)
+profile = imported.profile  # standard DiscoveryProfile, validated against catalog
+# ingredient_deltas are NOT final counts without plugin baseline resolution.
+```
+
+Example use of an imported profile (generate a private key once with `secrets.token_bytes(32)` and persist it outside Git):
+
+```sh
+python brew.py Strawberry "Green Stain Cup Cap" --lens hide_unknown --discovery-profile .local/discovery.json
+python brew.py Strawberry "Green Stain Cup Cap" --lens opaque_unknown --discovery-profile .local/discovery.json --opaque-key .local/opaque.key
+```
+
+JSON recipe unknowns remain opaque IDs/counts with no clear name; the GUI renders anonymous occurrences as `(Unknown Effect)`. Start `python -m gui_server` with the same lens/profile/key options to load the mask in the UI; there is no browser save-file upload yet.
 
 ## Graph topology and property-profile Python API
 
@@ -240,6 +279,18 @@ including menu conversions; recipe search skips these invalid candidates. Other
 crafting and callback failures propagate. Unsupported masked advanced evaluation
 continues to raise `UnsupportedViewOperation`. Budget/invalid scope/objective
 errors fail explicitly rather than producing silently partial rankings.
+
+## Raw ingredient source inspection
+
+Capability D5; run from the project root:
+
+```sh
+python -m scripts.ingredient_records "sources/Creature Diversity.esp"
+```
+
+One positional classic TES4 plugin path is required. JSON on stdout contains plugin filename, masters, byte size/SHA-256, ingredient/slot counts, and raw ingredient records with ordered effects. Each `record_identity` is originating plugin + local ID; `form_id` is the source-file FormID, **not** a save load-order ID. `raw_av` is preserved, not guessed to be an attribute when MGEF flags specify a skill or no actor value. Invalid/deleted records produce a CLI error. Inputs must be trusted local plugins; low-level framing uses the existing assertion-based reader.
+
+This interface reads raw spoiler-containing data, does not select a lens, and never changes the database. To save a report, redirect stdout to an ignored `.local/` file. Python entry points are `scripts.ingredient_records.inspect_plugin(path)` and `parse_ingredient(fid, flags, subrecords, source_filename)`; the latter is also the builder's shared INGR decoder. See [inspection findings and remaining integration work](../developer/DEVELOPMENT.md#inspect-an-additional-plugin-without-changing-the-catalog).
 
 ## SQLite and data files
 

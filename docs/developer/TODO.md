@@ -33,9 +33,9 @@ No item below should be interpreted as authorization to implement every future f
 ### T4 — Run the first save/co-save feasibility experiment
 
 - [ ] Obtain **copies** of a matched `.ess` and xOBSE/OBSE co-save before/after discovering one controlled ingredient slot; record extender/mod versions and load order.
-- [ ] Locate DRD quest variables `aIngEffect1Known` through `aIngEffect4Known`, identify how their array handles resolve into extender serialization, and verify one ingredient reference.
+- [x] Locate DRD quest variables `aIngEffect1Known` through `aIngEffect4Known`, resolve handles into ARVR serialization, and verify catalog ingredient references on the latest local pair.
 - [ ] Compare with a trusted in-game dump if needed. Decide whether a temporary in-game exporter is a useful verification path.
-- [ ] Write a concrete format/record note and supported-version boundary before implementing a general binary reader.
+- [x] Document the restricted implemented layout and evidence in [SAVE_IMPORT.md](SAVE_IMPORT.md); no general-purpose save reader claimed.
 
 **Done when:** one known change is traced end-to-end, or a documented blocker explains why not. Do not create a fake complete profile from missing/unreadable arrays. Detailed staged plan: `DISCOVERY.md`.
 
@@ -43,7 +43,9 @@ No item below should be interpreted as authorization to implement every future f
 
 ### T5 — First real discovery importer
 
-After T4: read-only parser/export adapter -> normalized complete profile -> validation -> JSON round trip -> existing lens. Normalize runtime references through plugin/local identity, report unsupported references, and reject incomplete extraction. Tests should cover before/after saves plus missing/co-save mismatch cases. No live-save writes.
+Restricted implementation landed in `alchemy_core/save_import.py` and `scripts/import_save.py`: read-only ESS + co-save -> validated profile -> both existing masks; catalog inventory deltas plus optional full plugin-baseline resolution. Latest local pair and synthetic regressions pass; real profiles/stock/key remain ignored. See [SAVE_IMPORT.md](SAVE_IMPORT.md). Still open: T4 controlled before/after/runtime verification, stale-pair detection limits, GUI save selection/stock integration, and broader formats/mod-added catalog support. No live-save writes.
+
+Creature Diversity follow-up: source copied/ignored and shared raw INGR extraction verified (21 ingredients / 75 slots); see [inspection notes](DEVELOPMENT.md#inspect-an-additional-plugin-without-changing-the-catalog). Still needed before catalog inclusion: plugin/local identities and remapping, skill actor-value effect variants, runtime/override reconciliation, importer normalization beyond Oblivion.esm, and deliberate profile regeneration.
 
 ### T6 — Expand masked operation semantics only for a selected capability
 
@@ -147,31 +149,24 @@ The Finder and Graph now consume the startup-selected `CatalogView` through the 
 
 ### T16 — Workbench text search and effect filtering — DONE
 
-Finder and Effect Filter now use shared Boolean text search. Effect Filter offers a matching ingredient list and optional graph node scope. The graph filters pairs by shared effects with text or checkboxes, and draws distinct effect colors with dashed anonymous edges. Full/hide/opaque tests cover scoped membership and disclosure. The compact-layout pass added resizable details and edge controls, non-overlapping initial graph positions, and responsive effect pickers with automatic checkbox-to-query updates. See [workbench usage](../../web/README.md#search-and-filter).
+Finder uses shared Boolean text search for ingredient names and effect memberships. Ingredient effect matches can explicitly drive the graph node scope. The graph filters pairs by shared effects with text or checkboxes, and draws distinct effect colors with dashed anonymous edges. Full/hide/opaque tests cover scoped membership and disclosure. The compact-layout pass added resizable details and edge controls, non-overlapping initial graph positions, and responsive effect pickers with automatic checkbox-to-query updates. See [workbench usage](../../web/README.md#search-and-filter).
 
-### T15 — Recipe Builder and explicit transfers — NEXT GUI task
+### T15 — Recipe Builder and explicit transfers — DONE
 
-- [ ] **T15A:** Dockable builder, shared Details **Add to Brew** action and an internal picker. Add view capability/default metadata and typed revision-checked previews. Keep the draft in session state and separate from linked highlighting.
-- [ ] **T15B:** Add advanced inputs and model-driven manual removal; expose graph-local picks separately from linked highlights before adding the atomic **Add selected to Brew** batch action. Evaluate shortcut gestures after these paths are usable.
+One dock holds Brew and Configuration pages, with a collapsible Advanced Brew section inside Brew. Details **Add to Brew** and graph-local atomic add are the ingredient entry points. Python computes setup values without ingredient input; previews include advanced controls such as effect removal. Drafts survive remounts and the preview discards stale responses. Both masks return projected matches only and reject explicitly requested full previews. Shortcut gestures are optional follow-up. See [usage](../../web/README.md#brew-and-save-a-recipe).
 
-**First slice done when:** add without retyping, update skill/Luck/Fortify/apparatus and see the Python prediction, and close/reopen without losing the active draft. Under both fixture masks, show projected matches only and reject explicit full previews; test the serialized boundary. See the [design and delivery checks](WORKBENCH_ROADMAP.md#delivery-order-and-checks).
-
-### T19 — Make graph scope explicit and unify the Finder surface — after T15
+### T19 — Make graph scope explicit and unify the Finder surface — DONE
 
 - [x] Let the reusable effect editor accept a draft and patch callback; test that today's criteria stay independent across docking.
-- [x] Finder/Effect Filter can replace, add or subtract results from the graph node set, with individual show/hide in Details. The Graph toolbar distinguishes all, live and edited scope, and clears without changing edge criteria. Tested overlap, empty scope, remounts and both masks.
-- [ ] Keep sibling **Nodes** / **Edges** controls and consider whether a graph-owned criteria editor or pinned batch makes sense alongside the editable set.
-- [ ] Add **By name** / **By effect** modes to Finder with one results/Details surface and the same node-set commands. Preserve existing Effect Filter layouts during transition.
+- [x] Either Finder tab can replace, add or subtract results from the graph node set, with individual show/hide in Details. The Graph toolbar distinguishes all, live and edited scope, and clears without changing edge criteria. Tested overlap, empty scope, remounts and both masks.
+- [x] Keep sibling **Nodes** and edge controls; Nodes has a searchable checklist to show or hide each view-visible ingredient. Graph can also snapshot the selection plus direct drawn neighbors. A graph-owned criteria editor or pinned result batches are possible follow-ups.
+- [x] Add **Ingredient name search** / **Ingredients by effect** tabs in Finder with one results/Details surface and the same node-set commands. Migrate older Effect Filter layouts into the unified dock. Finder and Graph support internal vertical reordering; Finder's Results and Graph Actions collapse separately from search or Details.
 
 **Done when:** closing/switching the editor does not turn off an active filter, a copied scope doesn't change with the Finder, a valid empty scope does not mean all nodes, and neither graph scope nor linked selection edits a brew or silently changes an analysis search universe. See [placement and scope decisions](WORKBENCH_ROADMAP.md#2-finder-and-graph-reuse-the-editor-not-the-state).
 
-### T20 — Saved Recipes and iterative comparison — after Recipe Builder
+### T20 — Saved Recipes and iterative comparison — DONE
 
-- [ ] Reuse the Builder result card in a dockable recipe list with hover/focus previews, pinned bottom Details, and names chosen or suggested by the Builder.
-- [ ] Add explicit **Load to Brew**, **Save as New**, and **Overwrite** with draft replacement confirmation and revisions for conflicting writes. Keep saved stats as a frozen snapshot separate from the loaded draft's live results.
-- [ ] Persist validated, versioned records across restarts with a view-scoped local library. Start with full-lens, catalog/scope-compatible entries; never expose them under masks.
-
-**Done when:** load a saved brew and change a setting while comparing against the original; a fork leaves both records intact, and an overwrite changes only its explicit target. See [Saved Recipes design](WORKBENCH_ROADMAP.md#saved-recipes-compare-fork-or-overwrite).
+Saved Recipes uses the Builder result card for hover/focus and pinned Details. Explicit **Load to Brew**, **Save as New**, and version-checked **Overwrite** preserve comparison snapshots and survive restarts in the local library. Full views see only compatible entries; masks cannot access the library. See [implementation design](WORKBENCH_ROADMAP.md#saved-recipes-compare-fork-or-overwrite).
 
 ## Explicitly not a current cleanup task
 

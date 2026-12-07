@@ -136,10 +136,136 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/brew-setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Brew Setup */
+        post: operations["brew_setup_api_v1_brew_setup_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/brew-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Brew Preview */
+        post: operations["brew_preview_api_v1_brew_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Saved Recipes */
+        get: operations["saved_recipes_api_v1_recipes_get"];
+        put?: never;
+        /** Save Recipe */
+        post: operations["save_recipe_api_v1_recipes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** BrewEffect */
+        BrewEffect: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Ingredientcount */
+            ingredientCount: number;
+            /** Hostile */
+            hostile: boolean;
+            /** Canremove */
+            canRemove: boolean;
+            /** Contributors */
+            contributors: components["schemas"]["Contributor"][];
+            /** Magnitude */
+            magnitude: number | null;
+            /** Duration */
+            duration: number | null;
+            /** Reason */
+            reason: string | null;
+        };
+        /** BrewSettings */
+        BrewSettings: {
+            /** Skill */
+            skill: number;
+            /** Luck */
+            luck: number;
+            /** Fortify */
+            fortify: number;
+            /** Effectiveskill */
+            effectiveSkill: number | null;
+            /** Mortar */
+            mortar: number;
+            /** Retort */
+            retort: number;
+            /** Alembic */
+            alembic: number;
+            /** Calcinator */
+            calcinator: number;
+            /** Magnitudemult */
+            magnitudeMult: number;
+            /** Durationmult */
+            durationMult: number;
+            /** Valuemult */
+            valueMult: number;
+            /** Vanilladiscovery */
+            vanillaDiscovery: boolean;
+            /** Mg13Stage */
+            mg13Stage: number;
+            /** Remove */
+            remove: string[];
+        };
+        /** BrewSetup */
+        BrewSetup: {
+            /** Effectiveskill */
+            effectiveSkill: number;
+            /** Removalbudget */
+            removalBudget: number;
+        };
+        /** BrewingContext */
+        BrewingContext: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "full" | "projected";
+            defaults: components["schemas"]["BrewSettings"] | null;
+            /** Tiers */
+            tiers: components["schemas"]["Tier"][];
+            /** Formulaid */
+            formulaId: string | null;
+            /** Cansave */
+            canSave: boolean;
+        };
         /** CheckboxCriteria */
         CheckboxCriteria: {
             /**
@@ -171,6 +297,14 @@ export interface components {
              * @enum {string}
              */
             scope: "installed_master" | "non_se_prefix";
+            brewing: components["schemas"]["BrewingContext"];
+        };
+        /** Contributor */
+        Contributor: {
+            /** Ingredientid */
+            ingredientId: string;
+            /** Slot */
+            slot: number;
         };
         /** Effect */
         Effect: {
@@ -191,6 +325,47 @@ export interface components {
             name: string | null;
             /** Iconurl */
             iconUrl: string | null;
+        };
+        /** FullBrew */
+        FullBrew: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            mode: "full";
+            /** Formulaid */
+            formulaId: string;
+            /** Kind */
+            kind: ("potion" | "poison") | null;
+            /** Suggestedname */
+            suggestedName: string | null;
+            /** Effects */
+            effects: components["schemas"]["BrewEffect"][];
+            /** Removed */
+            removed: components["schemas"]["BrewEffect"][];
+            /** Effectiveskill */
+            effectiveSkill: number;
+            /** Removalbudget */
+            removalBudget: number;
+            /** Basegoldvalue */
+            baseGoldValue: number | null;
+            /** Weight */
+            weight: number | null;
+            /** Yieldperset */
+            yieldPerSet: number | null;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** FullBrewDraft */
+        FullBrewDraft: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            mode: "full";
+            /** Ingredientids */
+            ingredientIds: string[];
+            settings: components["schemas"]["BrewSettings"];
         };
         /** Graph */
         Graph: {
@@ -234,6 +409,64 @@ export interface components {
             /** Effects */
             effects: components["schemas"]["EffectSlot"][];
         };
+        /** NamedMatch */
+        NamedMatch: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Ingredientcount */
+            ingredientCount: number;
+        };
+        /** Overwrite */
+        Overwrite: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: string;
+        };
+        /** ProjectedBrew */
+        ProjectedBrew: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            mode: "projected";
+            /** Matches */
+            matches: components["schemas"]["NamedMatch"][];
+            /** Unknowncount */
+            unknownCount: number;
+        };
+        /** ProjectedBrewDraft */
+        ProjectedBrewDraft: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            mode: "projected";
+            /** Ingredientids */
+            ingredientIds: string[];
+        };
+        /** SaveBrew */
+        SaveBrew: {
+            draft: components["schemas"]["FullBrewDraft"];
+            /** Customname */
+            customName?: string | null;
+            overwrite?: components["schemas"]["Overwrite"] | null;
+        };
+        /** SavedRecipe */
+        SavedRecipe: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: string;
+            /** Name */
+            name: string;
+            /** Customname */
+            customName: string | null;
+            draft: components["schemas"]["FullBrewDraft"];
+            result: components["schemas"]["FullBrew"];
+        };
         /** TextCriteria */
         TextCriteria: {
             /**
@@ -248,6 +481,13 @@ export interface components {
              * @default false
              */
             fuzzy: boolean;
+        };
+        /** Tier */
+        Tier: {
+            /** Name */
+            name: string;
+            /** Quality */
+            quality: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -509,6 +749,142 @@ export interface operations {
                 };
                 content: {
                     "application/json": string[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    brew_setup_api_v1_brew_setup_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-View-Revision"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrewSettings"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrewSetup"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    brew_preview_api_v1_brew_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-View-Revision"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FullBrewDraft"] | components["schemas"]["ProjectedBrewDraft"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FullBrew"] | components["schemas"]["ProjectedBrew"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    saved_recipes_api_v1_recipes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-View-Revision"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedRecipe"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_recipe_api_v1_recipes_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-View-Revision"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveBrew"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedRecipe"];
                 };
             };
             /** @description Validation Error */

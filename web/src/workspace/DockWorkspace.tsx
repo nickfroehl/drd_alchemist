@@ -1,21 +1,25 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore, type DragEvent } from 'react';
-import { DockviewReact, themeAbyss, type DockviewApi, type DockviewReadyEvent, type IDockviewPanelProps, type SerializedDockview } from 'dockview-react';
+import { DockviewReact, themeAbyss, type DockviewApi, type DockviewReadyEvent, type IDockviewPanel, type IDockviewPanelProps, type SerializedDockview } from 'dockview-react';
 import { useCatalog } from '../catalog';
+import { BrewProvider } from './brewDraft';
 import { EffectMatchesProvider } from './EffectMatches';
 import { useWorkspace } from './state';
 
 const GraphPanel = lazy(() => import('../tools/GraphPanel').then(({ GraphPanel }) => ({ default: GraphPanel })));
 const IngredientsPanel = lazy(() => import('../tools/IngredientsPanel').then(({ IngredientsPanel }) => ({ default: IngredientsPanel })));
-const EffectsPanel = lazy(() => import('../tools/EffectsPanel').then(({ EffectsPanel }) => ({ default: EffectsPanel })));
+const RecipeBuilder = lazy(() => import('../tools/RecipeBuilder').then(({ RecipeBuilder }) => ({ default: RecipeBuilder })));
+const SavedRecipes = lazy(() => import('../tools/SavedRecipes').then(({ SavedRecipes }) => ({ default: SavedRecipes })));
 
-const tools = [
-  { kind: 'ingredients', title: 'Ingredient Finder', component: IngredientsPanel, minWidth: 230 },
-  { kind: 'graph', title: 'Ingredient Graph', component: GraphPanel, minWidth: 335 },
-  { kind: 'effects', title: 'Effect Filter', component: EffectsPanel, minWidth: 265 },
-] as const;
+const tools = {
+  ingredients: { kind: 'ingredients', title: 'Ingredient Finder', component: IngredientsPanel, minWidth: 230 },
+  graph: { kind: 'graph', title: 'Ingredient Graph', component: GraphPanel, minWidth: 335 },
+  brew: { kind: 'brew', title: 'Recipe Builder', component: RecipeBuilder, minWidth: 300 },
+  recipes: { kind: 'recipes', title: 'Saved Recipes', component: SavedRecipes, minWidth: 230 },
+} as const;
 
-type Tool = (typeof tools)[number];
-const components = Object.fromEntries(tools.map(({ kind, component: ToolPanel }) => {
+const toolList = Object.values(tools);
+type Tool = (typeof toolList)[number];
+const components = { ...Object.fromEntries(toolList.map(({ kind, component: ToolPanel }) => {
   function MountedTool({ api }: IDockviewPanelProps) {
     const subscribe = useCallback((listener: () => void) => {
       const subscription = api.onDidVisibilityChange(listener);
@@ -26,11 +30,11 @@ const components = Object.fromEntries(tools.map(({ kind, component: ToolPanel })
     return visible ? <Suspense fallback={<p className="loading">Loading tool…</p>}><ToolPanel instanceId={api.id} /></Suspense> : null;
   }
   return [kind, MountedTool];
-}));
+})), effects: () => null }; // Placeholder for migrating an old dock, never exposed as a tool.
 const layoutKey = 'alchemy.spike.layout';
 const tabDragType = 'application/x-alchemy-tool-tab';
 
-function showTool(api: DockviewApi, tool: Tool) {
+function showTool(api: DockviewApi, tool: Tool, within?: IDockviewPanel) {
   const existing = api.getPanel(tool.kind);
   if (existing) {
     existing.api.setActive();
@@ -38,8 +42,10 @@ function showTool(api: DockviewApi, tool: Tool) {
   }
   const docked = api.panels.filter((panel) => panel.api.location.type === 'grid');
   const finder = docked.find((panel) => panel.id === 'ingredients');
-  const other = (tool.kind === 'effects' && finder) || docked[0];
-  const direction = tool.kind === 'graph' ? 'right' : tool.kind === 'effects' && finder ? 'below' : 'left';
+  const stackBelowFinder = tool.kind === 'recipes';
+  const graph = docked.find((panel) => panel.id === 'graph');
+  const other = (stackBelowFinder && finder) || (tool.kind === 'brew' && graph) || docked[0];
+  const direction = tool.kind === 'graph' || tool.kind === 'brew' ? 'right' : stackBelowFinder && finder ? 'below' : 'left';
   return api.addPanel({
     id: tool.kind,
     component: tool.kind,
@@ -47,25 +53,46 @@ function showTool(api: DockviewApi, tool: Tool) {
     renderer: 'onlyWhenVisible',
     minimumWidth: tool.minWidth,
     minimumHeight: 190,
-    position: other ? { referencePanel: other, direction } : undefined,
-    initialWidth: tool.kind === 'ingredients' ? 305 : undefined,
+    inactive: within && !within.api.isVisible,
+    position: within ? { referencePanel: within, direction: 'within' } : other ? { referencePanel: other, direction } : undefined,
+    initialWidth: tool.kind === 'ingredients' ? 305 : tool.kind === 'brew' ? 370 : undefined,
   });
 }
 
 function defaultLayout(api: DockviewApi) {
   api.clear();
-  showTool(api, tools[1]);
-  showTool(api, tools[0]);
+  showTool(api, tools.graph);
+  showTool(api, tools.ingredients);
 }
 
 function readLayout(): SerializedDockview | undefined {
   const saved = JSON.parse(localStorage.getItem(layoutKey) ?? 'null');
   if (saved?.version !== 1 || !saved.layout?.grid?.root || !saved.layout?.panels || saved.layout.popoutGroups?.length) return;
   const layout: SerializedDockview = saved.layout;
-  // Only registered singleton instances may be restored. No browser popouts.
-  if (!Object.entries(layout.panels).every(([id, panel]) =>
-    tools.some((tool) => tool.kind === id && panel.id === id && panel.contentComponent === tool.kind))) return;
+  // Only registered singleton instances (or the known legacy slot) may be restored.
+  if (!Object.entries(layout.panels).every(([id, panel]) => panel.id === id && panel.contentComponent === id &&
+    (id === 'effects' || toolList.some((tool) => tool.kind === id)))) return;
   return layout;
+}
+
+function persistLayout(api: DockviewApi) {
+  try { localStorage.setItem(layoutKey, JSON.stringify({ version: 1, layout: api.toJSON() })); }
+  catch { /* Layout persistence is optional when browser storage is unavailable. */ }
+}
+
+function restoreLayout(api: DockviewApi, layout: SerializedDockview) {
+  api.fromJSON(layout);
+  const legacy = api.getPanel('effects');
+  if (!legacy) return;
+  const finder = api.getPanel('ingredients');
+  const active = api.activePanel;
+  const legacyWasActive = active?.id === legacy.id;
+  if (!finder) showTool(api, tools.ingredients, legacy);
+  api.removePanel(legacy);
+  if (!finder || legacyWasActive) useWorkspace.setState({ finderMode: 'effect' });
+  if (legacyWasActive) api.getPanel('ingredients')?.api.setActive();
+  else if (!finder) active?.api.setActive();
+  persistLayout(api);
 }
 
 const lensLabels = {
@@ -83,7 +110,7 @@ export function DockWorkspace() {
   function ready(event: DockviewReadyEvent) {
     try {
       const layout = readLayout();
-      if (layout) event.api.fromJSON(layout);
+      if (layout) restoreLayout(event.api, layout);
       else defaultLayout(event.api);
     } catch {
       defaultLayout(event.api);
@@ -94,13 +121,9 @@ export function DockWorkspace() {
   useEffect(() => {
     if (!api) return;
     let timer = 0;
-    const persist = () => {
-      try { localStorage.setItem(layoutKey, JSON.stringify({ version: 1, layout: api.toJSON() })); }
-      catch { /* Layout persistence is optional when browser storage is unavailable. */ }
-    };
     const layout = api.onDidLayoutChange(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(persist, 180);
+      timer = window.setTimeout(() => persistLayout(api), 180);
     });
     const close = api.onDidRemovePanel(({ id }) => useWorkspace.getState().clearLinkFrom(id));
     const drag = api.onWillDragPanel(({ panel, nativeEvent }) => {
@@ -148,16 +171,28 @@ export function DockWorkspace() {
       <div className="brand"><span className="eyebrow">OBLIVION · DE RERUM DIRENNIS</span><h1>Alchemy Workbench</h1></div>
       <nav className="workspace-actions" aria-label="Workspace tools">
         <span className="eyebrow">TOOLS</span>
-        {tools.map((tool) => <button key={tool.kind} onClick={() => api && showTool(api, tool)}>{tool.title}</button>)}
+        {toolList.map((tool) => {
+          const unavailable = tool.kind === 'recipes' && !context.brewing.canSave;
+          return <button key={tool.kind} disabled={unavailable} title={unavailable ? 'Saved Recipes requires a full view and local library.' : undefined}
+            onClick={() => api && showTool(api, tool)}>{tool.title}</button>;
+        })}
       </nav>
     </header>
     <main ref={shell} className="dock-shell" aria-label="Dockable workspace">
-      <EffectMatchesProvider><DockviewReact theme={themeAbyss} components={components} onReady={ready} /></EffectMatchesProvider>
+      <BrewProvider key={context.viewRevision} reveal={() => {
+        if (api && !api.getPanel('brew')?.api.isVisible) showTool(api, tools.brew);
+      }}>
+        <EffectMatchesProvider><DockviewReact theme={themeAbyss} components={components} onReady={ready} /></EffectMatchesProvider>
+      </BrewProvider>
     </main>
     <footer className="app-footer" {...floatDrop}>
       <label><input type="checkbox" checked={linked} onChange={(event) => useWorkspace.setState({ linked: event.currentTarget.checked, link: null })} /> Link ingredient selections</label>
       <div className="layout-actions">
-        <button onClick={() => api && defaultLayout(api)}>Reset layout</button>
+        <button onClick={() => {
+          if (!api) return;
+          useWorkspace.setState({ subpanes: {}, paneOrders: {} });
+          defaultLayout(api);
+        }}>Reset layout</button>
         {lens}
       </div>
     </footer>

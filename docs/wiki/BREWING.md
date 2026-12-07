@@ -16,6 +16,10 @@ In basic matching, two to four distinct ingredients contribute all underlying sl
 - Optional manual removal uses exact effect IDs, recomputes potion/poison type, and enforces the script's maximum `floor((effective_skill + sum(apparatus_quality)/4)/50)`. Unknown effects cannot be manually removed. It does not emulate every UI button constraint (e.g. the UI hides the remove button for the only effect).
 - DRD menu conversions are applied: MG01Bonemeal→Bonemeal, SEMFlameStalkBruscusDannus→SEMFlameStalk, DarkHumanheart→HumanHeart. `--mg13-stage 60` additionally enables MG13VampireDust→VampireDust. Default quest stage is 0.
 
+## Learned ingredient effects
+
+In DRD's default learning mode, knowledge is per ingredient and ordered slot, not global effect knowledge. The quest's four `aIngEffectNKnown` arrays record learned ingredient references. `drdFnIsNthIngredientEffectKnown` also treats scripted (`SEFF`) slots as known unconditionally. A potion effect's name normally requires two distinct contributing ingredients on which that effect is known (the Master single-ingredient exception uses one). Unknown effects can still match and brew. A hide-unknown planning view deliberately omits those hidden matches; an opaque view preserves matching but not disclosure. See [discovery policies](../reference/DISCOVERY_PROFILES.md) and [save-import usage](../reference/INTERFACES.md#save-import-cli).
+
 ## Formula details
 
 Authoritative local sources are in `research/scripts/`:

@@ -3,11 +3,11 @@ import argparse
 import json
 from pathlib import Path
 
-from alchemy_core.brew import Player, brew
+from alchemy_core.brew import APPARATUS_TIERS, Player, brew
 
 from .view_options import add_view_arguments, selected_view
 
-APPARATUS_QUALITIES = dict(novice=10, apprentice=25, journeyman=50, expert=75, master=100, none=0)
+APPARATUS_QUALITIES = {label.lower(): quality for label, quality in APPARATUS_TIERS} | {'none': 0}
 
 
 def apparatus_quality(value):

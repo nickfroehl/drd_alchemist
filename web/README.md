@@ -1,6 +1,6 @@
 # Alchemy Workbench
 
-The **Ingredient Finder**, **Ingredient Graph**, and **Effect Filter** use the same spoiler-aware catalog view. The workbench runs in a browser and does not need an internet connection after setup. Recipe Builder and Saved Recipes are planned, not available.
+**Ingredient Finder**, **Ingredient Graph**, **Recipe Builder**, and **Saved Recipes** share one spoiler-aware catalog view. The workbench runs in a browser and does not need an internet connection after setup.
 
 ## Run locally
 
@@ -8,7 +8,20 @@ Follow the [first-run setup in the project README](../README.md#graphical-workbe
 
 ## Using the workbench
 
-Try searching for Apple or Mandrake Root, selecting an ingredient, and Ctrl/Cmd-clicking another vertex. Drag tool tabs to dock or stack them. Drop a tab on the title banner, Tools bar, or footer to float it, then drag it back into the dock to reattach it. The dock layout persists on this origin; selections, query text and subpane sizes are session-only. The title and tool buttons share one compact top bar, with a light title block on the left separated from the tools. The bottom-right footer holds **Reset layout** and the active lens badge. Click the **Details**, **Filter edges by shared effects**, or Effect Filter's **Filter ingredients by effects** header to collapse that area, or drag its horizontal grip to change its height. With the grip focused, ↑/↓ resize and Home shrinks it to minimum. The contents scroll when a subpane is too short. Ingredient effects use one column, two columns, or a single row as space permits.
+Try searching for Apple or Mandrake Root, selecting an ingredient, and Ctrl/Cmd-clicking another vertex. Drag tool tabs to dock or stack them. Drop a tab on the title banner, Tools bar, or footer to float it, then drag it back into the dock to reattach it. The dock layout persists on this origin; selections, queries, subpane sizes and subpane order are session-only. Older layouts merge the former Effect Filter dock into Ingredient Finder without resetting other tools. The footer holds **Reset layout**, which also restores the default subpane arrangement, and the active lens badge.
+
+In Finder, **Search**, **Results**, **Graph Actions**, and **Details** collapse independently. Graph's **Filter Nodes**, **Filter Edges**, and **Graph Canvas** also collapse without clearing their settings or viewport. Drag the dotted handle at the right of a header onto another header in the *same tool* to reorder the vertical stack, including the graph canvas. With the dotted handle focused, ↑/↓ move one position and Home/End move to the start/end. Horizontal grips on the larger subpanes are for resizing, not moving; drag them or use ↑/↓ and Home (minimum height) while focused. Short subpanes scroll.
+
+### Brew and save a recipe
+
+1. Select Apple in either Ingredient Finder tab and click **Add to Brew** in Details; repeat for Flour. Graph can **Add selected to Brew** for a local batch. Linked highlights never add ingredients. A batch that doesn't fit or contains a duplicate adds nothing.
+2. Recipe Builder moves as one dock with two tabs. **Brew** keeps the potion name above the ingredients and shows the prediction past the Save/Clear buttons when one effect column fits there, or below at narrower widths. Effects use as many columns as fit. Expand **Advanced Brew** below the preview to edit effect removals, multipliers, vanilla slot eligibility, and quest stage without leaving the draft. **Configuration** holds Alchemy, Luck, Fortify, and apparatus, and reports effective strength skill and the manual removal budget even with no ingredients. Apparatus icons use color and one to five dots to distinguish tiers.
+3. After a successful preview, enter an optional name at the top and click **Save as New** beside the ingredients. Open **Saved Recipes** from Tools. Hover or focus a row to preview its stats, or select it to pin the same information in Details alongside the Builder. Item values are base gold, not sale prices. Master Alchemy doubles yield; the preview only shows yield if it exceeds one. Nothing is written to the game or a save.
+4. **Load to Brew** copies the saved ingredients and settings into the Builder and confirms before discarding an unsaved draft. **Save as New** keeps the original; **Overwrite** explicitly updates the recipe you loaded or last saved, not the row currently selected in the library.
+
+If **Configuration** reports that the running server is missing an endpoint (or shows `Not Found`), save any brew you want to keep, stop the Python server, start `python -m gui_server` again with the same options, and reload. Rebuilding the frontend does not update a Python process that's already running.
+
+The library survives restarts in `.local/recipes.json` by default. To use another local file, start `python -m gui_server --recipes-file PATH`. Use a separate file for each concurrently running server that will write recipes. The draft survives closing or redocking the Builder, but not a page reload. Masked views offer **Projected matches** only; they cannot read or write the saved library or request numeric previews.
 
 ### After rebuilding the catalog
 
@@ -16,30 +29,34 @@ After `python build_db.py`, **stop and restart the Python server with the same o
 
 ### Search and filter
 
-- **Ingredient Finder** uses the shared Boolean name search, e.g. `"Mandrake Root" OR "Nirnroot"`. A bare Editor ID or FormID also works. The slashed **t** in a search bar toggles **Allow Typos**, which permits one edit in unquoted words of at least four characters.
-- **Effect Filter** opens from the Tools bar. Search disclosed effect names, check matches, and choose **All (AND)** or **Any (OR)** to filter the ingredient list in that panel. Checked effects stay selected across searches. **Show only matches in graph (live)** makes graph nodes follow this Effect Filter as it changes.
-- **Filter edges by shared effects** is separate. Try `"Restore Fatigue" AND "Damage Health"` to draw both effects for pairs that share both. Graph checkboxes combine effects with OR. Ticking or removing a checkbox updates **Query syntax** with quoted effect names; the Effect Filter tool also preserves its **All/Any** choice. Manual expressions do not change the checkboxes. The search row and result list are sized to the longest available effect name; checked chips fill the space beside the list when there is room, otherwise below it. Choose **Whole graph** to see qualifying edges beyond the selected neighborhood. An edge's color identifies its disclosed effect within the view; hover or tap to see the name and icon. Anonymous edges remain dashed and can be isolated with `@unknown` in opaque mode.
+- **Ingredient name search** in Ingredient Finder uses the shared Boolean name search, e.g. `"Mandrake Root" OR "Nirnroot"`. A bare Editor ID or FormID also works. The slashed **t** in a search bar toggles **Allow Typos**, which permits one edit in unquoted words of at least four characters.
+- **Ingredients by effect** is the other tab in the same dock. Use **Query syntax** to find ingredients with a combination of effects, or look up disclosed effect names in **Checkboxes**, select effects, and choose **All (AND)** or **Any (OR)**. Checked effects stay selected across searches. The two tabs keep independent queries and share the same result list and Details actions. **Show only matches in graph (live)** keeps the graph following the effect query even when you switch tabs.
+- **Filter Edges** in Ingredient Graph is separate from ingredient searches. Try `"Restore Fatigue" AND "Damage Health"` to draw both effects for pairs that share both. Graph checkboxes combine effects with OR. Ticking or removing a checkbox updates **Query syntax** with quoted effect names; Ingredients by effect also preserves its **All/Any** choice. Manual expressions do not change the checkboxes. The effect picker sizes itself from the current results rather than reserving width for the entire catalog. Checked chips sit beside it when they fit, otherwise below it. Choose **Whole graph** to see qualifying edges beyond the selected neighborhood. Colors are assigned to the distinct disclosed effects on the edges currently drawn. Small sets start with six contrasting hues chosen for the dark canvas. Larger sets use a seeded Glasbey-style palette; a color can change as the visible effects change. Hover or tap an edge to see its current color, name, and icon. Anonymous edges stay dashed and can be isolated with `@unknown` in opaque mode.
 
 Text queries accept `AND`, `OR`, `NOT`, parentheses, implicit `AND`, and quoted phrases. Membership queries also accept exact effect IDs, e.g. `id:REFA`. Blank queries and no checkboxes mean no filter. `NOT` excludes visible matches only; it does not prove an undiscovered effect is absent. Queries never change the catalog view.
 
 ### Build up a graph node set
 
-Use **Graph nodes → Replace / Add / Subtract** in Ingredient Finder or Effect Filter to copy the current results to the graph. **Replace** starts a new set; **Add** keeps existing nodes; **Subtract** hides every ingredient in those results, even if it was also in an earlier batch. Select an ingredient in either result list and use **Show in graph** or **Hide in graph** in Details for an individual edit. These commands edit a snapshot, not the search or the edge filter. If the graph was following Effect Filter live, an edit ends live following and keeps the edited set.
+Open **Graph Actions** in either Ingredient Finder tab and use **Replace / Add / Subtract** to copy the current results to the graph. **Replace** starts a new set; **Add** keeps existing nodes; **Subtract** hides every ingredient in those results, even if it was also in an earlier batch.
+
+Expand **Filter Nodes** inside Ingredient Graph to see a checklist of every ingredient permitted by the current view. Check or uncheck an ingredient to show or hide its node. Search the checklist or narrow it to **Shown** or **Hidden** without changing the graph. You can also use **Show in graph** or **Hide in graph** in Finder Details. These edits don't change the search, edge filter, selection, or brew draft. If Graph was following effect matches live, an edit copies the result into an editable set and ends live following.
 
 For example, replace with `"Restore Fatigue" OR "Damage Health"`, search for `"Invisibility"` and **Add** those results. To change course, **Subtract** the Invisibility results (rerun that search if needed), show any overlapping ingredient you want to keep via Details, then search for `"Dispel"` and **Add** it. Choose **Whole graph** to see eligible edges between all visible nodes instead of just the selected neighborhood.
+
+In Graph, select one or more shown nodes (Ctrl/Cmd-click to add to the selection), then click **Keep selection + neighbors**. This keeps those nodes and their direct neighbors on currently drawn edges. It does not follow longer paths, bring back hidden nodes, or update the set when the edge filter changes later. Selected nodes with no matching connections are kept.
 
 **Clear node scope** in Graph restores all ingredients that the current lens permits; to build a subset from there, start with **Replace**. Replacing with a successful empty result intentionally shows no nodes. The edited set survives closing or redocking tools in the current session, but isn't saved when you reload.
 
 ### Spoiler-aware views
 
-For masking, stop the server and relaunch with a validated profile, then **reload the browser tab**:
+For masking, [import a matched classic Oblivion/DRD save pair](../docs/reference/INTERFACES.md#save-import-cli) or supply a validated profile. Stop the server and relaunch, then **reload the browser tab**:
 
 ```sh
 python -m gui_server --lens hide_unknown --discovery-profile .local/discovery.json
 python -m gui_server --lens opaque_unknown --discovery-profile .local/discovery.json --opaque-key .local/opaque.key
 ```
 
-The first option omits undiscovered slots and ingredients with no discovered slots. Opaque mode keeps unknown slots but labels them “Unknown effect” and keeps anonymous connectivity without sending the effect identity. The footer badge shows the active lens. `--base-only` restricts the view further to non-SE-prefixed Editor IDs (not a verified launch-day catalog). Masked startup errors are fatal; they do not open the workbench in full mode. There is no request-level lens override, in-app profile switch, or raw/static catalog mode. See [INTERFACES.md](../docs/reference/INTERFACES.md#local-graphical-workbench) for API contracts.
+The first option omits undiscovered slots and ingredients with no discovered slots. Opaque mode keeps unknown slots but labels them “(Unknown Effect)” and keeps anonymous connectivity without sending the effect identity. The footer badge shows the active lens. `--base-only` restricts the view further to non-SE-prefixed Editor IDs (not a verified launch-day catalog). Masked startup errors are fatal; they do not open the workbench in full mode. There is no request-level lens override, in-app profile switch, or raw/static catalog mode. See [INTERFACES.md](../docs/reference/INTERFACES.md#local-graphical-workbench) for API contracts.
 
 ## Optional artwork
 

@@ -28,7 +28,7 @@ for (const testCase of [
     const effect = graph.getByRole('searchbox', { name: 'Edge effect query' });
     const edgeCard = graph.getByRole('region', { name: 'Graph edge effect' });
     if (testCase.anonymous) {
-      const unknown = details.getByRole('listitem').filter({ hasText: 'Unknown effect' });
+      const unknown = details.getByRole('listitem').filter({ hasText: '(Unknown Effect)' });
       await expect(unknown).toBeVisible();
       await expect(unknown.locator('img')).toHaveCount(0);
       await expect(finder.getByRole('button', { name: /Fixture Barley/ })).toBeVisible();
@@ -36,13 +36,16 @@ for (const testCase of [
       await expect(graph).toContainText('2 / 4 edges drawn');
       const at = await page.evaluate(() => window.graphProbe!.edgePoint(null));
       await page.mouse.move(at!.x, at!.y);
-      await expect(edgeCard).toContainText('Unknown effect');
+      await expect(edgeCard).toContainText('(Unknown Effect)');
       await expect(edgeCard.locator('img')).toHaveCount(0);
       await page.screenshot({ path: info.outputPath('anonymous-edges.png') });
+      await graph.getByRole('button', { name: 'Keep selection + neighbors' }).click();
+      await expect.poll(() => page.evaluate(() => window.graphProbe!.visibleNodes())).toEqual(['00000001', '00000002']);
+      await graph.getByRole('button', { name: 'Clear node scope' }).click();
       await effect.fill('id:REFA');
       await expect(graph).toContainText('1 / 4 edges drawn');
     } else {
-      await expect(details.getByText('Unknown effect', { exact: true })).toHaveCount(0);
+      await expect(details.getByText('(Unknown Effect)', { exact: true })).toHaveCount(0);
       await expect(finder.getByRole('button', { name: /Fixture Barley/ })).toHaveCount(0);
       await expect(graph).toContainText('1 / 1 edges drawn');
     }
@@ -51,8 +54,8 @@ for (const testCase of [
     await expect(edgeCard).toContainText('Restore Fatigue');
     await expect(edgeCard.locator('img')).toHaveAttribute('src', effectIconUrl!);
 
-    await page.getByRole('button', { name: 'Effect Filter', exact: true }).click();
-    const filter = page.getByRole('region', { name: 'Effect filter tool' });
+    await finder.getByRole('tab', { name: 'Ingredients by effect' }).click();
+    const filter = finder.getByRole('tabpanel', { name: 'Ingredients by effect' });
     const search = filter.getByRole('searchbox', { name: 'Find effect names' });
     await search.fill('harmful');
     await expect(filter).toContainText('No disclosed effect names match.');
@@ -63,8 +66,14 @@ for (const testCase of [
     await filter.getByRole('checkbox', { name: 'Show only matches in graph' }).check();
     const nodes = () => page.evaluate(() => window.graphProbe!.visibleNodes());
     await expect.poll(nodes).toEqual(['00000001', '00000003']);
-    await filter.getByRole('button', { name: 'Subtract results from graph nodes' }).click();
-    await expect.poll(nodes).toEqual([]);
+    await finder.getByRole('tab', { name: 'Ingredient name search' }).click();
+    await expect.poll(nodes).toEqual(['00000001', '00000003']);
+    const checklist = graph.getByRole('region', { name: 'Filter Nodes' });
+    await checklist.getByRole('button', { name: /^Filter Nodes/ }).click();
+    await expect(checklist.getByRole('checkbox')).toHaveCount(testCase.anonymous ? 3 : 2);
+    await checklist.getByRole('checkbox', { name: /Fixture Apple/ }).uncheck();
+    await expect.poll(nodes).toEqual(['00000003']);
+    await finder.getByRole('tab', { name: 'Ingredients by effect' }).click();
     await expect(filter.getByRole('checkbox', { name: /Show only matches in graph/ })).not.toBeChecked();
     await filter.getByRole('button', { name: 'Add results to graph nodes' }).click();
     await expect.poll(nodes).toEqual(['00000001', '00000003']);

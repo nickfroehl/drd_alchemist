@@ -1,4 +1,5 @@
 sources/Oblivion.esm
+sources/Creature Diversity.esp
 *.pyc
 .venv/
 .local/

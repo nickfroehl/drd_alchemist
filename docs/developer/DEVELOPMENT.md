@@ -15,7 +15,7 @@ Follow the relevant chain:
 | Effective Alchemy | `drdFnCalculateEffectiveAlchemy` plus xOBSE luck-command behavior -> `alchemy_core/brew.py` |
 | Strength | `drdHandlerAlchemyOpen` temporary base costs + `drdInitPostLoad` settings + T1/T2/T3 calculation helpers -> `scripts/extract_brewing.py` / `alchemy_core/brew.py` |
 | Price | `drdFnCalculatePotionCost` + `drdHandlerPotionCreate` -> `alchemy_core/brew.py`; this is not merchant barter |
-| Discovery | `drdQS` arrays + `drdFnLearnIngredientEffect` / visibility helpers -> normalized profile and projection contracts; binary import still absent |
+| Discovery | `drdQS` arrays + `drdFnLearnIngredientEffect` / visibility helpers -> normalized profile and projection contracts; [restricted save importer](SAVE_IMPORT.md) |
 
 Scripts above are flat `.txt` files in `research/scripts/`. Use `research/script-manifest.tsv` to find provenance/retention reasons. Missing source? Add a deliberate keep decision with a reason and run `python -m scripts.retain_scripts`; do not dump/read the entire master again. The current curated set is sufficient unless a concrete investigation requires more.
 
@@ -54,6 +54,22 @@ The complete effect-name dataflow is:
 6. Both HTTP responses and browser fetches use `no-store`, but that does not invalidate the server's Python objects or an already-open page's React context. Restart creates a fresh `viewRevision`; old tabs must reload (stale revision-bound requests receive HTTP 409).
 
 To diagnose stale data, compare `/api/v1/context`'s `catalogId` with `CatalogAccess.from_sqlite(the_same_database).view().catalog_id`. Fetch `/api/v1/effects` using the context's `viewRevision` as the `X-View-Revision` header. A different catalog fingerprint on disk versus the live server means the server has a different startup snapshot (or was launched against a different database), not a browser HTTP cache issue.
+
+### Inspect an additional plugin without changing the catalog
+
+The local Creature Diversity source was copied byte-for-byte from `C:\prog\MO2\instances\Oblivion\mods\Creature Diversity\Creature Diversity.esp` to ignored `sources/Creature Diversity.esp`. It is an **ESP**, not an ESM: TES4 header master flag is unset, sole master is `Oblivion.esm`, description identifies version 1.14. Observed size: 329,764 bytes; SHA-256 `292c224d170da88deb594d18defb7189a18c6d29f3b34e0c642c595958d5d36d`.
+
+```sh
+python -m scripts.ingredient_records "sources/Creature Diversity.esp" > .local/creature-diversity-ingredients.json
+```
+
+`scripts/ingredient_records.py:parse_ingredient` is now shared by this inspector and the existing database builder. Both use `scripts.tes4.records`: the same 20-byte TES4 record/group headers, optional record decompression, and subrecord framing. INGR fields are identical: first FULL is ingredient name, DATA is float weight, ENIT begins with uint32 value; ordered EFID/EFIT pairs supply effect code and five uint32 magnitude/area/duration/range/actor-value fields. SCIT and subsequent FULL handle scripted effects. Creature Diversity has no SCIT on its ingredients.
+
+The inspector emits source hash/size, masters, counts, and raw ingredient properties/effects. `record_identity` separates originating plugin and six-digit local ID; `form_id` remains the **source-file** eight-digit ID, not a save runtime ID. It is raw research output, not a CatalogView or spoiler-aware query. Invalid/deleted ingredients fail explicitly; the underlying trusted-local plugin reader still uses assertions and is not an untrusted-input parser.
+
+Observed Creature Diversity extraction: **21 new INGR records, 75 slots**, 14 four-slot / 5 three-slot / 2 two-slot ingredients, 34 effect codes, all defined in the existing master. All records originate in Creature Diversity (no vanilla INGR overrides). The eight outside-catalog discoveries from the save are a subset of these 21, not the full mod ingredient list.
+
+**Not yet integrated:** `SOURCES` still excludes Creature Diversity. Before adding it, implement plugin/local catalog identity and source/save remapping instead of copying `01xxxxxx` IDs; reconcile overrides/runtime behavior; add skill actor-value variants to the builder (FOSK uses 17, 22, 24 here, while the present resolver asserts actor values are attributes 0–7); extend save importer catalog normalization; then explicitly regenerate the catalog and discovery profiles. No database rebuild or current-profile migration was performed for this inspection. See the [catalog scope note](../wiki/INGREDIENT_CATALOG.md#creature-diversity-source-inspection).
 
 ## 3. Add a core operation without bypassing the lens
 

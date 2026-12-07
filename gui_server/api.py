@@ -6,7 +6,9 @@ from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, R
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from alchemy_core.catalog_access import UnsupportedViewOperation
 from .artwork import ICON_ROUTE
+from .crafting import BrewDraft, BrewPreview, BrewSettings, BrewSetup, RecipeConflict, RecipeLibraryError, SaveBrew, SavedRecipe
 from .service import Context, Criteria, Effect, Graph, Ingredient, Workbench
 
 PREFIX = '/api/v1'
@@ -73,6 +75,34 @@ def create_app(workbench: Workbench, *, authority: str, dist: Path | None = None
     @data.post('/filter/edges')
     def filter_edges(criteria: Criteria) -> list[str]:
         return evaluate(workbench.filter_edge_ids, criteria)
+
+    def craft(operation, *args):
+        try:
+            return operation(*args)
+        except UnsupportedViewOperation as exc:
+            raise HTTPException(403, detail=str(exc)) from exc
+        except RecipeConflict as exc:
+            raise HTTPException(409, detail=str(exc)) from exc
+        except RecipeLibraryError as exc:
+            raise HTTPException(503, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(400, detail=str(exc)) from exc
+
+    @data.post('/brew-setup')
+    def brew_setup(settings: BrewSettings) -> BrewSetup:
+        return craft(workbench.crafting.setup, settings)
+
+    @data.post('/brew-preview')
+    def brew_preview(draft: BrewDraft) -> BrewPreview:
+        return craft(workbench.crafting.preview, draft)
+
+    @data.get('/recipes')
+    def saved_recipes() -> list[SavedRecipe]:
+        return craft(workbench.crafting.saved)
+
+    @data.post('/recipes')
+    def save_recipe(recipe: SaveBrew) -> SavedRecipe:
+        return craft(workbench.crafting.save, recipe)
 
     app.include_router(data)
 

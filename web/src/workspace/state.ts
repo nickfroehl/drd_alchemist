@@ -22,9 +22,12 @@ export interface SubpaneLayout {
 interface WorkspaceState {
   subpanes: Record<string, SubpaneLayout>;
   updateSubpane: (id: string, patch: SubpaneLayout) => void;
+  paneOrders: Record<string, readonly string[]>;
+  setPaneOrder: (id: string, order: readonly string[]) => void;
   local: Record<string, readonly string[]>;
   link: Selection | null;
   linked: boolean;
+  finderMode: 'name' | 'effect';
   query: string;
   fuzzyIngredients: boolean;
   edgeScope: 'nearby' | 'all';
@@ -42,9 +45,12 @@ export const useWorkspace = create<WorkspaceState>((set) => ({
   updateSubpane: (id, patch) => set((state) => ({
     subpanes: { ...state.subpanes, [id]: { ...state.subpanes[id], ...patch } },
   })),
+  paneOrders: {},
+  setPaneOrder: (id, order) => set((state) => ({ paneOrders: { ...state.paneOrders, [id]: order } })),
   local: {},
   link: null,
   linked: true,
+  finderMode: 'name',
   query: '',
   fuzzyIngredients: false,
   edgeScope: 'nearby',

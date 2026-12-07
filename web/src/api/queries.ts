@@ -3,15 +3,15 @@ import { useCatalog } from '../catalog';
 import type { CriteriaDraft, EffectFilterSubject } from '../shared/effectCriteria';
 import { filterCatalog, searchCatalog, type Criteria } from './client';
 
-type Task = (signal: AbortSignal) => Promise<string[]>;
-interface Result {
-  value: string[] | null;
+type Task<T> = (signal: AbortSignal) => Promise<T>;
+interface Result<T> {
+  value: T | null;
   pending: boolean;
   error: string | null;
 }
 
-function useResults(task: Task | null): Result {
-  const [completed, setCompleted] = useState<{ task: Task; value: string[] | null; error: string | null }>();
+export function useRequest<T>(task: Task<T> | null, delay = 160): Result<T> {
+  const [completed, setCompleted] = useState<{ task: Task<T>; value: T | null; error: string | null }>();
   useEffect(() => {
     if (!task) return;
     const controller = new AbortController();
@@ -20,11 +20,11 @@ function useResults(task: Task | null): Result {
         const value = await task(controller.signal);
         if (!controller.signal.aborted) setCompleted({ task, value, error: null });
       } catch (error) {
-        if (!controller.signal.aborted) setCompleted({ task, value: null, error: error instanceof Error ? error.message : 'Query failed' });
+        if (!controller.signal.aborted) setCompleted({ task, value: null, error: error instanceof Error ? error.message : 'Request failed' });
       }
-    }, 160);
+    }, delay);
     return () => { window.clearTimeout(run); controller.abort(); };
-  }, [task]);
+  }, [task, delay]);
   if (!task) return { value: null, pending: false, error: null };
   if (completed?.task !== task) return { value: null, pending: true, error: null };
   return { ...completed, pending: false };
@@ -35,7 +35,7 @@ export function useCatalogSearch(kind: 'ingredients' | 'effects', query: string,
   const task = useCallback((signal: AbortSignal) => searchCatalog(kind, query, fuzzy, context.viewRevision, signal),
     [kind, query, fuzzy, context.viewRevision]);
   const active = Boolean(query.trim());
-  return { active, ...useResults(active ? task : null) };
+  return { active, ...useRequest(active ? task : null) };
 }
 
 export function useCatalogFilter(kind: EffectFilterSubject, draft: CriteriaDraft) {
@@ -51,5 +51,5 @@ export function useCatalogFilter(kind: EffectFilterSubject, draft: CriteriaDraft
     const criteria: Criteria = mode === 'text' ? { mode, query, fuzzy } : { mode, combine, effectIds: effectIds ?? [] };
     return filterCatalog(kind, criteria, context.viewRevision, signal);
   }, [kind, mode, query, fuzzy, combine, effectIds, context.viewRevision]);
-  return { active, ...useResults(active ? task : null) };
+  return { active, ...useRequest(active ? task : null) };
 }

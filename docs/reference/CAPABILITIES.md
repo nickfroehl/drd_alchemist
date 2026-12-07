@@ -27,6 +27,7 @@ This is the interface-independent inventory of **what the tool can do**. Command
 | R6 | Model manual effect removal | Remove selected effects, enforce the modeled removal budget and known-effect restriction, and recalculate classification and strength. Not every UI constraint is emulated. |
 | R7 | Predict item properties | Calculate base gold value, fixed created-item weight, and output quantity including the Master bonus. Identify empty/failed results. |
 | R8 | Model supported menu conversions | Convert the known quest ingredient variants used by DRD's alchemy menu, with the Vampire Dust conversion conditional on supplied quest stage. |
+| R9 | Save and compare recipe predictions | Store a named successful full-lens prediction with its original ingredient IDs, reproducible settings, formula identity, and frozen stats. Reload the inputs without changing the snapshot; explicitly create a new variant or overwrite the same record. Only compatible full views can access the library. |
 
 A prediction reports the resulting effects, supporting ingredients, removed effects/reasons, success, and classification. Advanced predictions additionally report strength, effective skill, apparatus qualities, removal capacity, base value, weight, and yield.
 
@@ -34,12 +35,14 @@ A prediction reports the resulting effects, supporting ingredients, removed effe
 
 | ID | Capability | Behavior |
 |---|---|---|
-| K1 | Serialize discovery state | Round-trip a versioned, complete ingredient/slot discovery profile; validate its catalog identity and references. No profile is extracted from a save yet. |
+| K1 | Serialize discovery state | Round-trip a versioned, complete ingredient/slot discovery profile; validate its catalog identity and references. Accept normalized facts or a restricted K5 save import. |
 | K2 | Create a knowledge-limited view | Hide undiscovered effect occurrences and omit ingredients with no discovered effects, without altering the base catalog. |
 | K3 | Create an opaque-identity view | Preserve undiscovered effects as stable keyed opaque identities, supporting matches without exposing their names or raw IDs. |
 | K4 | Match projected ingredients | Basic shared-effect matching using only projected data. Reveal a name only when at least two distinct contributors know that effect; otherwise report one unknown effect. Named matches supersede opaque matches. |
+| K5 | Import DRD discovery | Read paired PC ESS 0.125 / OBSE ARVR v1 with the DRD 1.07.1 quest layout; normalize learned slots plus always-visible SEFF slots to this fixed catalog; reject incomplete extraction and report outside-catalog references. |
+| K6 | Import catalog ingredient stock | Read signed player inventory deltas; optionally resolve the winning player plugin baseline to final counts. Explicitly distinguish deltas-only from complete-for-catalog stock. No arbitrary mod-added ingredient support or automatic stock mask. |
 
-K1 has a Python interface; K2–K4 are exposed through Python and optional CLI lens selection. The same selected data view now drives catalog inspection, enumeration, search, counts, and basic crafting—not just recipe output masking. Advanced crafting accepts the shared view but explicitly requires its full lens. **Planned, not supported:** save/co-save discovery extraction, migration between differing catalogs, and advanced spoiler-safe strength/value prediction. See [discovery profiles and visibility](DISCOVERY_PROFILES.md) for the current contract. The existing R5 diagnostic visibility flag is not a substitute for these projections and does not redact unknown names.
+K1 has a Python interface; K2–K4 are exposed through Python and optional CLI lens selection. The same selected data view now drives catalog inspection, enumeration, search, counts, and basic crafting—not just recipe output masking. Advanced crafting accepts the shared view but explicitly requires its full lens. K5–K6 have a separate read-only importer interface and [restricted validation boundary](../developer/SAVE_IMPORT.md). **Planned, not supported:** migration between differing catalogs and advanced spoiler-safe strength/value prediction. See [discovery profiles and visibility](DISCOVERY_PROFILES.md) for the current contract. The existing R5 diagnostic visibility flag is not a substitute for these projections and does not redact unknown names.
 
 ### Shared catalog-access foundation
 
@@ -78,6 +81,7 @@ These capabilities have Python interfaces. The workbench exposes text-name searc
 | D2 | Audit provenance | Inspect source hashes, record counts, replacement-script locations, raw apparatus data, and the retained/omitted research-script manifest. |
 | D3 | Validate the implementation | Run integrity checks and regression tests covering catalog resolution, recipe rules, apparatus decoding, formula behavior, and safe/reproducible script retention. |
 | D4 | Curate research sources | Retain overhaul scripts and structurally/manual-review-relevant vanilla sources; preserve new candidates for review, safely prune reproducible irrelevant exports, and recover omitted sources from original plugins. |
+| D5 | Inspect source ingredient records | Decode raw classic TES4 INGR records, preserving ordered effect fields and source plugin/local identities. Works on Oblivion.esm and the inspected Creature Diversity.esp without changing the live catalog or applying runtime rules/masking. |
 
 ## Boundaries
 

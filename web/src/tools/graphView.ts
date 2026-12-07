@@ -1,6 +1,13 @@
 import cytoscape, { type Core, type Position } from 'cytoscape';
 import type { Catalog, Edge } from '../catalog';
-import { UNKNOWN_COLOR } from '../shared/effectColors';
+import { effectPalette, UNKNOWN_COLOR } from '../shared/effectColors';
+
+export interface DrawnGraph {
+  edgeCount: number;
+  selectedCount: number;
+  keepIds: ReadonlySet<string>;
+  colors: ReadonlyMap<string, string>;
+}
 
 export interface Viewport {
   positions: Record<string, Position>;
@@ -20,6 +27,7 @@ declare global {
       edgePoint: (effectId: string | null) => Position | undefined;
       artwork: (id: string) => string;
       colors: () => Record<string, string>;
+      drawnPairs: () => [string, string][];
       visibleNodes: () => string[];
       nodeBounds: () => { x1: number; y1: number; x2: number; y2: number }[];
     };
@@ -85,7 +93,7 @@ export function createGraphView(
         'text-background-padding': '2px', 'z-index': 10,
       } },
       { selector: 'node.filtered-away', style: { display: 'none' } },
-      { selector: 'edge', style: { width: 1.25, 'line-color': 'data(color)', opacity: 0.65, 'curve-style': 'bezier' } },
+      { selector: 'edge', style: { width: 1.25, 'line-color': 'data(color)', opacity: 0.78, 'curve-style': 'bezier' } },
       { selector: 'edge.overview', style: { width: 0.65, opacity: 0.25, 'curve-style': 'haystack' } },
       { selector: 'edge.anonymous', style: { 'line-style': 'dashed' } },
     ],
@@ -112,6 +120,7 @@ export function createGraphView(
   let width = cy.width();
   let height = cy.height();
   let drawn = new Map<string, Edge>();
+  let colors: ReadonlyMap<string, string> = new Map();
   let inspected: string | null = null;
   const inspectEdge = (id: string | null) => {
     if (id === inspected) return;
@@ -157,6 +166,7 @@ export function createGraphView(
       artwork: (id) => cy.getElementById(id).style('background-image'),
       visibleNodes: () => cy.nodes(':visible').map((node) => node.id()).sort(),
       nodeBounds: () => cy.nodes(':visible').map((node) => node.renderedBoundingBox({ includeLabels: false, includeOverlays: false })),
+      drawnPairs: () => [...drawn.values()].map(({ source, target }) => [source, target]),
       colors: () => Object.fromEntries([...drawn.values()].filter((edge) => edge.effectId !== null)
         .map((edge) => [edge.effectId!, cy.getElementById(edge.id).style('line-color')])),
       edgePoint: (effectId) => {
@@ -189,10 +199,11 @@ export function createGraphView(
       fit();
     },
     draw(ids: readonly string[], scope: 'nearby' | 'all', allowedEdges: ReadonlySet<string> | null,
-      allowedNodes: ReadonlySet<string> | null) {
+      allowedNodes: ReadonlySet<string> | null): DrawnGraph {
       const startDraw = performance.now();
-      const selected = new Set(ids);
-      const nearby = new Set<string>();
+      const selected = new Set(allowedNodes ? ids.filter((id) => allowedNodes.has(id)) : ids);
+      const nearby = new Set(selected);
+      const effects = new Map<string, number>();
       const showAll = scope === 'all';
       const visible = new Map<string, Edge>();
       for (const edge of catalog.edges) {
@@ -201,6 +212,7 @@ export function createGraphView(
         if (allowedEdges && !allowedEdges.has(edge.id)) continue;
         if (allowedNodes && (!allowedNodes.has(edge.source) || !allowedNodes.has(edge.target))) continue;
         visible.set(edge.id, edge);
+        if (edge.effectId !== null) effects.set(edge.effectId, (effects.get(edge.effectId) ?? 0) + 1);
         if (incident) {
           nearby.add(edge.source);
           nearby.add(edge.target);
@@ -210,15 +222,24 @@ export function createGraphView(
       // and don't disturb existing node positions or edges that are still visible.
       // Filtered overviews still show distinct curved parallel edges until the canvas is dense.
       const denseNow = showAll && visible.size > 1000;
+      const palette = effectPalette(effects, colors);
+      const edgeColor = (id: string | null) => id === null ? UNKNOWN_COLOR : palette.get(id)!;
       const remove = cy.edges().filter((edge) => !visible.has(edge.id()));
       const add = [...visible.values()].filter(({ id }) => !drawn.has(id)).map((edge) => ({
         group: 'edges' as const,
-        data: { id: edge.id, source: edge.source, target: edge.target, color: catalog.colors.get(edge.effectId ?? '') ?? UNKNOWN_COLOR },
+        data: { id: edge.id, source: edge.source, target: edge.target, color: edgeColor(edge.effectId) },
         classes: [denseNow ? 'overview' : '', edge.effectId === null ? 'anonymous' : ''].filter(Boolean),
       }));
       cy.batch(() => {
         cy.remove(remove);
         cy.add(add);
+        if (palette !== colors) {
+          for (const [id, { effectId }] of visible) {
+            if (effectId !== null && drawn.has(id) && colors.get(effectId) !== palette.get(effectId)) {
+              cy.getElementById(id).data('color', edgeColor(effectId));
+            }
+          }
+        }
         if (dense !== denseNow) cy.edges().toggleClass('overview', denseNow);
         for (const node of cy.nodes()) {
           node.toggleClass('picked', selected.has(node.id()));
@@ -233,9 +254,10 @@ export function createGraphView(
       previousEdges = allowedEdges;
       previousNodes = allowedNodes;
       drawn = visible;
+      colors = palette;
       if (inspected && !visible.has(inspected)) inspectEdge(null);
       measurePaint(`graph/${operation}`, startDraw);
-      return drawn.size;
+      return { edgeCount: drawn.size, selectedCount: selected.size, keepIds: nearby, colors };
     },
     dispose(): Viewport {
       cancelAnimationFrame(frame);

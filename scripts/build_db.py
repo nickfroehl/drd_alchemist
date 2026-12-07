@@ -9,6 +9,7 @@ import struct
 from alchemy_core.paths import DEFAULT_DATABASE, PROJECT_ROOT as ROOT
 
 from .tes4 import records, text
+from .ingredient_records import parse_ingredient
 SOURCES = [ROOT/'sources/Oblivion.esm', ROOT/'sources/drd/De Rerum Dirennis.esp']
 ATTRIBUTES = ['Strength', 'Intelligence', 'Willpower', 'Agility', 'Speed', 'Endurance', 'Personality', 'Luck']
 
@@ -26,27 +27,8 @@ def build():
                 magic[text(d['EDID'])] = (text(d['FULL']), struct.unpack_from('<I', d['DATA'])[0], path.name)
             if sig != 'INGR':
                 continue
-            assert not flags & 0x20, 'Deleted ingredient needs explicit handling'
-            effects = []
-            name = None
-            for key, value in subs:
-                if key == 'FULL' and not effects:
-                    name = text(value)
-                elif key == 'EFID':
-                    effects.append({'code': text(value), 'script': '', 'custom_name': '', 'scit_hostile': None})
-                elif key == 'EFIT':
-                    code, mag, area, dur, rng, av = struct.unpack('<4s5I', value)
-                    assert text(code) == effects[-1]['code']
-                    effects[-1].update(magnitude=mag, area=area, duration=dur, range=rng, raw_av=av)
-                elif key == 'SCIT':
-                    effects[-1]['script'] = f'{struct.unpack_from("<I", value)[0]:08X}'
-                    effects[-1]['scit_hostile'] = value[12]
-                elif key == 'FULL':
-                    effects[-1]['custom_name'] = text(value)
-            ingredients[text(d['EDID'])] = dict(form_id=f'{fid:08X}', editor_id=text(d['EDID']), name=name,
-                source=path.name, si_editor_prefix=int(text(d['EDID']).startswith('SE')),
-                weight=struct.unpack('<f', d['DATA'])[0], value=struct.unpack_from('<I', d['ENIT'])[0],
-                effects=effects, provenance='vanilla', script_line=None)
+            item = parse_ingredient(fid, flags, subs, path.name)
+            ingredients[item['editor_id']] = item
     from .retain_scripts import curate
     curate(SOURCES,root=ROOT)
     rebalance = scripts['drdInitIngredientRebalance']
