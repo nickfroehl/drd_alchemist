@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { createStore, useStore, type StoreApi } from 'zustand';
-import { saveRecipe, type BrewSettings, type SaveBrew, type SavedRecipe } from '../api/client';
+import { deleteRecipe, findOverwriteTarget, saveRecipe, type BrewSettings, type SaveBrew, type SavedRecipe } from '../api/client';
 import { useCatalog, type Catalog } from '../catalog';
 
 interface Draft {
@@ -19,7 +19,7 @@ interface BrewState {
   setPage: (page: BrewPage) => void;
   libraryRevision: number;
   inspectedRecipeId: string | null;
-  inspectRecipe: (id: string) => void;
+  inspectRecipe: (id: string | null) => void;
   saving: boolean;
   notice: string | null;
   saveError: string | null;
@@ -29,7 +29,8 @@ interface BrewState {
   patch: (settings: Partial<BrewSettings>) => void;
   rename: (name: string) => void;
   load: (recipe: SavedRecipe) => void;
-  save: (request: SaveBrew) => Promise<void>;
+  save: (request: Omit<SaveBrew, 'overwrite'>, overwriteName?: string) => Promise<void>;
+  removeSaved: (recipe: SavedRecipe) => Promise<void>;
 }
 
 const withoutRemovals = (settings: BrewSettings | null) => settings && { ...settings, remove: [] };
@@ -73,18 +74,36 @@ function draftStore({ context, ingredients }: Catalog) {
       set({ draft: { ids: [...recipe.draft.ingredientIds], settings: { ...recipe.draft.settings, remove: [...recipe.draft.settings.remove] },
         customName: recipe.customName ?? '', origin: recipe, dirty: false }, page: 'brew', notice: `Loaded ${recipe.name}.`, saveError: null });
     },
-    async save(request) {
+    async save(request, overwriteName) {
       const { draft, saving } = get();
-      if (saving) return;
+      if (saving || (overwriteName && !draft.origin)) return;
       set({ saving: true, notice: null, saveError: null });
       try {
-        const recipe = await saveRecipe(request, context.viewRevision);
+        let overwrite = null;
+        if (overwriteName && draft.origin) {
+          const { id, version } = draft.origin;
+          const target = await findOverwriteTarget(overwriteName, { id, version }, context.viewRevision);
+          if (get().draft !== draft) throw new Error('The draft changed. Choose Overwrite again.');
+          const rename = target.name !== overwriteName ? ` and rename it to “${overwriteName}”` : '';
+          if (!window.confirm(`Overwrite “${target.name}”${rename}?`)) {
+            set({ saving: false });
+            return;
+          }
+          overwrite = { id: target.id, version: target.version };
+        }
+        const recipe = await saveRecipe({ ...request, overwrite }, context.viewRevision);
         set((state) => ({ saving: false, libraryRevision: state.libraryRevision + 1,
           draft: state.draft === draft ? { ...draft, origin: recipe, dirty: false } : state.draft,
-          notice: `${request.overwrite ? 'Updated' : 'Saved'} ${recipe.name}.` }));
+          notice: `${overwrite ? 'Updated' : 'Saved'} ${recipe.name}.` }));
       } catch (error) {
         set({ saving: false, saveError: error instanceof Error ? error.message : 'Could not save the recipe.' });
       }
+    },
+    async removeSaved(recipe) {
+      await deleteRecipe(recipe, context.viewRevision);
+      set((state) => ({ libraryRevision: state.libraryRevision + 1,
+        inspectedRecipeId: state.inspectedRecipeId === recipe.id ? null : state.inspectedRecipeId,
+        draft: state.draft.origin?.id === recipe.id ? { ...state.draft, origin: null } : state.draft }));
     },
   }));
 }

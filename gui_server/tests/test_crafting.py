@@ -39,7 +39,7 @@ class CraftingTests(unittest.TestCase):
     def save(self, draft, **fields):
         return self.client.post('/api/v1/recipes', json={'draft': draft, **fields}, headers=self.headers)
 
-    def test_prediction_matches_python_and_recomputes_cleanup_classification(self):
+    def test_preview_matches_python_and_recomputes_cleanup_classification(self):
         normal = self.post(self.draft()).json()
         expected = brew([APPLE, BARLEY], view=self.workbench.view, player=Player())
         self.assertEqual(normal['kind'], 'potion')
@@ -103,8 +103,51 @@ class CraftingTests(unittest.TestCase):
         self.assertEqual(subset.get('/api/v1/recipes', headers=headers).json(), [])
         self.assertEqual(subset.post('/api/v1/recipes', json={'draft': self.draft(), 'overwrite': {'id': updated['id'], 'version': updated['version']}}, headers=headers).status_code, 409)
 
+    def test_overwrite_lookup_and_unique_names_including_suggestions(self):
+        a = self.save(self.draft(), customName=' Café ').json()
+        b = self.save(self.draft()).json()
+        target = lambda row: {k: row[k] for k in ('id', 'version')}
+        self.assertEqual(a['name'], 'Café')
+        self.assertEqual(self.save(self.draft(), customName='CAFE\u0301').status_code, 409)
+        self.assertEqual(self.save(self.draft()).status_code, 409)
+        self.assertEqual(self.save(self.draft(), customName=a['name'], overwrite=target(b)).status_code, 409)
+
+        def resolve(name, fallback):
+            return self.client.post('/api/v1/recipes/overwrite-target', headers=self.headers,
+                                    json={'name': name, 'fallback': fallback})
+
+        first = resolve(' CAFE\u0301 ', target(b)).json()
+        self.assertEqual(first, target(a) | {'name': 'Café'})
+        self.assertEqual(resolve('Renamed', target(b)).json(), target(b) | {'name': b['name']})
+        new_b = self.save(self.draft(), customName='Renamed', overwrite=target(b)).json()
+        self.assertEqual(new_b['id'], b['id'])
+        self.assertEqual(resolve('Another name', target(b)).status_code, 409)
+
+        # An old library may already have duplicates. Never choose one silently.
+        existing = json.loads(self.path.read_text(encoding='utf-8'))
+        next(iter(existing['partitions'].values()))[1]['name'] = a['name']
+        self.path.write_text(json.dumps(existing), encoding='utf-8')
+        self.assertIn('Several older recipes', resolve('Café', target(new_b)).json()['detail'])
+        self.assertEqual(self.save(self.draft(), customName='Separate', overwrite=target(new_b)).status_code, 200)
+
+    def test_delete_checks_scope_and_version_and_persists(self):
+        a = self.save(self.draft(), customName='A').json()
+        b = self.save(self.draft(), customName='B').json()
+        path = f"/api/v1/recipes/{a['id']}"
+        params = {'version': a['version']}
+        _, subset, headers, _ = self.launch(base_only=True)
+        self.assertEqual(subset.delete(path, params=params, headers=headers).status_code, 409)
+        self.assertEqual(self.client.delete(path, params=params).status_code, 409)
+        self.assertEqual(self.client.delete(path, params={'version': b['version']}, headers=self.headers).status_code, 409)
+        response = self.client.delete(path, params=params, headers=self.headers)
+        self.assertEqual(response.status_code, 204, response.text)
+        self.assertEqual(response.content, b'')
+        self.assertEqual(self.client.delete(path, params=params, headers=self.headers).status_code, 409)
+        _, other, headers, _ = self.launch()
+        self.assertEqual(other.get('/api/v1/recipes', headers=headers).json(), [b])
+
     def test_masked_routes_return_explicit_projected_fields_only(self):
-        self.assertEqual(self.save(self.draft(), customName='Private saved brew').status_code, 200)
+        private = self.save(self.draft(), customName='Private saved brew').json()
         with patch('gui_server.crafting.DEFAULT_FORMULA_DATA', None):  # Masked calls must not load formulas.
             for lens in ('hide_unknown', 'opaque_unknown'):
                 with self.subTest(lens=lens):
@@ -122,6 +165,11 @@ class CraftingTests(unittest.TestCase):
                     self.assertEqual(client.post('/api/v1/brew-preview', json=self.draft(), headers=headers).status_code, 403)
                     self.assertEqual(client.post('/api/v1/brew-setup', json=self.draft()['settings'], headers=headers).status_code, 403)
                     self.assertEqual(client.post('/api/v1/recipes', json={'draft': self.draft()}, headers=headers).status_code, 403)
+                    key = {'id': private['id'], 'version': private['version']}
+                    self.assertEqual(client.post('/api/v1/recipes/overwrite-target', headers=headers,
+                                                 json={'name': private['name'], 'fallback': key}).status_code, 403)
+                    self.assertEqual(client.delete(f"/api/v1/recipes/{private['id']}", headers=headers,
+                                                   params={'version': private['version']}).status_code, 403)
                     saved = client.get('/api/v1/recipes', headers=headers)
                     self.assertEqual(saved.status_code, 403)
                     self.assertNotIn('Private saved brew', saved.text)

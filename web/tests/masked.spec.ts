@@ -39,6 +39,11 @@ for (const testCase of [
       await expect(edgeCard).toContainText('(Unknown Effect)');
       await expect(edgeCard.locator('img')).toHaveCount(0);
       await page.screenshot({ path: info.outputPath('anonymous-edges.png') });
+      const legend = graph.getByRole('complementary', { name: 'Edge color legend' });
+      await legend.getByRole('button', { name: 'Legend' }).click();
+      await expect(legend.getByRole('listitem')).toHaveText(['Unknown effects']);
+      await expect(legend.locator('.graph-legend-line')).toHaveCSS('border-top-style', 'dashed');
+      await legend.getByRole('button', { name: 'Legend' }).click();
       await graph.getByRole('button', { name: 'Keep selection + neighbors' }).click();
       await expect.poll(() => page.evaluate(() => window.graphProbe!.visibleNodes())).toEqual(['00000001', '00000002']);
       await graph.getByRole('button', { name: 'Clear node scope' }).click();

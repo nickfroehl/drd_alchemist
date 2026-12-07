@@ -8,7 +8,8 @@ from fastapi.staticfiles import StaticFiles
 
 from alchemy_core.catalog_access import UnsupportedViewOperation
 from .artwork import ICON_ROUTE
-from .crafting import BrewDraft, BrewPreview, BrewSettings, BrewSetup, RecipeConflict, RecipeLibraryError, SaveBrew, SavedRecipe
+from .crafting import (BrewDraft, BrewPreview, BrewSettings, BrewSetup, FindOverwriteTarget, OpaqueId,
+                       Overwrite, RecipeConflict, RecipeLibraryError, RecipeTarget, SaveBrew, SavedRecipe)
 from .service import Context, Criteria, Effect, Graph, Ingredient, Workbench
 
 PREFIX = '/api/v1'
@@ -100,9 +101,18 @@ def create_app(workbench: Workbench, *, authority: str, dist: Path | None = None
     def saved_recipes() -> list[SavedRecipe]:
         return craft(workbench.crafting.saved)
 
+    @data.post('/recipes/overwrite-target')
+    def find_overwrite_target(request: FindOverwriteTarget) -> RecipeTarget:
+        return craft(workbench.crafting.overwrite_target, request)
+
     @data.post('/recipes')
     def save_recipe(recipe: SaveBrew) -> SavedRecipe:
         return craft(workbench.crafting.save, recipe)
+
+    @data.delete('/recipes/{recipe_id}', status_code=204)
+    def delete_recipe(recipe_id: OpaqueId, version: OpaqueId) -> Response:
+        craft(workbench.crafting.delete, Overwrite(id=recipe_id, version=version))
+        return Response(status_code=204)
 
     app.include_router(data)
 

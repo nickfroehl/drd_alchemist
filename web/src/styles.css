@@ -54,7 +54,7 @@ h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 24px; 
   color: var(--panel);
   background: var(--parchment);
 }
-.brand .eyebrow { display: block; font-size: 10px; line-height: 1.2; color: #604627; }
+.brand .eyebrow { display: block; padding-inline-start: 2px; font-size: 10px; line-height: 1.2; color: #604627; }
 .badge { border: 1px solid #a48151; border-radius: 4px; padding: 4px 9px; color: var(--panel); background: var(--parchment); text-transform: uppercase; }
 .workspace-actions { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 12px 4px 0; overflow-x: auto; }
 .workspace-actions > * { flex-shrink: 0; }
@@ -105,12 +105,23 @@ h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 24px; 
 .ingredients button strong, .ingredients button small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ingredients button:hover { background: var(--raised); }
 .ingredients button[aria-pressed=true] { border-color: #947745; background: var(--hover); box-shadow: inset 3px 0 var(--accent); }
-.subpane { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+.subpane { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; min-width: 0; position: relative; }
 .subpane[data-expanded=false] { flex-shrink: 0; }
+.pane-split { display: flex; flex: 0 1 auto; min-height: 0; min-width: 0; }
+.pane-split[data-axis=vertical] { flex-direction: column; }
+.pane-split:has(.finder-results[data-expanded=true], .recipe-list-pane[data-expanded=true]) { flex: 1 1 66px; }
+.pane-split[data-axis=horizontal] > :is(.pane-split, .subpane) { flex: 1 1 0; max-height: none; }
+.pane-split[data-axis=horizontal] > * + * { border-inline-start: 1px solid var(--line); }
+.pane-split[data-axis=horizontal] > .subpane[data-expanded=false] { flex: 0 1 min(34%, 6.5rem); }
+.pane-split[data-axis=horizontal] > .subpane .subpane-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .subpane-heading { flex: 0 0 auto; display: flex; align-items: stretch; position: relative; background: var(--panel); }
-.subpane-heading[data-drop]::after { content: ''; position: absolute; inset-inline: 0; height: 2px; background: var(--accent); pointer-events: none; }
-.subpane-heading[data-drop=before]::after { top: 0; }
-.subpane-heading[data-drop=after]::after { bottom: 0; }
+.subpane[data-drop]::after { content: ''; position: absolute; background: var(--accent); pointer-events: none; z-index: 2; }
+.subpane:is([data-drop=above], [data-drop=below])::after { inset-inline: 0; height: 2px; }
+.subpane[data-drop=above]::after { top: 0; }
+.subpane[data-drop=below]::after { bottom: 0; }
+.subpane:is([data-drop=left], [data-drop=right])::after { inset-block: 0; width: 2px; }
+.subpane[data-drop=left]::after { left: 0; }
+.subpane[data-drop=right]::after { right: 0; }
 .subpane-title {
   flex: 1; min-width: 0; background: transparent; border: 0; border-radius: 0;
   padding: 2px 7px; text-align: left;
@@ -135,6 +146,8 @@ h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 24px; 
   margin: 5px 0; padding: 0; list-style: none;
 }
 .slot-effect { white-space: nowrap; }
+.ingredient-effects[data-columns="1"] .slot-effect { max-width: 100%; white-space: normal; }
+.slot-effect-name { min-width: 0; overflow-wrap: anywhere; }
 .ingredient-detail-heading { display: flex; align-items: center; gap: 7px; }
 .effect-line { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
 .artwork-icon {
@@ -206,7 +219,18 @@ h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 24px; 
 .graph-display { border-bottom: 1px solid var(--line); }
 .graph-display[data-expanded=true] { flex: 1; min-height: 64px; }
 .graph-display .subpane-body { overflow: hidden; }
-.graph-stage { height: 100%; position: relative; overflow: hidden; background: radial-gradient(ellipse at center, #251f17, var(--ground)); }
+.graph-stage { height: 100%; display: flex; position: relative; overflow: hidden; background: radial-gradient(ellipse at center, #251f17, var(--ground)); }
+.graph-drawing { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.graph-legend { position: absolute; right: 4px; top: 4px; }
+.graph-legend[data-open=true] { position: static; flex: 0 0 min(38%, 194px); min-width: 0; display: flex; flex-direction: column;
+  background: var(--panel); border-left: 1px solid var(--line); }
+.graph-legend button { padding: 2px 6px; font-size: 12px; }
+.graph-legend[data-open=true] > button { border-width: 0 0 1px; border-radius: 0; text-align: left; }
+.graph-legend-body { min-height: 0; overflow: auto; padding: 3px 5px; }
+.graph-legend-body ul { list-style: none; padding: 0; margin: 0; font-size: 12px; }
+.graph-legend-body li { display: flex; padding-block: 2px; overflow-wrap: anywhere; }
+.graph-legend-line { flex: 0 0 13px; border-top: 2px solid currentColor; }
+.graph-legend-line[data-dashed] { border-top-style: dashed; }
 .graph-canvas { position: absolute; inset: 0; }
 .graph-hint { position: absolute; left: 12px; bottom: 4px; padding: 3px 8px; color: var(--muted); background: var(--ground); pointer-events: none; }
 .graph-edge-detail {
@@ -287,7 +311,12 @@ h1 { margin: 0; font-family: Georgia, serif; font-weight: 500; font-size: 24px; 
 .brew-setup small { display: block; }
 .brew-removed { margin: 0; padding-left: 18px; }
 .recipe-message { margin: 8px 12px; }
-.load-brew { margin: 4px 0 8px; }
+.recipe-list-pane[data-expanded=true] { flex: 1 1 66px; }
+.saved-recipes > .pane-split[data-axis=horizontal] { flex: 1 1 0; }
+.recipe-details .recipe-snapshot { font-size: 13px; }
+.recipe-details .recipe-snapshot small { white-space: normal; }
+.recipe-actions { margin: 4px 0 8px; }
+.recipe-actions button:disabled { opacity: .55; cursor: default; }
 .recipe-hover { position: fixed; z-index: 2000; width: min(340px, calc(100vw - 16px)); max-height: min(365px, calc(100vh - 16px));
   pointer-events: none; overflow: hidden; padding: 10px; background: var(--ground); border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 6px 20px #0009; }
 .loading { margin: 20px; }

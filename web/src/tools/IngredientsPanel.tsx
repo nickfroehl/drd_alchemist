@@ -32,7 +32,7 @@ export function IngredientsPanel({ instanceId }: { instanceId: string }) {
   return <section className="panel finder" aria-label="Ingredient tool">
     <ToolTabs label="Ingredient search modes" pages={pages} selected={mode}
       onSelect={(finderMode) => useWorkspace.setState({ finderMode })} panelClassName="finder-page">
-      {(page) => <PaneStack layoutId={instanceId} panes={{
+      {(page) => <PaneStack layoutId={instanceId} crossAxis panes={{
         search: page === 'name'
           ? <ResizablePane className="finder-search" layoutId={`${instanceId}:name-search`} label="Search by name">
             <SearchField label="Find ingredients" placeholder="Name, Editor ID, or FormID" value={query}

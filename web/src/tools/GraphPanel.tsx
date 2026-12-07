@@ -24,6 +24,9 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
   const addProblem = transfer.problem(local ?? []);
   const canvasId = `${instanceId}:canvas`;
   const canvasCollapsed = useWorkspace((state) => state.subpanes[canvasId]?.collapsed ?? false);
+  const legendId = `${instanceId}-edge-legend`;
+  const legendOpen = useWorkspace((state) => state.subpanes[legendId]?.collapsed === false);
+  const updateSubpane = useWorkspace((state) => state.updateSubpane);
   const edgeScope = useWorkspace((state) => state.edgeScope);
   const edgeCriteria = useWorkspace((state) => state.edgeCriteria);
   const patchCriteria = useWorkspace((state) => state.patchCriteria);
@@ -90,15 +93,33 @@ export function GraphPanel({ instanceId }: { instanceId: string }) {
     </ResizablePane>,
     canvas: <ResizablePane className="graph-display" layoutId={canvasId} label="Graph Canvas" keepMounted>
       <div className="graph-stage">
-        <div ref={host} className="graph-canvas" aria-label="Interactive ingredient graph" />
-        {inspected && <section className="graph-edge-detail effect-line" aria-label="Graph edge effect">
-          <i className="effect-swatch" style={{ background: drawn?.colors.get(inspected.effectId ?? '') ?? UNKNOWN_COLOR }} aria-hidden="true" />
-          <ArtworkIcon url={edgeEffect?.iconUrl ?? null} unknown={!edgeEffect} />
-          <span>{edgeEffect?.name ?? '(Unknown Effect)'}</span>
-        </section>}
-        {nodeCount === 0 && <p className="graph-hint">{!allowedNodes ? 'No ingredients in this view.'
-          : followingError ? 'Node filter failed. Check Ingredients by effect in Ingredient Finder.'
-            : followingPending ? 'Matching ingredients…' : 'No nodes in this scope.'}</p>}
+        <div className="graph-drawing">
+          <div ref={host} className="graph-canvas" aria-label="Interactive ingredient graph" />
+          {inspected && <section className="graph-edge-detail effect-line" aria-label="Graph edge effect">
+            <i className="effect-swatch" style={{ background: drawn?.colors.get(inspected.effectId ?? '') ?? UNKNOWN_COLOR }} aria-hidden="true" />
+            <ArtworkIcon url={edgeEffect?.iconUrl ?? null} unknown={!edgeEffect} />
+            <span>{edgeEffect?.name ?? '(Unknown Effect)'}</span>
+          </section>}
+          {nodeCount === 0 && <p className="graph-hint">{!allowedNodes ? 'No ingredients in this view.'
+            : followingError ? 'Node filter failed. Check Ingredients by effect in Ingredient Finder.'
+              : followingPending ? 'Matching ingredients…' : 'No nodes in this scope.'}</p>}
+        </div>
+        <aside className="graph-legend" aria-label="Edge color legend" data-open={legendOpen}>
+          <button type="button" aria-expanded={legendOpen} aria-controls={legendId}
+            onClick={() => updateSubpane(legendId, { collapsed: legendOpen })}>
+            <span aria-hidden="true">{legendOpen ? '▾ ' : '◂ '}</span>Legend
+          </button>
+          <div className="graph-legend-body" id={legendId} hidden={!legendOpen}>
+            {legendOpen && (drawn?.edgeCount ? <ul aria-label="Drawn effects">
+              {catalog.effects.filter(({ id }) => drawn.colors.has(id)).map(({ id, name }) => <li className="effect-line" key={id}>
+                <i className="graph-legend-line" style={{ color: drawn.colors.get(id) }} aria-hidden="true" /><span>{name}</span>
+              </li>)}
+              {drawn.anonymousCount > 0 && <li className="effect-line">
+                <i className="graph-legend-line" data-dashed style={{ color: UNKNOWN_COLOR }} aria-hidden="true" /><span>Unknown effects</span>
+              </li>}
+            </ul> : <small>No edges drawn.</small>)}
+          </div>
+        </aside>
       </div>
     </ResizablePane>,
     }} />

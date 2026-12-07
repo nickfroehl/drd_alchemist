@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { CriteriaDraft } from '../shared/effectCriteria';
+import type { PaneLayout } from '../shared/paneLayout';
 
 export interface Selection {
   origin: string;
@@ -22,8 +23,8 @@ export interface SubpaneLayout {
 interface WorkspaceState {
   subpanes: Record<string, SubpaneLayout>;
   updateSubpane: (id: string, patch: SubpaneLayout) => void;
-  paneOrders: Record<string, readonly string[]>;
-  setPaneOrder: (id: string, order: readonly string[]) => void;
+  paneLayouts: Record<string, PaneLayout>;
+  setPaneLayout: (id: string, layout: PaneLayout) => void;
   local: Record<string, readonly string[]>;
   link: Selection | null;
   linked: boolean;
@@ -45,8 +46,8 @@ export const useWorkspace = create<WorkspaceState>((set) => ({
   updateSubpane: (id, patch) => set((state) => ({
     subpanes: { ...state.subpanes, [id]: { ...state.subpanes[id], ...patch } },
   })),
-  paneOrders: {},
-  setPaneOrder: (id, order) => set((state) => ({ paneOrders: { ...state.paneOrders, [id]: order } })),
+  paneLayouts: {},
+  setPaneLayout: (id, layout) => set((state) => ({ paneLayouts: { ...state.paneLayouts, [id]: layout } })),
   local: {},
   link: null,
   linked: true,

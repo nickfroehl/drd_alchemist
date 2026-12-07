@@ -45,7 +45,7 @@ export function IngredientEffects({ effects }: { effects: Slots }) {
       style={firstTracks.length ? { gridColumn: 1, gridRow: Math.floor(i / 2) + 1,
         marginInlineStart: i % 2 ? `calc(${firstTracks[Math.floor(i / 2)]}px + var(--slot-gap))` : undefined } : undefined}>
       <span className="effect-line slot-effect"><span>{effect.slot}.</span>
-        <ArtworkIcon url={effect.iconUrl} unknown={effect.id === null} />{effect.name ?? '(Unknown Effect)'}</span>
+        <ArtworkIcon url={effect.iconUrl} unknown={effect.id === null} /><span className="slot-effect-name">{effect.name ?? '(Unknown Effect)'}</span></span>
     </li>)}
   </ol>;
 }

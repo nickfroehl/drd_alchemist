@@ -190,7 +190,7 @@ export function DockWorkspace() {
       <div className="layout-actions">
         <button onClick={() => {
           if (!api) return;
-          useWorkspace.setState({ subpanes: {}, paneOrders: {} });
+          useWorkspace.setState({ subpanes: {}, paneLayouts: {} });
           defaultLayout(api);
         }}>Reset layout</button>
         {lens}

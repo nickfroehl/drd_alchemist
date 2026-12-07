@@ -160,13 +160,13 @@ One dock holds Brew and Configuration pages, with a collapsible Advanced Brew se
 - [x] Let the reusable effect editor accept a draft and patch callback; test that today's criteria stay independent across docking.
 - [x] Either Finder tab can replace, add or subtract results from the graph node set, with individual show/hide in Details. The Graph toolbar distinguishes all, live and edited scope, and clears without changing edge criteria. Tested overlap, empty scope, remounts and both masks.
 - [x] Keep sibling **Nodes** and edge controls; Nodes has a searchable checklist to show or hide each view-visible ingredient. Graph can also snapshot the selection plus direct drawn neighbors. A graph-owned criteria editor or pinned result batches are possible follow-ups.
-- [x] Add **Ingredient name search** / **Ingredients by effect** tabs in Finder with one results/Details surface and the same node-set commands. Migrate older Effect Filter layouts into the unified dock. Finder and Graph support internal vertical reordering; Finder's Results and Graph Actions collapse separately from search or Details.
+- [x] Add **Ingredient name search** / **Ingredients by effect** tabs in Finder with one results/Details surface and the same node-set commands. Migrate older Effect Filter layouts into the unified dock. Finder supports four-way internal splits and Graph supports vertical reordering. Finder's Results and Graph Actions collapse separately from search or Details.
 
 **Done when:** closing/switching the editor does not turn off an active filter, a copied scope doesn't change with the Finder, a valid empty scope does not mean all nodes, and neither graph scope nor linked selection edits a brew or silently changes an analysis search universe. See [placement and scope decisions](WORKBENCH_ROADMAP.md#2-finder-and-graph-reuse-the-editor-not-the-state).
 
 ### T20 — Saved Recipes and iterative comparison — DONE
 
-Saved Recipes uses the Builder result card for hover/focus and pinned Details. Explicit **Load to Brew**, **Save as New**, and version-checked **Overwrite** preserve comparison snapshots and survive restarts in the local library. Full views see only compatible entries; masks cannot access the library. See [implementation design](WORKBENCH_ROADMAP.md#saved-recipes-compare-fork-or-overwrite).
+Saved Recipes reuses the Builder result card for hover/focus and collapsible Details (right by default, movable to any side of the recipe list), with **Load to Brew** and **Delete recipe** in Details. **Save as New** enforces unique names; **Overwrite** confirms the matching name or last-saved/loaded fallback. Writes are version-checked and survive restarts. Full views see only compatible entries; masks cannot access the library. See [implementation design](WORKBENCH_ROADMAP.md#saved-recipes-compare-fork-or-overwrite).
 
 ## Explicitly not a current cleanup task
 

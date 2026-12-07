@@ -26,7 +26,7 @@ async function clickGraphNode(page: Page, id: string, multi = false) {
   if (multi) await page.keyboard.up('Control');
 }
 
-test('saves, compares, loads, forks, and overwrites a brew explicitly', async ({ page }) => {
+test('saves, compares, loads, forks, and overwrites a brew explicitly', async ({ page }, info) => {
   await page.goto('http://127.0.0.1:4276');
   await page.getByRole('checkbox', { name: 'Link ingredient selections' }).uncheck();
   const finder = page.getByRole('region', { name: 'Ingredient tool' });
@@ -55,6 +55,30 @@ test('saves, compares, loads, forks, and overwrites a brew explicitly', async ({
   await expect(page.getByRole('tooltip')).toHaveCount(0);
   const savedDetails = library(page).getByRole('region', { name: 'Selected recipe details' });
   await expect(savedDetails).toContainText('Duration 22s');
+  const recipeList = library(page).getByRole('region', { name: 'Recipe list', exact: true });
+  const detailHandle = savedDetails.getByRole('button', { name: 'Reorder Selected recipe details' });
+  const offset = async (axis: 'x' | 'y') => (await savedDetails.boundingBox())![axis] - (await recipeList.boundingBox())![axis];
+  await expect.poll(() => offset('x')).toBeGreaterThan(85);
+  expect(await offset('y')).toBe(0);
+  await detailHandle.press('ArrowDown');
+  await expect(detailHandle).toBeFocused();
+  await expect.poll(() => offset('y')).toBeGreaterThan(0);
+  await detailHandle.press('ArrowUp');
+  await expect.poll(() => offset('y')).toBeLessThan(0);
+  await detailHandle.press('ArrowLeft');
+  await expect.poll(() => offset('x')).toBeLessThan(0);
+  expect(await offset('y')).toBe(0);
+  await detailHandle.press('ArrowRight');
+  await expect.poll(() => offset('x')).toBeGreaterThan(85);
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await page.screenshot({ path: info.outputPath('saved-recipes-side-by-side.png') });
+  const detailsToggle = savedDetails.getByRole('button', { name: 'Details: First pass' });
+  await detailsToggle.click();
+  await expect(savedDetails.getByRole('button', { name: 'Load to Brew' })).toBeHidden();
+  await first.hover();
+  await expect(page.getByRole('tooltip')).toContainText('Duration 22s');
+  await detailsToggle.click();
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
   const retort = builder(page).getByRole('combobox', { name: 'Retort', exact: true });
   await selectRetort(page, '50');
   await expect(preview(page)).toContainText('Duration 45s');
@@ -64,6 +88,22 @@ test('saves, compares, loads, forks, and overwrites a brew explicitly', async ({
   const second = library(page).locator('.recipe-list').getByRole('button', { name: /Second pass/ });
   await expect(second).toBeVisible();
   await expect(savedDetails).toContainText('Duration 22s');
+  await second.hover();
+  await expect(page.getByRole('tooltip')).toContainText('Duration 45s');
+
+  // B was last saved, but the current name targets A.
+  await name.fill('First pass');
+  await selectRetort(page, '25');
+  await expect(preview(page)).toContainText('Duration 35s');
+  await builder(page).getByRole('button', { name: 'Save as New' }).click();
+  await expect(builder(page).getByRole('alert')).toContainText('already exists');
+  page.once('dialog', async (dialog) => {
+    expect(dialog.message()).toBe('Overwrite “First pass”?');
+    await dialog.accept();
+  });
+  const overwrite = builder(page).getByRole('button', { name: 'Overwrite', exact: true });
+  await overwrite.click();
+  await expect(savedDetails).toContainText('Duration 35s');
 
   await selectRetort(page, '100');
   page.once('dialog', (dialog) => dialog.dismiss());
@@ -74,28 +114,41 @@ test('saves, compares, loads, forks, and overwrites a brew explicitly', async ({
   await savedDetails.getByRole('button', { name: 'Load to Brew' }).click();
   await expect(brewPage(page, 'Brew')).toHaveAttribute('aria-selected', 'true');
   await brewPage(page, 'Configuration').click();
-  await expect(retort).toHaveValue('0');
+  await expect(retort).toHaveValue('25');
   await brewPage(page, 'Brew').click();
   await expect(name).toHaveValue('First pass');
-  await expect(preview(page)).toContainText('Duration 22s');
+  await expect(preview(page)).toContainText('Duration 35s');
 
   await page.getByRole('tab', { name: 'Recipe Builder' }).getByRole('button', { name: /close/i }).click();
   await tools(page).getByRole('button', { name: 'Recipe Builder' }).click();
-  await expect(preview(page)).toContainText('Duration 22s');
-  await second.click(); // Library selection is not the overwrite target.
-  await selectRetort(page, '25');
   await expect(preview(page)).toContainText('Duration 35s');
-  page.once('dialog', (dialog) => dialog.accept());
-  await builder(page).getByRole('button', { name: 'Overwrite First pass' }).click();
-  await expect(builder(page)).toContainText('Updated First pass.');
+  await second.click(); // The selection in the library is not the fallback target.
+  await name.fill('Revised first');
+  page.once('dialog', async (dialog) => {
+    expect(dialog.message()).toBe('Overwrite “First pass” and rename it to “Revised first”?');
+    await dialog.accept();
+  });
+  await overwrite.click();
+  await expect(builder(page)).toContainText('Updated Revised first.');
+  const renamed = library(page).locator('.recipe-list').getByRole('button', { name: /Revised first/ });
+  await expect(renamed).toBeVisible();
+  await expect(first).toHaveCount(0);
   await expect(savedDetails).toContainText('Duration 45s');
-  await first.click();
-  await expect(savedDetails).toContainText('Duration 35s');
+  const deleteRecipe = savedDetails.getByRole('button', { name: 'Delete recipe' });
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await deleteRecipe.click();
+  await expect(second).toBeVisible();
+  page.once('dialog', async (dialog) => {
+    expect(dialog.message()).toContain('Delete “Second pass”');
+    await dialog.accept();
+  });
+  await deleteRecipe.click();
+  await expect(second).toHaveCount(0);
   await page.reload();
   await tools(page).getByRole('button', { name: 'Saved Recipes' }).click();
-  await expect(first).toBeVisible();
-  await expect(second).toBeVisible();
-  await first.click();
+  await expect(renamed).toBeVisible();
+  await expect(second).toHaveCount(0);
+  await renamed.click();
   await expect(savedDetails).toContainText('Duration 35s');
   await tools(page).getByRole('button', { name: 'Recipe Builder' }).click();
   await expect(preview(page)).toContainText('Add ingredients');

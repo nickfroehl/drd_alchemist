@@ -27,9 +27,9 @@ This is the interface-independent inventory of **what the tool can do**. Command
 | R6 | Model manual effect removal | Remove selected effects, enforce the modeled removal budget and known-effect restriction, and recalculate classification and strength. Not every UI constraint is emulated. |
 | R7 | Predict item properties | Calculate base gold value, fixed created-item weight, and output quantity including the Master bonus. Identify empty/failed results. |
 | R8 | Model supported menu conversions | Convert the known quest ingredient variants used by DRD's alchemy menu, with the Vampire Dust conversion conditional on supplied quest stage. |
-| R9 | Save and compare recipe predictions | Store a named successful full-lens prediction with its original ingredient IDs, reproducible settings, formula identity, and frozen stats. Reload the inputs without changing the snapshot; explicitly create a new variant or overwrite the same record. Only compatible full views can access the library. |
+| R9 | Save and compare recipes | Store a uniquely named full-lens recipe with its original ingredient IDs, reproducible settings, formula identity, and frozen stats. Reload the inputs without changing the snapshot; explicitly create, overwrite, or delete recipes. Only compatible full views can access the library. |
 
-A prediction reports the resulting effects, supporting ingredients, removed effects/reasons, success, and classification. Advanced predictions additionally report strength, effective skill, apparatus qualities, removal capacity, base value, weight, and yield.
+A brew result reports the resulting effects, supporting ingredients, removed effects/reasons, success, and classification. Advanced results additionally report strength, effective skill, apparatus qualities, removal capacity, base value, weight, and yield.
 
 ## Discovery profiles and masked views
 
@@ -42,7 +42,7 @@ A prediction reports the resulting effects, supporting ingredients, removed effe
 | K5 | Import DRD discovery | Read paired PC ESS 0.125 / OBSE ARVR v1 with the DRD 1.07.1 quest layout; normalize learned slots plus always-visible SEFF slots to this fixed catalog; reject incomplete extraction and report outside-catalog references. |
 | K6 | Import catalog ingredient stock | Read signed player inventory deltas; optionally resolve the winning player plugin baseline to final counts. Explicitly distinguish deltas-only from complete-for-catalog stock. No arbitrary mod-added ingredient support or automatic stock mask. |
 
-K1 has a Python interface; K2–K4 are exposed through Python and optional CLI lens selection. The same selected data view now drives catalog inspection, enumeration, search, counts, and basic crafting—not just recipe output masking. Advanced crafting accepts the shared view but explicitly requires its full lens. K5–K6 have a separate read-only importer interface and [restricted validation boundary](../developer/SAVE_IMPORT.md). **Planned, not supported:** migration between differing catalogs and advanced spoiler-safe strength/value prediction. See [discovery profiles and visibility](DISCOVERY_PROFILES.md) for the current contract. The existing R5 diagnostic visibility flag is not a substitute for these projections and does not redact unknown names.
+K1 has a Python interface; K2–K4 are exposed through Python and optional CLI lens selection. The same selected data view now drives catalog inspection, enumeration, search, counts, and basic crafting—not just recipe output masking. Advanced crafting accepts the shared view but explicitly requires its full lens. K5–K6 have a separate read-only importer interface and [restricted validation boundary](../developer/SAVE_IMPORT.md). **Planned, not supported:** migration between differing catalogs and advanced spoiler-safe strength/value calculation. See [discovery profiles and visibility](DISCOVERY_PROFILES.md) for the current contract. The existing R5 diagnostic visibility flag is not a substitute for these projections and does not redact unknown names.
 
 ### Shared catalog-access foundation
 
@@ -86,7 +86,7 @@ These capabilities have Python interfaces. The workbench exposes text-name searc
 ## Boundaries
 
 - Scope is the installed `Oblivion.esm` (including integrated Shivering Isles and special/quest records) plus DRD 1.07.1. Other mods and their ingredients/overrides are not resolved. The DRD rebalance assumes MercerIngredientsCore is absent.
-- Strength/value predictions are source-derived, not live-game validated or guaranteed bit-identical to the engine.
+- Strength and value calculations are source-derived, not live-game validated or guaranteed bit-identical to the engine.
 - **Merchant barter offers are not calculated.** Base gold value is not the actual sale price.
 - Target resistance, combat delivery, active-effect interactions, inventory ownership/availability, and multi-recipe inventory/production optimization are not simulated. Bounded single-set recipe ranking does not model those systems.
 - Baseline catalog counts include distinct quest/duplicate records; they are not counts of ordinary obtainable ingredient varieties.

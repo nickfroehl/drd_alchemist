@@ -8,7 +8,7 @@ This is a continuation checklist, not a second copy of the mechanics references.
 - **Apparatus bug was fixed:** APPA DATA stores weight before raw quality. Standard raw qualities are 10/25/50/75/100; the calculator now uses those values, not weights. Explicit runtime quality/scaling verification remains on the validation list. Do not undo the fix based solely on normalized vanilla formula tables. Evidence and coefficients: `APPARATUS.md`.
 - **DRD's rounding helper is unusual:** exact multiples above one step can undershoot by a step; ties round down. The port preserves the source loop. Whether a real result hits that exact boundary depends on runtime arithmetic.
 - **Base item value is not sale proceeds.** Merchant barter, disposition, funds, and other barter state are not modeled. `merchant_sale_value` is intentionally null. No exact money-maximization feature exists yet.
-- The price prediction assumes a newly created unique potion. DRD only resets price when its creation event says `isUnique`; reused forms may retain an existing price.
+- The price calculation assumes a newly created unique potion. DRD only resets price when its creation event says `isUnique`; reused forms may retain an existing price.
 - Manual removal models intended effect identity/removal and its budget, not every UI button constraint or possible mutable-index oddity in DRD's reverse-removal loop.
 - Runtime changes from other mods, learned-state/save mutations, combat resistance, poison delivery, and active-effect interactions are outside the current model.
 
@@ -25,7 +25,7 @@ This is a continuation checklist, not a second copy of the mechanics references.
 - **Save import is restricted** to PC ESS 0.125, OBSE ARVR v1, and DRD 1.07.1 quest layout. Requires a genuine matching co-save; no shared transaction ID authenticates pairing. Controlled before/after/runtime-dump verification is still outstanding. Inventory needs all matching save-listed plugins for final catalog counts; without them output is explicitly deltas-only. No arbitrary mod-added catalog reconciliation or automatic stock masking. See [SAVE_IMPORT.md](SAVE_IMPORT.md) and TODO T4–T5.
 - Complete empty profile = nothing discovered. Missing/failed/partial import must not become that profile; absent profile is also different from an empty one.
 - The schema is strict and catalog-bound. Current fingerprints use resolved-catalog-v2; profiles created with the earlier fingerprint need explicit regeneration/migration. No migration tool exists.
-- Fingerprints include catalog properties but not every formula input or player parameter. They are insufficient as complete keys for future prediction caches.
+- Fingerprints include catalog properties but not every formula input or player parameter. They are insufficient as complete keys for future brew-result caches.
 - `Player.known` / `brew.py --known` is a **full-information diagnostic**, not masking: it can still expose unknown names/stats. Use a selected masking lens for redaction.
 - Advanced crafting under masked lenses deliberately raises `UnsupportedViewOperation`. Numeric/price/hostility disclosure policies are not implemented; there is no hidden full-data fallback.
 - In opaque views, named searches count only disclosed occurrences; explicit opaque-token searches follow all occurrences of that token. Summaries can contain anonymous and disclosed groups sharing one matching identity. Do not count those as unrelated effects or globally reveal hidden names.

@@ -49,7 +49,7 @@ export function RecipeSnapshot({ recipe }: { recipe: SavedRecipe }) {
   const s = recipe.draft.settings;
   const tier = (quality: number) => quality === 0 ? 'None' : context.brewing.tiers.find((tier) => tier.quality === quality)?.name ?? quality;
   return <div className="recipe-snapshot">
-    <small>Saved prediction{recipe.result.formulaId !== context.brewing.formulaId ? ' · Different formula version' : ''}</small>
+    {recipe.result.formulaId !== context.brewing.formulaId && <small>Saved with a different formula version</small>}
     <BrewDetails result={recipe.result} name={recipe.name} />
     <small>Ingredients: {recipe.draft.ingredientIds.map((id) => ingredients.find((row) => row.id === id)?.name ?? id).join(', ')}</small>
     <small>Base Alchemy {s.skill} · Luck {s.luck} · Fortify {s.fortify}{s.effectiveSkill !== null ? ` · Override ${s.effectiveSkill}` : ''}</small>

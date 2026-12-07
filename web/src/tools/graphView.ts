@@ -4,6 +4,7 @@ import { effectPalette, UNKNOWN_COLOR } from '../shared/effectColors';
 
 export interface DrawnGraph {
   edgeCount: number;
+  anonymousCount: number;
   selectedCount: number;
   keepIds: ReadonlySet<string>;
   colors: ReadonlyMap<string, string>;
@@ -204,6 +205,7 @@ export function createGraphView(
       const selected = new Set(allowedNodes ? ids.filter((id) => allowedNodes.has(id)) : ids);
       const nearby = new Set(selected);
       const effects = new Map<string, number>();
+      let anonymousCount = 0;
       const showAll = scope === 'all';
       const visible = new Map<string, Edge>();
       for (const edge of catalog.edges) {
@@ -212,7 +214,8 @@ export function createGraphView(
         if (allowedEdges && !allowedEdges.has(edge.id)) continue;
         if (allowedNodes && (!allowedNodes.has(edge.source) || !allowedNodes.has(edge.target))) continue;
         visible.set(edge.id, edge);
-        if (edge.effectId !== null) effects.set(edge.effectId, (effects.get(edge.effectId) ?? 0) + 1);
+        if (edge.effectId === null) anonymousCount += 1;
+        else effects.set(edge.effectId, (effects.get(edge.effectId) ?? 0) + 1);
         if (incident) {
           nearby.add(edge.source);
           nearby.add(edge.target);
@@ -257,7 +260,7 @@ export function createGraphView(
       colors = palette;
       if (inspected && !visible.has(inspected)) inspectEdge(null);
       measurePaint(`graph/${operation}`, startDraw);
-      return { edgeCount: drawn.size, selectedCount: selected.size, keepIds: nearby, colors };
+      return { edgeCount: drawn.size, anonymousCount, selectedCount: selected.size, keepIds: nearby, colors };
     },
     dispose(): Viewport {
       cancelAnimationFrame(frame);

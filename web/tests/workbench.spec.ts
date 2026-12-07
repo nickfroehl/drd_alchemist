@@ -153,6 +153,11 @@ test('reuses a distinct color prefix for the effects actually drawn', async ({ p
   const colors = () => page.evaluate(() => window.graphProbe!.colors());
   const editor = g.getByRole('region', { name: 'Graph edge filter' });
   const query = editor.getByRole('searchbox', { name: 'Edge effect query' });
+  const legend = g.getByRole('complementary', { name: 'Edge color legend' });
+  const legendButton = legend.getByRole('button', { name: 'Legend' });
+  await expect(legendButton).toHaveAttribute('aria-expanded', 'false');
+  await legendButton.click();
+  await expect(legend).toContainText('No edges drawn.');
   await g.getByLabel('Edges', { exact: true }).selectOption('all');
   await expect.poll(() => drawn(page)).toBe(5196);
   const full = Object.values(await colors());
@@ -165,7 +170,17 @@ test('reuses a distinct color prefix for the effects actually drawn', async ({ p
   await expect.poll(colors).toEqual({ DGHE: single });
   await query.fill('id:DGHE OR id:REFA');
   await expect.poll(async () => (await colors()).REFA).toBeTruthy();
-  expect((await colors()).DGHE).not.toBe((await colors()).REFA);
+  const { DGHE, REFA } = await colors();
+  expect(DGHE).not.toBe(REFA);
+  const entries = legend.getByRole('listitem');
+  await expect(entries).toHaveText(['Damage Health', 'Restore Fatigue']);
+  const markers = await legend.locator('.graph-legend-line').evaluateAll((nodes) => nodes.map((node) => (node as HTMLElement).style.color));
+  expect(markers.map((value) => value.replaceAll(' ', ''))).toEqual([DGHE, REFA].map((value) => value.replaceAll(' ', '')));
+  const canvas = g.getByLabel('Interactive ingredient graph');
+  const openWidth = (await canvas.boundingBox())!.width;
+  await legendButton.click();
+  await expect(entries).toBeHidden();
+  expect((await canvas.boundingBox())!.width).toBeGreaterThan(openWidth);
   await editor.getByRole('button', { name: 'Checkboxes' }).click();
   await expect(editor.locator('.effect-swatch')).toHaveCount(0);
 });
@@ -412,6 +427,36 @@ test('collapses independent Finder panes and reorders panes without resetting th
   await expect(canvas).toHaveAttribute('data-marker', 'same canvas');
   await expect.poll(() => drawn(page)).toBe(45);
   await page.screenshot({ path: info.outputPath('reordered-panes.png') });
+});
+
+test('splits Finder horizontally and nests a vertical stack next to Details', async ({ page }, info) => {
+  const tool = finder(page);
+  const results = tool.getByRole('region', { name: 'Search results' });
+  const details = tool.getByRole('region', { name: 'Selected ingredient details' });
+  const actions = tool.getByRole('region', { name: 'Graph Actions' });
+  const search = tool.getByRole('searchbox');
+  await search.fill('0003365D');
+  await results.getByRole('button', { name: /Apple/ }).click();
+  const detailsHandle = details.getByRole('button', { name: 'Reorder Selected ingredient details' });
+  const bounds = async (locator: Locator) => (await locator.boundingBox())!;
+  await detailsHandle.dragTo(results, { targetPosition: { x: (await bounds(results)).width - 10, y: 12 } });
+  await expect.poll(async () => (await bounds(details)).x - (await bounds(results)).x).toBeGreaterThan(85);
+  expect((await bounds(details)).y).toBe((await bounds(results)).y);
+  await expect(details).toContainText('Apple');
+  await expect(search).toHaveValue('0003365D');
+
+  const { width, height } = await bounds(results);
+  await actions.getByRole('button', { name: 'Reorder Graph Actions' }).dragTo(results,
+    { targetPosition: { x: width / 2, y: height - 3 } });
+  await expect.poll(async () => (await bounds(actions)).x).toBe((await bounds(results)).x);
+  expect((await bounds(actions)).y).toBeGreaterThan((await bounds(details)).y);
+  expect((await bounds(details)).height).toBeGreaterThan((await bounds(results)).height);
+  await page.screenshot({ path: info.outputPath('finder-nested-split.png') });
+
+  await detailsHandle.press('ArrowLeft');
+  await expect(detailsHandle).toBeFocused();
+  await expect.poll(async () => (await bounds(details)).x).toBeLessThan((await bounds(actions)).x);
+  await expect(details).toContainText('Apple');
 });
 
 test('resizes and collapses ingredient effect search controls without losing the filter', async ({ page }) => {

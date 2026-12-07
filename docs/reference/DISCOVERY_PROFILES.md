@@ -25,7 +25,7 @@ For future migrations, prefer preserving an ingredient's **source plugin + local
 
 - Remove every undiscovered effect occurrence.
 - Omit ingredients with zero remaining effects.
-- Shared-effect matching uses only the visible occurrences. This is intentionally a **knowledge-limited planning result**, not a prediction of all effects the game would actually create.
+- Shared-effect matching uses only the visible occurrences. This is intentionally a **knowledge-limited planning result**, not a list of all effects the game would actually create.
 - Unknown placeholders are not emitted. Missing matches do not prove that a recipe has no actual shared effects.
 
 ### `opaque_unknown`

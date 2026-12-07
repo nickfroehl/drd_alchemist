@@ -31,7 +31,7 @@ npm --prefix web run build
 python -m gui_server
 ```
 
-Open **<http://127.0.0.1:4173>**. In **Ingredient Finder**, select Apple and click **Add to Brew** in Details, then do the same for Flour. Change the apparatus in **Recipe Builder** to see a new prediction, or **Save as New** and open **Saved Recipes** from the Tools bar. See the [workbench guide](web/README.md) for graph controls, comparison, and spoiler-aware launch options.
+Open **<http://127.0.0.1:4173>**. In **Ingredient Finder**, select Apple and click **Add to Brew** in Details, then do the same for Flour. Change the apparatus in **Recipe Builder** to see how it changes the potion, or **Save as New** and open **Saved Recipes** from the Tools bar. See the [workbench guide](web/README.md) for graph controls, comparison, and spoiler-aware launch options.
 
 **Later runs:** activate `.venv` and run `python -m gui_server`. Press `Ctrl+C` in the server terminal to stop it. Rebuild with `npm --prefix web run build` if the frontend changes; rerun `npm --prefix web ci` first if the frontend dependencies changed. Normal use after setup needs no Node runtime, internet connection, or game artwork.
 

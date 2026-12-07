@@ -10,11 +10,13 @@ export type BrewDraft = components['schemas']['FullBrewDraft'] | components['sch
 export type BrewPreview = JsonResponse<'/api/v1/brew-preview', 'post'>;
 export type SavedRecipe = components['schemas']['SavedRecipe'];
 export type SaveBrew = components['schemas']['SaveBrew'];
+export type RecipeVersion = components['schemas']['Overwrite'];
 
 async function json<T>(path: string, revision?: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (revision) headers.set('X-View-Revision', revision);
   const response = await fetch(path, { ...init, headers, cache: 'no-store' });
+  if (response.status === 204) return undefined as T;
   if (!response.headers.get('content-type')?.includes('application/json')) {
     throw new Error('The local Python workbench API is unavailable. Start it with python -m gui_server.');
   }
@@ -65,6 +67,14 @@ export function fetchSavedRecipes(revision: string, signal: AbortSignal) {
 
 export function saveRecipe(recipe: SaveBrew, revision: string) {
   return post('/api/v1/recipes', recipe, revision);
+}
+
+export function findOverwriteTarget(name: string, fallback: RecipeVersion, revision: string) {
+  return post('/api/v1/recipes/overwrite-target', { name, fallback }, revision);
+}
+
+export function deleteRecipe({ id, version }: RecipeVersion, revision: string) {
+  return json<void>(`/api/v1/recipes/${encodeURIComponent(id)}?version=${encodeURIComponent(version)}`, revision, { method: 'DELETE' });
 }
 
 export async function fetchCatalog() {

@@ -130,12 +130,10 @@ export function RecipeBuilder({ instanceId }: { instanceId: string }) {
     [settings, ids, context.viewRevision]);
   const preview = useRequest(activePage !== 'configuration' && enough && !invalid ? task : null);
   const result = preview.value;
-  const successful = result?.mode === 'full' && result.kind !== null;
+  const nameToSave = result?.mode === 'full' && result.kind ? customName.trim() || result.suggestedName : null;
   function saveDraft(overwrite: boolean) {
-    if (!successful || !settings || saving) return;
-    if (overwrite && (!origin || !window.confirm(`Overwrite ${origin.name} with this prediction?`))) return;
-    void save({ draft: { mode: 'full', ingredientIds: ids, settings }, customName,
-      overwrite: overwrite && origin ? { id: origin.id, version: origin.version } : null });
+    if (!nameToSave || !settings || saving || (overwrite && !origin)) return;
+    void save({ draft: { mode: 'full', ingredientIds: ids, settings }, customName }, overwrite ? nameToSave : undefined);
   }
   return <section className="panel brew-builder" aria-label="Recipe Builder tool">
     <ToolTabs label="Recipe Builder pages" pages={shownPages} selected={activePage} onSelect={setPage} panelClassName="brew-scroll">
@@ -149,8 +147,8 @@ export function RecipeBuilder({ instanceId }: { instanceId: string }) {
             <IngredientSlots />
             <div className="brew-actions">
               {context.brewing.canSave && <>
-                <button disabled={!successful || saving} onClick={() => saveDraft(false)}>Save as New</button>
-                {origin && <button disabled={!successful || saving} aria-label={`Overwrite ${origin.name}`} title={`Overwrite ${origin.name}`}
+                <button disabled={!nameToSave || saving} onClick={() => saveDraft(false)}>Save as New</button>
+                {origin && <button disabled={!nameToSave || saving} title="Overwrite a matching name, or replace the last saved or loaded recipe"
                   onClick={() => saveDraft(true)}>Overwrite</button>}
               </>}
               {ids.length > 0 && <button onClick={clear}>Clear ingredients</button>}

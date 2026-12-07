@@ -7,6 +7,7 @@ from functools import cached_property
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
+from unicodedata import normalize
 from typing import Annotated, Literal
 from uuid import uuid4
 
@@ -148,10 +149,18 @@ class SaveBrew(StrictInput):
     overwrite: Overwrite | None = None
 
 
-class SavedRecipe(BaseModel):
+class FindOverwriteTarget(StrictInput):
+    name: Annotated[str, StringConstraints(min_length=1, max_length=1024)]
+    fallback: Overwrite
+
+
+class RecipeTarget(BaseModel):
     id: OpaqueId
     version: OpaqueId
     name: str
+
+
+class SavedRecipe(RecipeTarget):
     customName: str | None
     draft: FullBrewDraft
     result: FullBrew
@@ -168,6 +177,17 @@ class RecipeLibraryError(RuntimeError):
 
 class RecipeConflict(ValueError):
     pass
+
+
+def _name_key(name: str) -> str:
+    return normalize('NFC', name.strip().casefold())
+
+
+def _target_index(rows: list[SavedRecipe], target: Overwrite) -> int:
+    index = next((i for i, row in enumerate(rows) if row.id == target.id), -1)
+    if index < 0 or rows[index].version != target.version:
+        raise RecipeConflict('This saved recipe changed or is unavailable. Reopen it or save as new.')
+    return index
 
 
 # Single-process server; protect the read/modify/replace sequence between request threads.
@@ -282,23 +302,42 @@ class Crafting:
         with _LIBRARY_LOCK:
             return self._read(path).partitions.get(self._view_key, [])
 
+    def overwrite_target(self, request: FindOverwriteTarget) -> RecipeTarget:
+        path = self._library_path()
+        key = _name_key(request.name)
+        with _LIBRARY_LOCK:
+            rows = self._read(path).partitions.get(self._view_key, [])
+            matches = [row for row in rows if _name_key(row.name) == key]
+            if len(matches) > 1:
+                raise RecipeConflict('Several older recipes have this name. Delete a duplicate or load one and give it a unique name.')
+            row = matches[0] if matches else rows[_target_index(rows, request.fallback)]
+            return RecipeTarget(id=row.id, version=row.version, name=row.name)
+
     def save(self, request: SaveBrew) -> SavedRecipe:
         path = self._library_path()
         result = self.preview(request.draft)
-        if result.kind is None:
-            raise ValueError('Save a successful brew prediction.')
+        if result.suggestedName is None:
+            raise ValueError('Brew a potion or poison before saving the recipe.')
         custom = (request.customName or '').strip() or None
+        name = custom or result.suggestedName
+        key = _name_key(name)
         with _LIBRARY_LOCK:
             book = self._read(path)
             rows = book.partitions.setdefault(self._view_key, [])
             target = request.overwrite
-            index = len(rows)
-            if target is not None:
-                index = next((i for i, row in enumerate(rows) if row.id == target.id), -1)
-                if index < 0 or rows[index].version != target.version:
-                    raise RecipeConflict('This saved recipe changed or is unavailable. Reopen it or save as new.')
+            index = _target_index(rows, target) if target is not None else len(rows)
+            if any(i != index and _name_key(row.name) == key for i, row in enumerate(rows)):
+                raise RecipeConflict(f'A recipe named “{name}” already exists. Choose a different name or use Overwrite.')
             record = SavedRecipe(id=target.id if target else uuid4().hex, version=uuid4().hex,
-                                 name=custom or result.suggestedName, customName=custom, draft=request.draft, result=result)
+                                 name=name, customName=custom, draft=request.draft, result=result)
             rows[index:index + 1] = [record]
             self._write(path, book)
             return record
+
+    def delete(self, target: Overwrite) -> None:
+        path = self._library_path()
+        with _LIBRARY_LOCK:
+            book = self._read(path)
+            rows = book.partitions.get(self._view_key, [])
+            del rows[_target_index(rows, target)]
+            self._write(path, book)

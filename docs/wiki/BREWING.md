@@ -83,6 +83,6 @@ These fill gaps not serialized as GMST records in the copied master; no vanilla 
 - https://en.uesp.net/wiki/Oblivion_Mod:Mod_File_Format/MGEF — No Duration=0x80, No Magnitude=0x100 flag masks.
 - https://en.uesp.net/wiki/Oblivion:Alchemy — underlying single-ingredient Master exception. DRD-specific scripts take precedence over vanilla gameplay/formula descriptions.
 
-## Prediction limits
+## Formula limits
 
 **Not a byte-for-byte game emulator:** tests validate the port, not a running Oblivion instance. Engine floating-point behavior, integer conversions, script execution/index-removal edge cases, existing potion reuse (`isUnique`), and other mods can cause differences. Actual merchant gold paid is **not implemented**: DRD computes an item's base gold value, not the barter offer. A merchant offer additionally needs the game's barter formula, PC/NPC Mercantile and relevant attributes/perks, disposition, haggle setting, and merchant funds. That is a separate vanilla-engine subsystem, feasible to add with further research/game validation but not derivable from these DRD scripts alone. The result therefore returns `merchant_sale_value: null`, never labels base value as the merchant offer.
